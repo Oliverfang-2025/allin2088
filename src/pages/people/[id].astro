@@ -1,0 +1,1201 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TestedSeal from '@/components/TestedSeal.astro';
+import ScoreBar from '@/components/ScoreBar.astro';
+import RankTrendChart from '@/components/RankTrendChart.astro';
+import { getDataset, getPersonProfile } from '@/lib/data';
+import {
+  formatDateCn,
+  formatNullableNumber,
+  formatNumber,
+  formatScore,
+  padRank,
+} from '@/lib/format';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const { people } = getDataset();
+  return people.map((person) => ({
+    params: { id: person.id },
+  }));
+};
+
+const { id } = Astro.params;
+const profile = id ? getPersonProfile(id) : null;
+if (!profile) {
+  return Astro.redirect('/404/');
+}
+
+const { site } = getDataset();
+const {
+  person,
+  latestEntry,
+  latestIssueId,
+  latestIssueTitle,
+  latestIssueStatus,
+  history,
+  reproductionCount,
+} = profile;
+
+const score = latestEntry?.scores;
+const scoreNotes = latestEntry?.scoreNotes;
+const hasRSubscores =
+  score &&
+  score.r1Copyable !== undefined &&
+  score.r2Data !== undefined &&
+  score.r3ThirdParty !== undefined;
+
+const scoreRows = score
+  ? [
+      {
+        key: 'repro',
+        label: '可复现性（R）',
+        desc: 'R1 可直接复制内容（/15）+ R2 真实截图与数据（/10）+ R3 第三方复现（/15）',
+        value: score.reproducibility,
+        max: 40,
+        color: 'var(--navy-authority)',
+        note: null,
+      },
+      {
+        key: 'impact',
+        label: '受益规模（B）',
+        desc: '近 90 天实践帖收藏 Top 3 之和，或主导实践仓库 GitHub Star 折算取高（不看点赞与粉丝）',
+        value: score.impact,
+        max: 30,
+        color: 'var(--steel-impact)',
+        note: scoreNotes?.benefitNote ?? null,
+      },
+      {
+        key: 'consist',
+        label: '90 天持续性（S）',
+        desc: '近 90 天真实实践产出条数与密度（不含转发、闲聊、自家产品广告）',
+        value: score.consistency,
+        max: 20,
+        color: '#7C8FA6',
+        note: scoreNotes?.consistencyNote ?? null,
+      },
+      {
+        key: 'bonus',
+        label: 'Oliver 实测加成（T）',
+        desc: '站长在自身真实项目按原帖步骤跑通并公开实测记录后生效',
+        value: score.oliverBonus,
+        max: 10,
+        color: 'var(--seal-vermilion)',
+        note: null,
+      },
+    ]
+  : [];
+
+const reproductions = person.reproductions ?? [];
+const promptSnippets = person.promptSnippets ?? [];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  alternateName: person.handle,
+  description: person.bio,
+  url: `${site.domain}/people/${person.id}/`,
+  sameAs: person.links.map((l) => l.url),
+};
+---
+
+<BaseLayout
+  title={`${person.name} (${person.handle}) — 实践者档案与公开证据`}
+  description={`${person.name}（${person.handle}）的 AI实践榜档案：${latestEntry ? `${latestIssueTitle}第 ${latestEntry.rank} 名，总分 ${formatScore(latestEntry.scores.total)}/100。` : ''}${person.bio}`}
+  ogImage={`/og/people/${person.id}.png`}
+  ogType="profile"
+  jsonLd={jsonLd}
+>
+  <nav class="breadcrumb" aria-label="面包屑导航">
+    <a href="/">本月榜单</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>实践者档案</span>
+    <span class="breadcrumb-sep">/</span>
+    <span>{person.name} ({person.handle})</span>
+  </nav>
+
+  <!-- Dossier Header -->
+  <section class="dossier-header surface-card rule-top-navy">
+    <div class="dossier-main">
+      <div class="dossier-meta-row">
+        {latestEntry && latestIssueId && (
+          <a href={`/issues/${latestIssueId}/`} class="rank-badge num">
+            {latestIssueTitle} · 第 {padRank(latestEntry.rank)} 名
+          </a>
+        )}
+        {person.isBenchmark && <span class="benchmark-tag">一号位标杆</span>}
+        <TestedSeal tested={Boolean(latestEntry?.oliverTested)} size="md" />
+        {latestIssueStatus === 'draft' && <span class="draft-inline-tag">DRAFT · 公开草稿</span>}
+        {person.isDemo && <span class="demo-inline-tag">示例档案</span>}
+      </div>
+
+      <h1 class="dossier-name">{person.name}</h1>
+
+      <div class="dossier-identity">
+        <span class="handle-chip num">{person.handle}</span>
+        <span class="id-sep" aria-hidden="true">·</span>
+        <span>主力平台：{person.platform}</span>
+        {person.metricsCapturedAt && (
+          <>
+            <span class="id-sep" aria-hidden="true">·</span>
+            <span class="num">
+              指标抓取：{person.metricsCapturedAt}
+              {person.metricsCapturedAtZone ? ` (${person.metricsCapturedAtZone})` : ''}
+            </span>
+          </>
+        )}
+      </div>
+
+      <p class="dossier-bio">{latestEntry ? latestEntry.oneLineReason : person.bio}</p>
+
+      <div class="dossier-tags">
+        {person.focusAreas.map((area) => (
+          <span class="tag-chip">{area}</span>
+        ))}
+      </div>
+
+      <div class="dossier-links">
+        {person.links.map((link) => (
+          <a href={link.url} target="_blank" rel="noopener noreferrer" class="btn-outline">
+            <span>{link.label}</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    {latestEntry && score && (
+      <aside class="dossier-score-summary">
+        <div class="summary-top">
+          <span class="eyebrow">
+            LATEST SCORE · {latestIssueId}{latestIssueStatus === 'draft' ? ' (DRAFT)' : ''}
+          </span>
+          <div class="big-score-row">
+            <span class="big-score num">{formatScore(score.total)}</span>
+            <span class="big-max num">/ {latestEntry.oliverTested ? '100' : '90（含实测满分 100）'}</span>
+          </div>
+          <ScoreBar
+            reproducibility={score.reproducibility}
+            impact={score.impact}
+            consistency={score.consistency}
+            oliverBonus={score.oliverBonus}
+            height={7}
+          />
+        </div>
+
+        <dl class="summary-stats num">
+          <div>
+            <dt>代表作品</dt>
+            <dd>{person.evidences.length} 条</dd>
+          </div>
+          <div>
+            <dt>第三方复现</dt>
+            <dd>{reproductionCount} 条</dd>
+          </div>
+          <div>
+            <dt>上榜期数</dt>
+            <dd>{history.length} 期</dd>
+          </div>
+        </dl>
+
+        <p class="latest-note">
+          所有指标均按抓取日期据实记录；标记「未获取」表示接口当时未返回，绝不用估计值冒充。
+        </p>
+      </aside>
+    )}
+  </section>
+
+  <!-- Score Breakdown -->
+  {latestEntry && score && (
+    <section class="detail-section">
+      <div class="section-header">
+        <h2>分项评分拆解与依据</h2>
+        <a href="/methodology/" class="section-meta">查看 40/30/20/10 计分标准 →</a>
+      </div>
+
+      <div class="breakdown-panel surface-card">
+        {scoreRows.map((row) => {
+          const pct = Math.min(100, (row.value / row.max) * 100);
+          return (
+            <div class="score-row">
+              <div class="sr-head">
+                <div>
+                  <span class="sr-label">{row.label}</span>
+                  <span class="sr-desc">{row.desc}</span>
+                </div>
+                <span class="sr-val num">
+                  <strong>
+                    {row.key === 'bonus' && row.value > 0
+                      ? `+${formatScore(row.value)}`
+                      : formatScore(row.value)}
+                  </strong>
+                  <small> / {row.max}</small>
+                </span>
+              </div>
+              <div class="sr-track">
+                <div class="sr-fill" style={`width: ${pct}%; background: ${row.color};`}></div>
+              </div>
+
+              {row.key === 'repro' && hasRSubscores && (
+                <div class="r-subgrid num">
+                  <span>R1 可复制 <strong>{formatScore(score.r1Copyable!)}</strong>/15</span>
+                  <span>R2 截图数据 <strong>{formatScore(score.r2Data!)}</strong>/10</span>
+                  <span>R3 第三方复现 <strong>{formatScore(score.r3ThirdParty!)}</strong>/15</span>
+                </div>
+              )}
+
+              {row.note && (
+                <p class="sr-basis">
+                  <strong>评分依据：</strong>
+                  {row.note}
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <!-- Copyable Prompts / Code Section -->
+  {(person.copyablePrompt || promptSnippets.length > 0) && (
+    <section class="detail-section" id="prompts">
+      <div class="section-header">
+        <h2>可直接复制的提示词或代码</h2>
+        <span class="section-meta">COPYABLE ARTIFACTS · 直接照做入口</span>
+      </div>
+
+      <div class="prompt-panel surface-card">
+        {person.copyablePrompt && (
+          <div class="prompt-entry-bar">
+            <div>
+              <span class="pe-label">代表性实战入口</span>
+              <a
+                href={person.copyablePrompt.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pe-title"
+              >
+                {person.copyablePrompt.title} ↗
+              </a>
+            </div>
+            <a
+              href={person.copyablePrompt.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline"
+            >
+              直达原始出处 ↗
+            </a>
+          </div>
+        )}
+
+        {promptSnippets.length > 0 ? (
+          <div class="snippet-list">
+            {promptSnippets.map((snip, idx) => (
+              <div class="snippet-card">
+                <div class="snippet-head">
+                  <div class="snippet-meta">
+                    <span class="snippet-num num">PROMPT {String(idx + 1).padStart(2, '0')}</span>
+                    <h3>{snip.title}</h3>
+                  </div>
+                  <div class="snippet-actions">
+                    <a
+                      href={snip.sourceUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="snippet-src num"
+                    >
+                      原帖 ↗
+                    </a>
+                    <button
+                      type="button"
+                      class="copy-btn"
+                      data-copy-prompt
+                      data-copy-target={`prompt-code-${idx}`}
+                    >
+                      一键复制
+                    </button>
+                  </div>
+                </div>
+                <pre class="snippet-code" id={`prompt-code-${idx}`}><code>{snip.code}</code></pre>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p class="snippet-external-note">
+            完整提示词或开源技能代码请直接通过上方原始链接查阅，本站未另存副本。
+          </p>
+        )}
+      </div>
+    </section>
+  )}
+
+  <!-- Public Evidence Ledger (Featured Works) -->
+  <section class="detail-section" id="evidences">
+    <div class="section-header">
+      <h2>代表作品与公开证据（{person.evidences.length} 条）</h2>
+      <span class="section-meta">PUBLIC EVIDENCE LEDGER · 均附原始直链与抓取日期</span>
+    </div>
+
+    <div class="evidence-list">
+      {person.evidences.map((ev) => (
+        <article class="evidence-card surface-card">
+          <div class="ev-top">
+            <div class="ev-id-row num">
+              <span class="ev-code">{ev.id}</span>
+              <span class="ev-platform">{ev.platform}</span>
+              <span class="ev-date">
+                发布：{ev.publishedAt}{ev.publishedAtZone ? ` (${ev.publishedAtZone})` : ''}
+              </span>
+              {ev.metricsCapturedAt && (
+                <span class="ev-date">抓取：{ev.metricsCapturedAt}</span>
+              )}
+            </div>
+
+            <div class="ev-metrics-group num">
+              {ev.bookmarks !== null && (
+                <div class="ev-metric">
+                  <span class="ev-metric-label">{ev.metricLabel ?? '收藏'}</span>
+                  <span class="ev-metric-val">{formatNumber(ev.bookmarks)}</span>
+                </div>
+              )}
+              {ev.stars !== null && ev.stars !== undefined && (
+                <div class="ev-metric ev-metric-star">
+                  <span class="ev-metric-label">GitHub Stars</span>
+                  <span class="ev-metric-val">{formatNumber(ev.stars)}</span>
+                </div>
+              )}
+              {ev.bookmarks === null && (ev.stars === null || ev.stars === undefined) && (
+                <div class="ev-metric ev-metric-na">
+                  <span class="ev-metric-label">指标</span>
+                  <span class="ev-metric-val">未获取</span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <h3 class="ev-title">
+            <a href={ev.url} target="_blank" rel="noopener noreferrer">
+              {ev.title} <span aria-hidden="true">↗</span>
+            </a>
+          </h3>
+
+          {ev.summary && <p class="ev-summary">{ev.summary}</p>}
+
+          {ev.metricsNote && (
+            <div class="ev-note-callout">
+              <strong>口径备注：</strong>
+              <span>{ev.metricsNote}</span>
+            </div>
+          )}
+
+          {ev.communitySuccessNote && (
+            <div class="ev-community">
+              <strong>社区反馈：</strong>
+              <span>{ev.communitySuccessNote}</span>
+            </div>
+          )}
+
+          <div class="ev-footer">
+            <div class="ev-artifacts">
+              {ev.reproArtifacts?.map((art) => (
+                <span class="artifact-chip">✓ {art}</span>
+              ))}
+            </div>
+            <a href={ev.url} target="_blank" rel="noopener noreferrer" class="ev-open-link num">
+              查验原帖 / 仓库 ↗
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Third-Party Reproductions -->
+  <section class="detail-section" id="reproductions">
+    <div class="section-header">
+      <h2>第三方复现（公开证据 · {reproductions.length} 条）</h2>
+      <span class="section-meta">INDEPENDENT REPRODUCTIONS · R3 核心依据</span>
+    </div>
+
+    {reproductions.length > 0 ? (
+      <div class="repro-table-wrap surface-card">
+        <table class="repro-table">
+          <thead>
+            <tr>
+              <th>他人照做反馈与数据摘要</th>
+              <th class="col-date">发布日期 (UTC)</th>
+              <th class="col-bm">收藏数</th>
+              <th class="col-link">原帖查验</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reproductions.map((rep) => (
+              <tr>
+                <td class="rep-title-cell">
+                  <a href={rep.url} target="_blank" rel="noopener noreferrer">
+                    {rep.title}
+                  </a>
+                </td>
+                <td class="num col-date">{rep.publishedAt}</td>
+                <td class="num col-bm">
+                  <span class:list={[{ 'na-text': rep.bookmarks === null }]}>
+                    {formatNullableNumber(rep.bookmarks)}
+                  </span>
+                </td>
+                <td class="num col-link">
+                  <a href={rep.url} target="_blank" rel="noopener noreferrer">原帖 ↗</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : (
+      <div class="repro-empty surface-card">
+        <p>
+          当前台账暂未获取到公开的第三方复现引用记录（受限于部分平台评论区无法完整读取，可能有遗漏）。如你照做跑通并公开分享了结果，欢迎通过 <a href="/about/">关于页通道</a> 提交证据链接。
+        </p>
+      </div>
+    )}
+  </section>
+
+  <!-- Oliver Field-Test Note -->
+  <section class="detail-section">
+    <div class="section-header">
+      <h2>Oliver 实测笔记</h2>
+      <span class="section-meta">FIELD-TEST VERIFICATION DOSSIER</span>
+    </div>
+
+    {person.oliverNote ? (
+      <article class="oliver-note-card surface-card">
+        <div class="on-header">
+          <TestedSeal tested={true} size="md" />
+          <div class="on-meta num">
+            <span>实测日期：{formatDateCn(person.oliverNote.testedAt)}</span>
+            {person.oliverNote.targetEvidenceId && (
+              <span>对应证据：{person.oliverNote.targetEvidenceId}</span>
+            )}
+          </div>
+        </div>
+        <div class="on-context">
+          <span class="on-label">实测项目场景：</span>
+          <span>{person.oliverNote.projectContext}</span>
+        </div>
+        <div class="on-verdict">
+          <span class="on-label">跑通结论：</span>
+          <strong>{person.oliverNote.verdict}</strong>
+        </div>
+        <p class="on-body">{person.oliverNote.notes}</p>
+      </article>
+    ) : (
+      <div class="oliver-pending-card surface-card">
+        <TestedSeal tested={false} size="sm" />
+        <p>
+          尚未实测。待 Oliver 亲自在其真实项目上按原帖提示词或代码跑通后，将在本栏公开实测过程与结论，并加盖「Oliver 实测」标记与 +10 分实测加成。
+        </p>
+      </div>
+    )}
+  </section>
+
+  <!-- Historical Ranking Trend -->
+  <section class="detail-section">
+    <div class="section-header">
+      <h2>历期排名走势</h2>
+      <span class="section-meta">HISTORICAL RANKING TRAJECTORY</span>
+    </div>
+    <RankTrendChart history={history} />
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('[data-copy-prompt]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const pre = targetId ? document.getElementById(targetId) : null;
+        if (!pre) return;
+        const text = pre.textContent || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          const original = btn.textContent;
+          btn.textContent = '已复制 ✓';
+          btn.classList.add('is-copied');
+          setTimeout(() => {
+            btn.textContent = original || '一键复制';
+            btn.classList.remove('is-copied');
+          }, 1800);
+        } catch {
+          btn.textContent = '请手动选中复制';
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .dossier-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+    gap: 28px;
+    padding: 26px 28px;
+    margin-bottom: 30px;
+  }
+
+  .dossier-main {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dossier-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rank-badge {
+    padding: 4px 10px;
+    background: var(--navy-authority);
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--radius-sharp);
+  }
+
+  .rank-badge:hover {
+    color: #FFFFFF;
+    background: var(--navy-hover);
+    text-decoration: none;
+  }
+
+  .dossier-name {
+    font-size: 32px;
+    line-height: 1.2;
+  }
+
+  .dossier-identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+
+  .handle-chip {
+    font-weight: 600;
+    color: var(--navy-authority);
+  }
+
+  .id-sep {
+    color: var(--border-strong);
+  }
+
+  .dossier-bio {
+    font-size: 15px;
+    color: var(--ink-primary);
+    line-height: 1.72;
+    max-width: 68ch;
+  }
+
+  .dossier-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .dossier-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .dossier-score-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    background: var(--paper-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sharp);
+  }
+
+  .summary-top {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .big-score-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .big-score {
+    font-size: 44px;
+    font-weight: 700;
+    color: var(--navy-authority);
+    line-height: 1;
+  }
+
+  .big-max {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .summary-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding-block: 12px;
+    border-top: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .summary-stats dt {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+
+  .summary-stats dd {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .latest-note {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .detail-section {
+    margin-bottom: 34px;
+  }
+
+  /* Breakdown */
+  .breakdown-panel {
+    padding: 22px 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 28px;
+  }
+
+  .score-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sr-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .sr-label {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .sr-desc {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .sr-val {
+    white-space: nowrap;
+    font-size: 18px;
+    color: var(--ink-primary);
+  }
+
+  .sr-val small {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .sr-track {
+    height: 7px;
+    background: var(--paper-subtle);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .sr-fill {
+    height: 100%;
+  }
+
+  .r-subgrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 12px;
+    color: var(--ink-secondary);
+    padding: 6px 10px;
+    background: var(--paper-canvas);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .r-subgrid strong {
+    color: var(--navy-authority);
+  }
+
+  .sr-basis {
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+    padding: 6px 10px;
+    background: var(--paper-canvas);
+    border-left: 2px solid var(--border-strong);
+  }
+
+  .sr-basis strong {
+    color: var(--ink-primary);
+  }
+
+  /* Copyable Prompts */
+  .prompt-panel {
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .prompt-entry-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .pe-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+
+  .pe-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy-authority);
+  }
+
+  .snippet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .snippet-card {
+    border: 1px solid var(--border-medium);
+    background: var(--paper-canvas);
+    border-radius: var(--radius-sharp);
+    overflow: hidden;
+  }
+
+  .snippet-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--paper-subtle);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .snippet-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .snippet-num {
+    padding: 1px 6px;
+    background: var(--navy-authority);
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .snippet-meta h3 {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  .snippet-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .snippet-src {
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .copy-btn {
+    padding: 4px 12px;
+    background: var(--navy-authority);
+    color: #FFFFFF;
+    border: 1px solid var(--navy-authority);
+    border-radius: var(--radius-sharp);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .copy-btn:hover {
+    background: var(--navy-hover);
+  }
+
+  .copy-btn.is-copied {
+    background: var(--delta-up);
+    border-color: var(--delta-up);
+  }
+
+  .snippet-code {
+    margin: 0;
+    padding: 14px 16px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--ink-primary);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .snippet-external-note {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Evidence Ledger */
+  .evidence-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .evidence-card {
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ev-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .ev-id-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .ev-code {
+    padding: 2px 8px;
+    background: var(--navy-authority);
+    color: #FFFFFF;
+    font-weight: 700;
+  }
+
+  .ev-platform {
+    padding: 2px 7px;
+    background: var(--paper-subtle);
+    border: 1px solid var(--border-hairline);
+    color: var(--ink-secondary);
+  }
+
+  .ev-date {
+    color: var(--ink-muted);
+  }
+
+  .ev-metrics-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ev-metric {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--navy-tint);
+    border: 1px solid rgba(11, 45, 82, 0.2);
+  }
+
+  .ev-metric-star {
+    background: var(--seal-gold-bg);
+    border-color: rgba(154, 103, 0, 0.35);
+  }
+
+  .ev-metric-star .ev-metric-val {
+    color: var(--seal-gold);
+  }
+
+  .ev-metric-na {
+    background: var(--paper-subtle);
+    border-color: var(--border-hairline);
+  }
+
+  .ev-metric-na .ev-metric-val {
+    color: var(--ink-muted);
+    font-size: 13px;
+  }
+
+  .ev-metric-label {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+  }
+
+  .ev-metric-val {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--navy-authority);
+  }
+
+  .ev-title {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .ev-title a {
+    color: var(--ink-primary);
+  }
+
+  .ev-title a:hover {
+    color: var(--navy-authority);
+  }
+
+  .ev-summary {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+  }
+
+  .ev-note-callout {
+    padding: 8px 12px;
+    background: var(--demo-banner-bg);
+    border-left: 2px solid var(--seal-gold);
+    font-size: 12.5px;
+    color: var(--demo-banner-ink);
+  }
+
+  .ev-community {
+    padding: 10px 14px;
+    background: var(--paper-canvas);
+    border-left: 2px solid var(--steel-impact);
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+
+  .ev-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .ev-artifacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .artifact-chip {
+    padding: 2px 8px;
+    background: var(--delta-up-bg);
+    color: var(--delta-up);
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 2px;
+  }
+
+  .ev-open-link {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--navy-authority);
+    margin-left: auto;
+  }
+
+  /* Reproductions Table */
+  .repro-table-wrap {
+    overflow-x: auto;
+  }
+
+  .repro-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 560px;
+  }
+
+  .repro-table th {
+    text-align: left;
+    padding: 10px 14px;
+    background: var(--paper-subtle);
+    border-bottom: 1.5px solid var(--border-strong);
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .repro-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border-hairline);
+    vertical-align: middle;
+  }
+
+  .repro-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .rep-title-cell a {
+    color: var(--ink-primary);
+    font-weight: 500;
+  }
+
+  .rep-title-cell a:hover {
+    color: var(--navy-authority);
+  }
+
+  .col-date { width: 128px; color: var(--ink-muted); }
+  .col-bm { width: 96px; font-weight: 600; }
+  .col-link { width: 88px; text-align: right !important; }
+
+  .na-text {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  .repro-empty {
+    padding: 18px 22px;
+    font-size: 14px;
+    color: var(--ink-secondary);
+  }
+
+  /* Oliver Note */
+  .oliver-note-card {
+    padding: 22px 26px;
+    border-left: 4px solid var(--seal-vermilion);
+    background: linear-gradient(90deg, rgba(253, 242, 242, 0.45) 0%, #FFFFFF 18%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .on-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .on-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .on-context,
+  .on-verdict {
+    font-size: 14.5px;
+    color: var(--ink-primary);
+  }
+
+  .on-label {
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .on-verdict strong {
+    color: var(--seal-vermilion);
+  }
+
+  .on-body {
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+    line-height: 1.75;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .oliver-pending-card {
+    padding: 18px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    color: var(--ink-secondary);
+    font-size: 14px;
+  }
+
+  .oliver-pending-card p {
+    flex: 1;
+    min-width: 240px;
+  }
+
+  @media (max-width: 900px) {
+    .dossier-header {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+    .breakdown-panel {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .dossier-name {
+      font-size: 25px;
+    }
+    .evidence-card,
+    .oliver-note-card,
+    .prompt-panel {
+      padding: 16px;
+    }
+  }
+</style>

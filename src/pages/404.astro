@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)"
+  description="请求的页面不存在或已被归档，请返回 AI实践榜首页查阅最新月度榜单。"
+>
+  <section class="not-found-box surface-card rule-top-navy">
+    <p class="eyebrow">HTTP 404 · ARCHIVE RECORD NOT FOUND</p>
+    <h1>未找到对应档案页面</h1>
+    <p class="nf-desc">
+      该链接指向的实践者档案、历史期号或栏目页面不存在。你可以返回本月最新榜单，或从往期存档中按期号检索。
+    </p>
+    <div class="nf-actions">
+      <a href="/" class="btn-primary">返回本月榜单</a>
+      <a href="/archive/" class="btn-outline">浏览往期存档</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found-box {
+    max-width: 620px;
+    margin: 48px auto;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  .nf-desc {
+    color: var(--ink-secondary);
+    line-height: 1.7;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+  }
+</style>

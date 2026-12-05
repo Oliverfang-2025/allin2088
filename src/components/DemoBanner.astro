@@ -1,0 +1,161 @@
+---
+import type { SiteConfig } from '@/lib/schema';
+
+interface Props {
+  banner: SiteConfig['statusBanner'];
+}
+
+const { banner } = Astro.props;
+---
+
+{banner.enabled && (
+  <aside
+    class:list={['status-banner', `tone-${banner.tone}`]}
+    id="status-banner"
+    role="note"
+    aria-label="榜单状态说明"
+  >
+    <div class="container status-banner-inner">
+      <div class="status-banner-copy">
+        <span class="status-banner-badge">{banner.badge}</span>
+        <span class="status-banner-text">{banner.message}</span>
+      </div>
+      <button
+        type="button"
+        class="status-banner-close"
+        id="status-banner-dismiss"
+        aria-label="暂时收起状态提示"
+      >
+        收起提示 ×
+      </button>
+    </div>
+  </aside>
+)}
+
+<script is:inline>
+  (() => {
+    const banner = document.getElementById('status-banner');
+    const btn = document.getElementById('status-banner-dismiss');
+    if (!banner || !btn) return;
+    try {
+      if (sessionStorage.getItem('allin2088_status_banner_dismissed') === '1') {
+        banner.hidden = true;
+      }
+    } catch {}
+    btn.addEventListener('click', () => {
+      banner.hidden = true;
+      try {
+        sessionStorage.setItem('allin2088_status_banner_dismissed', '1');
+      } catch {}
+    });
+  })();
+</script>
+
+<style>
+  .status-banner {
+    border-bottom: 1px solid var(--border-medium);
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .tone-draft {
+    background: #F4F6FA;
+    border-bottom-color: #B8C4D4;
+    color: #1E324B;
+  }
+
+  .tone-draft .status-banner-badge {
+    background: #0B2D52;
+    color: #FFFFFF;
+  }
+
+  .tone-draft .status-banner-close {
+    border-color: rgba(11, 45, 82, 0.28);
+    color: #0B2D52;
+  }
+
+  .tone-draft .status-banner-close:hover {
+    background: rgba(11, 45, 82, 0.08);
+  }
+
+  .tone-demo {
+    background: var(--demo-banner-bg);
+    border-bottom-color: var(--demo-banner-border);
+    color: var(--demo-banner-ink);
+  }
+
+  .tone-demo .status-banner-badge {
+    background: #D97706;
+    color: #FFFFFF;
+  }
+
+  .tone-demo .status-banner-close {
+    border-color: rgba(120, 53, 15, 0.3);
+    color: var(--demo-banner-ink);
+  }
+
+  .tone-info {
+    background: var(--navy-tint);
+    border-bottom-color: rgba(11, 45, 82, 0.25);
+    color: var(--ink-primary);
+  }
+
+  .tone-info .status-banner-badge {
+    background: var(--steel-impact);
+    color: #FFFFFF;
+  }
+
+  .status-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-block: 8px;
+  }
+
+  .status-banner-copy {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .status-banner-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    border-radius: var(--radius-sharp);
+    flex-shrink: 0;
+  }
+
+  .status-banner-close {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    background: transparent;
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-sharp);
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .status-banner-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      padding-block: 10px;
+    }
+    .status-banner-copy {
+      flex-wrap: wrap;
+      gap: 6px 8px;
+    }
+    .status-banner-close {
+      align-self: flex-end;
+    }
+  }
+</style>

@@ -1,0 +1,151 @@
+{
+  "id": "mattpocockuk",
+  "name": "Matt Pocock",
+  "displaySubtitle": "Claude Code · Codex skills · 工程化 agent 工作流",
+  "handle": "@mattpocockuk",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": false,
+  "bio": "专注方向：Claude Code、Codex skills、工程化 agent 工作流。注释四分类审计提示词可直接复制，有 4 人照做成功；mattpocock/skills 仓库 star 339,827（2026-12-05 抓取）。",
+  "focusAreas": [
+    "Claude Code",
+    "Codex skills",
+    "工程化 agent 工作流"
+  ],
+  "links": [
+    {
+      "label": "X (@mattpocockuk)",
+      "platform": "X",
+      "url": "https://x.com/mattpocockuk"
+    },
+    {
+      "label": "GitHub",
+      "platform": "GitHub",
+      "url": "https://github.com/mattpocock"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "代码注释四分类审计提示词",
+    "url": "https://x.com/mattpocockuk/status/2123798388227403983"
+  },
+  "promptSnippets": [
+    {
+      "title": "代码注释审计提示词",
+      "sourceUrl": "https://x.com/mattpocockuk/status/2123798388227403983",
+      "code": "Take a look at every code comment in <my codebase | this section of the code>.\n\nCategorise each comment as:\n\n- Tautology: simply repeats what is already visible from the code\n- Excuse: many comments allow the agent to get away with a hacky implementation, which then gets propagated through the code\n- Stale: references code or implementation information that is no longer relevant\n- Decision Record: documents an important, non-obvious decision about the code\n\nFor each comment, take this action:\n\n- Tautology/Stale: delete the comment\n- Excuse: delete the comment and file an issue to fix the hacky implementation\n- Decision Record: move it into an ADR\n\nOnce this is done:\n\n- Create a lint rule banning comments for <my codebase | this section of the code>\n- Take a ratchet approach, assuming not all comments will be deleted this PR\n- Create a /delete-comment skill in this repository so we can repeat this process later\n- Estimate for me how many lines of code we'll shed by deleting all comments"
+    }
+  ],
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "70 分钟 watch-me-work：21,000 行 PR，/grill-with-docs、/retro",
+      "url": "https://x.com/mattpocockuk/status/2123098316867051991",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-18",
+      "publishedAtZone": "UTC",
+      "bookmarks": 12452,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-02",
+      "title": "Prompt of the day：代码注释四分类 + lint 禁注释 + ratchet",
+      "url": "https://x.com/mattpocockuk/status/2123798388227403983",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-20",
+      "publishedAtZone": "UTC",
+      "bookmarks": 9186,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-03",
+      "title": "Vercel Board 思路：给 agent 和开发者的私有 Slack",
+      "url": "https://x.com/mattpocockuk/status/2124797717834543167",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-23",
+      "publishedAtZone": "UTC",
+      "bookmarks": 6353,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-04",
+      "title": "让 agent 学你文风的打分器方法",
+      "url": "https://x.com/mattpocockuk/status/2124214098984370645",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-21",
+      "publishedAtZone": "UTC",
+      "bookmarks": 2421,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-05",
+      "title": "GitHub mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "kind": "github_repo",
+      "platform": "GitHub",
+      "publishedAt": "2026-12-05",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "stars": 339827,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [
+    {
+      "title": "复现：jdg2896 按提示词提了多个 MR",
+      "url": "https://x.com/jdg2896/status/2124615247164280879",
+      "publishedAt": "2026-11-22",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现：mzuhbaloch 用 6.2 Sol 编排 + DeepSeek 子代理跑通",
+      "url": "https://x.com/mzuhbaloch/status/2124678517766205453",
+      "publishedAt": "2026-11-23",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现：mitya_lutytskyi 类似做法处理代码注释",
+      "url": "https://x.com/mitya_lutytskyi/status/2125328274289270822",
+      "publishedAt": "2026-11-24",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现：aintonio_dev「done at」+ 截图",
+      "url": "https://x.com/aintonio_dev/status/2124829785318891526",
+      "publishedAt": "2026-11-23",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

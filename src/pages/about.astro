@@ -1,0 +1,257 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDataset } from '@/lib/data';
+
+const { site, latestIssue, issues } = getDataset();
+---
+
+<BaseLayout
+  title="关于 AI实践榜与主理人"
+  description={`了解 ${site.siteName}（allin2088.com）的项目初衷、站长 ${site.curator.name}（${site.curator.xHandle}）介绍及公开联系方式。`}
+>
+  <header class="about-hero surface-card rule-top-navy">
+    <p class="eyebrow">ABOUT THE PUBLICATION · ALLIN2088.COM</p>
+    <h1>关于「{site.siteName}」</h1>
+    <p class="about-lead">
+      在信息爆炸、标题党与卖课焦虑横行的 AI 时代，我们想做一份像年鉴一样严肃、克制、每一条排名都能拿证据对账的实践者索引——让认真学 AI 的人少踩坑，直接找到最值得跟着实操的人。
+    </p>
+  </header>
+
+  <div class="about-grid">
+    <div class="about-main">
+      <section class="about-card surface-card">
+        <h2>为什么做这份榜单</h2>
+        <p>
+          大多数人在学 AI 时遇到的最大难题，不是工具太少，而是噪音太多：刷了一百条“颠覆行业”的转发帖，收藏了十几个只讲概念不给步骤的合集，最后还是不知道该照着谁做。
+        </p>
+        <p>
+          <strong>allin2088.com（AI实践榜）</strong> 选择反其道而行之：我们不追每日新闻，不排大模型参数表，也不收任何商业买榜。我们只追踪<strong>真正亲手做过、把提示词/代码/对比数据公开出来、别人照做能成</strong>的实践者，每月 1 日准时发布一期月榜，每周更新一份新晋观察名单。
+        </p>
+        <p>
+          每一份排名背后，都有直达原帖与代码仓库的证据链接；站长本人亲自拿提示词在项目里跑通的，会附上完整的「Oliver 实测」笔记。所有规则公开透明，详见 <a href="/methodology/">方法论页</a>。
+        </p>
+      </section>
+
+      <section class="about-card surface-card">
+        <h2>主理人 · {site.curator.name}</h2>
+        <p>
+          {site.curator.name}，AI 实践者与独立构建者。创立 allin2088.com 的初衷，是把自己在日常学习、筛选信源与亲手复现优秀工作流过程中的真实记录沉淀为长期公共产品——既帮助全球中文 AI 学习者高效筛选值得跟随的一手作者，也持续用真实项目验证哪些 AI 方法真正经得起生产检验。
+        </p>
+        <div class="curator-links">
+          <a href={site.curator.xUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            关注 X ({site.curator.xHandle}) ↗
+          </a>
+          <a href={site.curator.websiteUrl} target="_blank" rel="noopener noreferrer" class="btn-outline">
+            访问个人站 (of2088.top) ↗
+          </a>
+        </div>
+      </section>
+
+      <section class="about-card surface-card">
+        <h2>编辑独立与透明度承诺</h2>
+        <ul class="pledge-list">
+          <li><strong>零付费上榜：</strong>绝不接受任何形式的赞助排名、软文置换或付费加速审核。</li>
+          <li><strong>公开可审计：</strong>全站榜单由仓库内结构化数据驱动，每一笔分数变化与证据来源均可追溯复核。</li>
+          <li><strong>开放纠错：</strong>若发现任何上榜者存在洗稿搬运、伪造数据或链接失效，核实后立即修正或撤榜。</li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="about-side">
+      <section class="contact-card surface-card rule-top-navy">
+        <p class="eyebrow">CONTACT &amp; SUBMISSIONS</p>
+        <h2>联系方式与线索推荐</h2>
+        <p class="contact-desc">
+          欢迎推荐符合「亲手实战、可复现、高收藏」标准的实践者，或就证据纠错、合作咨询联系主理人：
+        </p>
+
+        <dl class="contact-list">
+          <div>
+            <dt>X（最快回复）</dt>
+            <dd>
+              <a href={site.curator.xUrl} target="_blank" rel="noopener noreferrer" class="num">
+                {site.curator.xHandle} ↗
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>个人网站</dt>
+            <dd>
+              <a href={site.curator.websiteUrl} target="_blank" rel="noopener noreferrer" class="num">
+                www.of2088.top ↗
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>公开邮箱</dt>
+            <dd>
+              <a href={`mailto:${site.curator.email}`} class="num">
+                {site.curator.email}
+              </a>
+              {site.curator.emailIsPlaceholder && (
+                <span class="placeholder-note">（当前为占位邮箱，正式上线时可在 data/site.json 中替换）</span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="status-card surface-card">
+        <p class="eyebrow">PUBLICATION STATUS</p>
+        <h3>出版概览</h3>
+        <dl class="pub-stats num">
+          <div>
+            <dt>当前刊期</dt>
+            <dd>第 {String(latestIssue.issueNumber).padStart(2, '0')} 期 ({latestIssue.id})</dd>
+          </div>
+          <div>
+            <dt>已归档月榜</dt>
+            <dd>{issues.length} 期</dd>
+          </div>
+          <div>
+            <dt>更新频率</dt>
+            <dd>月榜每月 1 日 / 周观察每周一期</dd>
+          </div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding: 26px 28px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .about-hero h1 {
+    font-size: 30px;
+  }
+
+  .about-lead {
+    font-size: 15px;
+    color: var(--ink-secondary);
+    max-width: 72ch;
+    line-height: 1.75;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  .about-main,
+  .about-side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .about-card,
+  .contact-card,
+  .status-card {
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .about-card h2,
+  .contact-card h2 {
+    font-size: 21px;
+  }
+
+  .status-card h3 {
+    font-size: 18px;
+  }
+
+  .about-card p,
+  .contact-desc {
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+    line-height: 1.75;
+  }
+
+  .about-card strong {
+    color: var(--ink-primary);
+  }
+
+  .curator-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+
+  .pledge-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+  }
+
+  .contact-list,
+  .pub-stats {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .contact-list > div,
+  .pub-stats > div {
+    padding-top: 10px;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .contact-list dt,
+  .pub-stats dt {
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-bottom: 3px;
+  }
+
+  .contact-list dd,
+  .pub-stats dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .placeholder-note {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-sans);
+    font-size: 11.5px;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .about-hero,
+    .about-card,
+    .contact-card,
+    .status-card {
+      padding: 18px;
+    }
+    .about-hero h1 {
+      font-size: 24px;
+    }
+  }
+</style>

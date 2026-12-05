@@ -1,0 +1,29 @@
+{
+  "name": "allin2088",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "allin2088.com AI实践榜 — 全球 AI 实践者月度权威排行榜",
+  "scripts": {
+    "dev": "astro dev",
+    "import:ranking": "node scripts/import-ranking-data.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "test:validation": "node scripts/test-validation.mjs",
+    "prebuild": "node scripts/validate-data.mjs",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "check": "astro check",
+    "deploy:dry-run": "wrangler deploy --dry-run",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.4.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.8.0",
+    "wrangler": "^4.171.0"
+  }
+}

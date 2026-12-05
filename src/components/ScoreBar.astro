@@ -1,0 +1,50 @@
+---
+interface Props {
+  reproducibility: number;
+  impact: number;
+  consistency: number;
+  oliverBonus: number;
+  height?: number;
+}
+
+const { reproducibility, impact, consistency, oliverBonus, height = 5 } = Astro.props;
+---
+
+<div
+  class="score-bar"
+  style={`height: ${height}px;`}
+  role="img"
+  aria-label={`总分构成：可复现 ${reproducibility}，受益规模 ${impact}，持续性 ${consistency}，Oliver 实测加成 ${oliverBonus}`}
+>
+  <span class="seg-repro" style={`width: ${reproducibility}%;`}></span>
+  <span class="seg-impact" style={`width: ${impact}%;`}></span>
+  <span class="seg-consist" style={`width: ${consistency}%;`}></span>
+  {oliverBonus > 0 && <span class="seg-bonus" style={`width: ${oliverBonus}%;`}></span>}
+</div>
+
+<style>
+  .score-bar {
+    display: flex;
+    width: 100%;
+    background: #E5E9F0;
+    border-radius: 1px;
+    overflow: hidden;
+    gap: 1px;
+  }
+
+  .seg-repro {
+    background: var(--navy-authority);
+  }
+
+  .seg-impact {
+    background: var(--steel-impact);
+  }
+
+  .seg-consist {
+    background: #7C8FA6;
+  }
+
+  .seg-bonus {
+    background: var(--seal-vermilion);
+  }
+</style>

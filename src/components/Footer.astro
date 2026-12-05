@@ -1,0 +1,161 @@
+---
+import { getDataset } from '@/lib/data';
+
+const { site, latestIssue } = getDataset();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-title-row">
+        <span class="footer-cn">{site.siteName}</span>
+        <span class="footer-en num">ALLIN2088.COM</span>
+      </div>
+      <p class="footer-desc">
+        面向全球 AI 学习者的独立数据出版物。不排产品、不追热点、不收买榜费用，只按公开可复现证据、收藏受益规模与 90 天持续产出给实践者排名。
+      </p>
+      <p class="footer-meta num">
+        当前刊期：第 {String(latestIssue.issueNumber).padStart(2, '0')} 期（{latestIssue.id}{latestIssue.status === 'draft' ? ' · 候选草稿' : ''}）· 数据抓取于 {latestIssue.publishedAt}
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-heading">索引栏目</h3>
+      <ul class="footer-links">
+        <li><a href="/">本月完整榜单</a></li>
+        <li><a href="/watchlist/">本周新晋观察名单</a></li>
+        <li><a href="/archive/">历期月榜存档</a></li>
+        <li><a href="/methodology/">评分体系与方法论</a></li>
+        <li><a href="/about/">关于项目与主理人</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h3 class="footer-heading">主理人与公开通道</h3>
+      <ul class="footer-links">
+        <li>
+          <a href={site.curator.xUrl} target="_blank" rel="noopener noreferrer">
+            X / Twitter ({site.curator.xHandle})
+          </a>
+        </li>
+        <li>
+          <a href={site.curator.websiteUrl} target="_blank" rel="noopener noreferrer">
+            Oliver 个人站 (of2088.top)
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${site.curator.email}`}>
+            联系与纠错 ({site.curator.email})
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© {new Date().getFullYear()} {site.siteName} ({site.siteEnglishName}) · Curated by {site.curator.name}</span>
+      <span class="num">DATA-DRIVEN STATIC PUBLICATION</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--paper-surface);
+    border-top: 2px solid var(--ink-primary);
+    color: var(--ink-secondary);
+    font-size: 13.5px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr;
+    gap: 36px;
+    padding-block: 36px 28px;
+  }
+
+  .footer-title-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .footer-cn {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .footer-en {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--navy-authority);
+    font-weight: 600;
+  }
+
+  .footer-desc {
+    max-width: 440px;
+    color: var(--ink-secondary);
+    line-height: 1.7;
+    margin-bottom: 12px;
+  }
+
+  .footer-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .footer-heading {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+    margin-bottom: 12px;
+  }
+
+  .footer-links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-links a {
+    color: var(--ink-secondary);
+  }
+
+  .footer-links a:hover {
+    color: var(--navy-authority);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border-hairline);
+    background: var(--paper-canvas);
+    padding-block: 14px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .footer-bottom-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  @media (max-width: 780px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-block: 28px 22px;
+    }
+  }
+</style>

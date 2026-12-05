@@ -1,0 +1,77 @@
+{
+  "id": "obra",
+  "name": "Jesse Vincent",
+  "displaySubtitle": "agent 技能框架 Superpowers",
+  "handle": "@obra",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": false,
+  "bio": "专注方向：agent 技能框架 Superpowers。开源 agent 技能框架 Superpowers，可直接安装使用；仓库 star 332,985（2026-12-05 抓取）。",
+  "focusAreas": [
+    "agent 技能框架 Superpowers"
+  ],
+  "links": [
+    {
+      "label": "X (@obra)",
+      "platform": "X",
+      "url": "https://x.com/obra"
+    },
+    {
+      "label": "GitHub",
+      "platform": "GitHub",
+      "url": "https://github.com/obra"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "GitHub obra/superpowers（agent 技能框架）",
+    "url": "https://github.com/obra/superpowers"
+  },
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "Superpowers 一周年：近 300k star，两周 200 万独立 IP、clone 5,600 万次以上（本人自述）",
+      "url": "https://x.com/obra/status/2110892791618494635",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-10-16",
+      "publishedAtZone": "UTC",
+      "bookmarks": 6,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-02",
+      "title": "GitHub obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "kind": "github_repo",
+      "platform": "GitHub",
+      "publishedAt": "2026-12-05",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "stars": 332985,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-03",
+      "title": "新免费插件（把一个软件工程角色做成 agent 插件）",
+      "url": "https://x.com/obra/status/2123213240071344327",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-19",
+      "publishedAtZone": "UTC",
+      "bookmarks": 2,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

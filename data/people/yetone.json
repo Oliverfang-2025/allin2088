@@ -1,0 +1,93 @@
+{
+  "id": "yetone",
+  "name": "yetone",
+  "displaySubtitle": "avante.nvim · coding agent skill · AI 小工具",
+  "handle": "@yetone",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": false,
+  "bio": "专注方向：avante.nvim、coding agent skill、AI 小工具。持续动手做 coding agent 技能和小工具，avante.nvim 仓库 star 18,220（2026-12-05 抓取）。",
+  "focusAreas": [
+    "avante.nvim",
+    "coding agent skill",
+    "AI 小工具"
+  ],
+  "links": [
+    {
+      "label": "X (@yetone)",
+      "platform": "X",
+      "url": "https://x.com/yetone"
+    },
+    {
+      "label": "GitHub",
+      "platform": "GitHub",
+      "url": "https://github.com/yetone"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "「苦役」skill：把只读重活交给 AI 账号",
+    "url": "https://x.com/yetone/status/2126916411025137941"
+  },
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "「苦役」skill：把 AI spam 账号拉去做只读重活（如 review PR）",
+      "url": "https://x.com/yetone/status/2126916411025137941",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-29",
+      "publishedAtZone": "UTC",
+      "bookmarks": 1740,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-02",
+      "title": "AirPods 姿态数字孪生筊杯（TestFlight 公测）",
+      "url": "https://x.com/yetone/status/2127710199784042728",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-12-01",
+      "publishedAtZone": "UTC",
+      "bookmarks": 925,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-03",
+      "title": "Rewind for X 上架 Chrome 商店",
+      "url": "https://x.com/yetone/status/2126995150761292220",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-29",
+      "publishedAtZone": "UTC",
+      "bookmarks": 257,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-04",
+      "title": "GitHub yetone/avante.nvim",
+      "url": "https://github.com/yetone/avante.nvim",
+      "kind": "github_repo",
+      "platform": "GitHub",
+      "publishedAt": "2026-12-05",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "stars": 18220,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

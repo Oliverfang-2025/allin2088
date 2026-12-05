@@ -1,0 +1,75 @@
+{
+  "id": "vista8",
+  "name": "向阳乔木",
+  "displaySubtitle": "用 AI 开发 Mac · iOS 应用 · 提示词 · 工具实测",
+  "handle": "@vista8",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": false,
+  "bio": "专注方向：用 AI 开发 Mac、iOS 应用、提示词、工具实测。公开 Mac/iOS 开发常用提示词总结，并用 AI 动手做工具、做实测。",
+  "focusAreas": [
+    "用 AI 开发 Mac",
+    "iOS 应用",
+    "提示词",
+    "工具实测"
+  ],
+  "links": [
+    {
+      "label": "X (@vista8)",
+      "platform": "X",
+      "url": "https://x.com/vista8"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "Mac/iOS 开发常用提示词总结",
+    "url": "https://x.com/vista8/status/2128019574188896613"
+  },
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "Mac/iOS 开发常用提示词总结（10 张图）",
+      "url": "https://x.com/vista8/status/2128019574188896613",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-12-02",
+      "publishedAtZone": "UTC",
+      "bookmarks": 464,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-02",
+      "title": "抖音官方 CLI 实测",
+      "url": "https://x.com/vista8/status/2128710878996652508",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-12-04",
+      "publishedAtZone": "UTC",
+      "bookmarks": 608,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-03",
+      "title": "以开源 Snapzy 为底自制 Cleanshot X 替代",
+      "url": "https://x.com/vista8/status/2128718219104195037",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-12-04",
+      "publishedAtZone": "UTC",
+      "bookmarks": 60,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

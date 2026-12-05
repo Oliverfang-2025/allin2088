@@ -1,0 +1,122 @@
+{
+  "id": "karpathy",
+  "name": "Andrej Karpathy",
+  "displaySubtitle": "LLM 使用技巧 · 周末 vibe coding 实战",
+  "handle": "@karpathy",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": false,
+  "bio": "专注方向：LLM 使用技巧、周末 vibe coding 实战。教人用 ASD-STE100 让 LLM 讲解更易读，单帖收藏 82,990（2026-12-05 抓取），有 3 条正面复现反馈。",
+  "focusAreas": [
+    "LLM 使用技巧",
+    "周末 vibe coding 实战"
+  ],
+  "links": [
+    {
+      "label": "X (@karpathy)",
+      "platform": "X",
+      "url": "https://x.com/karpathy"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "让 LLM 用 ASD-STE100 讲解的技巧",
+    "url": "https://x.com/karpathy/status/2105819303471976479"
+  },
+  "promptSnippets": [
+    {
+      "title": "让 LLM 输出好读的提示技巧",
+      "sourceUrl": "https://x.com/karpathy/status/2105819303471976479",
+      "code": "Ask your LLM to explain something in ASD-STE100\n\nask for \"80% of the way to ASD-STE100\"\n\nCreate a 3b1b style video explainer on X. Use my ElevenLabs API key for audio narration"
+    }
+  ],
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "读懂 LLM 输出的技巧：ASD-STE100、图表、HTML、讲解视频",
+      "url": "https://x.com/karpathy/status/2105819303471976479",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-10-02",
+      "publishedAtZone": "UTC",
+      "bookmarks": 82990,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-02",
+      "title": "HackerTube：让 Claude 从 4,300 万条 HN 评论筛出 6,454 个视频",
+      "url": "https://x.com/karpathy/status/2116957135661945283",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-01",
+      "publishedAtZone": "UTC",
+      "bookmarks": 43838,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-03",
+      "title": "让 Claude 用美国真实数据做文明式地图：31 个数据源、7 小时、4.5 万行代码",
+      "url": "https://x.com/karpathy/status/2125779541952246039",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-26",
+      "publishedAtZone": "UTC",
+      "bookmarks": 16710,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-04",
+      "title": "TristanTube：4.7 万个视频",
+      "url": "https://x.com/karpathy/status/2119114537442189652",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-07",
+      "publishedAtZone": "UTC",
+      "bookmarks": 10536,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [
+    {
+      "title": "复现：creater076 试了 ASD-STE100，回复更规范",
+      "url": "https://x.com/creater076/status/2128397603419431297",
+      "publishedAt": "2026-12-03",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现：calilyliu「life changing」",
+      "url": "https://x.com/calilyliu/status/2124211214419161270",
+      "publishedAt": "2026-11-21",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现：voidfreud 靠这招让模型输出可用",
+      "url": "https://x.com/voidfreud/status/2126421188960243824",
+      "publishedAt": "2026-11-27",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

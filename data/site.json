@@ -1,0 +1,32 @@
+{
+  "siteName": "AI实践榜",
+  "siteEnglishName": "AI Practitioners Index",
+  "domain": "https://allin2088.com",
+  "tagline": "全球 AI 实践者月度权威索引：只排亲手实战、别人照做能成、公开证据可核验的人。",
+  "curator": {
+    "name": "Oliver Fang",
+    "xHandle": "@ofang2088",
+    "xUrl": "https://x.com/ofang2088",
+    "websiteUrl": "https://www.of2088.top",
+    "email": "hello@allin2088.com",
+    "emailIsPlaceholder": false
+  },
+  "statusBanner": {
+    "enabled": true,
+    "tone": "draft",
+    "badge": "首发草稿 · DRAFT",
+    "message": "当前展示 2026-12 首发候选榜单草稿（共 11 位候选实践者，尚未满员 Top 50，尚无 Oliver 亲手实测样本）。所有公开指标标注抓取日期（2026-12-05），待 Oliver 确认后定稿发布。"
+  },
+  "scoring": {
+    "maxTotal": 100,
+    "maxReproducibility": 40,
+    "maxImpact": 30,
+    "maxConsistency": 20,
+    "maxOliverBonus": 10,
+    "reproBreakdown": {
+      "r1Copyable": 15,
+      "r2Data": 10,
+      "r3ThirdParty": 15
+    }
+  }
+}

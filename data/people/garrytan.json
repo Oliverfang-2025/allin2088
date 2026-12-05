@@ -1,0 +1,51 @@
+{
+  "id": "garrytan",
+  "name": "Garry Tan",
+  "displaySubtitle": "gstack：agent 写代码的 review · QA · 护栏",
+  "handle": "@garrytan",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": false,
+  "bio": "专注方向：gstack：agent 写代码的 review、QA、护栏。开源 gstack（给 agent 写代码用的 review、QA 和护栏），仓库 star 142,546（2026-12-05 抓取）；实践证据主要在仓库。",
+  "focusAreas": [
+    "gstack：agent 写代码的 review",
+    "QA",
+    "护栏"
+  ],
+  "links": [
+    {
+      "label": "X (@garrytan)",
+      "platform": "X",
+      "url": "https://x.com/garrytan"
+    },
+    {
+      "label": "GitHub",
+      "platform": "GitHub",
+      "url": "https://github.com/garrytan"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "GitHub garrytan/gstack",
+    "url": "https://github.com/garrytan/gstack"
+  },
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "GitHub garrytan/gstack",
+      "url": "https://github.com/garrytan/gstack",
+      "kind": "github_repo",
+      "platform": "GitHub",
+      "publishedAt": "2026-12-05",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "stars": 142546,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

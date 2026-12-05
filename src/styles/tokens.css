@@ -1,0 +1,60 @@
+:root {
+  /* Paper & Surface */
+  --paper-canvas: #F7F8FA;
+  --paper-surface: #FFFFFF;
+  --paper-subtle: #EFF2F6;
+  --paper-hover: #F2F5F9;
+
+  /* Borders & Rules */
+  --border-hairline: #DCE1E8;
+  --border-medium: #CBD3DE;
+  --border-strong: #94A3B8;
+
+  /* Ink & Typography */
+  --ink-primary: #0D1626;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+
+  /* Authority Palette */
+  --navy-authority: #0B2D52;
+  --navy-hover: #08203B;
+  --navy-tint: #EBF1F7;
+  --steel-impact: #2F6690;
+  --slate-consistency: #64748B;
+
+  /* Seal & Rank Semantics */
+  --seal-vermilion: #9F1D22;
+  --seal-vermilion-bg: #FDF2F2;
+  --seal-vermilion-border: #D99B9E;
+  --seal-gold: #9A6700;
+  --seal-gold-bg: #FEF9EC;
+
+  --delta-up: #146C43;
+  --delta-up-bg: #ECF7F1;
+  --delta-down: #9F1D22;
+  --delta-down-bg: #FDF2F2;
+  --delta-new: #0B2D52;
+  --delta-new-bg: #EBF1F7;
+
+  /* Demo Banner */
+  --demo-banner-bg: #FFFBEB;
+  --demo-banner-border: #D97706;
+  --demo-banner-ink: #78350F;
+
+  /* Typography */
+  --font-serif: 'Newsreader', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Layout */
+  --container-max: 1220px;
+  --gutter: 24px;
+  --radius-sharp: 2px;
+  --radius-sm: 4px;
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
+  }
+}

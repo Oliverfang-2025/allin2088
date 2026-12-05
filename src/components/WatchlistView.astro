@@ -1,0 +1,439 @@
+---
+import type { WeeklyWatchlist } from '@/lib/schema';
+import { formatDateCn, formatNullableNumber, formatScore } from '@/lib/format';
+
+interface Props {
+  watchlist: WeeklyWatchlist;
+  allWatchlistsDesc: WeeklyWatchlist[];
+  isLatest: boolean;
+}
+
+const { watchlist, allWatchlistsDesc, isLatest } = Astro.props;
+---
+
+<header class="wl-header surface-card rule-top-navy">
+  <div class="wl-top-row">
+    <div class="wl-stamps num">
+      <span class="wl-code">WATCHLIST · {watchlist.id.toUpperCase()}</span>
+      <span>发布日期：{formatDateCn(watchlist.publishedAt)}</span>
+      <span>观察周期：{watchlist.windowStart} ~ {watchlist.windowEnd}</span>
+      {watchlist.isDemo && <span class="demo-inline-tag">DEMO DATA</span>}
+    </div>
+    {allWatchlistsDesc.length > 1 && (
+      <nav class="wl-switcher" aria-label="切换周观察期号">
+        {allWatchlistsDesc.map((item) => {
+          const active = item.id === watchlist.id;
+          return (
+            <a
+              href={item.id === allWatchlistsDesc[0].id ? '/watchlist/' : `/watchlist/${item.id}/`}
+              class:list={['wl-tab num', { 'is-active': active }]}
+              aria-current={active ? 'page' : undefined}
+            >
+              {item.id}
+            </a>
+          );
+        })}
+      </nav>
+    )}
+  </div>
+
+  <h1>新晋观察名单 · {watchlist.weekLabel}</h1>
+  <p class="wl-lead">{watchlist.editorialNote}</p>
+
+  <div class="wl-note-bar">
+    <span>
+      观察名单每周更新一期，追踪近期产出高复现 AI 实战内容的新晋候选人；预估分为 <strong>90 分制基础分</strong>（不含 Oliver 实测加成），持续观察达标后进入下月正式榜单。
+    </span>
+    {!isLatest && <a href="/watchlist/" class="num">返回最新一周 →</a>}
+  </div>
+</header>
+
+<section class="wl-grid">
+  {watchlist.candidates.map((c, idx) => (
+    <article class="wl-card surface-card">
+      <div class="wlc-head">
+        <div class="wlc-identity">
+          <div class="wlc-id-line">
+            <span class="wlc-num num">W{String(idx + 1).padStart(2, '0')}</span>
+            <h2 class="wlc-name">
+              {c.personId ? (
+                <a href={`/people/${c.personId}/`}>{c.name}</a>
+              ) : (
+                <a href={c.profileUrl} target="_blank" rel="noopener noreferrer">{c.name}</a>
+              )}
+            </h2>
+          </div>
+          <div class="wlc-handle-row">
+            <span class="wlc-handle num">{c.handle}</span>
+            <span class="wlc-platform num">{c.platform}</span>
+            {c.oliverPending && <span class="pending-pill">已入实测队列</span>}
+          </div>
+        </div>
+
+        <div class="wlc-score-box">
+          <span class="wlc-score-label">预估基础分</span>
+          <span class="wlc-score-val num">{formatScore(c.estimatedScore.total)}<small>/90</small></span>
+        </div>
+      </div>
+
+      <div class="wlc-tags">
+        {c.focusAreas.map((area) => (
+          <span class="tag-chip">{area}</span>
+        ))}
+      </div>
+
+      <div class="wlc-reason">
+        <span class="wlc-subhead">观察理由</span>
+        <p>{c.reason}</p>
+      </div>
+
+      <div class="wlc-subscores num">
+        <div>
+          <span>可复现</span>
+          <strong>{formatScore(c.estimatedScore.reproducibility)}<small>/40</small></strong>
+        </div>
+        <div>
+          <span>受益规模</span>
+          <strong>{formatScore(c.estimatedScore.impact)}<small>/30</small></strong>
+        </div>
+        <div>
+          <span>持续性</span>
+          <strong>{formatScore(c.estimatedScore.consistency)}<small>/20</small></strong>
+        </div>
+      </div>
+
+      <div class="wlc-evidence">
+        <div class="wlce-top num">
+          <span class="wlce-label">近期代表证据 · {c.recentEvidence.platform} · {c.recentEvidence.publishedAt}</span>
+          <span class="wlce-metric">
+            {c.recentEvidence.metricLabel ?? '收藏'} {formatNullableNumber(c.recentEvidence.bookmarks)}
+          </span>
+        </div>
+        <a
+          href={c.recentEvidence.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="wlce-title"
+        >
+          {c.recentEvidence.title} <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="wlc-footer">
+        <a href={c.profileUrl} target="_blank" rel="noopener noreferrer" class="wlc-ext num">
+          访问原始主页 ↗
+        </a>
+        {c.personId && (
+          <a href={`/people/${c.personId}/`} class="wlc-profile-link num">
+            查看历史档案 →
+          </a>
+        )}
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  .wl-header {
+    padding: 24px 28px;
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .wl-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .wl-stamps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .wl-code {
+    padding: 2px 8px;
+    background: var(--navy-tint);
+    border: 1px solid rgba(11, 45, 82, 0.22);
+    color: var(--navy-authority);
+    font-weight: 700;
+  }
+
+  .wl-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .wl-tab {
+    padding: 4px 10px;
+    border: 1px solid var(--border-medium);
+    background: var(--paper-surface);
+    color: var(--ink-secondary);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .wl-tab.is-active {
+    background: var(--navy-authority);
+    border-color: var(--navy-authority);
+    color: #FFFFFF;
+  }
+
+  .wl-header h1 {
+    font-size: 29px;
+  }
+
+  .wl-lead {
+    font-size: 14.5px;
+    color: var(--ink-secondary);
+    line-height: 1.7;
+    max-width: 76ch;
+  }
+
+  .wl-note-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: var(--paper-subtle);
+    border: 1px solid var(--border-hairline);
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+
+  .wl-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .wl-card {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .wlc-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .wlc-id-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wlc-num {
+    padding: 2px 6px;
+    background: var(--paper-subtle);
+    border: 1px solid var(--border-medium);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--navy-authority);
+  }
+
+  .wlc-name {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+
+  .wlc-name a {
+    color: var(--ink-primary);
+  }
+
+  .wlc-name a:hover {
+    color: var(--navy-authority);
+  }
+
+  .wlc-handle-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .wlc-handle {
+    color: var(--ink-muted);
+  }
+
+  .wlc-platform {
+    padding: 0 5px;
+    background: var(--paper-subtle);
+    border: 1px solid var(--border-hairline);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+  }
+
+  .pending-pill {
+    padding: 1px 6px;
+    background: var(--seal-vermilion-bg);
+    border: 1px solid var(--seal-vermilion-border);
+    color: var(--seal-vermilion);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .wlc-score-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 6px 10px;
+    background: var(--navy-tint);
+    border: 1px solid rgba(11, 45, 82, 0.2);
+    flex-shrink: 0;
+  }
+
+  .wlc-score-label {
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+  }
+
+  .wlc-score-val {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--navy-authority);
+    line-height: 1.15;
+  }
+
+  .wlc-score-val small {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .wlc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .wlc-subhead {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+
+  .wlc-reason p {
+    font-size: 13.5px;
+    color: var(--ink-primary);
+    line-height: 1.65;
+  }
+
+  .wlc-subscores {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .wlc-subscores > div {
+    padding: 8px;
+    background: var(--paper-canvas);
+    border: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .wlc-subscores span {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+
+  .wlc-subscores strong {
+    font-size: 14px;
+    color: var(--ink-primary);
+  }
+
+  .wlc-subscores small {
+    font-weight: 400;
+    color: var(--ink-muted);
+    font-size: 11px;
+  }
+
+  .wlc-evidence {
+    padding: 12px 14px;
+    background: var(--paper-canvas);
+    border: 1px solid var(--border-hairline);
+    border-left: 3px solid var(--navy-authority);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .wlce-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 11.5px;
+  }
+
+  .wlce-label {
+    color: var(--ink-muted);
+  }
+
+  .wlce-metric {
+    font-weight: 700;
+    color: var(--navy-authority);
+  }
+
+  .wlce-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.45;
+  }
+
+  .wlc-footer {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12.5px;
+  }
+
+  .wlc-ext {
+    color: var(--ink-secondary);
+  }
+
+  .wlc-profile-link {
+    font-weight: 600;
+    color: var(--navy-authority);
+  }
+
+  @media (max-width: 860px) {
+    .wl-grid {
+      grid-template-columns: 1fr;
+    }
+    .wl-header {
+      padding: 18px;
+    }
+    .wl-header h1 {
+      font-size: 24px;
+    }
+  }
+</style>

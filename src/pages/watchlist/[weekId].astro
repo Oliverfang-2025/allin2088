@@ -1,0 +1,41 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import WatchlistView from '@/components/WatchlistView.astro';
+import { getDataset } from '@/lib/data';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const { watchlists } = getDataset();
+  return watchlists.map((w) => ({
+    params: { weekId: w.id },
+  }));
+};
+
+const { weekId } = Astro.params;
+const { site, watchlists, watchlistsDesc, latestWatchlist } = getDataset();
+const watchlist = watchlists.find((w) => w.id === weekId);
+
+if (!watchlist) {
+  return Astro.redirect('/404/');
+}
+---
+
+<BaseLayout
+  title={`新晋观察名单 · ${watchlist.weekLabel} (${watchlist.id})`}
+  description={`${site.siteName} 周度观察存档（${watchlist.id}）：收录 ${watchlist.candidates.length} 位高潜力实战者、观察理由与预估基础分。`}
+  ogImage={`/og/watchlist/${watchlist.id}.png`}
+>
+  <nav class="breadcrumb" aria-label="面包屑导航">
+    <a href="/">本月榜单</a>
+    <span class="breadcrumb-sep">/</span>
+    <a href="/watchlist/">新晋观察名单</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{watchlist.id}</span>
+  </nav>
+
+  <WatchlistView
+    watchlist={watchlist}
+    allWatchlistsDesc={watchlistsDesc}
+    isLatest={watchlist.id === latestWatchlist?.id}
+  />
+</BaseLayout>

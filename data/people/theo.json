@@ -1,0 +1,59 @@
+{
+  "id": "theo",
+  "name": "Theo",
+  "displaySubtitle": "T3 Code · 模型对比实测",
+  "handle": "@theo",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": false,
+  "bio": "专注方向：T3 Code、模型对比实测。用同一任务对比多个模型并给出完成率数字（如 Neon 跑 12 小时 86%）。",
+  "focusAreas": [
+    "T3 Code",
+    "模型对比实测"
+  ],
+  "links": [
+    {
+      "label": "X (@theo)",
+      "platform": "X",
+      "url": "https://x.com/theo"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "同一任务对比 Opus / Fable / Neon 的完成率",
+    "url": "https://x.com/theo/status/2128344768203927826"
+  },
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "同一任务对比：Opus 8% / Fable ~30% / Neon 跑 12 小时 86%",
+      "url": "https://x.com/theo/status/2128344768203927826",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-12-03",
+      "publishedAtZone": "UTC",
+      "bookmarks": 1906,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-02",
+      "title": "警告：gpt-6.2-sol 当 reviewer 让 Neon 把 400 行改成 5,000 行",
+      "url": "https://x.com/theo/status/2128958902129832313",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-12-04",
+      "publishedAtZone": "UTC",
+      "bookmarks": 776,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

@@ -1,0 +1,404 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import RankingBoard from '@/components/RankingBoard.astro';
+import { getDataset } from '@/lib/data';
+import { formatDateCn, formatIssueCode } from '@/lib/format';
+
+const { site, latestIssue, latestWatchlist, issues } = getDataset();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${site.siteName} · ${latestIssue.title}`,
+  description: site.tagline,
+  url: `${site.domain}/`,
+  numberOfItems: latestIssue.entries.length,
+  itemListElement: latestIssue.entries.map((entry) => ({
+    '@type': 'ListItem',
+    position: entry.rank,
+    name: entry.person.name,
+    url: `${site.domain}/people/${entry.personId}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title={`${site.siteName} · ${latestIssue.title}${latestIssue.status === 'draft' ? '（候选草稿）' : ''}`}
+  description={`${latestIssue.title}：${site.tagline} 本期收录 ${latestIssue.stats.totalPeople} 位实践者、公开代表作品证据 ${latestIssue.stats.totalEvidences} 条、第三方公开复现 ${latestIssue.stats.totalReproductions} 条。`}
+  ogImage={`/og/issues/${latestIssue.id}.png`}
+  jsonLd={jsonLd}
+>
+  <!-- Compact Authoritative Issue Header -->
+  <section class="issue-masthead surface-card rule-top-navy">
+    <div class="masthead-left">
+      <div class="issue-stamp-row">
+        <span class="issue-code num">
+          ISSUE {String(latestIssue.issueNumber).padStart(2, '0')} · {formatIssueCode(latestIssue.id)}
+        </span>
+        <span class="issue-date num">指标抓取：{formatDateCn(latestIssue.publishedAt)}</span>
+        <span class="issue-window num">近 90 天窗口：{latestIssue.periodStart} ~ {latestIssue.periodEnd}</span>
+        {latestIssue.status === 'draft' && <span class="draft-inline-tag">DRAFT · 候选草稿</span>}
+        {latestIssue.isDemo && <span class="demo-inline-tag">DEMO DATA</span>}
+      </div>
+
+      <h1 class="issue-title">
+        {latestIssue.title}：全球 AI 实践者排名
+      </h1>
+      <p class="issue-lead">
+        {latestIssue.editorialNote}
+      </p>
+    </div>
+
+    <div class="masthead-metrics">
+      <div class="metric-cell">
+        <span class="metric-label">{latestIssue.status === 'draft' ? '本期候选' : '本期上榜'}</span>
+        <span class="metric-value num">{latestIssue.stats.totalPeople}<small>人</small></span>
+      </div>
+      <div class="metric-cell metric-seal">
+        <span class="metric-label">Oliver 实测</span>
+        <span class="metric-value num">{latestIssue.stats.testedCount}<small>人</small></span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">代表作品证据</span>
+        <span class="metric-value num">{latestIssue.stats.totalEvidences}<small>条</small></span>
+      </div>
+      <div class="metric-cell">
+        <span class="metric-label">第三方复现证据</span>
+        <span class="metric-value num">{latestIssue.stats.totalReproductions}<small>条</small></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Ranking Board -->
+  <div class="board-container">
+    <RankingBoard issue={latestIssue} />
+    {latestIssue.limitations && latestIssue.limitations.length > 0 && (
+      <div class="limitations-note surface-card">
+        <span class="lim-title">数据口径与已知限制说明：</span>
+        <ul class="lim-list">
+          {latestIssue.limitations.map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+
+  <!-- Bottom Methodology & Watchlist Guidance -->
+  <section class="bottom-guidance">
+    <div class="guidance-card surface-card rule-top-navy">
+      <div class="guidance-head">
+        <p class="eyebrow">METHODOLOGY · 100-POINT AUDIT FRAMEWORK</p>
+        <h2>榜单如何打分与防刷榜？</h2>
+      </div>
+      <p class="guidance-desc">
+        我们只排亲手实战、别人照做能成的人，搬运转述、纯观点、自家产品广告与引流卖课一律不收。总分满分 100 分：以<strong>可复现性（40 分，含可复制 Prompt/代码 + 真实数据 + 第三方复现）</strong>为最高权重，叠加<strong>受益规模（30 分，仅看收藏数或 GitHub Star 折算取高，不看点赞与粉丝）</strong>、<strong>近 90 天持续产出（20 分）</strong>，以及站长亲手跑通的<strong>「Oliver 实测」加成（+10 分）</strong>。
+      </p>
+      <div class="weight-strip num">
+        <div class="w-pill"><span class="w-dot w-navy"></span>可复现 40%</div>
+        <div class="w-pill"><span class="w-dot w-steel"></span>受益规模 30%</div>
+        <div class="w-pill"><span class="w-dot w-slate"></span>90 天持续 20%</div>
+        <div class="w-pill"><span class="w-dot w-seal"></span>Oliver 实测 +10</div>
+      </div>
+      <div class="guidance-actions">
+        <a href="/methodology/" class="btn-primary">阅读完整方法论与评分细则 →</a>
+        <a href="/archive/" class="btn-outline">查看全部 {issues.length} 期月榜存档</a>
+      </div>
+    </div>
+
+    {latestWatchlist ? (
+      <aside class="watchlist-promo surface-card">
+        <p class="eyebrow">WEEKLY WATCHLIST · {latestWatchlist.id.toUpperCase()}</p>
+        <h2>本周新晋观察名单</h2>
+        <p class="promo-meta num">
+          {latestWatchlist.weekLabel} · 收录 {latestWatchlist.candidates.length} 位高潜力实战者
+        </p>
+        <p class="promo-desc">{latestWatchlist.editorialNote}</p>
+        <ul class="promo-list">
+          {latestWatchlist.candidates.slice(0, 3).map((c) => (
+            <li>
+              <span class="promo-name">{c.name}</span>
+              <span class="promo-score num">预估 {c.estimatedScore.total}</span>
+            </li>
+          ))}
+        </ul>
+        <a href="/watchlist/" class="btn-outline promo-cta">查看完整周观察名单 →</a>
+      </aside>
+    ) : (
+      <aside class="watchlist-promo surface-card">
+        <p class="eyebrow">WEEKLY WATCHLIST · COMING NEXT</p>
+        <h2>新晋观察名单</h2>
+        <p class="promo-meta">每周一期 · 首期观察池正在整理中</p>
+        <p class="promo-desc">
+          通过实战门槛、但公开证据或近 90 天持续样本尚待补充的潜力实践者，将被收录至每周「新晋观察名单」持续追踪，达标后进入下月正式候选榜。
+        </p>
+        <a href="/watchlist/" class="btn-outline promo-cta">了解观察名单收录规则 →</a>
+      </aside>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .issue-masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr);
+    gap: 24px;
+    padding: 20px 24px;
+    margin-bottom: 18px;
+  }
+
+  .masthead-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .issue-stamp-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .issue-code {
+    padding: 2px 8px;
+    background: var(--navy-tint);
+    border: 1px solid rgba(11, 45, 82, 0.22);
+    color: var(--navy-authority);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .issue-title {
+    font-size: 27px;
+    line-height: 1.22;
+    color: var(--ink-primary);
+  }
+
+  .issue-lead {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    line-height: 1.65;
+    max-width: 72ch;
+  }
+
+  .masthead-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-content: center;
+  }
+
+  .metric-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 10px 14px;
+    background: var(--paper-canvas);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sharp);
+  }
+
+  .metric-seal {
+    background: var(--seal-vermilion-bg);
+    border-color: var(--seal-vermilion-border);
+  }
+
+  .metric-label {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    margin-bottom: 2px;
+  }
+
+  .metric-seal .metric-label {
+    color: var(--seal-vermilion);
+    font-weight: 600;
+  }
+
+  .metric-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    line-height: 1.15;
+  }
+
+  .metric-seal .metric-value {
+    color: var(--seal-vermilion);
+  }
+
+  .metric-value small {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 3px;
+    color: var(--ink-muted);
+  }
+
+  .board-container {
+    margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .limitations-note {
+    padding: 12px 16px;
+    background: var(--paper-subtle);
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+  }
+
+  .lim-title {
+    display: block;
+    font-weight: 700;
+    color: var(--ink-primary);
+    margin-bottom: 4px;
+  }
+
+  .lim-list {
+    margin: 0;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .bottom-guidance {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr);
+    gap: 20px;
+  }
+
+  .guidance-card,
+  .watchlist-promo {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .guidance-head {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .guidance-card h2,
+  .watchlist-promo h2 {
+    font-size: 21px;
+  }
+
+  .guidance-desc,
+  .promo-desc {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    line-height: 1.7;
+  }
+
+  .guidance-desc strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .weight-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .w-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    background: var(--paper-canvas);
+    border: 1px solid var(--border-hairline);
+    font-size: 12.5px;
+    color: var(--ink-primary);
+  }
+
+  .w-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+  }
+  .w-navy { background: var(--navy-authority); }
+  .w-steel { background: var(--steel-impact); }
+  .w-slate { background: #7C8FA6; }
+  .w-seal { background: var(--seal-vermilion); }
+
+  .guidance-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  .promo-meta {
+    font-size: 12.5px;
+    color: var(--navy-authority);
+    font-weight: 600;
+  }
+
+  .promo-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .promo-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-hairline);
+    font-size: 13.5px;
+  }
+
+  .promo-name {
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .promo-score {
+    font-size: 12.5px;
+    color: var(--navy-authority);
+    font-weight: 600;
+  }
+
+  .promo-cta {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  @media (max-width: 960px) {
+    .issue-masthead {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 18px;
+    }
+    .bottom-guidance {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .issue-title {
+      font-size: 22px;
+    }
+    .issue-window {
+      display: none;
+    }
+    .metric-value {
+      font-size: 19px;
+    }
+    .guidance-card,
+    .watchlist-promo {
+      padding: 18px;
+    }
+  }
+</style>

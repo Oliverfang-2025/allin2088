@@ -1,0 +1,58 @@
+{
+  "id": "bcherny",
+  "name": "Boris Cherny",
+  "displaySubtitle": "Claude Code 用法",
+  "handle": "@bcherny",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": false,
+  "bio": "专注方向：Claude Code 用法。分享给 Claude 写提示的方法（目标 / 投入程度 / 如何验证），该实践帖收藏 10,724（2026-12-05 抓取）。",
+  "focusAreas": [
+    "Claude Code 用法"
+  ],
+  "links": [
+    {
+      "label": "X (@bcherny)",
+      "platform": "X",
+      "url": "https://x.com/bcherny"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "怎么给 Claude 写提示：目标 / 投入程度 / 如何验证",
+    "url": "https://x.com/bcherny/status/2107565388250874193"
+  },
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "怎么给 Claude 写提示：目标 / 投入程度 / 如何验证",
+      "url": "https://x.com/bcherny/status/2107565388250874193",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-10-06",
+      "publishedAtZone": "UTC",
+      "bookmarks": 10724,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-02",
+      "title": "每个 PR 都跑 Claude Code Review",
+      "url": "https://x.com/bcherny/status/2111158313463525518",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-10-16",
+      "publishedAtZone": "UTC",
+      "bookmarks": 3296,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

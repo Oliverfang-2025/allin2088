@@ -1,0 +1,98 @@
+{
+  "id": "simonw",
+  "name": "Simon Willison",
+  "displaySubtitle": "LLM 工具实践 · datasette · llm CLI",
+  "handle": "@simonw",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": false,
+  "bio": "专注方向：LLM 工具实践、datasette、llm CLI。持续公开 LLM 工具与实践写法，主导的 llm CLI 仓库 star 12,934（2026-12-05 抓取）。",
+  "focusAreas": [
+    "LLM 工具实践",
+    "datasette",
+    "llm CLI"
+  ],
+  "links": [
+    {
+      "label": "X (@simonw)",
+      "platform": "X",
+      "url": "https://x.com/simonw"
+    },
+    {
+      "label": "GitHub",
+      "platform": "GitHub",
+      "url": "https://github.com/simonw"
+    },
+    {
+      "label": "Blog",
+      "platform": "Blog",
+      "url": "https://simonwillison.net"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "GitHub simonw/llm（LLM CLI）",
+    "url": "https://github.com/simonw/llm"
+  },
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "代码驱动的 AI 插画比图像模型更有用（附写法）",
+      "url": "https://x.com/simonw/status/2126735062469370191",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-28",
+      "publishedAtZone": "UTC",
+      "bookmarks": 806,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-02",
+      "title": "用 AI 协助做出 datasette-charts 插件",
+      "url": "https://x.com/simonw/status/2125007029442114041",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-23",
+      "publishedAtZone": "UTC",
+      "bookmarks": 252,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-03",
+      "title": "AIE 演讲扩展文：过去 12 个月三个拐点",
+      "url": "https://x.com/simonw/status/2125369126877286662",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-24",
+      "publishedAtZone": "UTC",
+      "bookmarks": 228,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-04",
+      "title": "GitHub simonw/llm",
+      "url": "https://github.com/simonw/llm",
+      "kind": "github_repo",
+      "platform": "GitHub",
+      "publishedAt": "2026-12-05",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "stars": 12934,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

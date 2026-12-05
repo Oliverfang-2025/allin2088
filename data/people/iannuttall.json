@@ -1,0 +1,73 @@
+{
+  "id": "iannuttall",
+  "name": "Ian Nuttall",
+  "displaySubtitle": "用自主 agent 做 SEO · 增长",
+  "handle": "@iannuttall",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": false,
+  "bio": "专注方向：用自主 agent 做 SEO、增长。用自主 agent 做 SEO 和增长，并给出前后对比数字（应用收入、联盟站、曝光）。",
+  "focusAreas": [
+    "用自主 agent 做 SEO",
+    "增长"
+  ],
+  "links": [
+    {
+      "label": "X (@iannuttall)",
+      "platform": "X",
+      "url": "https://x.com/iannuttall"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "程序化 SEO：不要一次性发布全部页面",
+    "url": "https://x.com/iannuttall/status/2127404809196278229"
+  },
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "agent SEO 成绩：3 个 iOS app $0→$800/月、联盟站 £2363→£3799/月、客户日曝光 514→4010",
+      "url": "https://x.com/iannuttall/status/2126975491412279458",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-29",
+      "publishedAtZone": "UTC",
+      "bookmarks": 285,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-02",
+      "title": "程序化 SEO：不要一次性发布全部页面",
+      "url": "https://x.com/iannuttall/status/2127404809196278229",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-30",
+      "publishedAtZone": "UTC",
+      "bookmarks": 540,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-03",
+      "title": "Grok Bot 发 14 封外链邮件拿到 .edu DR84 外链",
+      "url": "https://x.com/iannuttall/status/2108181088476561543",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-10-08",
+      "publishedAtZone": "UTC",
+      "bookmarks": 407,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

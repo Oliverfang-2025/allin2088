@@ -1,0 +1,241 @@
+{
+  "id": "2026-12",
+  "issueNumber": 1,
+  "title": "2026年12月榜",
+  "status": "draft",
+  "statusNote": "待 Oliver 确认后方可作为定稿发布，不能当成已发布榜单。",
+  "listNote": "首发候选名单草稿，尚未满员 Top 50。只含当前候选，不含观察和淘汰。",
+  "generatedAt": "2026-12-05T21:38:28+13:00",
+  "publishedAt": "2026-12-05",
+  "periodStart": "2026-09-06",
+  "periodEnd": "2026-12-05",
+  "editorialNote": "首发候选名单草稿，尚未满员 Top 50。只含当前候选，不含观察和淘汰。 所有收藏数与 GitHub Stars 均标注抓取日期（2026-12-05，Pacific/Auckland），未获取的数字保持为空，不填估计值。",
+  "limitations": [
+    "X 接口单次最多返回 25 条，高产作者的持续性分可能按样本外推（该办法仍是草案）。",
+    "评论区有时读不到，第三方复现主要来自引用帖，可能有遗漏。",
+    "所有收藏数和 star 数都标注抓取日期；字段为 null 表示未获取，不是 0。"
+  ],
+  "isDemo": false,
+  "entries": [
+    {
+      "rank": 1,
+      "personId": "poteto",
+      "oneLineReason": "审计提示词把能变成 lint 或测试的文字转掉，引用里至少 5 人照做成功并给出数字（有人输入 token 少了 41%，有人把 AGENTS.md 从 13.4KB 减到 540 字节）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 15,
+        "r2Data": 8,
+        "r3ThirdParty": 15,
+        "reproducibility": 38,
+        "impact": 30,
+        "consistency": 20,
+        "oliverBonus": 0,
+        "total": 88
+      },
+      "scoreNotes": {
+        "benefitNote": "X 实践帖 top3 收藏 35,691+34,610+34,542",
+        "consistencyNote": "近90天实践帖≥12（11/01–12/04 三页 75 条原创里实践帖>20）"
+      }
+    },
+    {
+      "rank": 2,
+      "personId": "mattpocockuk",
+      "oneLineReason": "注释四分类审计提示词可直接复制，有 4 人照做成功；mattpocock/skills 仓库 star 339,827（2026-12-05 抓取）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 15,
+        "r2Data": 7,
+        "r3ThirdParty": 10,
+        "reproducibility": 32,
+        "impact": 30,
+        "consistency": 20,
+        "oliverBonus": 0,
+        "total": 82
+      },
+      "scoreNotes": {
+        "benefitNote": "X top3 收藏 12,452+9,186+6,353=27,991（25分）；GitHub mattpocock/skills star 339,827（30分）取高（已确认）",
+        "consistencyNote": "11/17–11/25 共 24 条原创，实践帖密度高（样本外推）"
+      }
+    },
+    {
+      "rank": 3,
+      "personId": "karpathy",
+      "oneLineReason": "教人用 ASD-STE100 让 LLM 讲解更易读，单帖收藏 82,990（2026-12-05 抓取），有 3 条正面复现反馈。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 10,
+        "r2Data": 8,
+        "r3ThirdParty": 10,
+        "reproducibility": 28,
+        "impact": 30,
+        "consistency": 10,
+        "oliverBonus": 0,
+        "total": 68
+      },
+      "scoreNotes": {
+        "benefitNote": "X 实践帖 top3 收藏 82,990+43,838+16,710（30分）",
+        "consistencyNote": "近90天原创仅 6 条（10/02–11/26），实践帖约 4 条"
+      }
+    },
+    {
+      "rank": 4,
+      "personId": "obra",
+      "oneLineReason": "开源 agent 技能框架 Superpowers，可直接安装使用；仓库 star 332,985（2026-12-05 抓取）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 15,
+        "r2Data": 6,
+        "r3ThirdParty": 0,
+        "reproducibility": 21,
+        "impact": 30,
+        "consistency": 10,
+        "oliverBonus": 0,
+        "total": 61
+      },
+      "scoreNotes": {
+        "benefitNote": "X 收藏很低（样本合计 23）；GitHub obra/superpowers star 332,985（折算 30，已确认）",
+        "consistencyNote": "X 原创 14 条/2 个月且多为公告；仓库 11/28 仍在推送"
+      }
+    },
+    {
+      "rank": 5,
+      "personId": "simonw",
+      "oneLineReason": "持续公开 LLM 工具与实践写法，主导的 llm CLI 仓库 star 12,934（2026-12-05 抓取）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 13,
+        "r2Data": 8,
+        "r3ThirdParty": 0,
+        "reproducibility": 21,
+        "impact": 20,
+        "consistency": 20,
+        "oliverBonus": 0,
+        "total": 61
+      },
+      "scoreNotes": {
+        "benefitNote": "X top3 收藏 806+583+436=1,825（10分）；GitHub simonw/llm star 12,934（20分）取高（已确认）",
+        "consistencyNote": "11/23–12/05 25 条原创，实践帖密度高（样本外推）"
+      }
+    },
+    {
+      "rank": 6,
+      "personId": "yetone",
+      "oneLineReason": "持续动手做 coding agent 技能和小工具，avante.nvim 仓库 star 18,220（2026-12-05 抓取）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 12,
+        "r2Data": 4,
+        "r3ThirdParty": 0,
+        "reproducibility": 16,
+        "impact": 20,
+        "consistency": 20,
+        "oliverBonus": 0,
+        "total": 56
+      },
+      "scoreNotes": {
+        "benefitNote": "X top3 收藏 1,740+925+268（10分）；GitHub yetone/avante.nvim star 18,220（20分）取高（已确认）",
+        "consistencyNote": "11/29–12/04 25 条原创，动手做东西的帖很多（样本外推）"
+      }
+    },
+    {
+      "rank": 7,
+      "personId": "garrytan",
+      "oneLineReason": "开源 gstack（给 agent 写代码用的 review、QA 和护栏），仓库 star 142,546（2026-12-05 抓取）；实践证据主要在仓库。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 15,
+        "r2Data": 0,
+        "r3ThirdParty": 0,
+        "reproducibility": 15,
+        "impact": 30,
+        "consistency": 10,
+        "oliverBonus": 0,
+        "total": 55
+      },
+      "scoreNotes": {
+        "benefitNote": "X 样本收藏多为投资/观点帖不计；GitHub garrytan/gstack star 142,546（折算 30，Oliver 2026-12-05 确认取高）",
+        "consistencyNote": "X 样本 22 条（12/02–12/05）几乎无本人实践帖；仓库 12/05 仍在推送"
+      }
+    },
+    {
+      "rank": 8,
+      "personId": "bcherny",
+      "oneLineReason": "分享给 Claude 写提示的方法（目标 / 投入程度 / 如何验证），该实践帖收藏 10,724（2026-12-05 抓取）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 8,
+        "r2Data": 4,
+        "r3ThirdParty": 0,
+        "reproducibility": 12,
+        "impact": 20,
+        "consistency": 10,
+        "oliverBonus": 0,
+        "total": 42
+      },
+      "scoreNotes": {
+        "benefitNote": "实践帖收藏 10,724（提示方法）+3,296（Code Review 用法）=14,020；Claude Slides 帖（收藏 3,077）属自家产品发布，已剔除。B 仍为 20",
+        "consistencyNote": "10/01–11/24 23 条原创，多数为自家产品发布，实践帖约 5 条"
+      }
+    },
+    {
+      "rank": 9,
+      "personId": "iannuttall",
+      "oneLineReason": "用自主 agent 做 SEO 和增长，并给出前后对比数字（应用收入、联盟站、曝光）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 5,
+        "r2Data": 10,
+        "r3ThirdParty": 0,
+        "reproducibility": 15,
+        "impact": 10,
+        "consistency": 15,
+        "oliverBonus": 0,
+        "total": 40
+      },
+      "scoreNotes": {
+        "benefitNote": "540+407+390=1,337",
+        "consistencyNote": "10/08–12/04 24 条原创，实践帖约 8 条"
+      }
+    },
+    {
+      "rank": 10,
+      "personId": "vista8",
+      "oneLineReason": "公开 Mac/iOS 开发常用提示词总结，并用 AI 动手做工具、做实测。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 10,
+        "r2Data": 4,
+        "r3ThirdParty": 0,
+        "reproducibility": 14,
+        "impact": 10,
+        "consistency": 15,
+        "oliverBonus": 0,
+        "total": 39
+      },
+      "scoreNotes": {
+        "benefitNote": "实践帖 608+464+60=1,132（万维钢用法 862 属转述不计）",
+        "consistencyNote": "12/01–12/04 25 条原创，实践帖较多（样本外推）"
+      }
+    },
+    {
+      "rank": 11,
+      "personId": "theo",
+      "oneLineReason": "用同一任务对比多个模型并给出完成率数字（如 Neon 跑 12 小时 86%）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 5,
+        "r2Data": 8,
+        "r3ThirdParty": 0,
+        "reproducibility": 13,
+        "impact": 10,
+        "consistency": 15,
+        "oliverBonus": 0,
+        "total": 38
+      },
+      "scoreNotes": {
+        "benefitNote": "1,906+776=2,682（其余为吐槽/观点）",
+        "consistencyNote": "12/01–12/05 25 条原创，实测帖占少数（样本外推）"
+      }
+    }
+  ]
+}

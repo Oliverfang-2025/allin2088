@@ -1,0 +1,263 @@
+{
+  "id": "poteto",
+  "name": "lauren",
+  "displaySubtitle": "AI 工程编码提示词 · agent 技能包 pstack · 形式化验证 · bot 自动化",
+  "handle": "@poteto",
+  "platform": "X",
+  "isDemo": false,
+  "isBenchmark": true,
+  "bio": "专注方向：AI 工程编码提示词、agent 技能包 pstack、形式化验证、bot 自动化。审计提示词把能变成 lint 或测试的文字转掉，引用里至少 5 人照做成功并给出数字（有人输入 token 少了 41%，有人把 AGENTS.md 从 13.4KB 减到 540 字节）。",
+  "focusAreas": [
+    "AI 工程编码提示词",
+    "agent 技能包 pstack",
+    "形式化验证",
+    "bot 自动化"
+  ],
+  "links": [
+    {
+      "label": "X (@poteto)",
+      "platform": "X",
+      "url": "https://x.com/poteto"
+    }
+  ],
+  "copyablePrompt": {
+    "title": "审计 AGENTS.md / skills / cursor rules 提示词",
+    "url": "https://x.com/poteto/status/2128595523787431957"
+  },
+  "promptSnippets": [
+    {
+      "title": "审计提示词",
+      "sourceUrl": "https://x.com/poteto/status/2128595523787431957",
+      "code": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.\n\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.\n   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:\n     - A: full current instructions/skills\n     - B: domain-only instructions\n     - C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).\n   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.\n\n4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose."
+    },
+    {
+      "title": "妄想式提示词",
+      "sourceUrl": "https://x.com/poteto/status/2126754224843473374",
+      "code": "• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples"
+    }
+  ],
+  "evidences": [
+    {
+      "id": "EV-01",
+      "title": "提示词：审计 AGENTS.md/skills/cursor rules，转成代码/lint/测试并做盲测消融",
+      "url": "https://x.com/poteto/status/2128595523787431957",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-12-03",
+      "publishedAtZone": "UTC",
+      "bookmarks": 35701,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-02",
+      "title": "「你的提示词应该有点妄想」4 条提示词",
+      "url": "https://x.com/poteto/status/2126754224843473374",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-28",
+      "publishedAtZone": "UTC",
+      "bookmarks": 34610,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-03",
+      "title": "长文：如何用 Grok Bot 自动化任何事",
+      "url": "https://x.com/poteto/status/2123159537016533493",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-18",
+      "publishedAtZone": "UTC",
+      "bookmarks": 34542,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-04",
+      "title": "bot 团队管理指南（dr eggbot、skills、connectors）",
+      "url": "https://x.com/poteto/status/2116576229319233596",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-10-31",
+      "publishedAtZone": "UTC",
+      "bookmarks": 19550,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-05",
+      "title": "学新词：coyote time / hitstop / linearizability 等 12 个词",
+      "url": "https://x.com/poteto/status/2128224903812006072",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-12-02",
+      "publishedAtZone": "UTC",
+      "bookmarks": 13403,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-06",
+      "title": "AIE 演讲：团队如何高速交付不降质量（11,000 PRs/月）",
+      "url": "https://x.com/poteto/status/2121673563489140863",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-14",
+      "publishedAtZone": "UTC",
+      "bookmarks": 10916,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-07",
+      "title": "/statechart + /create-formal-verification-skill 提示词",
+      "url": "https://x.com/poteto/status/2119521036660314339",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-08",
+      "publishedAtZone": "UTC",
+      "bookmarks": 7056,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-08",
+      "title": "/statechart 技能稳定版（pstack v0.15.36）",
+      "url": "https://x.com/poteto/status/2115880102601101414",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-10-29",
+      "publishedAtZone": "UTC",
+      "bookmarks": 7465,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-09",
+      "title": "游戏项目 4 天 ~1,150 PRs、TLA+、.hot.ts 禁分配 lint 等实操细节",
+      "url": "https://x.com/poteto/status/2117043478140276847",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-01",
+      "publishedAtZone": "UTC",
+      "bookmarks": 6320,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-10",
+      "title": "「empirical」提示词技巧",
+      "url": "https://x.com/poteto/status/2127183911050690606",
+      "kind": "x_post",
+      "platform": "X",
+      "publishedAt": "2026-11-29",
+      "publishedAtZone": "UTC",
+      "bookmarks": 6033,
+      "stars": null,
+      "metricsNote": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "id": "EV-11",
+      "title": "/no-comments 技能（源码）",
+      "url": "https://github.com/cursor/plugins/blob/main/pstack/skills/no-comments/SKILL.md",
+      "kind": "github_repo",
+      "platform": "GitHub",
+      "publishedAt": "2026-11-20",
+      "publishedAtZone": "UTC",
+      "bookmarks": 3532,
+      "stars": 21738,
+      "metricsNote": "该仓库不是其一人主导，star 仅作参考，不计入受益规模取高",
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "reproductions": [
+    {
+      "title": "复现：LawrenceW_Zen 输入 token -41%、输出 -39%、速度 1.63x",
+      "url": "https://x.com/LawrenceW_Zen/status/2128916926936256717",
+      "publishedAt": "2026-12-04",
+      "publishedAtZone": "UTC",
+      "bookmarks": 1284,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现：MartLeelueb ERP 扫码 bug 3×3 盲测，AGENTS.md 13.4KB→540B，11,354 项回归全过",
+      "url": "https://x.com/MartLeelueb/status/2129044362378244510",
+      "publishedAt": "2026-12-05",
+      "publishedAtZone": "UTC",
+      "bookmarks": 40,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现：_pingcheng 真实仓库删掉 76% agent 指令，效果不降",
+      "url": "https://x.com/_pingcheng/status/2129122546520031403",
+      "publishedAt": "2026-12-05",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现：Toz1yaby 任务快 1.6 倍，token 省约 40%",
+      "url": "https://x.com/Toz1yaby/status/2129121891747250557",
+      "publishedAt": "2026-12-05",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现：2363yzzy 提示词体积 -89.1%，token -43%",
+      "url": "https://x.com/2363yzzy/status/2129120589243957757",
+      "publishedAt": "2026-12-05",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现（妄想提示词）：edonadei「wait it just worked」",
+      "url": "https://x.com/edonadei/status/2129079640027480258",
+      "publishedAt": "2026-12-05",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    },
+    {
+      "title": "复现（妄想提示词）：LawrenceW_Zen 用 Neon 跑出「100 倍提升」（自述）",
+      "url": "https://x.com/LawrenceW_Zen/status/2128701075196916040",
+      "publishedAt": "2026-12-04",
+      "publishedAtZone": "UTC",
+      "bookmarks": 130,
+      "metricsCapturedAt": "2026-12-05",
+      "metricsCapturedAtZone": "Pacific/Auckland"
+    }
+  ],
+  "metricsCapturedAt": "2026-12-05",
+  "metricsCapturedAtZone": "Pacific/Auckland",
+  "oliverNote": null
+}

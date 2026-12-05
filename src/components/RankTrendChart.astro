@@ -1,0 +1,282 @@
+---
+import type { PersonHistoryPoint } from '@/lib/data';
+import { formatIssueCode, formatScore, padRank } from '@/lib/format';
+import TestedSeal from './TestedSeal.astro';
+
+interface Props {
+  history: PersonHistoryPoint[];
+}
+
+const { history } = Astro.props;
+
+const width = 680;
+const height = 210;
+const padLeft = 48;
+const padRight = 36;
+const padTop = 28;
+const padBottom = 38;
+
+const maxRankInHistory = Math.max(10, ...history.map((h) => h.rank));
+const minRank = 1;
+const plotW = width - padLeft - padRight;
+const plotH = height - padTop - padBottom;
+
+const points = history.map((h, i) => {
+  const x =
+    history.length === 1
+      ? padLeft + plotW / 2
+      : padLeft + (i / (history.length - 1)) * plotW;
+  const ratio = maxRankInHistory === minRank ? 0 : (h.rank - minRank) / (maxRankInHistory - minRank);
+  const y = padTop + ratio * plotH;
+  return { ...h, x, y };
+});
+
+const polylinePoints = points.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+const yTicks = Array.from(new Set([1, Math.ceil(maxRankInHistory / 2), maxRankInHistory])).sort(
+  (a, b) => a - b
+);
+---
+
+<div class="trend-wrap">
+  {history.length > 0 ? (
+    <>
+      <div class="trend-chart-box">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          class="trend-svg"
+          role="img"
+          aria-label="历期月榜排名走势图（纵轴越靠上排名越靠前）"
+        >
+          {yTicks.map((tick) => {
+            const ratio = (tick - minRank) / Math.max(1, maxRankInHistory - minRank);
+            const ty = padTop + ratio * plotH;
+            return (
+              <g>
+                <line
+                  x1={padLeft}
+                  y1={ty}
+                  x2={width - padRight}
+                  y2={ty}
+                  stroke="#DCE1E8"
+                  stroke-dasharray={tick === 1 ? undefined : '3 3'}
+                />
+                <text
+                  x={padLeft - 10}
+                  y={ty + 4}
+                  text-anchor="end"
+                  fill="#64748B"
+                  font-size="11"
+                  font-family="IBM Plex Mono, monospace"
+                >
+                  #{tick}
+                </text>
+              </g>
+            );
+          })}
+
+          {points.length > 1 && (
+            <polyline
+              fill="none"
+              stroke="#0B2D52"
+              stroke-width="2.2"
+              points={polylinePoints}
+            />
+          )}
+
+          {points.map((p) => (
+            <g>
+              <circle
+                cx={p.x}
+                cy={p.y}
+                r="5.5"
+                fill={p.oliverTested ? '#9F1D22' : '#0B2D52'}
+                stroke="#FFFFFF"
+                stroke-width="2"
+              />
+              <text
+                x={p.x}
+                y={p.y - 12}
+                text-anchor="middle"
+                fill="#0D1626"
+                font-size="11.5"
+                font-weight="600"
+                font-family="IBM Plex Mono, monospace"
+              >
+                #{p.rank} ({formatScore(p.total)})
+              </text>
+              <text
+                x={p.x}
+                y={height - 12}
+                text-anchor="middle"
+                fill="#475569"
+                font-size="11"
+                font-family="IBM Plex Mono, monospace"
+              >
+                {formatIssueCode(p.issueId)}
+              </text>
+            </g>
+          ))}
+        </svg>
+        <div class="trend-legend">
+          <span class="legend-item">
+            <span class="dot dot-navy"></span>
+            <span>证据认证期</span>
+          </span>
+          <span class="legend-item">
+            <span class="dot dot-vermilion"></span>
+            <span>Oliver 实测期</span>
+          </span>
+          <span class="legend-note">
+            {history.length === 1 ? '首发期号基线，下月更新后自动连线走势' : '纵轴越靠上代表名次越靠前'}
+          </span>
+        </div>
+      </div>
+
+      <div class="history-table-wrap">
+        <table class="history-table">
+          <thead>
+            <tr>
+              <th>期号</th>
+              <th>名次</th>
+              <th>总分</th>
+              <th>分项（复现/规模/持续/实测）</th>
+              <th>当期认证</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[...history].reverse().map((row) => (
+              <tr>
+                <td class="num">
+                  <a href={`/issues/${row.issueId}/`}>
+                    第 {String(row.issueNumber).padStart(2, '0')} 期 · {row.issueId}
+                  </a>
+                </td>
+                <td class="num rank-val">#{padRank(row.rank)}</td>
+                <td class="num total-val">{formatScore(row.total)}</td>
+                <td class="num sub-val">
+                  {formatScore(row.scores.reproducibility)} / {formatScore(row.scores.impact)} / {formatScore(row.scores.consistency)} / +{formatScore(row.scores.oliverBonus)}
+                </td>
+                <td>
+                  <TestedSeal tested={row.oliverTested} size="sm" />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  ) : (
+    <p class="empty-history">该实践者尚未进入正式月榜历史记录。</p>
+  )}
+</div>
+
+<style>
+  .trend-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .trend-chart-box {
+    background: var(--paper-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sharp);
+    padding: 14px 16px 12px;
+  }
+
+  .trend-svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .trend-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-hairline);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+  }
+
+  .dot-navy {
+    background: var(--navy-authority);
+  }
+
+  .dot-vermilion {
+    background: var(--seal-vermilion);
+  }
+
+  .legend-note {
+    margin-left: auto;
+  }
+
+  .history-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border-hairline);
+    background: var(--paper-surface);
+  }
+
+  .history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    min-width: 520px;
+  }
+
+  .history-table th {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--paper-subtle);
+    border-bottom: 1px solid var(--border-strong);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .history-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .history-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .rank-val {
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .total-val {
+    font-weight: 700;
+    color: var(--navy-authority);
+  }
+
+  .sub-val {
+    color: var(--ink-secondary);
+    font-size: 12.5px;
+  }
+
+  .empty-history {
+    padding: 18px;
+    background: var(--paper-surface);
+    border: 1px solid var(--border-hairline);
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+</style>
