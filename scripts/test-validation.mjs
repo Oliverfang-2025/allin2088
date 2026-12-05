@@ -117,6 +117,235 @@ const cases = [
     },
     expectSubstring: '排名与总分顺序冲突',
   },
+  {
+    name: '9. 未知多余字段被 strict 模式拦截',
+    mutate: (dir) => {
+      mutateJson(path.join(dir, 'people', `${firstPersonId}.json`), (p) => {
+        p.unexpectedExtraField = 'typo';
+      });
+    },
+    expectSubstring: 'Unrecognized key',
+  },
+  {
+    name: '10. 文件名与内部 id 不一致',
+    mutate: (dir) => {
+      mutateJson(path.join(dir, 'people', `${firstPersonId}.json`), (p) => {
+        p.id = 'wrong-id-name';
+      });
+    },
+    expectSubstring: '与内部 id (wrong-id-name) 不一致',
+  },
+  {
+    name: '11. oliverTested=true 但 oliverBonus 小于 1',
+    mutate: (dir) => {
+      mutateJson(path.join(dir, 'people', `${firstPersonId}.json`), (p) => {
+        p.oliverNote = {
+          testedAt: '2026-12-05',
+          projectContext: '本地测试项目复现验证',
+          verdict: '跑通核心流程。',
+          notes: '按原帖步骤在真实仓库里复现并完成验证。',
+        };
+      });
+      mutateJson(path.join(dir, 'issues', `${latestIssueId}.json`), (issue) => {
+        issue.entries[0].oliverTested = true;
+        issue.entries[0].scores.oliverBonus = 0.5;
+        issue.entries[0].scores.total =
+          Math.round(
+            (issue.entries[0].scores.reproducibility +
+              issue.entries[0].scores.impact +
+              issue.entries[0].scores.consistency +
+              0.5) *
+              10
+          ) / 10;
+      });
+    },
+    expectSubstring: 'oliverBonus 必须介于 1–10',
+  },
+  {
+    name: '12. oliverTested=true 但人物档案缺少 oliverNote',
+    mutate: (dir) => {
+      mutateJson(path.join(dir, 'people', `${firstPersonId}.json`), (p) => {
+        p.oliverNote = null;
+      });
+      mutateJson(path.join(dir, 'issues', `${latestIssueId}.json`), (issue) => {
+        issue.entries[0].oliverTested = true;
+        issue.entries[0].scores.oliverBonus = 10;
+        issue.entries[0].scores.total =
+          Math.round(
+            (issue.entries[0].scores.reproducibility +
+              issue.entries[0].scores.impact +
+              issue.entries[0].scores.consistency +
+              10) *
+              10
+          ) / 10;
+      });
+    },
+    expectSubstring: '缺少 oliverNote 实测记录',
+  },
+  {
+    name: '13. oliverNote.targetEvidenceId 引用不存在的证据编号',
+    mutate: (dir) => {
+      mutateJson(path.join(dir, 'people', `${firstPersonId}.json`), (p) => {
+        p.oliverNote = {
+          testedAt: '2026-12-05',
+          projectContext: '本地测试项目复现验证',
+          targetEvidenceId: 'EV-99',
+          verdict: '跑通核心流程。',
+          notes: '按原帖步骤在真实仓库里复现并完成验证。',
+        };
+      });
+    },
+    expectSubstring: '引用的证据 EV-99 不在该实践者 evidences 列表中',
+  },
+  {
+    name: '14. 月榜 periodStart 晚于 periodEnd',
+    mutate: (dir) => {
+      mutateJson(path.join(dir, 'issues', `${latestIssueId}.json`), (issue) => {
+        issue.periodStart = '2026-12-20';
+        issue.periodEnd = '2026-12-05';
+      });
+    },
+    expectSubstring: '开始日期晚于结束日期',
+  },
+  {
+    name: '15. 多期月榜 issueNumber 未严格递增',
+    mutate: (dir) => {
+      const src = path.join(dir, 'issues', `${latestIssueId}.json`);
+      const next = JSON.parse(fs.readFileSync(src, 'utf-8'));
+      next.id = '2027-01';
+      next.title = '2027年1月榜';
+      // Intentionally keep same issueNumber
+      fs.writeFileSync(path.join(dir, 'issues', '2027-01.json'), JSON.stringify(next, null, 2), 'utf-8');
+    },
+    expectSubstring: '期号 1 重复',
+  },
+  {
+    name: '16. 非示例月榜引用 isDemo=true 的示例人物',
+    mutate: (dir) => {
+      mutateJson(path.join(dir, 'people', `${firstPersonId}.json`), (p) => {
+        p.isDemo = true;
+      });
+    },
+    expectSubstring: '不得引用示例人物',
+  },
+  {
+    name: '17. 已正式发布月榜却仍开启 draft 状态横幅',
+    mutate: (dir) => {
+      mutateJson(path.join(dir, 'site.json'), (s) => {
+        s.statusBanner.enabled = true;
+        s.statusBanner.tone = 'draft';
+      });
+    },
+    expectSubstring: '不得继续开启 tone="draft" 的顶部横幅',
+  },
+  {
+    name: '18. metricsNote 标注未获取但 bookmarks 填了 0 冒充',
+    mutate: (dir) => {
+      mutateJson(path.join(dir, 'people', `${firstPersonId}.json`), (p) => {
+        p.evidences[0].bookmarks = 0;
+        p.evidences[0].metricsNote = '收藏数未获取';
+      });
+    },
+    expectSubstring: 'bookmarks/stars 必须填 null，不得用 0 冒充',
+  },
+  {
+    name: '19. 周观察名单 estimatedScore.total 算术不符',
+    mutate: (dir) => {
+      const wlDir = path.join(dir, 'watchlist');
+      fs.mkdirSync(wlDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(wlDir, '2026-w50.json'),
+        JSON.stringify(
+          {
+            id: '2026-w50',
+            weekLabel: '2026 年第 50 周',
+            publishedAt: '2026-12-10',
+            windowStart: '2026-12-03',
+            windowEnd: '2026-12-10',
+            editorialNote: '本周观察名单追踪近期公开可复现的新晋实践者。',
+            isDemo: false,
+            candidates: [
+              {
+                id: 'newcomer',
+                name: 'Newcomer',
+                handle: '@newcomer',
+                platform: 'X',
+                profileUrl: 'https://x.com/newcomer',
+                focusAreas: ['Agent Eval'],
+                reason: '给出完整评测脚本与前后对比数据，继续观察持续产出。',
+                estimatedScore: {
+                  reproducibility: 25,
+                  impact: 15,
+                  consistency: 10,
+                  total: 60,
+                },
+                recentEvidence: {
+                  title: '评测脚本实战',
+                  url: 'https://x.com/newcomer/status/1',
+                  platform: 'X',
+                  publishedAt: '2026-12-08',
+                  bookmarks: null,
+                },
+              },
+            ],
+          },
+          null,
+          2
+        ),
+        'utf-8'
+      );
+    },
+    expectSubstring: '预估总分 (60) 与分项之和 (50) 不一致',
+  },
+  {
+    name: '20. 周观察名单 windowStart 晚于 windowEnd',
+    mutate: (dir) => {
+      const wlDir = path.join(dir, 'watchlist');
+      fs.mkdirSync(wlDir, { recursive: true });
+      fs.writeFileSync(
+        path.join(wlDir, '2026-w50.json'),
+        JSON.stringify(
+          {
+            id: '2026-w50',
+            weekLabel: '2026 年第 50 周',
+            publishedAt: '2026-12-10',
+            windowStart: '2026-12-12',
+            windowEnd: '2026-12-10',
+            editorialNote: '本周观察名单追踪近期公开可复现的新晋实践者。',
+            isDemo: false,
+            candidates: [
+              {
+                id: 'newcomer',
+                name: 'Newcomer',
+                handle: '@newcomer',
+                platform: 'X',
+                profileUrl: 'https://x.com/newcomer',
+                focusAreas: ['Agent Eval'],
+                reason: '给出完整评测脚本与前后对比数据，继续观察持续产出。',
+                estimatedScore: {
+                  reproducibility: 25,
+                  impact: 15,
+                  consistency: 10,
+                  total: 50,
+                },
+                recentEvidence: {
+                  title: '评测脚本实战',
+                  url: 'https://x.com/newcomer/status/1',
+                  platform: 'X',
+                  publishedAt: '2026-12-08',
+                  bookmarks: null,
+                },
+              },
+            ],
+          },
+          null,
+          2
+        ),
+        'utf-8'
+      );
+    },
+    expectSubstring: '开始日期晚于结束日期',
+  },
 ];
 
 let failedCount = 0;

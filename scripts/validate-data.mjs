@@ -13,7 +13,7 @@ if (!result.ok) {
   for (const err of result.errors) {
     console.error(`  - ${err}`);
   }
-  console.error('\n构建已中止。请按 docs/DATA-FORMAT.md 修复数据后重试。\n');
+  console.error('\n构建已中止。请运行 npm run schema 或查看 scripts/lib/validate-core.mjs 修复数据后重试。\n');
   process.exit(1);
 }
 

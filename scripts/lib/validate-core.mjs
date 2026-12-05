@@ -382,11 +382,18 @@ export function validateAllData(dataDir) {
     }
 
     const evIds = new Set();
-    for (const ev of person.evidences) {
+    const UNFETCHED_NOTE_RE = /未获取|没抓到|无法获取|暂不可用|\bN\/A\b/i;
+    for (let evIdx = 0; evIdx < person.evidences.length; evIdx++) {
+      const ev = person.evidences[evIdx];
       if (evIds.has(ev.id)) {
         errors.push(`${fileLabel} [evidences]: 存在重复证据编号 ${ev.id}`);
       }
       evIds.add(ev.id);
+      if (ev.metricsNote && UNFETCHED_NOTE_RE.test(ev.metricsNote) && (ev.bookmarks === 0 || ev.stars === 0)) {
+        errors.push(
+          `${fileLabel} [evidences[${evIdx}] (${ev.id})]: metricsNote 标注指标未获取时，bookmarks/stars 必须填 null，不得用 0 冒充`
+        );
+      }
     }
 
     if (person.oliverNote?.targetEvidenceId && !evIds.has(person.oliverNote.targetEvidenceId)) {
@@ -480,8 +487,13 @@ export function validateAllData(dataDir) {
           `${prefix} [scores.oliverBonus]: oliverTested 为 false 时，oliverBonus 必须为 0（当前为 ${oliverBonus}）`
         );
       }
-      if (entry.oliverTested && oliverBonus <= 0) {
-        errors.push(`${prefix} [scores.oliverBonus]: oliverTested 为 true 时，oliverBonus 必须大于 0`);
+      if (entry.oliverTested && oliverBonus < 1) {
+        errors.push(`${prefix} [scores.oliverBonus]: oliverTested 为 true 时，oliverBonus 必须介于 1–10（当前为 ${oliverBonus}）`);
+      }
+      if (!issue.isDemo && person && person.isDemo) {
+        errors.push(
+          `${prefix}: 非示例月榜 (${issue.id}) 不得引用示例人物 "${person.id}" (isDemo=true)`
+        );
       }
       if (entry.oliverTested && person && !person.oliverNote) {
         errors.push(
@@ -514,6 +526,21 @@ export function validateAllData(dataDir) {
     if (i > 0 && issue.issueNumber <= issues[i - 1].issueNumber) {
       errors.push(
         `data/issues/${issue.id}.json [issueNumber]: 期号 (${issue.issueNumber}) 必须大于上一期 ${issues[i - 1].id} 的期号 (${issues[i - 1].issueNumber})`
+      );
+    }
+  }
+
+  // Cross-file status consistency: published non-demo latest issue must not keep draft/demo banner enabled
+  if (site && issues.length > 0) {
+    const latestIssue = issues[issues.length - 1];
+    if (
+      latestIssue.status === 'published' &&
+      !latestIssue.isDemo &&
+      site.statusBanner.enabled &&
+      (site.statusBanner.tone === 'draft' || site.statusBanner.tone === 'demo')
+    ) {
+      errors.push(
+        `data/site.json [statusBanner]: 最新月榜 (${latestIssue.id}) 已为正式发布状态 (published)，不得继续开启 tone="${site.statusBanner.tone}" 的顶部横幅`
       );
     }
   }
@@ -556,6 +583,9 @@ export function validateAllData(dataDir) {
 
       if (c.personId && !peopleMap.has(c.personId)) {
         errors.push(`${prefix} [personId]: 引用的实践者 "${c.personId}" 在 data/people/ 中不存在`);
+      }
+      if (!wl.isDemo && c.personId && peopleMap.get(c.personId)?.isDemo) {
+        errors.push(`${prefix} [personId]: 非示例周观察名单不得引用示例人物 "${c.personId}" (isDemo=true)`);
       }
 
       const { reproducibility, impact, consistency, total } = c.estimatedScore;

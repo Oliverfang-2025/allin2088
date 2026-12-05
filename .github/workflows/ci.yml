@@ -32,11 +32,17 @@ jobs:
       - name: Install dependencies
         run: npm install --no-audit --no-fund
 
+      - name: Lint repository configuration & links
+        run: npm run lint
+
       - name: Validate dataset schema & integrity
         run: npm run validate
 
       - name: Run negative validation tests
         run: npm run test:validation
+
+      - name: Run unit & importer tests
+        run: npm run test:unit
 
       - name: Run Astro & TypeScript diagnostics
         run: npm run check
@@ -44,8 +50,8 @@ jobs:
       - name: Build static site & OG cards
         run: npm run build
 
-      - name: Verify generated OG image artifacts
-        run: test -s dist/og/default.png
+      - name: Verify built pages, SEO metadata & OG PNG artifacts
+        run: npm run test:build
 
       - name: Deploy to Cloudflare Workers (allin2088.com)
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
