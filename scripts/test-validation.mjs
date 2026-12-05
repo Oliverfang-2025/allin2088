@@ -33,8 +33,18 @@ if (!baseline.ok) {
   process.exit(1);
 }
 
-const latestIssueId = baseline.data.issues[baseline.data.issues.length - 1].id;
-const firstPersonId = baseline.data.issues[baseline.data.issues.length - 1].entries[0].personId;
+const latestIssue = baseline.data.issues[baseline.data.issues.length - 1];
+const latestIssueId = latestIssue.id;
+const latestIssueNumber = latestIssue.issueNumber;
+const firstPersonId = latestIssue.entries[0].personId;
+
+function nextMonthId(issueId) {
+  const [y, m] = issueId.split('-').map(Number);
+  const ny = m === 12 ? y + 1 : y;
+  const nm = m === 12 ? 1 : m + 1;
+  return `${ny}-${String(nm).padStart(2, '0')}`;
+}
+const dynamicNextIssueId = nextMonthId(latestIssueId);
 
 const cases = [
   {
@@ -212,12 +222,16 @@ const cases = [
     mutate: (dir) => {
       const src = path.join(dir, 'issues', `${latestIssueId}.json`);
       const next = JSON.parse(fs.readFileSync(src, 'utf-8'));
-      next.id = '2027-01';
-      next.title = '2027年1月榜';
+      next.id = dynamicNextIssueId;
+      next.title = `${dynamicNextIssueId} 月榜`;
       // Intentionally keep same issueNumber
-      fs.writeFileSync(path.join(dir, 'issues', '2027-01.json'), JSON.stringify(next, null, 2), 'utf-8');
+      fs.writeFileSync(
+        path.join(dir, 'issues', `${dynamicNextIssueId}.json`),
+        JSON.stringify(next, null, 2),
+        'utf-8'
+      );
     },
-    expectSubstring: '期号 1 重复',
+    expectSubstring: `期号 ${latestIssueNumber} 重复`,
   },
   {
     name: '16. 非示例月榜引用 isDemo=true 的示例人物',

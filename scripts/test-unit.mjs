@@ -6,6 +6,7 @@ import path from 'node:path';
 import { round1, validateAllData } from './lib/validate-core.mjs';
 import { importRankingData } from './import-ranking-data.mjs';
 import { buildSchemaSnapshot } from './print-schema.mjs';
+import { lintRepo } from './lint-repo.mjs';
 
 function makeTempDir(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -147,6 +148,28 @@ test('importRankingData --clean removes historical issues and resets issueNumber
     assert.equal(validation.ok, true);
     assert.equal(validation.data.issues.length, 1);
     assert.equal(validation.data.issues[0].id, '2027-01');
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('lintRepo rejects untyped .mjs files under src/ and broken markdown links', () => {
+  const tmp = makeTempDir('allin2088-lint-test-');
+  try {
+    fs.mkdirSync(path.join(tmp, 'src/lib'), { recursive: true });
+    fs.writeFileSync(path.join(tmp, 'src/lib/untyped-helper.mjs'), 'export const x = 1;\n', 'utf-8');
+    fs.writeFileSync(path.join(tmp, 'README.md'), 'See [missing](./docs/MISSING.md)\n', 'utf-8');
+
+    const res = lintRepo(tmp);
+    assert.equal(res.ok, false);
+    assert.ok(
+      res.errors.some((e) => e.includes('src/lib/untyped-helper.mjs') && e.includes('禁止放置无类型 JS 模块')),
+      `expected untyped src/*.mjs error, got: ${res.errors.join('; ')}`
+    );
+    assert.ok(
+      res.errors.some((e) => e.includes('失效的相对链接')),
+      `expected broken markdown link error, got: ${res.errors.join('; ')}`
+    );
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
