@@ -159,7 +159,7 @@ export function renderDefaultOg(site: SiteConfig, latestIssue: EnrichedIssue): U
     baseFrame(
       inner,
       `ISSUE ${String(latestIssue.issueNumber).padStart(2, '0')} · ${latestIssue.id}${statusSuffix}`,
-      `指标抓取：${latestIssue.publishedAt} · 共 ${latestIssue.stats.totalPeople} 位候选、${latestIssue.stats.totalEvidences} 条公开证据`
+      `指标抓取：${latestIssue.publishedAt} · 共 ${latestIssue.stats.totalPeople} 位实践者、${latestIssue.stats.totalEvidences} 条公开证据`
     )
   );
 }
@@ -187,7 +187,7 @@ export function renderPersonOg(profile: PersonProfile): Uint8Array {
   const scoreBoxes = score
     ? `
       <rect x="76" y="388" width="220" height="126" fill="#0B2D52" />
-      <text x="98" y="422" fill="#CBD5E1" font-family="${SANS_STACK}" font-size="15">综合总分 / ${latestEntry?.oliverTested ? '100' : '90'}</text>
+      <text x="98" y="422" fill="#CBD5E1" font-family="${SANS_STACK}" font-size="15">综合总分 / 100</text>
       <text x="98" y="486" fill="#FFFFFF" font-family="${MONO_STACK}" font-size="54" font-weight="700">${formatScore(score.total)}</text>
 
       <rect x="316" y="388" width="188" height="126" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2" />

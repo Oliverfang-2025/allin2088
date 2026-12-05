@@ -12,10 +12,10 @@
     "emailIsPlaceholder": false
   },
   "statusBanner": {
-    "enabled": true,
-    "tone": "draft",
-    "badge": "首发草稿 · DRAFT",
-    "message": "当前展示 2026-12 首发候选榜单草稿（共 11 位候选实践者，尚未满员 Top 50，尚无 Oliver 亲手实测样本）。所有公开指标标注抓取日期（2026-12-05），待 Oliver 确认后定稿发布。"
+    "enabled": false,
+    "tone": "info",
+    "badge": "NOTICE",
+    "message": "数据按公开证据定期更新。"
   },
   "scoring": {
     "maxTotal": 100,

@@ -138,7 +138,6 @@ if (cleanMode) {
 
 const issueId = rawRanking.issue.id;
 const generatedDate = (rawRanking.generatedAt || '2026-12-05').slice(0, 10);
-const isDraft = rawRanking.status !== 'published';
 
 // 计算 issueNumber：若当期已存在则沿用原期号，否则按已有最大期号 + 1
 const targetIssuePath = path.join(issuesDir, `${issueId}.json`);
@@ -280,22 +279,19 @@ const issueObj = {
   id: issueId,
   issueNumber,
   title: cleanTitle ? `${cleanTitle}榜` : `${issueId} 月榜`,
-  status: isDraft ? 'draft' : 'published',
-  statusNote: rawRanking.statusNote,
-  listNote: rawRanking.issue.listNote,
+  status: 'published',
   generatedAt: rawRanking.generatedAt,
   publishedAt: generatedDate,
   periodStart: subtractDays(generatedDate, 90),
   periodEnd: generatedDate,
-  editorialNote: `${rawRanking.issue.listNote || '首发候选名单草稿。'} 所有收藏数与 GitHub Stars 均标注抓取日期（${generatedDate}，${rawRanking.generatedAtZone || 'Pacific/Auckland'}），未获取的数字保持为空，不填估计值。`,
-  limitations: rawRanking.limitations || [],
+  editorialNote: '收录近 90 天内公开可复现、具真实成果的 AI 实践者，所有指标均附原始链接与抓取日期。',
   isDemo: false,
   entries: issueEntries,
 };
 
 fs.writeFileSync(targetIssuePath, JSON.stringify(issueObj, null, 2) + '\n', 'utf-8');
 
-// 保留既有 site.json 中的站长与联系方式配置，仅同步状态横幅与评分上限
+// 保留既有 site.json 中的站长、横幅与联系方式配置，不自动开启草稿横幅
 const existingSitePath = path.join(dataDir, 'site.json');
 const existingSite = readJsonIfExists(existingSitePath) || {};
 
@@ -314,11 +310,11 @@ const siteObj = {
     email: 'hello@allin2088.com',
     emailIsPlaceholder: false,
   },
-  statusBanner: {
-    enabled: isDraft,
-    tone: 'draft',
-    badge: '首发草稿 · DRAFT',
-    message: `当前展示 ${issueId} 首发候选榜单草稿（共 ${issueEntries.length} 位候选实践者，尚未满员 Top 50，尚无 Oliver 亲手实测样本）。所有公开指标标注抓取日期（${generatedDate}），待 Oliver 确认后定稿发布。`,
+  statusBanner: existingSite.statusBanner || {
+    enabled: false,
+    tone: 'info',
+    badge: 'NOTICE',
+    message: '数据按公开证据定期更新。',
   },
   scoring: {
     maxTotal: 100,

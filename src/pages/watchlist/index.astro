@@ -24,26 +24,16 @@ const { site, latestWatchlist, watchlistsDesc, latestIssue } = getDataset();
     description={`${site.siteName} 新晋观察名单每周发布一期，追踪通过实战门槛、公开证据尚待补充的潜力实践者。`}
   >
     <header class="empty-wl-hero surface-card rule-top-navy">
-      <p class="eyebrow">WEEKLY WATCHLIST · PENDING FIRST EDITION</p>
-      <h1>新晋观察名单 · 首期整理中</h1>
+      <p class="eyebrow">WEEKLY WATCHLIST</p>
+      <h1>新晋观察名单</h1>
       <p class="ewl-lead">
-        当前首发公开数据包仅包含已达候选线的 {latestIssue.stats.totalPeople} 位实践者（见本月候选草稿），尚未导出独立的「新晋观察名单」周报。
-      </p>
-    </header>
-
-    <section class="empty-wl-body surface-card">
-      <h2>什么是新晋观察名单？</h2>
-      <p>
-        每周发布一期，专门收录<strong>已通过「亲手实战、有真实效果」基本门槛，但公开证据条数、第三方复现或近 90 天持续样本暂未达到正式候选线</strong>的潜力实践者。只要后续几周持续产出达标，即可晋级下月正式榜单。
-      </p>
-      <p>
-        数据采集更新后，只需在仓库 <code>data/watchlist/YYYY-wWW.json</code> 新增周报数据文件并重新构建，本页将自动切换为完整的观察名单卡片列表，无需修改前端代码。
+        每周一期，追踪已通过实战门槛、公开证据持续累积中的潜力实践者，达标后进入下月正榜。首期观察名单整理中。
       </p>
       <div class="ewl-actions">
-        <a href="/" class="btn-primary">查看本期 {latestIssue.stats.totalPeople} 位候选实践者 →</a>
-        <a href="/methodology/#certification" class="btn-outline">了解候选线与观察池规则</a>
+        <a href="/" class="btn-primary">查看本月榜单（{latestIssue.stats.totalPeople} 人）→</a>
+        <a href="/methodology/#certification" class="btn-outline">查看收录标准</a>
       </div>
-    </section>
+    </header>
   </BaseLayout>
 )}
 

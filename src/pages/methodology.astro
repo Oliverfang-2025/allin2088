@@ -8,14 +8,14 @@ const { site } = getDataset();
 
 <BaseLayout
   title="方法论与公开评分标准"
-  description={`${site.siteName} 完整公开评审规则：只排人、100 分制（可复现 40 / 受益规模 30 / 持续性 20 / Oliver 实测 +10）、Oliver 已确认的 9 条核心规则与待确认草案分档。`}
+  description={`${site.siteName} 公开评审规则：只排实践者、100 分制（可复现 40 / 受益规模 30 / 持续性 20 / Oliver 实测 +10）与公开证据规范。`}
   ogType="article"
 >
   <header class="meth-hero surface-card rule-top-navy">
-    <p class="eyebrow">METHODOLOGY &amp; GOVERNANCE CHARTER · PUBLIC DRAFT</p>
+    <p class="eyebrow">METHODOLOGY &amp; GOVERNANCE CHARTER</p>
     <h1>公开评分标准与方法论</h1>
     <p class="meth-lead">
-      权威性来自每一分都可回溯、每一条规则都公开接受审视。本文档严格区分<strong>「已确认的固定规则」</strong>与<strong>「用于出草稿、仍待确认的分档细则」</strong>。榜单在 Oliver 最终确认前均标注为草稿。
+      每一分都可回溯，每一条证据均附原始链接。本榜单只排亲手实战、公开可复现成果的人。
     </p>
   </header>
 
@@ -23,42 +23,40 @@ const { site } = getDataset();
     <aside class="meth-toc surface-card" aria-label="方法论章节目录">
       <p class="toc-title">文档目录</p>
       <ol class="toc-list">
-        <li><a href="#confirmed">01 已确认的核心规则</a></li>
-        <li><a href="#formula">02 100 分制计分公式（草案）</a></li>
-        <li><a href="#dimensions">03 R / B / S 分档细则（草案）</a></li>
-        <li><a href="#certification">04 两级认证与状态线</a></li>
+        <li><a href="#confirmed">01 核心原则与红线</a></li>
+        <li><a href="#formula">02 100 分制计分公式</a></li>
+        <li><a href="#dimensions">03 R / B / S 分档细则</a></li>
+        <li><a href="#certification">04 两级认证与门槛</a></li>
         <li><a href="#benchmark">05 一号位标杆画像</a></li>
-        <li><a href="#limitations">06 数据记录规范与已知限制</a></li>
+        <li><a href="#limitations">06 数据规范与更新节奏</a></li>
       </ol>
     </aside>
 
     <div class="meth-body">
       <section id="confirmed" class="meth-section surface-card">
-        <p class="eyebrow">SECTION 01 · CONFIRMED RULES</p>
-        <h2>已确认的核心原则与淘汰红线</h2>
+        <p class="eyebrow">SECTION 01 · CORE RULES</p>
+        <h2>核心原则与淘汰红线</h2>
         <p>
-          <strong>排的是人，不是产品或文章。</strong>不分国籍、不分公司、不看粉丝量级，只按真实实践价值排名。以下 9 条原则与口径已由主理人 Oliver 确认并严格执行：
+          <strong>排的是人，不是产品或文章。</strong>不分国籍、不分公司、不看粉丝量级，只按真实实践价值排名：
         </p>
 
         <ol class="confirmed-list">
           <li><strong>入榜门槛：</strong>必须亲手实战并给出真实效果。搬运、纯观点、标题党、引流卖课直接淘汰。</li>
-          <li><strong>可复现权重最高：</strong>重点核查是否有可直接复制的提示词或代码、真实截图与数据、评论区或引用帖中的他人照做成功反馈。</li>
+          <li><strong>可复现权重最高：</strong>重点核查可直接复制的提示词或代码、真实截图与数据、他人照做成功反馈。</li>
           <li><strong>受益规模只看收藏：</strong>只看代表「存下来要用」的收藏数，不看点赞数、粉丝数与浏览量。</li>
           <li><strong>持续性看近 90 天：</strong>按最近 90 天内真实实践产出计算。</li>
           <li><strong>两级认证：</strong>证据齐全即可上榜；Oliver 亲手在自己项目上跑通的，加「Oliver 实测」标记并在总分中加分。</li>
-          <li><strong>GitHub Star 折算取高（2026-12-05 确认）：</strong>本人主导的实践类仓库 GitHub Star 可折算成受益规模，与 X 实践帖收藏取较高的一项计分。</li>
-          <li><strong>自家产品发布帖不算实践帖（2026-12-05 确认）：</strong>自家产品发布公告一律不计入实践帖；本人使用自家产品完成的真实工程实践仍予计入。</li>
-          <li><strong>纯复现者不算实践者（2026-12-05 确认）：</strong>仅复现他人提示词的账号（即使给出严谨对照数据）不作为独立实践者上榜；其复现结果计入原作者的「第三方复现」证据。</li>
-          <li><strong>翻译、解读、转述按搬运淘汰（2026-12-05 确认）：</strong>以二次翻译、搬运解读或转述为主的账号一律不收。</li>
+          <li><strong>GitHub Star 折算取高：</strong>本人主导的实践类仓库 GitHub Star 可折算成受益规模，与 X 实践帖收藏取较高的一项计分。</li>
+          <li><strong>自家产品发布帖不算实践帖：</strong>自家产品发布公告不计入实践帖；本人使用自家产品完成的真实工程实践仍予计入。</li>
+          <li><strong>纯复现者不算实践者：</strong>仅复现他人提示词的账号不作为独立实践者上榜，其复现结果计入原作者的「第三方复现」证据。</li>
+          <li><strong>翻译、解读、转述按搬运淘汰：</strong>以二次翻译、搬运解读或转述为主的账号一律不收。</li>
         </ol>
       </section>
 
       <section id="formula" class="meth-section surface-card">
-        <p class="eyebrow">SECTION 02 · SCORING DRAFT</p>
-        <h2>100 分封顶制计分公式（草案）</h2>
-        <p>
-          未过入榜门槛不予打分。当前用于生成首发候选草稿的计分公式如下（确认定稿前若微调分档，分数可能同步更新）：
-        </p>
+        <p class="eyebrow">SECTION 02 · SCORING FORMULA</p>
+        <h2>100 分封顶制计分公式</h2>
+        <p>未过入榜门槛不予打分，总分由四项构成：</p>
 
         <div class="formula-box num">
           <div class="formula-eq">
@@ -98,15 +96,15 @@ const { site } = getDataset();
               <td><strong>Oliver 实测 T</strong></td>
               <td class="num">+10</td>
               <td>亲测加分</td>
-              <td>Oliver 在自身真实项目按步骤跑通 +10 分；跑不通记录原因、不加分（是否扣分待确认）</td>
+              <td>Oliver 在自身真实项目按步骤跑通 +10 分；未跑通记录原因、不加分</td>
             </tr>
           </tbody>
         </table>
       </section>
 
       <section id="dimensions" class="meth-section surface-card">
-        <p class="eyebrow">SECTION 03 · RUBRIC TIERS (DRAFT)</p>
-        <h2>三项基础维度分档细则（草案待确认）</h2>
+        <p class="eyebrow">SECTION 03 · RUBRIC TIERS</p>
+        <h2>三项基础维度分档细则</h2>
 
         <div class="dim-block">
           <h3>可复现 R（0–40 分）</h3>
@@ -115,7 +113,7 @@ const { site } = getDataset();
               <tr>
                 <th>子项</th>
                 <th>分值</th>
-                <th>判定标准（草案）</th>
+                <th>判定标准</th>
               </tr>
             </thead>
             <tbody>
@@ -151,7 +149,7 @@ const { site } = getDataset();
           <h3>持续性 S（0–20 分）</h3>
           <ul class="tier-list">
             <li><strong>近 90 天实践帖条数（剔除转发、闲聊、自家产品公告）：</strong>≥12 条 = 20；8–11 条 = 15；4–7 条 = 10；2–3 条 = 5；1 条 = 2；0 条 = 0。</li>
-            <li><strong>样本外推说明（草案）：</strong>高频作者单次仅抽到最近 25 条原创帖时，当前按样本内实践帖密度外推，并在对应实践者评分依据中明确标注「样本外推」。</li>
+            <li><strong>样本外推：</strong>高频作者按近期原创样本内实践帖密度外推，并在个人页评分依据中标注。</li>
           </ul>
         </div>
       </section>
@@ -164,7 +162,7 @@ const { site } = getDataset();
             <TestedSeal tested={false} size="md" />
             <h3>一级：公开证据认证</h3>
             <p>
-              过入榜门槛且满足草案候选线（<strong>R ≥ 12 且基础总分 ≥ 35</strong>），公开证据足以支撑上榜，按基础 90 分制参与排序。
+              过入榜门槛且满足 <strong>R ≥ 12、基础总分 ≥ 35</strong>，公开证据齐全，按基础 90 分制参与排序。
             </p>
           </div>
           <div class="cert-card cert-card-tested">
@@ -192,14 +190,13 @@ const { site } = getDataset();
       </section>
 
       <section id="limitations" class="meth-section surface-card">
-        <p class="eyebrow">SECTION 06 · DATA HYGIENE &amp; LIMITATIONS</p>
-        <h2>数据记录规范与已知限制</h2>
+        <p class="eyebrow">SECTION 06 · DATA HYGIENE</p>
+        <h2>数据规范与更新节奏</h2>
         <ul class="cadence-list">
-          <li><strong>每一条公开证据都附原始链接：</strong>代表作品与第三方复现均提供可点击直达原帖或 GitHub 仓库的 URL。</li>
-          <li><strong>抓取日期与「未获取」原则：</strong>所有收藏数、Star 数均标注抓取日期（Pacific/Auckland）与发布日期（UTC）；接口未返回的指标严格记录为 <code>null</code> 并在页面显示「未获取」，绝不用 0 或估计值冒充。</li>
-          <li><strong>X 接口单次抽样限制：</strong>X 单次最多返回 25 条原创帖，高产作者的持续性分数可能采用「样本外推」（已在个人页透明标注）。</li>
-          <li><strong>评论区抓取限制：</strong>部分原帖评论区无法完整读取，当前第三方复现主要从公开引用帖中核验，可能存在遗漏，欢迎读者通过 <a href="/about/">关于页公开通道</a> 补充复现线索或提交纠错。</li>
-          <li><strong>榜单规模节奏：</strong>当前首发草稿包含过线候选人（未满员 Top 50）；正式上线后目标首发 Top 50，后续扩至 Top 100，每月 1 日更新月榜、每周更新观察名单。</li>
+          <li><strong>证据可溯源：</strong>代表作品与第三方复现均附原帖或仓库直链，并标注抓取日期。</li>
+          <li><strong>据实记录：</strong>接口未返回的指标显示「未获取」，绝不用 0 或估计值替代。</li>
+          <li><strong>开放纠错：</strong>评论区与引用帖可能存在遗漏，欢迎通过 <a href="/about/">关于页</a> 补充复现线索或提交纠错。</li>
+          <li><strong>更新节奏：</strong>每月 1 日更新月榜，每周更新新晋观察名单。</li>
         </ul>
       </section>
     </div>

@@ -12,10 +12,10 @@ const { site, latestIssue } = getDataset();
         <span class="footer-en num">ALLIN2088.COM</span>
       </div>
       <p class="footer-desc">
-        面向全球 AI 学习者的独立数据出版物。不排产品、不追热点、不收买榜费用，只按公开可复现证据、收藏受益规模与 90 天持续产出给实践者排名。
+        独立 AI 实践者月度索引。只按公开可复现证据、收藏受益规模与近 90 天持续产出排名。
       </p>
       <p class="footer-meta num">
-        当前刊期：第 {String(latestIssue.issueNumber).padStart(2, '0')} 期（{latestIssue.id}{latestIssue.status === 'draft' ? ' · 候选草稿' : ''}）· 数据抓取于 {latestIssue.publishedAt}
+        第 {String(latestIssue.issueNumber).padStart(2, '0')} 期（{latestIssue.id}）· 更新于 {latestIssue.publishedAt}
       </p>
     </div>
 

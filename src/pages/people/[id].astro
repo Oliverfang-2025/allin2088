@@ -50,7 +50,7 @@ const scoreRows = score
       {
         key: 'repro',
         label: '可复现性（R）',
-        desc: 'R1 可直接复制内容（/15）+ R2 真实截图与数据（/10）+ R3 第三方复现（/15）',
+        desc: 'R1 可复制 15 · R2 截图数据 10 · R3 第三方复现 15',
         value: score.reproducibility,
         max: 40,
         color: 'var(--navy-authority)',
@@ -59,7 +59,7 @@ const scoreRows = score
       {
         key: 'impact',
         label: '受益规模（B）',
-        desc: '近 90 天实践帖收藏 Top 3 之和，或主导实践仓库 GitHub Star 折算取高（不看点赞与粉丝）',
+        desc: 'X 收藏 Top 3 或主导仓库 Star 取高',
         value: score.impact,
         max: 30,
         color: 'var(--steel-impact)',
@@ -68,7 +68,7 @@ const scoreRows = score
       {
         key: 'consist',
         label: '90 天持续性（S）',
-        desc: '近 90 天真实实践产出条数与密度（不含转发、闲聊、自家产品广告）',
+        desc: '近 90 天有效实践产出密度',
         value: score.consistency,
         max: 20,
         color: '#7C8FA6',
@@ -77,7 +77,7 @@ const scoreRows = score
       {
         key: 'bonus',
         label: 'Oliver 实测加成（T）',
-        desc: '站长在自身真实项目按原帖步骤跑通并公开实测记录后生效',
+        desc: '站长亲手跑通公开步骤加分',
         value: score.oliverBonus,
         max: 10,
         color: 'var(--seal-vermilion)',
@@ -173,7 +173,7 @@ const jsonLd = {
           </span>
           <div class="big-score-row">
             <span class="big-score num">{formatScore(score.total)}</span>
-            <span class="big-max num">/ {latestEntry.oliverTested ? '100' : '90（含实测满分 100）'}</span>
+            <span class="big-max num">/ 100</span>
           </div>
           <ScoreBar
             reproducibility={score.reproducibility}
@@ -198,10 +198,6 @@ const jsonLd = {
             <dd>{history.length} 期</dd>
           </div>
         </dl>
-
-        <p class="latest-note">
-          所有指标均按抓取日期据实记录；标记「未获取」表示接口当时未返回，绝不用估计值冒充。
-        </p>
       </aside>
     )}
   </section>
@@ -291,7 +287,7 @@ const jsonLd = {
           </div>
         )}
 
-        {promptSnippets.length > 0 ? (
+        {promptSnippets.length > 0 && (
           <div class="snippet-list">
             {promptSnippets.map((snip, idx) => (
               <div class="snippet-card">
@@ -323,10 +319,6 @@ const jsonLd = {
               </div>
             ))}
           </div>
-        ) : (
-          <p class="snippet-external-note">
-            完整提示词或开源技能代码请直接通过上方原始链接查阅，本站未另存副本。
-          </p>
         )}
       </div>
     </section>
@@ -456,7 +448,7 @@ const jsonLd = {
     ) : (
       <div class="repro-empty surface-card">
         <p>
-          当前台账暂未获取到公开的第三方复现引用记录（受限于部分平台评论区无法完整读取，可能有遗漏）。如你照做跑通并公开分享了结果，欢迎通过 <a href="/about/">关于页通道</a> 提交证据链接。
+          暂无公开第三方复现记录，欢迎通过 <a href="/about/">关于页</a> 提交线索。
         </p>
       </div>
     )}
@@ -493,9 +485,7 @@ const jsonLd = {
     ) : (
       <div class="oliver-pending-card surface-card">
         <TestedSeal tested={false} size="sm" />
-        <p>
-          尚未实测。待 Oliver 亲自在其真实项目上按原帖提示词或代码跑通后，将在本栏公开实测过程与结论，并加盖「Oliver 实测」标记与 +10 分实测加成。
-        </p>
+        <p>待实测，跑通后将公开实测笔记并计入 +10 分加成。</p>
       </div>
     )}
   </section>

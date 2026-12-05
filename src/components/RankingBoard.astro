@@ -63,13 +63,12 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
   </div>
 
   <div class="score-legend-bar" aria-label="得分构成图例">
-    <span class="legend-title">100 分制构成：</span>
-    <span class="legend-chip"><i class="sw sw-repro"></i>可复现 0–40</span>
-    <span class="legend-chip"><i class="sw sw-impact"></i>受益规模 0–30</span>
-    <span class="legend-chip"><i class="sw sw-consist"></i>持续性 0–20</span>
-    <span class="legend-chip"><i class="sw sw-bonus"></i>Oliver 实测 +0–10</span>
+    <span class="legend-chip"><i class="sw sw-repro"></i>可复现 40</span>
+    <span class="legend-chip"><i class="sw sw-impact"></i>受益规模 30</span>
+    <span class="legend-chip"><i class="sw sw-consist"></i>持续性 20</span>
+    <span class="legend-chip"><i class="sw sw-bonus"></i>实测 +10</span>
     <span class="legend-result num" data-visible-count>
-      显示 {issue.entries.length} / {issue.entries.length} 位实践者
+      {issue.entries.length} / {issue.entries.length} 人
     </span>
   </div>
 
@@ -374,16 +373,15 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
         });
 
         if (countEl) {
-          countEl.textContent = `显示 ${visibleCount} / ${totalCount} 位实践者`;
+          countEl.textContent = `${visibleCount} / ${totalCount} 人`;
         }
         if (emptyEl) {
           emptyEl.hidden = visibleCount > 0;
           if (visibleCount === 0 && emptyMsg) {
             if (activeFilter === 'tested' && !searchQuery) {
-              emptyMsg.textContent =
-                '本期草稿尚未纳入 Oliver 亲手实测记录，首批实测跑通后将加盖朱砂「Oliver 实测」官印并同步加分。';
+              emptyMsg.textContent = '当前暂无 Oliver 实测记录。';
             } else {
-              emptyMsg.textContent = '当前筛选条件下没有匹配的实践者。';
+              emptyMsg.textContent = '没有匹配的实践者。';
             }
           }
         }

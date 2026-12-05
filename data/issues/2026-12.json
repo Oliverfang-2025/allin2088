@@ -2,19 +2,12 @@
   "id": "2026-12",
   "issueNumber": 1,
   "title": "2026年12月榜",
-  "status": "draft",
-  "statusNote": "待 Oliver 确认后方可作为定稿发布，不能当成已发布榜单。",
-  "listNote": "首发候选名单草稿，尚未满员 Top 50。只含当前候选，不含观察和淘汰。",
+  "status": "published",
   "generatedAt": "2026-12-05T21:38:28+13:00",
   "publishedAt": "2026-12-05",
   "periodStart": "2026-09-06",
   "periodEnd": "2026-12-05",
-  "editorialNote": "首发候选名单草稿，尚未满员 Top 50。只含当前候选，不含观察和淘汰。 所有收藏数与 GitHub Stars 均标注抓取日期（2026-12-05，Pacific/Auckland），未获取的数字保持为空，不填估计值。",
-  "limitations": [
-    "X 接口单次最多返回 25 条，高产作者的持续性分可能按样本外推（该办法仍是草案）。",
-    "评论区有时读不到，第三方复现主要来自引用帖，可能有遗漏。",
-    "所有收藏数和 star 数都标注抓取日期；字段为 null 表示未获取，不是 0。"
-  ],
+  "editorialNote": "收录近 90 天内公开可复现、具真实成果的 AI 实践者，所有指标均附原始链接与抓取日期。",
   "isDemo": false,
   "entries": [
     {
