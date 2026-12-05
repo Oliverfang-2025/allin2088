@@ -26,6 +26,13 @@
     "title": "GitHub obra/superpowers（agent 技能框架）",
     "url": "https://github.com/obra/superpowers"
   },
+  "promptSnippets": [
+    {
+      "title": "安装 Superpowers（Claude Code / Antigravity）",
+      "sourceUrl": "https://github.com/obra/superpowers",
+      "code": "# Claude Code（官方插件市场）\n/plugin install superpowers@claude-plugins-official\n\n# Claude Code（Superpowers 插件市场）\n/plugin marketplace add obra/superpowers-marketplace\n/plugin install superpowers@superpowers-marketplace\n\n# Antigravity\nagy plugin install https://github.com/obra/superpowers"
+    }
+  ],
   "evidences": [
     {
       "id": "EV-01",

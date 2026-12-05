@@ -28,6 +28,13 @@
     "title": "GitHub garrytan/gstack",
     "url": "https://github.com/garrytan/gstack"
   },
+  "promptSnippets": [
+    {
+      "title": "30 秒安装 gstack（Claude Code / Codex CLI）",
+      "sourceUrl": "https://github.com/garrytan/gstack",
+      "code": "# 命令行一键克隆并安装（需 Claude Code + Git + Bun v1.4.2+）\ngit clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup\n\n# 或在 Claude Code 插件市场安装后初始化\n/plugin marketplace add garrytan/gstack\n/plugin install gstack@gstack\n/gstack:gstack-setup\n\n# OpenAI Codex CLI 接入\n~/.claude/skills/gstack/setup --host codex"
+    }
+  ],
   "evidences": [
     {
       "id": "EV-01",

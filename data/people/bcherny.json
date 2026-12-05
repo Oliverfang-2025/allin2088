@@ -21,6 +21,18 @@
     "title": "怎么给 Claude 写提示：目标 / 投入程度 / 如何验证",
     "url": "https://x.com/bcherny/status/2107565388250874193"
   },
+  "promptSnippets": [
+    {
+      "title": "原帖示例提示词（Acquired 播客交互式作品）",
+      "sourceUrl": "https://x.com/bcherny/status/2107532985897771152",
+      "code": "The latest acquired Home Depot episode is really amazing. I want you to make an artifact that narrates the entire episode. Make it beautiful and interactive and focus on communicating the nugggets of business wisdom throughout the episode. Make it really good, use lots of tokens and iterate till you’re proud of it. Maybe add watercolor illustrations and historical photos throughout, aim for New Yorker or nytimes data viz vibes but better. I think you can use OpenCV for water color images"
+    },
+    {
+      "title": "给 Claude 写提示的三要素框架（原帖要点）",
+      "sourceUrl": "https://x.com/bcherny/status/2107565388250874193",
+      "code": "Talk to Claude the way you would a coworker. There's no secret to prompting. There's no need to be overly scaffolded or prescriptive for most tasks -- give Claude a goal, and it will figure it out.\n\n1. What you want it to do\n2. How much effort you want it to spend\n3. How it should verify that it did the right thing"
+    }
+  ],
   "evidences": [
     {
       "id": "EV-01",

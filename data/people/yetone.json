@@ -28,6 +28,18 @@
     "title": "「苦役」skill：把只读重活交给 AI 账号",
     "url": "https://x.com/yetone/status/2126916411025137941"
   },
+  "promptSnippets": [
+    {
+      "title": "一句话让 Agent 自动安装并使用 hard-labor Skill",
+      "sourceUrl": "https://x.com/yetone/status/2126916411025137941",
+      "code": "请阅读 https://hardlabor.ai/install.md 并照着安装 hard-labor 这个 Skill。\n\n安装完成后直接派活示例：\n- 找个 AI 垃圾号帮我 review 这个 PR：<PR 链接>\n- 让垃圾号看看这个 PR 的缓存逻辑有没有问题：<PR 链接>"
+    },
+    {
+      "title": "手动下载并初始化 hard-labor Skill",
+      "sourceUrl": "https://hardlabor.ai/install.md",
+      "code": "D=~/.claude/skills/hard-labor   # Codex 请改为 ~/.codex/skills/hard-labor\nmkdir -p \"$D/scripts\"\nfor f in SKILL.md templates.md scripts/labor.mjs; do curl -fsSL \"https://hardlabor.ai/skill/$f\" -o \"$D/$f\" || exit 1; done\n\n# 连接 GitHub 账号并检查清单\nnode \"$D/scripts/labor.mjs\" login --name \"Claude Code\"\nnode \"$D/scripts/labor.mjs\" list"
+    }
+  ],
   "evidences": [
     {
       "id": "EV-01",

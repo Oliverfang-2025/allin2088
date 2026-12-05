@@ -33,6 +33,13 @@
     "title": "GitHub simonw/llm（LLM CLI）",
     "url": "https://github.com/simonw/llm"
   },
+  "promptSnippets": [
+    {
+      "title": "安装与免安装运行 simonw/llm CLI",
+      "sourceUrl": "https://github.com/simonw/llm",
+      "code": "# 安装（四选一）\npip install llm\n# brew install llm | pipx install llm | uv tool install llm\n\n# 使用 uvx 免安装直接调用兼容 OpenAI 接口的端点\nuvx llm openai endpoint http://localhost:1234/v1 \\\n  -m google/gemma-4-12b \\\n  \"What is the capital of France?\"\n\n# 启动终端多轮对话\nuvx llm openai endpoint http://localhost:1234/v1 \\\n  -m google/gemma-4-12b \\\n  --chat"
+    }
+  ],
   "evidences": [
     {
       "id": "EV-01",

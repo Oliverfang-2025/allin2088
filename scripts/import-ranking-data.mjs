@@ -212,10 +212,16 @@ for (const p of rawRanking.people) {
   const profileAbsPath = p.profilePath
     ? path.join(sourceDir, p.profilePath)
     : path.join(sourceDir, 'profiles', `${p.handle}.md`);
-  const promptSnippets = parsePromptSnippets(
+  const parsedSnippets = parsePromptSnippets(
     profileAbsPath,
     p.copyablePrompt?.url || links[0]?.url || 'https://allin2088.com'
   );
+  const promptSnippets =
+    parsedSnippets.length > 0
+      ? parsedSnippets
+      : Array.isArray(existingPerson?.promptSnippets)
+        ? existingPerson.promptSnippets
+        : [];
   totalSnippets += promptSnippets.length;
 
   const oliverNote = resolveOliverNote(

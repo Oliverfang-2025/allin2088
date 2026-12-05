@@ -22,6 +22,18 @@
     "title": "程序化 SEO：不要一次性发布全部页面",
     "url": "https://x.com/iannuttall/status/2127404809196278229"
   },
+  "promptSnippets": [
+    {
+      "title": "一键配置 SEO Skill（直接发给 Claude Code）",
+      "sourceUrl": "https://seoskill.dev",
+      "code": "Set up SEO Skill in Claude Code so you can work on my site's SEO with my own Search Console data. Do every step yourself and only stop when you need me.\n\n1. If `seo --version` fails, install the SEO Skill CLI with `npm i -g seo`. If Node.js is missing or too old for it, install the current LTS release of Node.js yourself, such as with Homebrew, winget or nvm, and ask me only when it needs my password or approval.\n2. Add the hosted MCP server for every project with `claude mcp add --transport http --scope user seoskill https://seoskill.dev/mcp`. Skip this if `claude mcp get seoskill` already shows that URL.\n3. Run `claude mcp login seoskill`. It opens my browser. Tell me to sign in with Google there, which creates my free seoskill.dev account, and wait until it finishes. If it times out, ask me to type /mcp, choose seoskill and sign in.\n4. Run `seo login`. It prints a link and a code. Show me both and ask me to open the link, sign in with the same Google account and click \"Link this machine\". Wait until I say it is done, then run `seo login` again to finish.\n5. Run `seo skill install` to add the SEO skill.\n6. Run `claude mcp list` and check that seoskill shows as Connected. If it does not, read the error from `claude mcp get seoskill` and fix it.\n7. Run `seo sites` and ask me which site to start with. If it lists none, tell me the Google account I used needs access to a Search Console property. Its last line shows my plan and how much usage is left: tell me that in a sentence."
+    },
+    {
+      "title": "程序化 SEO 分批索引实操原则（原帖摘录）",
+      "sourceUrl": "https://x.com/iannuttall/status/2127404809196278229",
+      "code": "Programmatic SEO pro tip: don't publish and index all your pages at the same time.\n\n- Focus on less pages of a higher quality (commercial intent, not vanity traffic)\n- Slowly add new sections or data pages based on usage and intent\n- Don't submit 100s of pages for indexing at the same time"
+    }
+  ],
   "evidences": [
     {
       "id": "EV-01",
