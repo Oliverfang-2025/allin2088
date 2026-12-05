@@ -7,6 +7,7 @@ import { round1, validateAllData } from './lib/validate-core.mjs';
 import { importRankingData } from './import-ranking-data.mjs';
 import { buildSchemaSnapshot } from './print-schema.mjs';
 import { lintRepo } from './lint-repo.mjs';
+import { formatWatchlistEvidenceMetric } from './lib/format-core.mjs';
 
 function makeTempDir(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -173,4 +174,17 @@ test('lintRepo rejects untyped .mjs files under src/ and broken markdown links',
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('formatWatchlistEvidenceMetric handles stars fallback, zero values, custom labels, and missing metrics', () => {
+  assert.equal(formatWatchlistEvidenceMetric({ bookmarks: null, stars: 3400 }), 'Stars 3,400');
+  assert.equal(formatWatchlistEvidenceMetric({ bookmarks: null, stars: 0 }), 'Stars 0');
+  assert.equal(
+    formatWatchlistEvidenceMetric({ bookmarks: null, stars: 3400, metricLabel: 'GitHub Stars' }),
+    'GitHub Stars 3,400'
+  );
+  assert.equal(formatWatchlistEvidenceMetric({ bookmarks: 1250, stars: 3400 }), '收藏 1,250');
+  assert.equal(formatWatchlistEvidenceMetric({ bookmarks: 0, stars: 3400 }), '收藏 0');
+  assert.equal(formatWatchlistEvidenceMetric({ bookmarks: null, stars: null }), '收藏 未获取');
+  assert.equal(formatWatchlistEvidenceMetric({ bookmarks: null }), '收藏 未获取');
 });

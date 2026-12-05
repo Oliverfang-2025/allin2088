@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateAllData } from './lib/validate-core.mjs';
+import { formatWatchlistEvidenceMetric } from './lib/format-core.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -90,13 +91,44 @@ for (const issue of issues) {
   }
 }
 
-// 5. Per-watchlist pages, OG cards, and sitemap entries
+function assertWatchlistCards(relPath, watchlist) {
+  const abs = path.join(distDir, relPath);
+  if (!fs.existsSync(abs)) return;
+  const html = fs.readFileSync(abs, 'utf-8');
+  const cards = html.match(/<article class="wl-card[\s\S]*?<\/article>/g) ?? [];
+  if (cards.length !== watchlist.candidates.length) {
+    errors.push(
+      `dist/${relPath} 候选人卡片数量 (${cards.length}) 与数据 (${watchlist.candidates.length}) 不一致`
+    );
+    return;
+  }
+  for (const c of watchlist.candidates) {
+    const card = cards.find((block) => block.includes(c.recentEvidence.url));
+    if (!card) {
+      errors.push(`dist/${relPath} 缺少候选人 ${c.id} 的证据卡片 (${c.recentEvidence.url})`);
+      continue;
+    }
+    const expectedMetric = formatWatchlistEvidenceMetric(c.recentEvidence);
+    if (!card.includes(expectedMetric)) {
+      errors.push(`dist/${relPath} 候选人 ${c.id} 卡片未渲染预期指标 "${expectedMetric}"`);
+    }
+    if (c.recentEvidence.bookmarks == null && c.recentEvidence.stars != null && card.includes('收藏 未获取')) {
+      errors.push(`dist/${relPath} 候选人 ${c.id} 有 Stars 却仍显示 "收藏 未获取"`);
+    }
+  }
+}
+
+// 5. Per-watchlist pages, OG cards, metric rendering, and sitemap entries
 for (const wl of watchlists) {
   assertHtmlSeo(`watchlist/${wl.id}/index.html`);
   assertValidPng(`og/watchlist/${wl.id}.png`);
+  assertWatchlistCards(`watchlist/${wl.id}/index.html`, wl);
   if (sitemapXml && !sitemapXml.includes(`/watchlist/${wl.id}/`)) {
     errors.push(`dist/sitemap.xml 缺少周观察路由 /watchlist/${wl.id}/`);
   }
+}
+if (watchlists.length > 0) {
+  assertWatchlistCards('watchlist/index.html', watchlists[watchlists.length - 1]);
 }
 
 if (errors.length > 0) {

@@ -1,3 +1,15 @@
+import {
+  formatNumber as formatNumberCore,
+  formatNullableNumber as formatNullableNumberCore,
+  formatWatchlistEvidenceMetric as formatWatchlistEvidenceMetricCore,
+} from '../../scripts/lib/format-core.mjs';
+
+export interface WatchlistEvidenceMetricInput {
+  bookmarks: number | null | undefined;
+  stars?: number | null | undefined;
+  metricLabel?: string;
+}
+
 export function padRank(rank: number): string {
   return String(rank).padStart(2, '0');
 }
@@ -7,12 +19,15 @@ export function formatScore(score: number): string {
 }
 
 export function formatNumber(n: number): string {
-  return new Intl.NumberFormat('zh-CN').format(n);
+  return formatNumberCore(n);
 }
 
 export function formatNullableNumber(n: number | null | undefined): string {
-  if (n === null || n === undefined) return '未获取';
-  return formatNumber(n);
+  return formatNullableNumberCore(n);
+}
+
+export function formatWatchlistEvidenceMetric(evidence: WatchlistEvidenceMetricInput): string {
+  return formatWatchlistEvidenceMetricCore(evidence);
 }
 
 export function formatIssueCode(issueId: string): string {

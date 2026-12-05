@@ -1,6 +1,6 @@
 ---
 import type { WeeklyWatchlist } from '@/lib/schema';
-import { formatDateCn, formatNullableNumber, formatScore } from '@/lib/format';
+import { formatDateCn, formatScore, formatWatchlistEvidenceMetric } from '@/lib/format';
 
 interface Props {
   watchlist: WeeklyWatchlist;
@@ -106,7 +106,7 @@ const { watchlist, allWatchlistsDesc, isLatest } = Astro.props;
         <div class="wlce-top num">
           <span class="wlce-label">近期代表证据 · {c.recentEvidence.platform} · {c.recentEvidence.publishedAt}</span>
           <span class="wlce-metric">
-            {c.recentEvidence.metricLabel ?? '收藏'} {formatNullableNumber(c.recentEvidence.bookmarks)}
+            {formatWatchlistEvidenceMetric(c.recentEvidence)}
           </span>
         </div>
         <a
