@@ -108,6 +108,9 @@ npx wrangler deploy
 
 `wrangler.jsonc` 已默认配置 `allin2088.com` 与 `www.allin2088.com` 的 `custom_domain: true` 路由，执行 `npx wrangler deploy` 时 Cloudflare 会自动创建受管 DNS 记录并签发免费 HTTPS 证书。
 
-### 4. GitHub Actions CI 自动化质检
+### 4. GitHub Actions 自动质检与部署
 
-仓库内置 `.github/workflows/ci.yml`：每次向 `main` 推送或提交 Pull Request（例如数据更新 Bot 提 PR 修改 `data/`），GitHub Actions 会自动安装 `fonts-noto-cjk` 字体并依次执行 `npm run validate`、`npm run test:validation`、`npm run check`、`npm run build`，确保任何数据错误都不会合入主干。
+仓库内置 `.github/workflows/ci.yml`：
+- **Pull Request**：自动安装 `fonts-noto-cjk` 并依次执行 `npm run validate`、`npm run test:validation`、`npm run check`、`npm run build` 与 OG 产物检查，**仅质检不部署**。
+- **推送到 `main`（或手动触发 `workflow_dispatch`）**：全量校验和静态构建通过后，自动执行 `npx wrangler deploy` 发布到 `allin2088.com`。
+- **仓库配置要求**：在 GitHub 仓库 `Settings -> Secrets and variables -> Actions` 中配置 Secret `CLOUDFLARE_API_TOKEN`（基于 Cloudflare `Edit Cloudflare Workers` 模板并附加 `Zone -> DNS -> Edit`，限定至 `allin2088.com`），以及 Variable（或 Secret）`CLOUDFLARE_ACCOUNT_ID`。
