@@ -32,12 +32,22 @@
     {
       "title": "一句话让 Agent 自动安装并使用 hard-labor Skill",
       "sourceUrl": "https://x.com/yetone/status/2126916411025137941",
-      "code": "请阅读 https://hardlabor.ai/install.md 并照着安装 hard-labor 这个 Skill。\n\n安装完成后直接派活示例：\n- 找个 AI 垃圾号帮我 review 这个 PR：<PR 链接>\n- 让垃圾号看看这个 PR 的缓存逻辑有没有问题：<PR 链接>"
+      "code": "请阅读 https://hardlabor.ai/install.md 并照着安装 hard-labor 这个 Skill。\n\n安装完成后直接派活示例：\n- 找个 AI 垃圾号帮我 review 这个 PR：<PR 链接>\n- 让垃圾号看看这个 PR 的缓存逻辑有没有问题：<PR 链接>",
+      "i18n": {
+        "en": {
+          "title": "One-Sentence Prompt to Install and Run the hard-labor Skill"
+        }
+      }
     },
     {
       "title": "手动下载并初始化 hard-labor Skill",
       "sourceUrl": "https://hardlabor.ai/install.md",
-      "code": "D=~/.claude/skills/hard-labor   # Codex 请改为 ~/.codex/skills/hard-labor\nmkdir -p \"$D/scripts\"\nfor f in SKILL.md templates.md scripts/labor.mjs; do curl -fsSL \"https://hardlabor.ai/skill/$f\" -o \"$D/$f\" || exit 1; done\n\n# 连接 GitHub 账号并检查清单\nnode \"$D/scripts/labor.mjs\" login --name \"Claude Code\"\nnode \"$D/scripts/labor.mjs\" list"
+      "code": "D=~/.claude/skills/hard-labor   # Codex 请改为 ~/.codex/skills/hard-labor\nmkdir -p \"$D/scripts\"\nfor f in SKILL.md templates.md scripts/labor.mjs; do curl -fsSL \"https://hardlabor.ai/skill/$f\" -o \"$D/$f\" || exit 1; done\n\n# 连接 GitHub 账号并检查清单\nnode \"$D/scripts/labor.mjs\" login --name \"Claude Code\"\nnode \"$D/scripts/labor.mjs\" list",
+      "i18n": {
+        "en": {
+          "title": "Manual Download and Setup for the hard-labor Skill"
+        }
+      }
     }
   ],
   "evidences": [
@@ -53,7 +63,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "hard-labor skill: routing read-only heavy work like PR reviews to disposable AI accounts"
+        }
+      }
     },
     {
       "id": "EV-02",
@@ -67,7 +82,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "AirPods motion-tracked digital twin divination blocks app (TestFlight beta)"
+        }
+      }
     },
     {
       "id": "EV-03",
@@ -81,7 +101,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Rewind for X launched on the Chrome Web Store"
+        }
+      }
     },
     {
       "id": "EV-04",
@@ -95,11 +120,29 @@
       "stars": 18220,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "GitHub yetone/avante.nvim"
+        }
+      }
     }
   ],
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "yetone",
+      "displaySubtitle": "avante.nvim · Coding Agent Skills · AI Utilities",
+      "bio": "Focus: avante.nvim, coding agent skills, and indie AI utilities. Continuously ships open-source coding agent skills and tools; avante.nvim reached 18,220 GitHub stars (captured 2026-12-05).",
+      "focusAreas": [
+        "avante.nvim",
+        "Coding Agent Skills",
+        "AI Utilities"
+      ],
+      "copyablePromptTitle": "hard-labor skill: offloading read-only heavy tasks to AI accounts"
+    }
+  }
 }

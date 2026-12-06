@@ -32,7 +32,12 @@
     {
       "title": "代码注释审计提示词",
       "sourceUrl": "https://x.com/mattpocockuk/status/2123798388227403983",
-      "code": "Take a look at every code comment in <my codebase | this section of the code>.\n\nCategorise each comment as:\n\n- Tautology: simply repeats what is already visible from the code\n- Excuse: many comments allow the agent to get away with a hacky implementation, which then gets propagated through the code\n- Stale: references code or implementation information that is no longer relevant\n- Decision Record: documents an important, non-obvious decision about the code\n\nFor each comment, take this action:\n\n- Tautology/Stale: delete the comment\n- Excuse: delete the comment and file an issue to fix the hacky implementation\n- Decision Record: move it into an ADR\n\nOnce this is done:\n\n- Create a lint rule banning comments for <my codebase | this section of the code>\n- Take a ratchet approach, assuming not all comments will be deleted this PR\n- Create a /delete-comment skill in this repository so we can repeat this process later\n- Estimate for me how many lines of code we'll shed by deleting all comments"
+      "code": "Take a look at every code comment in <my codebase | this section of the code>.\n\nCategorise each comment as:\n\n- Tautology: simply repeats what is already visible from the code\n- Excuse: many comments allow the agent to get away with a hacky implementation, which then gets propagated through the code\n- Stale: references code or implementation information that is no longer relevant\n- Decision Record: documents an important, non-obvious decision about the code\n\nFor each comment, take this action:\n\n- Tautology/Stale: delete the comment\n- Excuse: delete the comment and file an issue to fix the hacky implementation\n- Decision Record: move it into an ADR\n\nOnce this is done:\n\n- Create a lint rule banning comments for <my codebase | this section of the code>\n- Take a ratchet approach, assuming not all comments will be deleted this PR\n- Create a /delete-comment skill in this repository so we can repeat this process later\n- Estimate for me how many lines of code we'll shed by deleting all comments",
+      "i18n": {
+        "en": {
+          "title": "Four-Category Code Comment Audit Prompt"
+        }
+      }
     }
   ],
   "evidences": [
@@ -48,7 +53,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "70-minute watch-me-work session: 21,000-line PR with /grill-with-docs and /retro"
+        }
+      }
     },
     {
       "id": "EV-02",
@@ -62,7 +72,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Prompt of the day: 4-category comment audit + no-comment lint rule + ratchet"
+        }
+      }
     },
     {
       "id": "EV-03",
@@ -76,7 +91,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Vercel Board pattern: a private Slack workspace for agents and developers"
+        }
+      }
     },
     {
       "id": "EV-04",
@@ -90,7 +110,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Rubric-based grader method for teaching an agent your writing style"
+        }
+      }
     },
     {
       "id": "EV-05",
@@ -104,7 +129,12 @@
       "stars": 339827,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "GitHub mattpocock/skills"
+        }
+      }
     }
   ],
   "reproductions": [
@@ -115,7 +145,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @jdg2896 opened multiple MRs using the comment audit prompt"
+        }
+      }
     },
     {
       "title": "复现：mzuhbaloch 用 6.2 Sol 编排 + DeepSeek 子代理跑通",
@@ -124,7 +159,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @mzuhbaloch ran it end-to-end with 6.2 Sol orchestration + DeepSeek subagents"
+        }
+      }
     },
     {
       "title": "复现：mitya_lutytskyi 类似做法处理代码注释",
@@ -133,7 +173,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @mitya_lutytskyi applied the same approach to clean up codebase comments"
+        }
+      }
     },
     {
       "title": "复现：aintonio_dev「done at」+ 截图",
@@ -142,10 +187,28 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @aintonio_dev shared \"done at\" results with screenshot proof"
+        }
+      }
     }
   ],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "Matt Pocock",
+      "displaySubtitle": "Claude Code · Codex Skills · Agent Engineering Workflows",
+      "bio": "Focus: Claude Code, Codex skills, and engineered agent workflows. Published a copy-paste four-category comment audit prompt reproduced by 4 developers; mattpocock/skills reached 339,827 GitHub stars (captured 2026-12-05).",
+      "focusAreas": [
+        "Claude Code",
+        "Codex Skills",
+        "Agent Engineering Workflows"
+      ],
+      "copyablePromptTitle": "Four-Category Code Comment Audit Prompt"
+    }
+  }
 }

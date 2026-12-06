@@ -3,6 +3,7 @@
   "siteEnglishName": "AI Practitioners Index",
   "domain": "https://allin2088.com",
   "tagline": "全球 AI 实践者月度权威索引：只排亲手实战、别人照做能成、公开证据可核验的人。",
+  "taglineEn": "Monthly global ranking of hands-on AI practitioners based on reproducible prompts, bookmark impact, 90-day consistency, and verifiable public evidence.",
   "curator": {
     "name": "Oliver Fang",
     "xHandle": "@ofang2088",
@@ -15,8 +16,85 @@
     "enabled": false,
     "tone": "info",
     "badge": "NOTICE",
-    "message": "数据按公开证据定期更新。"
+    "message": "数据按公开证据定期更新。",
+    "messageEn": "Rankings update regularly from verifiable public evidence."
   },
+  "seo": {},
+  "topics": [
+    {
+      "slug": "coding-agents",
+      "name": "Coding Agents 与技能框架",
+      "nameEn": "Coding Agents & Agent Skills",
+      "description": "汇集在 Claude Code、Codex、Neovim 与 agent 技能框架领域公开可安装工具与实战工作流的 AI 实践者。所有上榜者均附 GitHub 仓库或高收藏原帖，可直接复现。",
+      "descriptionEn": "Top hands-on builders shipping open-source skills, plugins, and production workflows for Claude Code, Codex, and coding agents. Every ranked practitioner includes public repos or copyable prompts verified by community metrics.",
+      "matchKeywords": [
+        "Claude Code",
+        "Codex",
+        "coding agent",
+        "agent 技能",
+        "agent 工作流",
+        "agent 写代码",
+        "Superpowers",
+        "pstack",
+        "gstack",
+        "avante.nvim",
+        "T3 Code"
+      ],
+      "minPeopleForIndex": 3
+    },
+    {
+      "slug": "prompt-engineering",
+      "name": "可复现提示词与审计方法",
+      "nameEn": "Reproducible Prompts & Auditing",
+      "description": "收录公开可直接复制的系统提示词、AGENTS.md 审计脚本与 LLM 输出优化方法，且具备社区照做成功反馈的 AI 实践者。按可复现性与收藏受益规模综合排名。",
+      "descriptionEn": "Practitioners publishing copy-paste prompts, AGENTS.md auditing frameworks, and LLM readability methods backed by third-party reproductions. Ranked by reproducibility, bookmark volume, and 90-day consistency.",
+      "matchKeywords": [
+        "提示词",
+        "写提示",
+        "Prompt",
+        "LLM 使用技巧",
+        "ASD-STE100",
+        "形式化验证"
+      ],
+      "minPeopleForIndex": 3
+    },
+    {
+      "slug": "ai-tools-workflows",
+      "name": "AI 工具开发与实战自动化",
+      "nameEn": "AI Developer Tools & Automation",
+      "description": "追踪持续用 AI 亲手构建 CLI、桌面/移动端应用、自动化 Bot 与增长系统的实战开发者。每条入选记录均附开源仓库 Star 或实测对比数字。",
+      "descriptionEn": "Builders shipping real CLI utilities, macOS/iOS apps, autonomous SEO pipelines, and bot automation with AI. Every entry links directly to public repositories, metrics, and reproducible workflows.",
+      "matchKeywords": [
+        "工具",
+        "CLI",
+        "datasette",
+        "bot 自动化",
+        "vibe coding",
+        "Mac",
+        "iOS",
+        "SEO",
+        "增长"
+      ],
+      "minPeopleForIndex": 3
+    },
+    {
+      "slug": "evals-guardrails",
+      "name": "AI 评测、护栏与质量验证",
+      "nameEn": "AI Evals, Guardrails & Verification",
+      "description": "聚焦代码审查护栏、盲测消融、形式化验证与多模型同任务实测对比的 AI 工程实践者。帮助你评估模型与工作流的真实可靠性，而非凭感觉选工具。",
+      "descriptionEn": "Engineering practitioners focused on agent QA guardrails, blinded ablation evals, formal verification, and head-to-head model benchmarks. Every score ties back to measurable outcomes and primary sources.",
+      "matchKeywords": [
+        "review",
+        "QA",
+        "护栏",
+        "形式化验证",
+        "模型对比实测",
+        "盲测",
+        "审计"
+      ],
+      "minPeopleForIndex": 3
+    }
+  ],
   "scoring": {
     "maxTotal": 100,
     "maxReproducibility": 40,

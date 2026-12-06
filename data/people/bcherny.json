@@ -25,12 +25,22 @@
     {
       "title": "原帖示例提示词（Acquired 播客交互式作品）",
       "sourceUrl": "https://x.com/bcherny/status/2107532985897771152",
-      "code": "The latest acquired Home Depot episode is really amazing. I want you to make an artifact that narrates the entire episode. Make it beautiful and interactive and focus on communicating the nugggets of business wisdom throughout the episode. Make it really good, use lots of tokens and iterate till you’re proud of it. Maybe add watercolor illustrations and historical photos throughout, aim for New Yorker or nytimes data viz vibes but better. I think you can use OpenCV for water color images"
+      "code": "The latest acquired Home Depot episode is really amazing. I want you to make an artifact that narrates the entire episode. Make it beautiful and interactive and focus on communicating the nugggets of business wisdom throughout the episode. Make it really good, use lots of tokens and iterate till you’re proud of it. Maybe add watercolor illustrations and historical photos throughout, aim for New Yorker or nytimes data viz vibes but better. I think you can use OpenCV for water color images",
+      "i18n": {
+        "en": {
+          "title": "Original Example Prompt (Interactive Acquired Podcast Artifact)"
+        }
+      }
     },
     {
       "title": "给 Claude 写提示的三要素框架（原帖要点）",
       "sourceUrl": "https://x.com/bcherny/status/2107565388250874193",
-      "code": "Talk to Claude the way you would a coworker. There's no secret to prompting. There's no need to be overly scaffolded or prescriptive for most tasks -- give Claude a goal, and it will figure it out.\n\n1. What you want it to do\n2. How much effort you want it to spend\n3. How it should verify that it did the right thing"
+      "code": "Talk to Claude the way you would a coworker. There's no secret to prompting. There's no need to be overly scaffolded or prescriptive for most tasks -- give Claude a goal, and it will figure it out.\n\n1. What you want it to do\n2. How much effort you want it to spend\n3. How it should verify that it did the right thing",
+      "i18n": {
+        "en": {
+          "title": "Three-Part Framework for Prompting Claude (Original Excerpt)"
+        }
+      }
     }
   ],
   "evidences": [
@@ -46,7 +56,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "How to prompt Claude: Goal, Effort Level, and Verification"
+        }
+      }
     },
     {
       "id": "EV-02",
@@ -60,11 +75,27 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Running Claude Code Review on every PR"
+        }
+      }
     }
   ],
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "Boris Cherny",
+      "displaySubtitle": "Claude Code Workflows",
+      "bio": "Focus: Claude Code workflows. Shared a three-part framework for prompting Claude (goal, effort level, and verification) that reached 10,724 bookmarks as of 2026-12-05.",
+      "focusAreas": [
+        "Claude Code Workflows"
+      ],
+      "copyablePromptTitle": "How to prompt Claude: Goal, Effort Level, and Verification"
+    }
+  }
 }

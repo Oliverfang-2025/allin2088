@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import IssueView from '@/components/views/IssueView.astro';
+import { getDataset } from '@/lib/data';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  getDataset().issues.map((issue) => ({ params: { issueId: issue.id } }));
+
+const { issueId } = Astro.params;
+const issue = getDataset().issues.find((i) => i.id === issueId);
+if (!issue) return Astro.redirect('/404/');
+---
+
+<IssueView issue={issue} locale="en" />

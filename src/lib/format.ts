@@ -2,42 +2,21 @@ import {
   formatNumber as formatNumberCore,
   formatNullableNumber as formatNullableNumberCore,
   formatWatchlistEvidenceMetric as formatWatchlistEvidenceMetricCore,
+  padRank as padRankCore,
+  formatScore as formatScoreCore,
+  formatIssueCode as formatIssueCodeCore,
+  formatDateCn as formatDateCnCore,
+  formatDateEn as formatDateEnCore,
+  computeRankDelta as computeRankDeltaCore,
+  escapeXml as escapeXmlCore,
+  wrapText as wrapTextCore,
+  safeJsonLd as safeJsonLdCore,
 } from '../../scripts/lib/format-core.mjs';
 
 export interface WatchlistEvidenceMetricInput {
   bookmarks: number | null | undefined;
   stars?: number | null | undefined;
   metricLabel?: string;
-}
-
-export function padRank(rank: number): string {
-  return String(rank).padStart(2, '0');
-}
-
-export function formatScore(score: number): string {
-  return Number.isInteger(score) ? String(score) : score.toFixed(1);
-}
-
-export function formatNumber(n: number): string {
-  return formatNumberCore(n);
-}
-
-export function formatNullableNumber(n: number | null | undefined): string {
-  return formatNullableNumberCore(n);
-}
-
-export function formatWatchlistEvidenceMetric(evidence: WatchlistEvidenceMetricInput): string {
-  return formatWatchlistEvidenceMetricCore(evidence);
-}
-
-export function formatIssueCode(issueId: string): string {
-  return issueId.replace('-', '.');
-}
-
-export function formatDateCn(dateStr: string): string {
-  const [y, m, d] = dateStr.split('-');
-  if (!y || !m || !d) return dateStr;
-  return `${y} 年 ${Number(m)} 月 ${Number(d)} 日`;
 }
 
 export type RankDelta =
@@ -47,16 +26,19 @@ export type RankDelta =
   | { kind: 'down'; label: string; value: number }
   | { kind: 'same'; label: '—'; value: 0 };
 
-export function computeRankDelta(currentRank: number, previousRank: number | null): RankDelta {
-  if (previousRank === null) {
-    return { kind: 'new', label: 'NEW', value: null };
-  }
-  const diff = previousRank - currentRank;
-  if (diff > 0) {
-    return { kind: 'up', label: `▲ ${diff}`, value: diff };
-  }
-  if (diff < 0) {
-    return { kind: 'down', label: `▼ ${Math.abs(diff)}`, value: diff };
-  }
-  return { kind: 'same', label: '—', value: 0 };
-}
+export const padRank = (rank: number): string => padRankCore(rank);
+export const formatScore = (score: number): string => formatScoreCore(score);
+export const formatNumber = (n: number, locale: 'zh' | 'en' = 'zh'): string => formatNumberCore(n, locale);
+export const formatNullableNumber = (n: number | null | undefined, locale: 'zh' | 'en' = 'zh'): string =>
+  formatNullableNumberCore(n, locale);
+export const formatWatchlistEvidenceMetric = (ev: WatchlistEvidenceMetricInput, locale: 'zh' | 'en' = 'zh'): string =>
+  formatWatchlistEvidenceMetricCore(ev, locale);
+export const formatIssueCode = (issueId: string): string => formatIssueCodeCore(issueId);
+export const formatDateCn = (dateStr: string): string => formatDateCnCore(dateStr);
+export const formatDateEn = (dateStr: string): string => formatDateEnCore(dateStr);
+export const computeRankDelta = (currentRank: number, previousRank: number | null): RankDelta =>
+  computeRankDeltaCore(currentRank, previousRank) as RankDelta;
+export const escapeXml = (str: string): string => escapeXmlCore(str);
+export const wrapText = (text: string, maxUnits: number, maxLines: number): string[] =>
+  wrapTextCore(text, maxUnits, maxLines);
+export const safeJsonLd = (data: unknown): string => safeJsonLdCore(data);

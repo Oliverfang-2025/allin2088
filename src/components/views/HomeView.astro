@@ -1,0 +1,231 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import RankingBoard from '@/components/RankingBoard.astro';
+import { getDataset } from '@/lib/data';
+import { formatScore } from '@/lib/format';
+import {
+  formatDateByLocale,
+  localizedPath,
+  pickIssueCopy,
+  pickPersonCopy,
+  pickSiteTagline,
+  pickTopicCopy,
+  type Locale,
+} from '@/lib/i18n';
+import { buildAlternateUrls, buildHomeJsonLd, HOME_FAQS } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, latestIssue, latestWatchlist, issues, topics, enReadiness } = getDataset();
+const issueCopy = pickIssueCopy(latestIssue, locale);
+const top1 = latestIssue.entries[0];
+const top1Name = top1 ? pickPersonCopy(top1.person, locale).name : '';
+const indexableTopics = topics.filter((t) => (isEn ? t.enIndexable : t.isIndexable));
+const faqs = HOME_FAQS[locale];
+const jsonLd = buildHomeJsonLd(site, latestIssue, faqs, locale);
+const enIssueReady = Boolean(enReadiness.issues.get(latestIssue.id));
+const alternateUrls = buildAlternateUrls('/', site.domain, true, enIssueReady);
+
+const pageTitle = isEn
+  ? 'AI Practitioners Index — Top Reproducible AI Builders'
+  : 'AI实践榜 — 全球 AI 实践者月度排行榜与可复现提示词索引';
+const pageDescription = isEn
+  ? `${issueCopy.title}: ${pickSiteTagline(site, 'en')} Tracks ${latestIssue.stats.totalPeople} verified practitioners, ${latestIssue.stats.totalEvidences} public evidence items, and ${latestIssue.stats.totalReproductions} third-party reproductions.`
+  : `${issueCopy.title}：${pickSiteTagline(site, 'zh')} 收录 ${latestIssue.stats.totalPeople} 位实践者、公开证据 ${latestIssue.stats.totalEvidences} 条与第三方复现 ${latestIssue.stats.totalReproductions} 条。`;
+const directAnswer = isEn
+  ? `allin2088.com ranks hands-on AI practitioners globally by reproducible prompts and code (40 pts), bookmark or solo repo star impact (30 pts), 90-day consistency (20 pts), and Oliver field-testing (+10 pts). In ${issueCopy.title}, ${top1Name} (${top1?.person.handle}) leads at ${top1 ? formatScore(top1.scores.total) : '--'}/100 across ${latestIssue.stats.totalPeople} verified builders.`
+  : `AI实践榜（allin2088.com）按可复现性 40%、收藏/仓库 Star 受益规模 30%、近 90 天持续性 20% 与 Oliver 实测 +10 分，对全球动手做 AI 的实践者公开排名。${issueCopy.title}共收录 ${latestIssue.stats.totalPeople} 位实践者，由 ${top1Name}（${top1?.person.handle}）以 ${top1 ? formatScore(top1.scores.total) : '--'} 分居首。`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  locale={locale}
+  ogImage={isEn ? `/og/en/issues/${latestIssue.id}.png` : `/og/issues/${latestIssue.id}.png`}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <section class="masthead surface-card rule-top-navy">
+    <div class="m-left">
+      <div class="meta-row num">
+        <a href={localizedPath(`/issues/${latestIssue.id}/`, locale)} class="code-badge">
+          ISSUE {String(latestIssue.issueNumber).padStart(2, '0')} · {latestIssue.id}
+        </a>
+        <span>{isEn ? `Updated: ${formatDateByLocale(latestIssue.publishedAt, locale)}` : `数据更新：${formatDateByLocale(latestIssue.publishedAt, locale)}`}</span>
+        {latestIssue.status === 'draft' && <span class="draft-inline-tag">DRAFT</span>}
+        {latestIssue.isDemo && <span class="demo-inline-tag">DEMO DATA</span>}
+      </div>
+      <h1 class="m-title">
+        {isEn ? `Global AI Practitioners Index (${issueCopy.title})` : `${issueCopy.title}：全球 AI 实践者排行榜`}
+      </h1>
+      <p class="hero-lead">{directAnswer}</p>
+    </div>
+
+    <div class="m-metrics">
+      <div class="m-cell">
+        <span class="m-lbl">{isEn ? 'Ranked Builders' : latestIssue.status === 'draft' ? '本期候选' : '本期上榜'}</span>
+        <span class="m-val num">{latestIssue.stats.totalPeople}<small>{isEn ? 'people' : '人'}</small></span>
+      </div>
+      <div class="m-cell m-seal">
+        <span class="m-lbl">{isEn ? 'Oliver Tested' : 'Oliver 实测'}</span>
+        <span class="m-val num">{latestIssue.stats.testedCount}<small>{isEn ? 'people' : '人'}</small></span>
+      </div>
+      <div class="m-cell">
+        <span class="m-lbl">{isEn ? 'Public Evidence' : '代表作品证据'}</span>
+        <span class="m-val num">{latestIssue.stats.totalEvidences}<small>{isEn ? 'items' : '条'}</small></span>
+      </div>
+      <div class="m-cell">
+        <span class="m-lbl">{isEn ? 'Reproductions' : '第三方复现证据'}</span>
+        <span class="m-val num">{latestIssue.stats.totalReproductions}<small>{isEn ? 'items' : '条'}</small></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="board-wrap">
+    <RankingBoard issue={latestIssue} locale={locale} />
+  </div>
+
+  {indexableTopics.length > 0 && (
+    <section class="topics-strip">
+      <div class="section-header">
+        <h2>{isEn ? 'Browse by Practice Topic' : '按实战主题浏览'}</h2>
+        <a href={localizedPath('/topics/', locale)} class="section-meta">
+          {isEn ? 'View All Curated Topics →' : '查看全部主题聚合页 →'}
+        </a>
+      </div>
+      <div class="topic-cards">
+        {indexableTopics.map((topic) => {
+          const tCopy = pickTopicCopy(topic, locale);
+          return (
+            <a href={localizedPath(`/topics/${topic.slug}/`, locale)} class="t-card surface-card">
+              <div class="t-top">
+                <span class="eyebrow">TOPIC HUB</span>
+                <span class="t-cnt num">{topic.members.length} {isEn ? 'builders' : '人'}</span>
+              </div>
+              <h3 class="t-name">{tCopy.name}</h3>
+              <p class="t-desc">{tCopy.description}</p>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <section class="guidance-grid">
+    <div class="g-card surface-card rule-top-navy">
+      <div>
+        <p class="eyebrow">METHODOLOGY · 100-POINT FRAMEWORK</p>
+        <h2>{isEn ? 'Public Scoring Rubric' : '评分体系'}</h2>
+      </div>
+      <div class="w-strip num">
+        <span class="w-pill"><i class="wd wd-n"></i>{isEn ? 'Reproducibility 40%' : '可复现 40%'}</span>
+        <span class="w-pill"><i class="wd wd-s"></i>{isEn ? 'Impact 30%' : '受益规模 30%'}</span>
+        <span class="w-pill"><i class="wd wd-c"></i>{isEn ? '90d Consistency 20%' : '90 天持续 20%'}</span>
+        <span class="w-pill"><i class="wd wd-v"></i>{isEn ? 'Oliver Tested +10' : 'Oliver 实测 +10'}</span>
+      </div>
+      <div class="btn-row" style="margin-top: auto; padding-top: 4px;">
+        <a href={localizedPath('/methodology/', locale)} class="btn-primary">{isEn ? 'Read Methodology →' : '查看完整方法论 →'}</a>
+        <a href={localizedPath('/archive/', locale)} class="btn-outline">
+          {isEn ? `Monthly Archive (${issues.length})` : `往期月榜存档（${issues.length} 期）`}
+        </a>
+        <a href={localizedPath(`/issues/${latestIssue.id}/`, locale)} class="btn-outline">
+          {isEn ? `${issueCopy.title} Snapshot` : `${issueCopy.title}永久存档`}
+        </a>
+      </div>
+    </div>
+
+    <aside class="g-card surface-card">
+      <p class="eyebrow">WEEKLY WATCHLIST{latestWatchlist ? ` · ${latestWatchlist.id.toUpperCase()}` : ''}</p>
+      <h2>{isEn ? 'Weekly Watchlist' : '新晋观察名单'}</h2>
+      {latestWatchlist ? (
+        <>
+          <p class="p-meta num">
+            {isEn ? `${latestWatchlist.i18n?.en?.weekLabel ?? latestWatchlist.weekLabel} · ${latestWatchlist.candidates.length} rising builders` : `${latestWatchlist.weekLabel} · ${latestWatchlist.candidates.length} 位潜力实践者`}
+          </p>
+          <ul class="p-list">
+            {latestWatchlist.candidates.slice(0, 3).map((c) => (
+              <li>
+                <span class="p-name">{isEn ? (c.i18n?.en?.name ?? c.name) : c.name}</span>
+                <span class="p-score num">{isEn ? `Est. ${c.estimatedScore.total}` : `预估 ${c.estimatedScore.total}`}</span>
+              </li>
+            ))}
+          </ul>
+          <a href={localizedPath('/watchlist/', locale)} class="btn-outline p-cta">{isEn ? 'Open Full Watchlist →' : '查看完整观察名单 →'}</a>
+        </>
+      ) : (
+        <>
+          <p class="hero-lead">
+            {isEn ? 'Weekly tracking of high-potential hands-on AI builders. First edition in preparation.' : '每周追踪高潜力实战者，首期整理中。'}
+          </p>
+          <a href={localizedPath('/methodology/', locale) + '#certification'} class="btn-outline p-cta">
+            {isEn ? 'View Eligibility Criteria →' : '查看收录规则 →'}
+          </a>
+        </>
+      )}
+    </aside>
+  </section>
+
+  <section class="faq-section">
+    <div class="section-header">
+      <h2>{isEn ? 'Frequently Asked Questions' : '关于榜单的常见问题'}</h2>
+      <span class="section-meta">INDEX FAQ · VERIFIABLE STANDARDS</span>
+    </div>
+    <div class="faq-grid">
+      {faqs.map((item) => (
+        <article class="faq-card surface-card">
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .masthead { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, 1fr); gap: 24px; padding: 20px 24px; margin-bottom: 18px; }
+  .m-left { display: flex; flex-direction: column; gap: 8px; }
+  .m-title { font-size: 27px; line-height: 1.22; }
+  .m-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: center; }
+  .m-cell { display: flex; flex-direction: column; padding: 10px 14px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); }
+  .m-seal { background: var(--seal-vermilion-bg); border-color: var(--seal-vermilion-border); }
+  .m-lbl { font-size: 11.5px; color: var(--ink-muted); margin-bottom: 2px; }
+  .m-seal .m-lbl { color: var(--seal-vermilion); font-weight: 600; }
+  .m-val { font-size: 22px; font-weight: 700; line-height: 1.15; }
+  .m-seal .m-val { color: var(--seal-vermilion); }
+  .m-val small { font: 500 12px var(--font-sans); margin-left: 3px; color: var(--ink-muted); }
+  .board-wrap { margin-bottom: 30px; }
+  .topics-strip { margin-bottom: 30px; }
+  .topic-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .t-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-primary); transition: border-color 0.14s ease; }
+  .t-card:hover { border-color: var(--navy-authority); text-decoration: none; }
+  .t-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .t-cnt { font-size: 12px; font-weight: 600; color: var(--navy-authority); padding: 1px 7px; background: var(--navy-tint); }
+  .t-name { font-size: 18px; color: var(--ink-primary); }
+  .t-desc { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.62; }
+  .guidance-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: 20px; margin-bottom: 32px; }
+  .g-card { padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .g-card h2 { font-size: 21px; }
+  .w-strip { display: flex; flex-wrap: wrap; gap: 8px; }
+  .w-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); font-size: 12.5px; }
+  .wd { width: 8px; height: 8px; border-radius: 1px; }
+  .wd-n { background: var(--navy-authority); }
+  .wd-s { background: var(--steel-impact); }
+  .wd-c { background: #7C8FA6; }
+  .wd-v { background: var(--seal-vermilion); }
+  .p-meta, .p-score { font-size: 12.5px; color: var(--navy-authority); font-weight: 600; }
+  .p-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-hairline); }
+  .p-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-hairline); font-size: 13.5px; }
+  .p-name { font-weight: 600; }
+  .p-cta { margin-top: auto; width: 100%; }
+  .faq-section { margin-bottom: 12px; }
+  .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .faq-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .faq-card h3 { font: 700 15.5px/1.4 var(--font-sans); color: var(--ink-primary); }
+  .faq-card p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.68; }
+  @media (max-width: 960px) { .masthead, .guidance-grid, .topic-cards, .faq-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .masthead, .g-card, .t-card, .faq-card { padding: 18px; } .m-title { font-size: 22px; } .m-val { font-size: 19px; } }
+</style>

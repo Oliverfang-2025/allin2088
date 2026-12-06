@@ -26,7 +26,12 @@
     {
       "title": "让 LLM 输出好读的提示技巧",
       "sourceUrl": "https://x.com/karpathy/status/2105819303471976479",
-      "code": "Ask your LLM to explain something in ASD-STE100\n\nask for \"80% of the way to ASD-STE100\"\n\nCreate a 3b1b style video explainer on X. Use my ElevenLabs API key for audio narration"
+      "code": "Ask your LLM to explain something in ASD-STE100\n\nask for \"80% of the way to ASD-STE100\"\n\nCreate a 3b1b style video explainer on X. Use my ElevenLabs API key for audio narration",
+      "i18n": {
+        "en": {
+          "title": "Prompting Techniques for Readable LLM Explanations"
+        }
+      }
     }
   ],
   "evidences": [
@@ -42,7 +47,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Making LLM outputs readable: ASD-STE100, diagrams, HTML, and explainer videos"
+        }
+      }
     },
     {
       "id": "EV-02",
@@ -56,7 +66,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "HackerTube: using Claude to filter 6,454 videos from 43M HN comments"
+        }
+      }
     },
     {
       "id": "EV-03",
@@ -70,7 +85,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Building a Civilization-style map from US real data with Claude: 31 datasets, 7 hours, 45k lines of code"
+        }
+      }
     },
     {
       "id": "EV-04",
@@ -84,7 +104,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "TristanTube: 47,000 curated videos"
+        }
+      }
     }
   ],
   "reproductions": [
@@ -95,7 +120,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @creater076 tried ASD-STE100 and reported cleaner, more structured answers"
+        }
+      }
     },
     {
       "title": "复现：calilyliu「life changing」",
@@ -104,7 +134,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @calilyliu called the ASD-STE100 technique \"life changing\""
+        }
+      }
     },
     {
       "title": "复现：voidfreud 靠这招让模型输出可用",
@@ -113,10 +148,27 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @voidfreud used the technique to turn model output usable"
+        }
+      }
     }
   ],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "Andrej Karpathy",
+      "displaySubtitle": "LLM Techniques · Weekend Vibe Coding Builds",
+      "bio": "Focus: practical LLM techniques and weekend vibe coding projects. Taught using ASD-STE100 to make LLM explanations clearer (82,990 bookmarks captured 2026-12-05), backed by 3 positive community reproductions.",
+      "focusAreas": [
+        "LLM Techniques",
+        "Weekend Vibe Coding"
+      ],
+      "copyablePromptTitle": "Prompting LLMs with ASD-STE100 for clearer explanations"
+    }
+  }
 }

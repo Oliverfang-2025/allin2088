@@ -1,7 +1,9 @@
 ---
-import '@/styles/tokens.css';
 import '@/styles/global.css';
 import { getDataset } from '@/lib/data';
+import { safeJsonLd } from '@/lib/format';
+import { pickSiteName, type Locale } from '@/lib/i18n';
+import { buildPageTitle, trimMetaDescription, type AlternateUrls } from '@/lib/seo';
 import DemoBanner from '@/components/DemoBanner.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -9,76 +11,94 @@ import Footer from '@/components/Footer.astro';
 interface Props {
   title: string;
   description: string;
+  locale?: Locale;
   ogImage?: string;
   ogType?: 'website' | 'article' | 'profile';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  robots?: string;
+  disableCanonical?: boolean;
+  alternateUrls?: AlternateUrls | null;
 }
 
 const {
   title,
   description,
-  ogImage = '/og/default.png',
+  locale = 'zh',
+  ogImage,
   ogType = 'website',
   jsonLd,
+  robots = 'index, follow',
+  disableCanonical = false,
+  alternateUrls = null,
 } = Astro.props;
 
 const { site } = getDataset();
 const siteOrigin = Astro.site?.toString() ?? site.domain;
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
-const ogImageUrl = new URL(ogImage, siteOrigin).toString();
-const fullTitle = title.includes(site.siteName) ? title : `${title} — ${site.siteName} (allin2088.com)`;
+const defaultOgPath = locale === 'en' ? '/og/en/default.png' : '/og/default.png';
+const ogImageUrl = new URL(ogImage ?? defaultOgPath, siteOrigin).toString();
+const fullTitle = buildPageTitle(title, locale, site);
+const cleanDescription = trimMetaDescription(description, locale === 'en' ? 185 : 160);
+const rssUrl = new URL(locale === 'en' ? '/en/rss.xml' : '/rss.xml', siteOrigin).toString();
+const rssTitle = locale === 'en' ? `${site.siteEnglishName} RSS Feed` : `${site.siteName} RSS 订阅`;
+const fontsHref =
+  locale === 'en'
+    ? 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap'
+    : 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap';
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={locale === 'en' ? 'en' : 'zh-CN'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    <meta name="description" content={cleanDescription} />
+    <meta name="robots" content={robots} />
+    {!disableCanonical && <link rel="canonical" href={canonicalUrl} />}
+    {alternateUrls && <link rel="alternate" hreflang="zh" href={alternateUrls.zh} />}
+    {alternateUrls && <link rel="alternate" hreflang="en" href={alternateUrls.en} />}
+    {alternateUrls && <link rel="alternate" hreflang="x-default" href={alternateUrls.xDefault} />}
+    <link rel="alternate" type="application/rss+xml" title={rssTitle} href={rssUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0B2D52" />
-
-    <!-- Open Graph -->
-    <meta property="og:site_name" content={`${site.siteName} · allin2088.com`} />
-    <meta property="og:locale" content="zh_CN" />
+    {site.seo?.googleSiteVerification && (
+      <meta name="google-site-verification" content={site.seo.googleSiteVerification} />
+    )}
+    {site.seo?.bingSiteVerification && (
+      <meta name="msvalidate.01" content={site.seo.bingSiteVerification} />
+    )}
+    <meta property="og:site_name" content={`${pickSiteName(site, locale)} · allin2088.com`} />
+    <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'zh_CN'} />
+    {alternateUrls && (
+      <meta property="og:locale:alternate" content={locale === 'en' ? 'zh_CN' : 'en_US'} />
+    )}
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={cleanDescription} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-
-    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content={site.curator.xHandle} />
     <meta name="twitter:creator" content={site.curator.xHandle} />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={cleanDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
-
-    <!-- Editorial Web Fonts (with graceful system fallbacks) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    {jsonLd && (
-      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    )}
+    <link href={fontsHref} rel="stylesheet" />
+    {jsonLd && <script type="application/ld+json" set:html={safeJsonLd(jsonLd)} />}
   </head>
   <body>
-    <DemoBanner banner={site.statusBanner} />
-    <Header currentPath={Astro.url.pathname} />
+    <DemoBanner banner={site.statusBanner} locale={locale} />
+    <Header currentPath={Astro.url.pathname} locale={locale} />
     <main class="page-main">
       <div class="container">
         <slot />
       </div>
     </main>
-    <Footer />
+    <Footer locale={locale} />
   </body>
 </html>

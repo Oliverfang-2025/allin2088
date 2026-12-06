@@ -1,0 +1,545 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TestedSeal from '@/components/TestedSeal.astro';
+import ScoreBar from '@/components/ScoreBar.astro';
+import RankTrendChart from '@/components/RankTrendChart.astro';
+import { getDataset, type PersonProfile } from '@/lib/data';
+import { formatNullableNumber, formatNumber, formatScore, padRank } from '@/lib/format';
+import {
+  formatDateByLocale,
+  localizedPath,
+  pickEntryCopy,
+  pickEvidenceCopy,
+  pickOliverNoteCopy,
+  pickPersonCopy,
+  pickReproductionCopy,
+  pickSnippetCopy,
+  pickTopicCopy,
+  type Locale,
+} from '@/lib/i18n';
+import { buildAlternateUrls, buildPersonJsonLd, trimTitleCore } from '@/lib/seo';
+
+interface Props {
+  profile: PersonProfile;
+  locale: Locale;
+}
+
+const { profile, locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, personTopicsMap, personRelationsMap, enReadiness } = getDataset();
+const { person, latestEntry, latestIssueId, latestIssueTitle, latestIssueTitleEn, latestIssueStatus, history, reproductionCount } = profile;
+
+const pCopy = pickPersonCopy(person, locale);
+const eCopy = latestEntry ? pickEntryCopy(latestEntry, locale) : null;
+const score = latestEntry?.scores;
+const hasRSub = score?.r1Copyable !== undefined && score?.r2Data !== undefined && score?.r3ThirdParty !== undefined;
+const personTopics = (personTopicsMap.get(person.id) ?? []).filter((t) => (isEn ? t.enIndexable : t.isIndexable));
+const relations = personRelationsMap.get(person.id) ?? { prevRank: null, nextRank: null, related: [] };
+
+const enReady = Boolean(enReadiness.people.get(person.id));
+const isNoindex = isEn && !enReady;
+const alternateUrls = buildAlternateUrls(`/people/${person.id}/`, site.domain, true, enReady);
+
+const issueDisplayTitle = isEn ? (latestIssueTitleEn ?? latestIssueTitle ?? 'Latest Edition') : (latestIssueTitle ?? '最新月榜');
+
+const scoreRows = score
+  ? [
+      {
+        key: 'repro',
+        label: isEn ? 'Reproducibility (R)' : '可复现性（R）',
+        desc: isEn ? 'R1 Copyable 15 · R2 Metrics/Screenshots 10 · R3 Reproductions 15' : 'R1 可复制 15 · R2 截图数据 10 · R3 第三方复现 15',
+        value: score.reproducibility,
+        max: 40,
+        color: 'var(--navy-authority)',
+        note: null,
+      },
+      {
+        key: 'impact',
+        label: isEn ? 'Bookmark / Star Impact (B)' : '受益规模（B）',
+        desc: isEn ? 'Higher of top-3 X bookmarks or solo-led GitHub stars' : 'X 收藏 Top 3 或主导仓库 Star 取高',
+        value: score.impact,
+        max: 30,
+        color: 'var(--steel-impact)',
+        note: eCopy?.benefitNote ?? null,
+      },
+      {
+        key: 'consist',
+        label: isEn ? '90-Day Consistency (S)' : '90 天持续性（S）',
+        desc: isEn ? 'Hands-on practice output cadence over the last 90 days' : '近 90 天有效实践产出密度',
+        value: score.consistency,
+        max: 20,
+        color: '#7C8FA6',
+        note: eCopy?.consistencyNote ?? null,
+      },
+      {
+        key: 'bonus',
+        label: isEn ? 'Oliver Field-Test Bonus (T)' : 'Oliver 实测加成（T）',
+        desc: isEn ? 'Bonus for personally reproducing workflow on a real project' : '站长亲手跑通公开步骤加分',
+        value: score.oliverBonus,
+        max: 10,
+        color: 'var(--seal-vermilion)',
+        note: null,
+      },
+    ]
+  : [];
+
+const reproductions = person.reproductions ?? [];
+const promptSnippets = person.promptSnippets ?? [];
+const oliverCopy = person.oliverNote ? pickOliverNoteCopy(person.oliverNote, locale) : null;
+
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Practitioners' : '实践者档案', path: localizedPath('/topics/', locale) },
+  { name: `${pCopy.name} (${person.handle})`, path: localizedPath(`/people/${person.id}/`, locale) },
+];
+const jsonLd = buildPersonJsonLd(site, profile, breadcrumbs, locale);
+
+const rawTitle = isEn
+  ? trimTitleCore(
+      latestEntry
+        ? `${pCopy.name} (${person.handle}) #${latestEntry.rank}: AI Prompts & Evidence`
+        : `${pCopy.name} (${person.handle}) — AI Practitioner Dossier`,
+      54
+    )
+  : trimTitleCore(`${pCopy.name} (${person.handle}) 提示词与公开证据`, 36);
+
+const description = isEn
+  ? `${pCopy.name} (${person.handle}) AI Practitioners Index profile: ${latestEntry ? `Rank #${latestEntry.rank} in ${issueDisplayTitle} (${formatScore(latestEntry.scores.total)}/100). ` : ''}${eCopy ? eCopy.oneLineReason : pCopy.bio}`
+  : `${pCopy.name}（${person.handle}）的 AI实践榜档案：${latestEntry ? `${issueDisplayTitle}第 ${latestEntry.rank} 名，总分 ${formatScore(latestEntry.scores.total)}/100。` : ''}${eCopy ? eCopy.oneLineReason : pCopy.bio}`;
+
+const directLead = isEn
+  ? `${pCopy.name} (${person.handle}) ${latestEntry ? `ranks #${latestEntry.rank} in ${issueDisplayTitle} with ${formatScore(latestEntry.scores.total)}/100` : 'is indexed in the AI Practitioners Index'} based on ${person.evidences.length} verified public evidence ${person.evidences.length === 1 ? 'item' : 'items'}${reproductionCount > 0 ? ` and ${reproductionCount} third-party ${reproductionCount === 1 ? 'reproduction' : 'reproductions'}` : ''}. ${eCopy ? eCopy.oneLineReason : pCopy.bio}`
+  : `${pCopy.name}（${person.handle}）${latestEntry ? `在 ${issueDisplayTitle}位列第 ${latestEntry.rank} 名（总分 ${formatScore(latestEntry.scores.total)}/100）` : '入选 AI实践榜公开档案'}，收录公开证据 ${person.evidences.length} 条${reproductionCount > 0 ? `、第三方复现 ${reproductionCount} 条` : ''}。${eCopy ? eCopy.oneLineReason : pCopy.bio}`;
+---
+
+<BaseLayout
+  title={rawTitle}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? `/og/en/people/${person.id}.png` : `/og/people/${person.id}.png`}
+  ogType="profile"
+  robots={isNoindex ? 'noindex, follow' : 'index, follow'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a><span class="breadcrumb-sep">/</span>
+    <a href={localizedPath('/topics/', locale)}>{isEn ? 'Topics' : '主题索引'}</a><span class="breadcrumb-sep">/</span>
+    <span>{pCopy.name} ({person.handle})</span>
+  </nav>
+
+  <section class="dossier surface-card rule-top-navy">
+    <div class="d-main">
+      <div class="meta-row">
+        {latestEntry && latestIssueId && (
+          <a href={localizedPath(`/issues/${latestIssueId}/`, locale)} class="navy-badge num">
+            {isEn ? `${issueDisplayTitle} · Rank #${padRank(latestEntry.rank)}` : `${issueDisplayTitle} · 第 ${padRank(latestEntry.rank)} 名`}
+          </a>
+        )}
+        {person.isBenchmark && <span class="benchmark-tag">{isEn ? '#1 Benchmark' : '一号位标杆'}</span>}
+        <TestedSeal tested={Boolean(latestEntry?.oliverTested)} size="md" locale={locale} />
+        {latestIssueStatus === 'draft' && <span class="draft-inline-tag">DRAFT</span>}
+        {person.isDemo && <span class="demo-inline-tag">{isEn ? 'Demo Profile' : '示例档案'}</span>}
+      </div>
+
+      <h1 class="d-name">{pCopy.name}</h1>
+
+      <div class="meta-row d-id">
+        <span class="h-chip num">{person.handle}</span>
+        <span>· {isEn ? `Primary Platform: ${person.platform}` : `主力平台：${person.platform}`}</span>
+        {person.metricsCapturedAt && (
+          <span class="num">
+            · {isEn ? `Captured: ${person.metricsCapturedAt}` : `指标抓取：${person.metricsCapturedAt}`}{person.metricsCapturedAtZone ? ` (${person.metricsCapturedAtZone})` : ''}
+          </span>
+        )}
+      </div>
+
+      <p class="d-bio">{directLead}</p>
+
+      <div class="chip-row">
+        {personTopics.map((topic) => (
+          <a href={localizedPath(`/topics/${topic.slug}/`, locale)} class="topic-pill">
+            # {pickTopicCopy(topic, locale).name}
+          </a>
+        ))}
+        {pCopy.focusAreas.map((area) => <span class="tag-chip">{area}</span>)}
+      </div>
+
+      <div class="btn-row" style="margin-top: 6px;">
+        {person.links.map((link) => (
+          <a href={link.url} target="_blank" rel="noopener noreferrer" class="btn-outline">
+            <span>{link.label}</span><span aria-hidden="true">↗</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    {latestEntry && score && (
+      <aside class="d-summary">
+        <div class="sum-top">
+          <span class="eyebrow">LATEST SCORE · {latestIssueId}{latestIssueStatus === 'draft' ? ' (DRAFT)' : ''}</span>
+          <div class="big-row">
+            <span class="big-num num">{formatScore(score.total)}</span>
+            <span class="big-max num">/ 100</span>
+          </div>
+          <ScoreBar reproducibility={score.reproducibility} impact={score.impact} consistency={score.consistency} oliverBonus={score.oliverBonus} height={7} />
+        </div>
+        <dl class="sum-stats num">
+          <div><dt>{isEn ? 'Evidence' : '代表作品'}</dt><dd>{person.evidences.length}{isEn ? '' : ' 条'}</dd></div>
+          <div><dt>{isEn ? 'Repros' : '第三方复现'}</dt><dd>{reproductionCount}{isEn ? '' : ' 条'}</dd></div>
+          <div><dt>{isEn ? 'Editions' : '上榜期数'}</dt><dd>{history.length}{isEn ? '' : ' 期'}</dd></div>
+        </dl>
+      </aside>
+    )}
+  </section>
+
+  {latestEntry && score && (
+    <section class="sec">
+      <div class="section-header">
+        <h2>{isEn ? 'Score Breakdown & Evidence Basis' : '分项评分拆解与依据'}</h2>
+        <a href={localizedPath('/methodology/', locale)} class="section-meta">
+          {isEn ? 'View 40/30/20/10 Rubric →' : '查看 40/30/20/10 计分标准 →'}
+        </a>
+      </div>
+      <div class="bd-panel surface-card">
+        {scoreRows.map((row) => (
+          <div class="sr">
+            <div class="sr-head">
+              <div><span class="sr-lbl">{row.label}</span><span class="sr-desc">{row.desc}</span></div>
+              <span class="sr-val num">
+                <strong>{row.key === 'bonus' && row.value > 0 ? `+${formatScore(row.value)}` : formatScore(row.value)}</strong>
+                <small> / {row.max}</small>
+              </span>
+            </div>
+            <div class="sr-track"><div style={`width: ${Math.min(100, (row.value / row.max) * 100)}%; height: 100%; background: ${row.color};`}></div></div>
+            {row.key === 'repro' && hasRSub && (
+              <div class="r-sub num">
+                <span>{isEn ? 'R1 Copyable' : 'R1 可复制'} <strong>{formatScore(score.r1Copyable!)}</strong>/15</span>
+                <span>{isEn ? 'R2 Data' : 'R2 截图数据'} <strong>{formatScore(score.r2Data!)}</strong>/10</span>
+                <span>{isEn ? 'R3 3rd-Party' : 'R3 第三方复现'} <strong>{formatScore(score.r3ThirdParty!)}</strong>/15</span>
+              </div>
+            )}
+            {row.note && <p class="sr-basis"><strong>{isEn ? 'Scoring Basis:' : '评分依据：'}</strong> {row.note}</p>}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {(person.copyablePrompt || promptSnippets.length > 0) && (
+    <section class="sec" id="prompts">
+      <div class="section-header">
+        <h2>{isEn ? 'Copyable Prompts & Setup Commands' : '可直接复制的提示词或代码'}</h2>
+        <span class="section-meta">COPYABLE ARTIFACTS · {isEn ? 'READY TO RUN' : '直接照做入口'}</span>
+      </div>
+      <div class="p-panel surface-card">
+        {person.copyablePrompt && (
+          <div class="p-entry">
+            <div>
+              <span class="pe-lbl">{isEn ? 'Primary Reproducible Entry' : '代表性实战入口'}</span>
+              <a href={person.copyablePrompt.url} target="_blank" rel="noopener noreferrer" class="pe-title">
+                {pCopy.copyablePromptTitle ?? person.copyablePrompt.title} ↗
+              </a>
+            </div>
+            <a href={person.copyablePrompt.url} target="_blank" rel="noopener noreferrer" class="btn-outline">
+              {isEn ? 'Open Source ↗' : '直达原始出处 ↗'}
+            </a>
+          </div>
+        )}
+        {promptSnippets.map((snip, idx) => {
+          const sCopy = pickSnippetCopy(snip, locale);
+          return (
+            <div class="snip">
+              <div class="snip-head">
+                <div class="chip-row">
+                  <span class="navy-badge num" style="font-size: 10.5px;">PROMPT {String(idx + 1).padStart(2, '0')}</span>
+                  <h3 class="snip-t">{sCopy.title}</h3>
+                </div>
+                <div class="chip-row">
+                  <a href={snip.sourceUrl} target="_blank" rel="noopener noreferrer" class="snip-src num">
+                    {isEn ? 'Source ↗' : '原帖 ↗'}
+                  </a>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy-prompt
+                    data-copy-target={`prompt-code-${idx}`}
+                    data-copied-label={isEn ? 'Copied ✓' : '已复制 ✓'}
+                    data-failed-label={isEn ? 'Select manually' : '请手动选中复制'}
+                  >
+                    {isEn ? 'Copy' : '一键复制'}
+                  </button>
+                </div>
+              </div>
+              <pre class="snip-code" id={`prompt-code-${idx}`}><code>{snip.code}</code></pre>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <section class="sec" id="evidences">
+    <div class="section-header">
+      <h2>{isEn ? `Public Evidence (${person.evidences.length})` : `代表作品与公开证据（${person.evidences.length} 条）`}</h2>
+      <span class="section-meta">PUBLIC EVIDENCE LEDGER · {isEn ? 'DIRECT LINKS & CAPTURE DATES' : '均附原始直链与抓取日期'}</span>
+    </div>
+    <div class="ev-list">
+      {person.evidences.map((ev) => {
+        const evCopy = pickEvidenceCopy(ev, locale);
+        return (
+          <article class="ev-card surface-card">
+            <div class="ev-top">
+              <div class="meta-row num">
+                <span class="navy-badge">{ev.id}</span>
+                <span class="tag-chip">{ev.platform}</span>
+                <span>{isEn ? `Published: ${ev.publishedAt}` : `发布：${ev.publishedAt}`}{ev.publishedAtZone ? ` (${ev.publishedAtZone})` : ''}</span>
+                {ev.metricsCapturedAt && <span>{isEn ? `Captured: ${ev.metricsCapturedAt}` : `抓取：${ev.metricsCapturedAt}`}</span>}
+              </div>
+              <div class="chip-row num">
+                {ev.bookmarks !== null && (
+                  <div class="ev-m"><span class="ev-ml">{evCopy.metricLabel}</span><span class="ev-mv">{formatNumber(ev.bookmarks, locale)}</span></div>
+                )}
+                {ev.stars !== null && ev.stars !== undefined && (
+                  <div class="ev-m ev-star"><span class="ev-ml">GitHub Stars</span><span class="ev-mv">{formatNumber(ev.stars, locale)}</span></div>
+                )}
+                {ev.bookmarks === null && (ev.stars === null || ev.stars === undefined) && (
+                  <div class="ev-m ev-na"><span class="ev-ml">{isEn ? 'Metric' : '指标'}</span><span class="ev-mv">{isEn ? 'N/A' : '未获取'}</span></div>
+                )}
+              </div>
+            </div>
+            <h3 class="ev-title"><a href={ev.url} target="_blank" rel="noopener noreferrer">{evCopy.title} <span aria-hidden="true">↗</span></a></h3>
+            {evCopy.summary && <p class="ev-sum">{evCopy.summary}</p>}
+            {evCopy.metricsNote && <div class="ev-note"><strong>{isEn ? 'Metric Note:' : '口径备注：'}</strong> <span>{evCopy.metricsNote}</span></div>}
+            {evCopy.communitySuccessNote && <div class="ev-comm"><strong>{isEn ? 'Community Feedback:' : '社区反馈：'}</strong> <span>{evCopy.communitySuccessNote}</span></div>}
+            <div class="ev-foot">
+              <div class="chip-row">{evCopy.reproArtifacts?.map((art) => <span class="art-chip">✓ {art}</span>)}</div>
+              <a href={ev.url} target="_blank" rel="noopener noreferrer" class="ev-open num">{isEn ? 'Verify Source ↗' : '查验原帖 / 仓库 ↗'}</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="sec" id="reproductions">
+    <div class="section-header">
+      <h2>{isEn ? `Independent Third-Party Reproductions (${reproductions.length})` : `第三方复现（公开证据 · ${reproductions.length} 条）`}</h2>
+      <span class="section-meta">INDEPENDENT REPRODUCTIONS · R3 BASIS</span>
+    </div>
+    {reproductions.length > 0 ? (
+      <div class="table-wrap">
+        <table class="data-table" style="min-width: 560px;">
+          <thead>
+            <tr>
+              <th>{isEn ? 'Independent Replication & Quantified Outcome' : '他人照做反馈与数据摘要'}</th>
+              <th style="width: 128px;">{isEn ? 'Date (UTC)' : '发布日期 (UTC)'}</th>
+              <th style="width: 96px;">{isEn ? 'Bookmarks' : '收藏数'}</th>
+              <th style="width: 88px; text-align: right;">{isEn ? 'Source' : '原帖查验'}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {reproductions.map((rep) => (
+              <tr>
+                <td><a href={rep.url} target="_blank" rel="noopener noreferrer" class="rep-a">{pickReproductionCopy(rep, locale).title}</a></td>
+                <td class="num muted">{rep.publishedAt}</td>
+                <td class="num bold"><span class:list={[{ 'na-txt': rep.bookmarks === null }]}>{formatNullableNumber(rep.bookmarks, locale)}</span></td>
+                <td class="num" style="text-align: right;"><a href={rep.url} target="_blank" rel="noopener noreferrer">{isEn ? 'Post ↗' : '原帖 ↗'}</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : (
+      <div class="ev-card surface-card">
+        <p class="ev-sum">
+          {isEn ? (
+            <>No public third-party reproductions logged yet. Submit verified links via the <a href={localizedPath('/about/', locale)}>About page</a>.</>
+          ) : (
+            <>暂无公开第三方复现记录，欢迎通过 <a href={localizedPath('/about/', locale)}>关于页</a> 提交线索。</>
+          )}
+        </p>
+      </div>
+    )}
+  </section>
+
+  <section class="sec">
+    <div class="section-header">
+      <h2>{isEn ? 'Oliver Field-Test Notes' : 'Oliver 实测笔记'}</h2>
+      <span class="section-meta">FIELD-TEST VERIFICATION DOSSIER</span>
+    </div>
+    {person.oliverNote && oliverCopy ? (
+      <article class="on-card surface-card">
+        <div class="ev-top">
+          <TestedSeal tested={Boolean(latestEntry?.oliverTested)} size="md" locale={locale} />
+          <div class="meta-row num">
+            <span>{isEn ? `Tested: ${formatDateByLocale(person.oliverNote.testedAt, locale)}` : `实测日期：${formatDateByLocale(person.oliverNote.testedAt, locale)}`}</span>
+            {person.oliverNote.targetEvidenceId && <span>{isEn ? `Evidence: ${person.oliverNote.targetEvidenceId}` : `对应证据：${person.oliverNote.targetEvidenceId}`}</span>}
+          </div>
+        </div>
+        <div class="on-line"><strong>{isEn ? 'Project Context:' : '实测项目场景：'}</strong> {oliverCopy.projectContext}</div>
+        <div class="on-line"><strong>{isEn ? 'Verdict:' : '跑通结论：'}</strong> <strong class="on-v">{oliverCopy.verdict}</strong></div>
+        <p class="on-body">{oliverCopy.notes}</p>
+      </article>
+    ) : (
+      <div class="on-pend surface-card">
+        <TestedSeal tested={false} size="sm" locale={locale} />
+        <p>{isEn ? 'Field test pending. Once reproduced on a real project, full notes and up to +10 bonus points will be published here.' : '待实测，跑通后将公开实测笔记并计入 +10 分加成。'}</p>
+      </div>
+    )}
+  </section>
+
+  <section class="sec">
+    <div class="section-header">
+      <h2>{isEn ? 'Historical Ranking Trajectory' : '历期排名走势'}</h2>
+      <span class="section-meta">HISTORICAL RANKING TRAJECTORY</span>
+    </div>
+    <RankTrendChart history={history} locale={locale} />
+  </section>
+
+  <section class="sec" aria-label={isEn ? 'Neighboring and related practitioners' : '相邻排名与相关实践者'}>
+    <div class="section-header">
+      <h2>{isEn ? 'Neighboring & Related Practitioners' : '相邻排名与相关实践者'}</h2>
+      <a href={localizedPath('/', locale)} class="section-meta">{isEn ? 'Back to Full Leaderboard →' : '返回完整榜单 →'}</a>
+    </div>
+
+    {(relations.prevRank || relations.nextRank) && (
+      <div class="neighbor-bar">
+        {relations.prevRank ? (
+          <a href={localizedPath(`/people/${relations.prevRank.person.id}/`, locale)} class="nb-card surface-card">
+            <span class="eyebrow">← {isEn ? 'PREVIOUS RANK' : '上一名'} · #{padRank(relations.prevRank.latestEntry?.rank ?? 0)}</span>
+            <strong>{pickPersonCopy(relations.prevRank.person, locale).name} <span class="num muted">{relations.prevRank.person.handle}</span></strong>
+          </a>
+        ) : <div />}
+        {relations.nextRank && (
+          <a href={localizedPath(`/people/${relations.nextRank.person.id}/`, locale)} class="nb-card nb-right surface-card">
+            <span class="eyebrow">{isEn ? 'NEXT RANK' : '下一名'} · #{padRank(relations.nextRank.latestEntry?.rank ?? 0)} →</span>
+            <strong>{pickPersonCopy(relations.nextRank.person, locale).name} <span class="num muted">{relations.nextRank.person.handle}</span></strong>
+          </a>
+        )}
+      </div>
+    )}
+
+    {relations.related.length > 0 && (
+      <div class="rel-grid">
+        {relations.related.map((rel) => {
+          const rCopy = pickPersonCopy(rel.person, locale);
+          const relEntry = rel.latestEntry;
+          return (
+            <a href={localizedPath(`/people/${rel.person.id}/`, locale)} class="rel-card surface-card">
+              <div class="rel-top num">
+                <span>{relEntry ? `#${padRank(relEntry.rank)}` : 'INDEX'}</span>
+                {relEntry && <span class="rel-score">{formatScore(relEntry.scores.total)} / 100</span>}
+              </div>
+              <h3 class="rel-name">{rCopy.name}</h3>
+              <p class="rel-handle num">{rel.person.handle}</p>
+              <p class="rel-reason">{relEntry ? pickEntryCopy(relEntry, locale).oneLineReason : rCopy.bio}</p>
+            </a>
+          );
+        })}
+      </div>
+    )}
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const pre = document.getElementById(btn.getAttribute('data-copy-target') || '');
+        if (!pre) return;
+        try {
+          await navigator.clipboard.writeText(pre.textContent || '');
+          const orig = btn.textContent;
+          btn.textContent = btn.getAttribute('data-copied-label') || '已复制 ✓';
+          btn.classList.add('is-copied');
+          setTimeout(() => { btn.textContent = orig || 'Copy'; btn.classList.remove('is-copied'); }, 1800);
+        } catch {
+          btn.textContent = btn.getAttribute('data-failed-label') || '请手动选中复制';
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .dossier { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr); gap: 28px; padding: 26px 28px; margin-bottom: 30px; }
+  .d-main, .sum-top, .sr, .p-panel, .ev-list, .ev-card, .on-card { display: flex; flex-direction: column; gap: 10px; }
+  .d-name { font-size: 32px; line-height: 1.2; }
+  .d-id { font-size: 13px; color: var(--ink-secondary); }
+  .h-chip { font-weight: 600; color: var(--navy-authority); }
+  .d-bio { font-size: 15px; line-height: 1.72; max-width: 68ch; }
+  .chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .topic-pill {
+    display: inline-flex; align-items: center; padding: 3px 9px;
+    background: var(--navy-tint); border: 1px solid rgba(11, 45, 82, 0.25);
+    color: var(--navy-authority); font-size: 12px; font-weight: 600; border-radius: 2px;
+  }
+  .topic-pill:hover { background: var(--navy-authority); color: #fff; text-decoration: none; }
+  .d-summary { display: flex; flex-direction: column; gap: 14px; padding: 20px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); }
+  .big-row { display: flex; align-items: baseline; gap: 6px; }
+  .big-num { font-size: 44px; font-weight: 700; color: var(--navy-authority); line-height: 1; }
+  .big-max, .muted { color: var(--ink-muted); }
+  .sum-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding-block: 12px; border-block: 1px solid var(--border-hairline); }
+  .sum-stats dt { font: 11px var(--font-sans); color: var(--ink-muted); margin-bottom: 2px; }
+  .sum-stats dd { margin: 0; font-size: 16px; font-weight: 700; }
+  .sec { margin-bottom: 34px; }
+  .bd-panel { padding: 22px 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; }
+  .sr-head, .p-entry, .snip-head, .ev-top, .ev-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .sr-lbl { display: block; font-size: 14.5px; font-weight: 700; }
+  .sr-desc { display: block; font-size: 12px; color: var(--ink-muted); }
+  .sr-val { font-size: 18px; white-space: nowrap; }
+  .sr-val small { font-size: 12.5px; color: var(--ink-muted); }
+  .sr-track { height: 7px; background: var(--paper-subtle); border-radius: 1px; overflow: hidden; }
+  .r-sub { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 6px 10px; font-size: 12px; color: var(--ink-secondary); background: var(--paper-canvas); border: 1px solid var(--border-hairline); }
+  .r-sub strong { color: var(--navy-authority); }
+  .sr-basis { padding: 6px 10px; font-size: 12.5px; color: var(--ink-secondary); background: var(--paper-canvas); border-left: 2px solid var(--border-strong); }
+  .p-panel { padding: 20px 24px; gap: 16px; }
+  .p-entry { padding-bottom: 14px; border-bottom: 1px solid var(--border-hairline); }
+  .pe-lbl { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+  .pe-title { font-size: 16px; font-weight: 700; color: var(--navy-authority); }
+  .snip { border: 1px solid var(--border-medium); background: var(--paper-canvas); border-radius: var(--radius-sharp); overflow: hidden; }
+  .snip-head { padding: 10px 14px; background: var(--paper-subtle); border-bottom: 1px solid var(--border-hairline); }
+  .snip-t { font: 700 14.5px/1.3 var(--font-sans); }
+  .snip-src { font-size: 12px; color: var(--ink-secondary); }
+  .copy-btn { padding: 4px 12px; background: var(--navy-authority); color: #fff; border: 1px solid var(--navy-authority); border-radius: var(--radius-sharp); font-size: 12px; font-weight: 600; cursor: pointer; }
+  .copy-btn.is-copied { background: var(--delta-up); border-color: var(--delta-up); }
+  .snip-code { margin: 0; padding: 14px 16px; font: 12.5px/1.6 var(--font-mono); overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  .ev-card { padding: 18px 22px; }
+  .ev-m { display: inline-flex; align-items: baseline; gap: 6px; padding: 4px 10px; background: var(--navy-tint); border: 1px solid rgba(11, 45, 82, 0.2); }
+  .ev-star { background: var(--seal-gold-bg); border-color: rgba(154, 103, 0, 0.35); }
+  .ev-star .ev-mv { color: var(--seal-gold); }
+  .ev-na { background: var(--paper-subtle); border-color: var(--border-hairline); }
+  .ev-na .ev-mv { color: var(--ink-muted); font-size: 13px; }
+  .ev-ml { font: 11.5px var(--font-sans); color: var(--ink-secondary); }
+  .ev-mv { font-size: 15.5px; font-weight: 700; color: var(--navy-authority); }
+  .ev-title { font-size: 17px; }
+  .ev-title a, .rep-a { color: var(--ink-primary); font-weight: 500; }
+  .ev-sum { font-size: 14px; color: var(--ink-secondary); line-height: 1.65; }
+  .ev-note { padding: 8px 12px; background: var(--demo-banner-bg); border-left: 2px solid var(--seal-gold); font-size: 12.5px; color: var(--demo-banner-ink); }
+  .ev-comm { padding: 10px 14px; background: var(--paper-canvas); border-left: 2px solid var(--steel-impact); font-size: 13.5px; color: var(--ink-secondary); }
+  .ev-foot { padding-top: 8px; border-top: 1px solid var(--border-hairline); }
+  .art-chip { padding: 2px 8px; background: var(--delta-up-bg); color: var(--delta-up); font-size: 12px; font-weight: 500; border-radius: 2px; }
+  .ev-open { font-size: 12.5px; font-weight: 600; color: var(--navy-authority); margin-left: auto; }
+  .bold { font-weight: 600; }
+  .na-txt { font: 400 12px var(--font-sans); color: var(--ink-muted); }
+  .on-card { padding: 22px 26px; border-left: 4px solid var(--seal-vermilion); background: linear-gradient(90deg, rgba(253, 242, 242, 0.45) 0%, #fff 18%); gap: 12px; }
+  .on-line { font-size: 14.5px; }
+  .on-v { color: var(--seal-vermilion); }
+  .on-body { font-size: 14.5px; color: var(--ink-secondary); line-height: 1.75; padding-top: 8px; border-top: 1px solid var(--border-hairline); }
+  .on-pend { padding: 18px 22px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; color: var(--ink-secondary); font-size: 14px; }
+  .neighbor-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+  .nb-card { padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; color: var(--ink-primary); }
+  .nb-card:hover { border-color: var(--navy-authority); text-decoration: none; }
+  .nb-right { text-align: right; }
+  .rel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .rel-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; color: var(--ink-primary); }
+  .rel-card:hover { border-color: var(--navy-authority); text-decoration: none; }
+  .rel-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: var(--navy-authority); }
+  .rel-score { color: var(--ink-secondary); }
+  .rel-name { font-size: 17px; }
+  .rel-handle { font-size: 12px; color: var(--ink-muted); }
+  .rel-reason { font-size: 13px; color: var(--ink-secondary); line-height: 1.55; }
+  @media (max-width: 900px) { .dossier, .bd-panel, .neighbor-bar, .rel-grid { grid-template-columns: 1fr; } .nb-right { text-align: left; } }
+  @media (max-width: 640px) { .dossier, .ev-card, .on-card, .p-panel { padding: 16px; } .d-name { font-size: 25px; } }
+</style>

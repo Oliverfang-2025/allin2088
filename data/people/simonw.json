@@ -37,7 +37,12 @@
     {
       "title": "安装与免安装运行 simonw/llm CLI",
       "sourceUrl": "https://github.com/simonw/llm",
-      "code": "# 安装（四选一）\npip install llm\n# brew install llm | pipx install llm | uv tool install llm\n\n# 使用 uvx 免安装直接调用兼容 OpenAI 接口的端点\nuvx llm openai endpoint http://localhost:1234/v1 \\\n  -m google/gemma-4-12b \\\n  \"What is the capital of France?\"\n\n# 启动终端多轮对话\nuvx llm openai endpoint http://localhost:1234/v1 \\\n  -m google/gemma-4-12b \\\n  --chat"
+      "code": "# 安装（四选一）\npip install llm\n# brew install llm | pipx install llm | uv tool install llm\n\n# 使用 uvx 免安装直接调用兼容 OpenAI 接口的端点\nuvx llm openai endpoint http://localhost:1234/v1 \\\n  -m google/gemma-4-12b \\\n  \"What is the capital of France?\"\n\n# 启动终端多轮对话\nuvx llm openai endpoint http://localhost:1234/v1 \\\n  -m google/gemma-4-12b \\\n  --chat",
+      "i18n": {
+        "en": {
+          "title": "Install or Run simonw/llm CLI with uvx"
+        }
+      }
     }
   ],
   "evidences": [
@@ -53,7 +58,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Code-driven AI illustrations outperform image models (with workflow)"
+        }
+      }
     },
     {
       "id": "EV-02",
@@ -67,7 +77,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Building the datasette-charts plugin with AI assistance"
+        }
+      }
     },
     {
       "id": "EV-03",
@@ -81,7 +96,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Expanded AIE talk write-up: three inflection points of the past 12 months"
+        }
+      }
     },
     {
       "id": "EV-04",
@@ -95,11 +115,29 @@
       "stars": 12934,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "GitHub simonw/llm"
+        }
+      }
     }
   ],
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "Simon Willison",
+      "displaySubtitle": "LLM Tooling · Datasette · llm CLI",
+      "bio": "Focus: hands-on LLM tooling, Datasette, and the llm CLI. Continuously publishes open LLM utilities and technical write-ups; simonw/llm reached 12,934 GitHub stars (captured 2026-12-05).",
+      "focusAreas": [
+        "LLM Tooling",
+        "Datasette",
+        "llm CLI"
+      ],
+      "copyablePromptTitle": "GitHub simonw/llm (LLM CLI)"
+    }
+  }
 }

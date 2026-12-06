@@ -32,7 +32,12 @@
     {
       "title": "30 秒安装 gstack（Claude Code / Codex CLI）",
       "sourceUrl": "https://github.com/garrytan/gstack",
-      "code": "# 命令行一键克隆并安装（需 Claude Code + Git + Bun v1.4.2+）\ngit clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup\n\n# 或在 Claude Code 插件市场安装后初始化\n/plugin marketplace add garrytan/gstack\n/plugin install gstack@gstack\n/gstack:gstack-setup\n\n# OpenAI Codex CLI 接入\n~/.claude/skills/gstack/setup --host codex"
+      "code": "# 命令行一键克隆并安装（需 Claude Code + Git + Bun v1.4.2+）\ngit clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup\n\n# 或在 Claude Code 插件市场安装后初始化\n/plugin marketplace add garrytan/gstack\n/plugin install gstack@gstack\n/gstack:gstack-setup\n\n# OpenAI Codex CLI 接入\n~/.claude/skills/gstack/setup --host codex",
+      "i18n": {
+        "en": {
+          "title": "30-Second gstack Setup (Claude Code / Codex CLI)"
+        }
+      }
     }
   ],
   "evidences": [
@@ -48,11 +53,29 @@
       "stars": 142546,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "GitHub garrytan/gstack"
+        }
+      }
     }
   ],
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "Garry Tan",
+      "displaySubtitle": "gstack: Agent Code Review · QA · Guardrails",
+      "bio": "Focus: gstack for coding-agent review, QA, and guardrails. Open-sourced garrytan/gstack with 142,546 GitHub stars (captured 2026-12-05), with primary hands-on evidence in the repository.",
+      "focusAreas": [
+        "gstack Agent Code Review",
+        "QA",
+        "Guardrails"
+      ],
+      "copyablePromptTitle": "GitHub garrytan/gstack"
+    }
+  }
 }

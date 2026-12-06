@@ -1,25 +1,12 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getDataset } from '@/lib/data';
-import { renderIssueOg } from '@/lib/og';
+import { pngResponse, renderIssueOg } from '@/lib/og';
 
-export const getStaticPaths: GetStaticPaths = () => {
-  const { issues } = getDataset();
-  return issues.map((issue) => ({
-    params: { issueId: issue.id },
-  }));
-};
+export const getStaticPaths: GetStaticPaths = () =>
+  getDataset().issues.map((issue) => ({ params: { issueId: issue.id } }));
 
-export const GET: APIRoute = ({ params }) => {
+export const GET: APIRoute = async ({ params }) => {
   const { site, issues } = getDataset();
   const issue = issues.find((i) => i.id === params.issueId);
-  if (!issue) {
-    return new Response('Not found', { status: 404 });
-  }
-  const png = renderIssueOg(site, issue);
-  return new Response(new Uint8Array(png), {
-    headers: {
-      'Content-Type': 'image/png',
-      'Cache-Control': 'public, max-age=86400',
-    },
-  });
+  return issue ? pngResponse(await renderIssueOg(site, issue)) : new Response('Not found', { status: 404 });
 };

@@ -28,6 +28,13 @@
       "scoreNotes": {
         "benefitNote": "X 实践帖 top3 收藏 35,691+34,610+34,542",
         "consistencyNote": "近90天实践帖≥12（11/01–12/04 三页 75 条原创里实践帖>20）"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Published an AGENTS.md audit prompt turning prose rules into lints and tests; at least 5 independent developers replicated it with numbers (up to -41% input tokens and shrinking AGENTS.md from 13.4KB to 540B).",
+          "benefitNote": "Top 3 X practice posts bookmarks: 35,691 + 34,610 + 34,542",
+          "consistencyNote": "12+ hands-on posts in the last 90 days (>20 practice posts across 75 originals from Nov 1 to Dec 4)"
+        }
       }
     },
     {
@@ -48,6 +55,13 @@
       "scoreNotes": {
         "benefitNote": "X top3 收藏 12,452+9,186+6,353=27,991（25分）；GitHub mattpocock/skills star 339,827（30分）取高（已确认）",
         "consistencyNote": "11/17–11/25 共 24 条原创，实践帖密度高（样本外推）"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Copy-paste 4-category code comment audit prompt replicated by 4 developers; mattpocock/skills reached 339,827 GitHub stars (captured 2026-12-05).",
+          "benefitNote": "X top 3 bookmarks 12,452 + 9,186 + 6,353 = 27,991 (25 pts); GitHub mattpocock/skills 339,827 stars (30 pts, higher used)",
+          "consistencyNote": "24 original posts from Nov 17 to Nov 25 with high hands-on density (sample extrapolated)"
+        }
       }
     },
     {
@@ -68,6 +82,13 @@
       "scoreNotes": {
         "benefitNote": "X 实践帖 top3 收藏 82,990+43,838+16,710（30分）",
         "consistencyNote": "近90天原创仅 6 条（10/02–11/26），实践帖约 4 条"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Taught using ASD-STE100 to make LLM explanations clearer, earning 82,990 bookmarks on a single post (captured 2026-12-05) with 3 positive community reproductions.",
+          "benefitNote": "Top 3 X practice posts bookmarks: 82,990 + 43,838 + 16,710 (30 pts)",
+          "consistencyNote": "6 original posts in the last 90 days (Oct 2 to Nov 26), ~4 hands-on posts"
+        }
       }
     },
     {
@@ -88,6 +109,13 @@
       "scoreNotes": {
         "benefitNote": "X 收藏很低（样本合计 23）；GitHub obra/superpowers star 332,985（折算 30，已确认）",
         "consistencyNote": "X 原创 14 条/2 个月且多为公告；仓库 11/28 仍在推送"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Open-sourced the installable Superpowers agent skills framework; obra/superpowers reached 332,985 GitHub stars (captured 2026-12-05).",
+          "benefitNote": "Low X bookmarks (23 in sample); GitHub obra/superpowers 332,985 stars (30 pts, higher used)",
+          "consistencyNote": "14 X originals over 2 months (mostly announcements); active repo commits through Nov 28"
+        }
       }
     },
     {
@@ -108,6 +136,13 @@
       "scoreNotes": {
         "benefitNote": "X top3 收藏 806+583+436=1,825（10分）；GitHub simonw/llm star 12,934（20分）取高（已确认）",
         "consistencyNote": "11/23–12/05 25 条原创，实践帖密度高（样本外推）"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Consistently ships open LLM utilities and hands-on write-ups; his llm CLI repo reached 12,934 GitHub stars (captured 2026-12-05).",
+          "benefitNote": "X top 3 bookmarks 806 + 583 + 436 = 1,825 (10 pts); GitHub simonw/llm 12,934 stars (20 pts, higher used)",
+          "consistencyNote": "25 original posts from Nov 23 to Dec 5 with high hands-on density (sample extrapolated)"
+        }
       }
     },
     {
@@ -128,6 +163,13 @@
       "scoreNotes": {
         "benefitNote": "X top3 收藏 1,740+925+268（10分）；GitHub yetone/avante.nvim star 18,220（20分）取高（已确认）",
         "consistencyNote": "11/29–12/04 25 条原创，动手做东西的帖很多（样本外推）"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Continuously builds coding agent skills and indie AI tools; avante.nvim reached 18,220 GitHub stars (captured 2026-12-05).",
+          "benefitNote": "X top 3 bookmarks 1,740 + 925 + 268 (10 pts); GitHub yetone/avante.nvim 18,220 stars (20 pts, higher used)",
+          "consistencyNote": "25 original posts from Nov 29 to Dec 4 with frequent hands-on builds (sample extrapolated)"
+        }
       }
     },
     {
@@ -148,6 +190,13 @@
       "scoreNotes": {
         "benefitNote": "X 样本收藏多为投资/观点帖不计；GitHub garrytan/gstack star 142,546（折算 30，Oliver 2026-12-05 确认取高）",
         "consistencyNote": "X 样本 22 条（12/02–12/05）几乎无本人实践帖；仓库 12/05 仍在推送"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Open-sourced gstack (review, QA, and guardrails for coding agents) with 142,546 GitHub stars (captured 2026-12-05); primary evidence lives in the repository.",
+          "benefitNote": "X bookmarks mostly investing/opinion posts (excluded); GitHub garrytan/gstack 142,546 stars (30 pts, higher used)",
+          "consistencyNote": "22 X posts (Dec 2–5) mostly non-practice; active repo commits through Dec 5"
+        }
       }
     },
     {
@@ -168,6 +217,13 @@
       "scoreNotes": {
         "benefitNote": "实践帖收藏 10,724（提示方法）+3,296（Code Review 用法）=14,020；Claude Slides 帖（收藏 3,077）属自家产品发布，已剔除。B 仍为 20",
         "consistencyNote": "10/01–11/24 23 条原创，多数为自家产品发布，实践帖约 5 条"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Shared a clear framework for prompting Claude (goal, effort, verification), reaching 10,724 bookmarks (captured 2026-12-05).",
+          "benefitNote": "Practice bookmarks 10,724 (prompting guide) + 3,296 (Code Review workflow) = 14,020; excluded own-product launch post (3,077). Impact remains 20.",
+          "consistencyNote": "23 originals from Oct 1 to Nov 24, ~5 hands-on practice posts after excluding product announcements"
+        }
       }
     },
     {
@@ -188,6 +244,13 @@
       "scoreNotes": {
         "benefitNote": "540+407+390=1,337",
         "consistencyNote": "10/08–12/04 24 条原创，实践帖约 8 条"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Runs autonomous agents for SEO and growth, sharing before-and-after revenue, affiliate, and search impression numbers.",
+          "benefitNote": "Top 3 practice post bookmarks: 540 + 407 + 390 = 1,337",
+          "consistencyNote": "24 original posts from Oct 8 to Dec 4, ~8 hands-on practice posts"
+        }
       }
     },
     {
@@ -208,6 +271,13 @@
       "scoreNotes": {
         "benefitNote": "实践帖 608+464+60=1,132（万维钢用法 862 属转述不计）",
         "consistencyNote": "12/01–12/04 25 条原创，实践帖较多（样本外推）"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Published a copyable prompt playbook for macOS/iOS development alongside hands-on AI tool builds and CLI tests.",
+          "benefitNote": "Practice bookmarks 608 + 464 + 60 = 1,132 (excluded 862-bookmark secondary summary post)",
+          "consistencyNote": "25 original posts from Dec 1 to Dec 4 with frequent hands-on posts (sample extrapolated)"
+        }
       }
     },
     {
@@ -228,7 +298,20 @@
       "scoreNotes": {
         "benefitNote": "1,906+776=2,682（其余为吐槽/观点）",
         "consistencyNote": "12/01–12/05 25 条原创，实测帖占少数（样本外推）"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Benchmarks multiple models head-to-head on the same task with completion rates (e.g., Neon reaching 86% over 12 hours).",
+          "benefitNote": "Practice bookmarks 1,906 + 776 = 2,682 (other posts excluded as commentary)",
+          "consistencyNote": "25 original posts from Dec 1 to Dec 5, subset hands-on benchmarks (sample extrapolated)"
+        }
       }
     }
-  ]
+  ],
+  "i18n": {
+    "en": {
+      "title": "December 2026 Edition",
+      "editorialNote": "Ranks hands-on AI practitioners with reproducible outputs over the last 90 days. Every metric links to its primary source with a capture date."
+    }
+  }
 }

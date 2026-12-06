@@ -1,43 +1,94 @@
 import type { APIRoute } from 'astro';
 import { getDataset } from '@/lib/data';
+import { localizedPath } from '@/lib/i18n';
+
+interface SitemapPair {
+  zhPath: string;
+  lastmod: string;
+  zhIndexable: boolean;
+  enIndexable: boolean;
+}
 
 export const GET: APIRoute = ({ site }) => {
   const ds = getDataset();
   const origin = site?.toString() ?? ds.site.domain;
+  const pub = ds.latestIssue.publishedAt;
+  const latestEnReady = Boolean(ds.enReadiness.issues.get(ds.latestIssue.id));
+  const hasZhTopics = ds.topics.some((t) => t.isIndexable);
+  const hasEnTopics = ds.topics.some((t) => t.enIndexable);
 
-  const urls: { loc: string; lastmod: string }[] = [
-    { loc: '/', lastmod: ds.latestIssue.publishedAt },
-    { loc: '/watchlist/', lastmod: ds.latestWatchlist?.publishedAt ?? ds.latestIssue.publishedAt },
-    { loc: '/archive/', lastmod: ds.latestIssue.publishedAt },
-    { loc: '/methodology/', lastmod: ds.latestIssue.publishedAt },
-    { loc: '/about/', lastmod: ds.latestIssue.publishedAt },
+  const pairs: SitemapPair[] = [
+    { zhPath: '/', lastmod: pub, zhIndexable: true, enIndexable: latestEnReady },
+    { zhPath: '/topics/', lastmod: pub, zhIndexable: hasZhTopics, enIndexable: hasEnTopics },
+    { zhPath: '/archive/', lastmod: pub, zhIndexable: true, enIndexable: true },
+    { zhPath: '/methodology/', lastmod: pub, zhIndexable: true, enIndexable: true },
+    { zhPath: '/about/', lastmod: pub, zhIndexable: true, enIndexable: true },
   ];
 
+  if (ds.latestWatchlist) {
+    pairs.push({
+      zhPath: '/watchlist/',
+      lastmod: ds.latestWatchlist.publishedAt,
+      zhIndexable: true,
+      enIndexable: Boolean(ds.enReadiness.watchlists.get(ds.latestWatchlist.id)),
+    });
+  }
+
+  for (const topic of ds.topics) {
+    pairs.push({
+      zhPath: `/topics/${topic.slug}/`,
+      lastmod: pub,
+      zhIndexable: topic.isIndexable,
+      enIndexable: topic.enIndexable,
+    });
+  }
+
   for (const issue of ds.issues) {
-    urls.push({ loc: `/issues/${issue.id}/`, lastmod: issue.publishedAt });
+    pairs.push({
+      zhPath: `/issues/${issue.id}/`,
+      lastmod: issue.publishedAt,
+      zhIndexable: true,
+      enIndexable: Boolean(ds.enReadiness.issues.get(issue.id)),
+    });
   }
+
   for (const wl of ds.watchlists) {
-    urls.push({ loc: `/watchlist/${wl.id}/`, lastmod: wl.publishedAt });
+    pairs.push({
+      zhPath: `/watchlist/${wl.id}/`,
+      lastmod: wl.publishedAt,
+      zhIndexable: true,
+      enIndexable: Boolean(ds.enReadiness.watchlists.get(wl.id)),
+    });
   }
+
   for (const person of ds.people) {
-    urls.push({ loc: `/people/${person.id}/`, lastmod: ds.latestIssue.publishedAt });
+    pairs.push({
+      zhPath: `/people/${person.id}/`,
+      lastmod: person.metricsCapturedAt ?? pub,
+      zhIndexable: true,
+      enIndexable: Boolean(ds.enReadiness.people.get(person.id)),
+    });
   }
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map(
-    (u) => `  <url>
-    <loc>${new URL(u.loc, origin).toString()}</loc>
-    <lastmod>${u.lastmod}</lastmod>
-  </url>`
-  )
-  .join('\n')}
-</urlset>`;
+  const entries: string[] = [];
+  for (const pair of pairs) {
+    const zhUrl = new URL(localizedPath(pair.zhPath, 'zh'), origin).toString();
+    const enUrl = new URL(localizedPath(pair.zhPath, 'en'), origin).toString();
+    const xhtmlLinks =
+      pair.zhIndexable && pair.enIndexable
+        ? `\n    <xhtml:link rel="alternate" hreflang="zh" href="${zhUrl}" />\n    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}" />\n    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}" />`
+        : '';
 
+    if (pair.zhIndexable) {
+      entries.push(`  <url>\n    <loc>${zhUrl}</loc>\n    <lastmod>${pair.lastmod}</lastmod>${xhtmlLinks}\n  </url>`);
+    }
+    if (pair.enIndexable) {
+      entries.push(`  <url>\n    <loc>${enUrl}</loc>\n    <lastmod>${pair.lastmod}</lastmod>${xhtmlLinks}\n  </url>`);
+    }
+  }
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`;
   return new Response(xml, {
-    headers: {
-      'Content-Type': 'application/xml; charset=utf-8',
-    },
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
   });
 };

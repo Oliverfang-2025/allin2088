@@ -1,84 +1,40 @@
 ---
+import type { Locale } from '@/lib/i18n';
+
 interface Props {
   tested: boolean;
   size?: 'sm' | 'md';
+  locale?: Locale;
 }
 
-const { tested, size = 'sm' } = Astro.props;
+const { tested, size = 'sm', locale = 'zh' } = Astro.props;
+const isEn = locale === 'en';
 ---
 
 {tested ? (
   <span
     class:list={['seal-tested', `seal-${size}`]}
-    title="Oliver 亲手在其真实项目上按原帖提示词/代码跑通并附公开实测记录"
+    title={isEn ? 'Personally reproduced by Oliver on a real project with a public test log' : 'Oliver 亲手在其真实项目上按原帖提示词/代码跑通并附公开实测记录'}
   >
-    <span class="seal-inner">
-      <span class="seal-diamond" aria-hidden="true">◆</span>
-      <span>Oliver 实测</span>
-    </span>
+    <span class="seal-inner"><span class="seal-d" aria-hidden="true">◆</span><span>{isEn ? 'Oliver Tested' : 'Oliver 实测'}</span></span>
   </span>
 ) : (
   <span
     class:list={['seal-verified', `seal-${size}`]}
-    title="公开证据与社区复现反馈核验齐全"
+    title={isEn ? 'Public evidence and reproduction links verified' : '公开证据与社区复现反馈核验齐全'}
   >
-    证据认证
+    {isEn ? 'Verified' : '证据认证'}
   </span>
 )}
 
 <style>
-  .seal-tested {
-    display: inline-flex;
-    padding: 2px;
-    border: 1.5px solid var(--seal-vermilion);
-    background: var(--seal-vermilion-bg);
-    border-radius: 1px;
-    color: var(--seal-vermilion);
-    line-height: 1;
-    white-space: nowrap;
-  }
-
-  .seal-inner {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 3px 6px;
-    border: 1px solid rgba(159, 29, 34, 0.35);
-    font-weight: 700;
-    letter-spacing: 0.03em;
-  }
-
-  .seal-diamond {
-    font-size: 8px;
-    line-height: 1;
-  }
-
-  .seal-verified {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 8px;
-    border: 1px solid var(--border-medium);
-    background: var(--paper-subtle);
-    border-radius: 1px;
-    color: var(--ink-secondary);
-    font-weight: 500;
-    line-height: 1;
-    white-space: nowrap;
-  }
-
-  .seal-sm {
-    font-size: 11.5px;
-  }
-
-  .seal-md {
-    font-size: 12.5px;
-  }
-
-  .seal-md .seal-inner {
-    padding: 4px 8px;
-  }
-
-  .seal-md.seal-verified {
-    padding: 6px 10px;
-  }
+  .seal-tested, .seal-verified { display: inline-flex; align-items: center; border-radius: 1px; line-height: 1; white-space: nowrap; }
+  .seal-tested { padding: 2px; border: 1.5px solid var(--seal-vermilion); background: var(--seal-vermilion-bg); color: var(--seal-vermilion); }
+  .seal-inner { display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border: 1px solid rgba(159, 29, 34, 0.35); font-weight: 700; }
+  .seal-d { font-size: 8px; }
+  .seal-verified { padding: 4px 8px; border: 1px solid var(--border-medium); background: var(--paper-subtle); color: var(--ink-secondary); font-weight: 500; }
+  .seal-sm { font-size: 11.5px; }
+  .seal-md { font-size: 12.5px; }
+  .seal-md .seal-inner { padding: 4px 8px; }
+  .seal-md.seal-verified { padding: 6px 10px; }
 </style>

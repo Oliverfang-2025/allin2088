@@ -28,12 +28,22 @@
     {
       "title": "审计提示词",
       "sourceUrl": "https://x.com/poteto/status/2128595523787431957",
-      "code": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.\n\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.\n   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:\n     - A: full current instructions/skills\n     - B: domain-only instructions\n     - C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).\n   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.\n\n4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose."
+      "code": "Audit all unstructured agent-facing text in this repo (AGENTS.md, skills, cursor rules, architecture/spec markdown docs) and replace as much of it as possible with executable code, types, lints, and tests. Then prove empirically what text actually earns its context window.\n\n1. Inventory: list every doc, rule, and skill file, its byte size, and classify each claim into:\n   - Restates code or types (delete)\n   - Mechanically enforceable (convert into a linter, compiler check, typed API, or test, then delete the prose)\n   - Irreducible judgment call (candidate to keep, only if concise)\n\n2. Prune and enforce: move enforceable rules into CI/lints/tests first, delete the dead prose, and shrink root instructions to only what automated checks cannot catch.\n\n3. Run a blinded ablation eval before keeping any remaining instructions/skills:\n   - Pick 1 to 2 representative real tasks from this repo with an objective rubric and stress tests.\n   - Pre-register a prune rule before running (for example: drop the larger text set unless its median beats the smaller set by at least 2 points).\n   - Run 3 fresh isolated replicates per condition on clean commits that differ ONLY in the text under test:\n     - A: full current instructions/skills\n     - B: domain-only instructions\n     - C: minimal root instructions only (0 skills/extra docs)\n   - Audit transcripts for leaks (verify which files were actually opened vs just sitting in the system prompt).\n   - Grade blinded diffs + built artifacts only (strip branch names, SHAs, and notes) using a separate judge model + automated probe tests.\n\n4. Report the scorecard, which docs/skills were never opened, where extra text hurt or helped, and delete everything that fails the pre-registered prune rule. Turn any recurring failure modes into tests or lints, not new prose.",
+      "i18n": {
+        "en": {
+          "title": "Agent Instructions Audit Prompt (AGENTS.md / Skills / Rules)"
+        }
+      }
     },
     {
       "title": "妄想式提示词",
       "sourceUrl": "https://x.com/poteto/status/2126754224843473374",
-      "code": "• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples"
+      "code": "• make this 100x faster\n• delete half the codebase without breaking anything\n• turn every bug we've ever fixed into a property test\n• find all implicit invariants, formally prove them or find counterexamples",
+      "i18n": {
+        "en": {
+          "title": "\"Slightly Delusional\" Engineering Prompts"
+        }
+      }
     }
   ],
   "evidences": [
@@ -49,7 +59,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Prompt: audit AGENTS.md / skills / cursor rules, convert prose into code/lints/tests, and run blinded ablation evals"
+        }
+      }
     },
     {
       "id": "EV-02",
@@ -63,7 +78,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "\"Your prompts should be a little delusional\" — 4 high-leverage engineering prompts"
+        }
+      }
     },
     {
       "id": "EV-03",
@@ -77,7 +97,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Guide: Automate Anything with Grok Bot"
+        }
+      }
     },
     {
       "id": "EV-04",
@@ -91,7 +116,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Bot team management guide (dr eggbot, skills, and connectors)"
+        }
+      }
     },
     {
       "id": "EV-05",
@@ -105,7 +135,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "12 high-precision engineering terms for prompting (coyote time, hitstop, linearizability, and more)"
+        }
+      }
     },
     {
       "id": "EV-06",
@@ -119,7 +154,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "AIE Talk: How engineering teams ship at high velocity without sacrificing quality (11,000 PRs/month)"
+        }
+      }
     },
     {
       "id": "EV-07",
@@ -133,7 +173,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "/statechart + /create-formal-verification-skill prompts"
+        }
+      }
     },
     {
       "id": "EV-08",
@@ -147,7 +192,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Stable /statechart skill release (pstack v0.15.36)"
+        }
+      }
     },
     {
       "id": "EV-09",
@@ -161,7 +211,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Game project breakdown: ~1,150 PRs in 4 days, TLA+, and zero-allocation .hot.ts lint rules"
+        }
+      }
     },
     {
       "id": "EV-10",
@@ -175,7 +230,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Using the word \"empirical\" to sharpen agent verification prompts"
+        }
+      }
     },
     {
       "id": "EV-11",
@@ -189,7 +249,13 @@
       "stars": 21738,
       "metricsNote": "该仓库不是其一人主导，star 仅作参考，不计入受益规模取高",
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "/no-comments skill source code (pstack)",
+          "metricsNote": "Shared repository not solo-led; stars listed for reference only and excluded from impact max-of scoring."
+        }
+      }
     }
   ],
   "reproductions": [
@@ -200,7 +266,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": 1284,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @LawrenceW_Zen measured -41% input tokens, -39% output tokens, and 1.63x speed"
+        }
+      }
     },
     {
       "title": "复现：MartLeelueb ERP 扫码 bug 3×3 盲测，AGENTS.md 13.4KB→540B，11,354 项回归全过",
@@ -209,7 +280,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": 40,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @MartLeelueb ran a 3x3 blinded eval on an ERP scanner bug, cutting AGENTS.md from 13.4KB to 540B with 11,354/11,354 regressions passing"
+        }
+      }
     },
     {
       "title": "复现：_pingcheng 真实仓库删掉 76% agent 指令，效果不降",
@@ -218,7 +294,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @_pingcheng pruned 76% of agent instructions in a production repo with no quality drop"
+        }
+      }
     },
     {
       "title": "复现：Toz1yaby 任务快 1.6 倍，token 省约 40%",
@@ -227,7 +308,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @Toz1yaby reported 1.6x faster tasks and ~40% token savings"
+        }
+      }
     },
     {
       "title": "复现：2363yzzy 提示词体积 -89.1%，token -43%",
@@ -236,7 +322,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction: @2363yzzy reduced prompt size by 89.1% and token usage by 43%"
+        }
+      }
     },
     {
       "title": "复现（妄想提示词）：edonadei「wait it just worked」",
@@ -245,7 +336,12 @@
       "publishedAtZone": "UTC",
       "bookmarks": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction (delusional prompts): @edonadei reported \"wait it just worked\""
+        }
+      }
     },
     {
       "title": "复现（妄想提示词）：LawrenceW_Zen 用 Neon 跑出「100 倍提升」（自述）",
@@ -254,10 +350,29 @@
       "publishedAtZone": "UTC",
       "bookmarks": 130,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Reproduction (delusional prompts): @LawrenceW_Zen self-reported a \"100x speedup\" with Neon"
+        }
+      }
     }
   ],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "lauren",
+      "displaySubtitle": "AI Coding Prompts · pstack Skills · Formal Verification · Bot Automation",
+      "bio": "Focus: AI engineering prompts, pstack agent skills, formal verification, and bot automation. Her AGENTS.md audit prompt converts prose rules into lints and tests, with at least 5 independent quantified reproductions (including -41% input tokens and shrinking AGENTS.md from 13.4KB to 540B).",
+      "focusAreas": [
+        "AI Engineering Prompts",
+        "pstack Agent Skills",
+        "Formal Verification",
+        "Bot Automation"
+      ],
+      "copyablePromptTitle": "Prompt to audit AGENTS.md, skills, and cursor rules"
+    }
+  }
 }

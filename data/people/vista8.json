@@ -28,37 +28,72 @@
     {
       "title": "① 全局体检：大扫除用这句",
       "sourceUrl": "https://x.com/vista8/status/2128019574188896613",
-      "code": "你是产品经理、UX 研究员与顶级 UI 设计师的集合体，主动走查每个页面与交互细节，自行决定顺序与优先级。从信息架构、用户流程、操作效率、反馈机制、视觉层级、组件一致性六个维度审视，高优先级直接修复，其余整理成可执行方案。目标是行业顶级，不是“能用就行”。"
+      "code": "你是产品经理、UX 研究员与顶级 UI 设计师的集合体，主动走查每个页面与交互细节，自行决定顺序与优先级。从信息架构、用户流程、操作效率、反馈机制、视觉层级、组件一致性六个维度审视，高优先级直接修复，其余整理成可执行方案。目标是行业顶级，不是“能用就行”。",
+      "i18n": {
+        "en": {
+          "title": "1. Full-App UX/UI Audit Prompt"
+        }
+      }
     },
     {
       "title": "② 做减法：治复杂设置页",
       "sourceUrl": "https://x.com/vista8/status/2128019574188896613",
-      "code": "从第一性原理思考，什么功能该强化，什么可以弱化、隐藏或放到高级设置。要渐进呈现，别把所有功能都直接暴露给用户。\n\n加低频新功能时补一句：\n你想想怎么更优雅地实现，不影响没有这个需求的人。"
+      "code": "从第一性原理思考，什么功能该强化，什么可以弱化、隐藏或放到高级设置。要渐进呈现，别把所有功能都直接暴露给用户。\n\n加低频新功能时补一句：\n你想想怎么更优雅地实现，不影响没有这个需求的人。",
+      "i18n": {
+        "en": {
+          "title": "2. Progressive Disclosure for Complex Settings"
+        }
+      }
     },
     {
       "title": "③ 推倒重来：拉高审美天花板",
       "sourceUrl": "https://x.com/vista8/status/2128019574188896613",
-      "code": "重设计：用最苛刻挑剔的眼光重做 [首页/弹层]，让人觉得这是艺术品。\n\n锚定基准：按苹果官方推荐 App / [Vercel] 的水准重做，默认浅色，超级精细。\n\n统一风格：基于这个 logo 改造设计风格和布局，配色不要渐变。"
+      "code": "重设计：用最苛刻挑剔的眼光重做 [首页/弹层]，让人觉得这是艺术品。\n\n锚定基准：按苹果官方推荐 App / [Vercel] 的水准重做，默认浅色，超级精细。\n\n统一风格：基于这个 logo 改造设计风格和布局，配色不要渐变。",
+      "i18n": {
+        "en": {
+          "title": "3. High-Bar Redesign & Visual Anchor Prompt"
+        }
+      }
     },
     {
       "title": "④ 像素级精修：甩破绽，逼它举一反三",
       "sourceUrl": "https://x.com/vista8/status/2128019574188896613",
-      "code": "排版布局还能更精细打磨吗？比如 [tab 没对齐、右侧双分割线、留白太宽] 等等类似问题，你全部排查。按钮配色、内外边距、组件一致性都按顶级设计师标准处理。"
+      "code": "排版布局还能更精细打磨吗？比如 [tab 没对齐、右侧双分割线、留白太宽] 等等类似问题，你全部排查。按钮配色、内外边距、组件一致性都按顶级设计师标准处理。",
+      "i18n": {
+        "en": {
+          "title": "4. Pixel-Level Polish & Alignment Sweep"
+        }
+      }
     },
     {
       "title": "⑤ 抄作业：专治闭门造车",
       "sourceUrl": "https://x.com/vista8/status/2128019574188896613",
-      "code": "总感觉哪里不好看、不够直觉。你搜全网最好的同类产品和开源项目，比如 [小宇宙 / Apple Podcasts]，把真正好用的交互和视觉方案吸收过来。\n\n想要灵感就加码：\n继续想 100 个点子，调研 20 款开源项目，择优做最惊艳的 10 个。"
+      "code": "总感觉哪里不好看、不够直觉。你搜全网最好的同类产品和开源项目，比如 [小宇宙 / Apple Podcasts]，把真正好用的交互和视觉方案吸收过来。\n\n想要灵感就加码：\n继续想 100 个点子，调研 20 款开源项目，择优做最惊艳的 10 个。",
+      "i18n": {
+        "en": {
+          "title": "5. Cross-Product Reference & Open-Source Inspiration"
+        }
+      }
     },
     {
       "title": "⑥ 中文排版 + 空状态兜底",
       "sourceUrl": "https://x.com/vista8/status/2128019574188896613",
-      "code": "全面优化阅读体验，尤其中文排版可读性，靠字号、字色、段落、间距与留白拉开层次，不用生硬分割线，要比纽约时报还好。同时检查所有未配置、加载中、无数据的空状态，设计要优雅。"
+      "code": "全面优化阅读体验，尤其中文排版可读性，靠字号、字色、段落、间距与留白拉开层次，不用生硬分割线，要比纽约时报还好。同时检查所有未配置、加载中、无数据的空状态，设计要优雅。",
+      "i18n": {
+        "en": {
+          "title": "6. Typography Readability & Empty-State Polish"
+        }
+      }
     },
     {
       "title": "⑦ 加灵性：情绪动线 + 传播欲",
       "sourceUrl": "https://x.com/vista8/status/2128019574188896613",
-      "code": "加一些有趣的小动效，让产品更有灵性和品味，但要克制不吵闹。考虑用户的情绪动线，在关键成果处给 aha-moment 和惊喜感，让人觉得很有面子、很愿意分享。"
+      "code": "加一些有趣的小动效，让产品更有灵性和品味，但要克制不吵闹。考虑用户的情绪动线，在关键成果处给 aha-moment 和惊喜感，让人觉得很有面子、很愿意分享。",
+      "i18n": {
+        "en": {
+          "title": "7. Restrained Micro-Interactions & Shareable Moments"
+        }
+      }
     }
   ],
   "evidences": [
@@ -74,7 +109,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Playbook of go-to prompts for AI-assisted macOS/iOS app development (10 slides)"
+        }
+      }
     },
     {
       "id": "EV-02",
@@ -88,7 +128,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Hands-on field test of the official Douyin CLI"
+        }
+      }
     },
     {
       "id": "EV-03",
@@ -102,11 +147,30 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Built a custom CleanShot X alternative on top of open-source Snapzy"
+        }
+      }
     }
   ],
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "Xiangyang Qiaomu (vista8)",
+      "displaySubtitle": "AI macOS/iOS Apps · Prompts · Hands-On Tool Tests",
+      "bio": "Focus: building macOS and iOS apps with AI, reusable UI/UX prompts, and hands-on tool testing. Published a 7-prompt playbook for macOS/iOS polish alongside practical app builds.",
+      "focusAreas": [
+        "AI macOS Dev",
+        "iOS Apps",
+        "Prompts",
+        "Tool Benchmarks"
+      ],
+      "copyablePromptTitle": "Go-to prompts for AI-assisted macOS/iOS development"
+    }
+  }
 }

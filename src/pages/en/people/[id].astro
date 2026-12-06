@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PersonView from '@/components/views/PersonView.astro';
+import { getDataset, getPersonProfile } from '@/lib/data';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  getDataset().people.map((person) => ({ params: { id: person.id } }));
+
+const { id } = Astro.params;
+const profile = id ? getPersonProfile(id) : null;
+if (!profile) return Astro.redirect('/404/');
+---
+
+<PersonView profile={profile} locale="en" />

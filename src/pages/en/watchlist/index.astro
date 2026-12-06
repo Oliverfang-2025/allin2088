@@ -1,0 +1,8 @@
+---
+import WatchlistPageView from '@/components/views/WatchlistPageView.astro';
+import { getDataset } from '@/lib/data';
+
+const { latestWatchlist } = getDataset();
+---
+
+<WatchlistPageView locale="en" watchlist={latestWatchlist} isLatest={true} />

@@ -1,0 +1,330 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TestedSeal from '@/components/TestedSeal.astro';
+import { getDataset } from '@/lib/data';
+import { localizedPath, type Locale } from '@/lib/i18n';
+import { buildAlternateUrls, buildMethodologyJsonLd, METHODOLOGY_FAQS } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, latestIssue } = getDataset();
+const faqs = METHODOLOGY_FAQS[locale];
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Methodology' : '方法论', path: localizedPath('/methodology/', locale) },
+];
+const jsonLd = buildMethodologyJsonLd(site, latestIssue.publishedAt, faqs, breadcrumbs, locale);
+const alternateUrls = buildAlternateUrls('/methodology/', site.domain, true, true);
+
+const title = isEn ? 'Scoring Methodology & Eligibility Rules' : '公开评分标准与方法论：100 分制可复现排行规则';
+const description = isEn
+  ? `${site.siteEnglishName} public rubric: ranks hands-on people only on a 100-point scale (Reproducibility 40, Bookmark/Star Impact 30, 90-Day Consistency 20, Oliver Tested +10).`
+  : `${site.siteName} 公开评审规则：只排实践者、100 分制（可复现 40 / 受益规模 30 / 持续性 20 / Oliver 实测 +10）与公开证据规范。`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? '/og/en/default.png' : '/og/default.png'}
+  ogType="article"
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a><span class="breadcrumb-sep">/</span>
+    <span>{isEn ? 'Methodology' : '方法论'}</span>
+  </nav>
+
+  <header class="hero-card surface-card rule-top-navy">
+    <p class="eyebrow">METHODOLOGY &amp; GOVERNANCE CHARTER</p>
+    <h1>{isEn ? 'Public Scoring Methodology & Eligibility Rules' : '公开评分标准与方法论'}</h1>
+    <p class="hero-lead">
+      {isEn
+        ? 'Every score is auditable and every claim links directly to its primary source. We rank individual practitioners who publish reproducible AI workflows, never products, hype, or aggregators.'
+        : '每一分都可回溯，每一条证据均附原始链接。本榜单只排亲手实战、公开可复现成果的人，不排产品、搬运号或纯观点博主。'}
+    </p>
+  </header>
+
+  <div class="m-layout">
+    <aside class="m-toc surface-card" aria-label={isEn ? 'Methodology sections' : '方法论章节目录'}>
+      <p class="toc-t">{isEn ? 'Contents' : '文档目录'}</p>
+      <ol class="toc-list">
+        <li><a href="#confirmed">{isEn ? '01 Core Rules & Red Lines' : '01 核心原则与红线'}</a></li>
+        <li><a href="#formula">{isEn ? '02 100-Point Formula' : '02 100 分制计分公式'}</a></li>
+        <li><a href="#dimensions">{isEn ? '03 R / B / S Tier Rubric' : '03 R / B / S 分档细则'}</a></li>
+        <li><a href="#certification">{isEn ? '04 Two-Tier Certification' : '04 两级认证与门槛'}</a></li>
+        <li><a href="#benchmark">{isEn ? '05 #1 Benchmark Profile' : '05 一号位标杆画像'}</a></li>
+        <li><a href="#limitations">{isEn ? '06 Data Hygiene & Cadence' : '06 数据规范与更新节奏'}</a></li>
+        <li><a href="#faq">{isEn ? '07 Methodology FAQ' : '07 规则常见问题'}</a></li>
+      </ol>
+    </aside>
+
+    <div class="m-body">
+      {isEn ? (
+        <>
+          <section id="confirmed" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 01 · CORE RULES</p>
+            <h2>Core Principles &amp; Disqualification Red Lines</h2>
+            <p><strong>We rank people, not products or articles.</strong> Nationality, company, and follower count are ignored; only verifiable hands-on value counts:</p>
+            <ol class="m-list">
+              <li><strong>Eligibility Threshold:</strong> Must personally build and demonstrate real results. Aggregators, commentary-only accounts, clickbait, and course-promo funnels are disqualified.</li>
+              <li><strong>Reproducibility Weighs Most:</strong> Evaluates directly copyable prompts/code, verifiable before-and-after metrics, and independent third-party replications.</li>
+              <li><strong>Impact Counts Bookmarks Only:</strong> X bookmarks signal "saved to use"; likes, views, and follower counts never score points.</li>
+              <li><strong>90-Day Consistency Window:</strong> Measures authentic hands-on output over the trailing 90 days.</li>
+              <li><strong>Two-Tier Certification:</strong> Complete public evidence qualifies for ranking; workflows Oliver personally reproduces on a real project earn the Field-Tested seal and up to +10 bonus points.</li>
+              <li><strong>GitHub Star Max-Of Rule:</strong> Solo-led practical GitHub repo stars can convert to Impact points, taking the higher of X bookmarks or GitHub stars.</li>
+              <li><strong>Own-Product Launch Posts Excluded:</strong> Launch announcements do not count as practice posts; genuine engineering workflows built with one's own product still count.</li>
+              <li><strong>Replicators Count Toward the Original Author:</strong> Accounts that only reproduce another person's prompt are not ranked separately; their results strengthen the original author's R3 evidence.</li>
+              <li><strong>Translations &amp; Repackaging Excluded:</strong> Accounts focused on translating or summarizing other builders' posts are excluded.</li>
+            </ol>
+          </section>
+
+          <section id="formula" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 02 · SCORING FORMULA</p>
+            <h2>100-Point Capped Scoring Formula</h2>
+            <p>Candidates who pass the eligibility gate are scored across four components:</p>
+            <div class="formula num">Total (0–100) = Reproducibility R (0–40) + Impact B (0–30) + Consistency S (0–20) + Oliver Tested T (0–10)</div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>Dimension</th><th>Max</th><th>Role</th><th>What It Measures</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Reproducibility R</strong></td><td class="num">40</td><td>Highest Weight</td><td>R1 Copyable artifacts (15) + R2 Screenshots &amp; metrics (10) + R3 Third-party reproductions (15)</td></tr>
+                  <tr><td><strong>Impact B</strong></td><td class="num">30</td><td>Reuse Demand</td><td>Higher of top-3 X practice bookmarks (last 90d) or solo-led practical GitHub repo stars</td></tr>
+                  <tr><td><strong>Consistency S</strong></td><td class="num">20</td><td>90-Day Cadence</td><td>Count of genuine hands-on posts in the trailing 90 days (excluding reposts, chatter, ads)</td></tr>
+                  <tr><td><strong>Oliver Tested T</strong></td><td class="num">+10</td><td>Field Bonus</td><td>+10 when Oliver reproduces the workflow on a real project; 0 with reason logged otherwise</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="dimensions" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 03 · RUBRIC TIERS</p>
+            <h2>R / B / S Dimension Tiers</h2>
+            <div class="dim">
+              <h3>Reproducibility R (0–40 pts)</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Sub-Metric</th><th>Range</th><th>Criteria</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>R1 Copyable Artifacts</strong></td><td class="num">0–15</td><td>15 = full prompt/code/repo ready to run; 10 = key prompt snippet or installable skill; 5 = method outline needing manual assembly; 0 = none</td></tr>
+                    <tr><td><strong>R2 Screenshots &amp; Metrics</strong></td><td class="num">0–10</td><td>10 = quantified before/after numbers or verifiable output; 5 = screenshots without quantitative data; 0 = none</td></tr>
+                    <tr><td><strong>R3 Third-Party Reproductions</strong></td><td class="num">0–15</td><td>15 = 5+ independent replications with at least 2 quantified; 10 = 3–4; 5 = 1–2; 0 = none captured</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="dim">
+              <h3>Impact B (0–30 pts)</h3>
+              <ul class="callout tier-list">
+                <li><strong>Primary (sum of top-3 X practice post bookmarks):</strong> ≥50,000 = 30; ≥20,000 = 25; ≥10,000 = 20; ≥5,000 = 15; ≥1,000 = 10; ≥300 = 5; &lt;300 = 2.</li>
+                <li><strong>Alternate (solo-led practical GitHub repo stars, max-of):</strong> ≥100k = 30; ≥30k = 25; ≥10k = 20; ≥3k = 15; ≥1k = 10.</li>
+                <li>Likes, followers, and impressions never count. Multi-maintainer org repos are listed for reference only.</li>
+              </ul>
+            </div>
+            <div class="dim">
+              <h3>Consistency S (0–20 pts)</h3>
+              <ul class="callout tier-list">
+                <li><strong>Hands-on practice posts in last 90 days:</strong> ≥12 = 20; 8–11 = 15; 4–7 = 10; 2–3 = 5; 1 = 2; 0 = 0.</li>
+                <li><strong>Sample Extrapolation:</strong> High-frequency builders may be extrapolated from recent original-post samples, always disclosed in their profile score notes.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="certification" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 04 · CERTIFICATION &amp; STATUS LINES</p>
+            <h2>Two-Tier Certification &amp; Qualification Cutoffs</h2>
+            <div class="cert-grid">
+              <div class="cert-c">
+                <TestedSeal tested={false} size="md" locale="en" />
+                <h3>Tier 1: Evidence Verified</h3>
+                <p>Passes eligibility with <strong>R ≥ 12 and Base Score ≥ 35</strong>, complete primary links, ranked on the 90-point base scale.</p>
+              </div>
+              <div class="cert-c cert-tested">
+                <TestedSeal tested={true} size="md" locale="en" />
+                <h3>Tier 2: Oliver Field-Tested</h3>
+                <p>Oliver reproduces the published prompt or workflow on a real project, publishes the field-test dossier, and awards up to <strong>+10 bonus points</strong> (100 max).</p>
+              </div>
+            </div>
+            <p class="note-bar"><strong>Weekly Watchlist:</strong> Hands-on builders with promising early work but incomplete evidence enter the Weekly Watchlist until ready for a monthly edition.</p>
+          </section>
+
+          <section id="benchmark" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 05 · BENCHMARK</p>
+            <h2>#1 Benchmark Profile</h2>
+            <div class="callout bm-box">
+              <p>Our #1 benchmark is <a href="/en/people/poteto/"><strong>lauren (@poteto)</strong></a>: her AGENTS.md / skills audit prompt and Grok Bot automation guide earned tens of thousands of bookmarks and at least 5 independent quantified replications from engineers cutting token usage and prompt bloat.</p>
+              <a href="/en/people/poteto/" class="btn-outline">Inspect lauren (@poteto) Full Evidence Dossier →</a>
+            </div>
+          </section>
+
+          <section id="limitations" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 06 · DATA HYGIENE</p>
+            <h2>Data Hygiene &amp; Publishing Cadence</h2>
+            <ul class="m-list">
+              <li><strong>Source Traceability:</strong> Every work and third-party reproduction links to its original post or repo with an explicit capture date.</li>
+              <li><strong>No Fabricated Zeros:</strong> Unfetched metrics are stored as null and rendered as N/A—never 0 or guessed values.</li>
+              <li><strong>Open Corrections:</strong> Missing replications or metric updates can be reported anytime via the <a href="/en/about/">About page</a>.</li>
+              <li><strong>Schedule:</strong> Monthly editions publish on the 1st of each month; weekly watchlists track rising builders.</li>
+            </ul>
+          </section>
+        </>
+      ) : (
+        <>
+          <section id="confirmed" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 01 · CORE RULES</p>
+            <h2>核心原则与淘汰红线</h2>
+            <p><strong>排的是人，不是产品或文章。</strong>不分国籍、不分公司、不看粉丝量级，只按真实实践价值排名：</p>
+            <ol class="m-list">
+              <li><strong>入榜门槛：</strong>必须亲手实战并给出真实效果。搬运、纯观点、标题党、引流卖课直接淘汰。</li>
+              <li><strong>可复现权重最高：</strong>重点核查可直接复制的提示词或代码、真实截图与数据、他人照做成功反馈。</li>
+              <li><strong>受益规模只看收藏：</strong>只看代表「存下来要用」的收藏数，不看点赞数、粉丝数与浏览量。</li>
+              <li><strong>持续性看近 90 天：</strong>按最近 90 天内真实实践产出计算。</li>
+              <li><strong>两级认证：</strong>证据齐全即可上榜；Oliver 亲手在自己项目上跑通的，加「Oliver 实测」标记并在总分中加分。</li>
+              <li><strong>GitHub Star 折算取高：</strong>本人主导的实践类仓库 GitHub Star 可折算成受益规模，与 X 实践帖收藏取较高的一项计分。</li>
+              <li><strong>自家产品发布帖不算实践帖：</strong>自家产品发布公告不计入实践帖；本人使用自家产品完成的真实工程实践仍予计入。</li>
+              <li><strong>纯复现者不算实践者：</strong>仅复现他人提示词的账号不作为独立实践者上榜，其复现结果计入原作者的「第三方复现」证据。</li>
+              <li><strong>翻译、解读、转述按搬运淘汰：</strong>以二次翻译、搬运解读或转述为主的账号一律不收。</li>
+            </ol>
+          </section>
+
+          <section id="formula" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 02 · SCORING FORMULA</p>
+            <h2>100 分封顶制计分公式</h2>
+            <p>未过入榜门槛不予打分，总分由四项构成：</p>
+            <div class="formula num">总分 (0–100) = 可复现 R (0–40) + 受益规模 B (0–30) + 持续性 S (0–20) + Oliver 实测 T (0–10)</div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead><tr><th>维度</th><th>满分</th><th>定位</th><th>衡量核心</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>可复现 R</strong></td><td class="num">40</td><td>权重最高</td><td>R1 可复制内容 (15) + R2 真实截图数据 (10) + R3 第三方复现反馈 (15)</td></tr>
+                  <tr><td><strong>受益规模 B</strong></td><td class="num">30</td><td>留存复用</td><td>近 90 天 X 实践帖收藏 Top 3 之和，或主导实践仓库 GitHub Star 折算取高</td></tr>
+                  <tr><td><strong>持续性 S</strong></td><td class="num">20</td><td>90 天窗口</td><td>近 90 天内不含转发/闲聊/产品广告的真实实践帖条数</td></tr>
+                  <tr><td><strong>Oliver 实测 T</strong></td><td class="num">+10</td><td>亲测加分</td><td>Oliver 在自身真实项目按步骤跑通 +10 分；未跑通记录原因、不加分</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="dimensions" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 03 · RUBRIC TIERS</p>
+            <h2>三项基础维度分档细则</h2>
+            <div class="dim">
+              <h3>可复现 R（0–40 分）</h3>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>子项</th><th>分值</th><th>判定标准</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>R1 可直接复制的内容</strong></td><td class="num">0–15</td><td>15 = 完整提示词/代码/仓库可直接用；10 = 关键提示词片段或可安装的 skill；5 = 方法描述但需自行补全；0 = 无</td></tr>
+                    <tr><td><strong>R2 真实截图和数据</strong></td><td class="num">0–10</td><td>10 = 有前后对比数字或可核实产出；5 = 有截图但无量化数据；0 = 无</td></tr>
+                    <tr><td><strong>R3 第三方复现反馈</strong></td><td class="num">0–15</td><td>15 = 不少于 5 条他人照做成功且至少 2 条带量化数据；10 = 3–4 条；5 = 1–2 条；0 = 未获取</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="dim">
+              <h3>受益规模 B（0–30 分）</h3>
+              <ul class="callout tier-list">
+                <li><strong>主口径（X 实践帖收藏 Top 3 之和）：</strong>≥50,000 = 30；≥20,000 = 25；≥10,000 = 20；≥5,000 = 15；≥1,000 = 10；≥300 = 5；不足 300 = 2。</li>
+                <li><strong>辅口径（本人主导的实践类仓库 GitHub Star，与主口径取高）：</strong>≥100k = 30；≥30k = 25；≥10k = 20；≥3k = 15；≥1k = 10。</li>
+                <li>点赞数、粉丝数与浏览量一律不计分。非个人主导的公共仓库 Star 仅作参考，不参与取高。</li>
+              </ul>
+            </div>
+            <div class="dim">
+              <h3>持续性 S（0–20 分）</h3>
+              <ul class="callout tier-list">
+                <li><strong>近 90 天实践帖条数（剔除转发、闲聊、自家产品公告）：</strong>≥12 条 = 20；8–11 条 = 15；4–7 条 = 10；2–3 条 = 5；1 条 = 2；0 条 = 0。</li>
+                <li><strong>样本外推：</strong>高频作者按近期原创样本内实践帖密度外推，并在个人页评分依据中标注。</li>
+              </ul>
+            </div>
+          </section>
+
+          <section id="certification" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 04 · CERTIFICATION &amp; STATUS LINES</p>
+            <h2>两级认证与候选状态线</h2>
+            <div class="cert-grid">
+              <div class="cert-c">
+                <TestedSeal tested={false} size="md" locale="zh" />
+                <h3>一级：公开证据认证</h3>
+                <p>过入榜门槛且满足 <strong>R ≥ 12、基础总分 ≥ 35</strong>，公开证据齐全，按基础 90 分制参与排序。</p>
+              </div>
+              <div class="cert-c cert-tested">
+                <TestedSeal tested={true} size="md" locale="zh" />
+                <h3>二级：Oliver 亲手实测认证</h3>
+                <p>Oliver 亲手在自己项目上跑通其公开提示词或代码后，加盖朱砂「Oliver 实测」标记、公开实测过程与结论，并在总分中 <strong>+10 分</strong>（满分 100）。</p>
+              </div>
+            </div>
+            <p class="note-bar"><strong>观察名单与未过门槛：</strong>过实战门槛但公开证据尚不够充分者进入「新晋观察名单」持续追踪，不进入当期正式候选榜；未过门槛者不展示在公开榜单中。</p>
+          </section>
+
+          <section id="benchmark" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 05 · BENCHMARK</p>
+            <h2>一号位标杆画像</h2>
+            <div class="callout bm-box">
+              <p>本榜单以 X 平台上的 <a href="/people/poteto/"><strong>lauren（@poteto）</strong></a> 作为一号位标杆：她公开的提示词与工程工作流（如审计 AGENTS.md / skills 提示词、Grok Bot 自动化长文）获得极高收藏，且引用帖中已有至少 5 位开发者照做跑通并给出真实量化降本提速数字。</p>
+              <a href="/people/poteto/" class="btn-outline">查看 lauren (@poteto) 完整公开证据档案 →</a>
+            </div>
+          </section>
+
+          <section id="limitations" class="m-sec surface-card">
+            <p class="eyebrow">SECTION 06 · DATA HYGIENE</p>
+            <h2>数据规范与更新节奏</h2>
+            <ul class="m-list">
+              <li><strong>证据可溯源：</strong>代表作品与第三方复现均附原帖或仓库直链，并标注抓取日期。</li>
+              <li><strong>据实记录：</strong>接口未返回的指标显示「未获取」，绝不用 0 或估计值替代。</li>
+              <li><strong>开放纠错：</strong>评论区与引用帖可能存在遗漏，欢迎通过 <a href="/about/">关于页</a> 补充复现线索或提交纠错。</li>
+              <li><strong>更新节奏：</strong>每月 1 日更新月榜，每周更新新晋观察名单。</li>
+            </ul>
+          </section>
+        </>
+      )}
+
+      <section id="faq" class="m-sec surface-card">
+        <p class="eyebrow">SECTION 07 · METHODOLOGY FAQ</p>
+        <h2>{isEn ? 'Methodology FAQ' : '评分细则常见问题'}</h2>
+        <div class="m-faq-list">
+          {faqs.map((item) => (
+            <div class="m-faq-item">
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .m-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .m-toc { position: sticky; top: 20px; padding: 18px; }
+  .toc-t { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-hairline); }
+  .toc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
+  .toc-list a { color: var(--ink-secondary); display: block; }
+  .m-body, .m-sec, .dim { display: flex; flex-direction: column; gap: 14px; }
+  .m-body { gap: 20px; }
+  .m-sec { padding: 24px 28px; scroll-margin-top: 20px; }
+  .m-sec h2 { font-size: 22px; }
+  .m-sec p, .m-list { font-size: 14.5px; color: var(--ink-secondary); line-height: 1.72; }
+  .m-sec strong { color: var(--ink-primary); }
+  .m-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; }
+  .formula { padding: 16px 18px; background: var(--navy-authority); color: #fff; border-radius: var(--radius-sharp); font-size: 14.5px; font-weight: 600; overflow-x: auto; }
+  .dim h3 { font: 700 16px var(--font-sans); color: var(--navy-authority); }
+  .tier-list { margin: 0; padding-left: 32px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--ink-secondary); }
+  .cert-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .cert-c { padding: 18px; border: 1px solid var(--border-hairline); background: var(--paper-canvas); display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .cert-tested { border-color: var(--seal-vermilion-border); background: rgba(253, 242, 242, 0.35); }
+  .cert-c h3 { font: 700 15.5px var(--font-sans); }
+  .note-bar { padding: 10px 14px; background: var(--paper-subtle); border: 1px solid var(--border-hairline); font-size: 13.5px !important; }
+  .bm-box { border-left-color: var(--seal-gold); display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .m-faq-list { display: flex; flex-direction: column; gap: 14px; }
+  .m-faq-item { padding-top: 12px; border-top: 1px solid var(--border-hairline); }
+  .m-faq-item:first-child { padding-top: 0; border-top: none; }
+  .m-faq-item h3 { font: 700 15px/1.4 var(--font-sans); color: var(--ink-primary); margin-bottom: 4px; }
+  @media (max-width: 900px) { .m-layout, .cert-grid { grid-template-columns: 1fr; } .m-toc { position: static; } }
+  @media (max-width: 640px) { .m-sec { padding: 18px; } }
+</style>

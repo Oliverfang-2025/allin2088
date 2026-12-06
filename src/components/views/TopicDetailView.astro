@@ -1,0 +1,160 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TestedSeal from '@/components/TestedSeal.astro';
+import ScoreBar from '@/components/ScoreBar.astro';
+import { getDataset, type EnrichedTopic } from '@/lib/data';
+import { formatScore, padRank } from '@/lib/format';
+import { localizedPath, pickEntryCopy, pickPersonCopy, pickTopicCopy, type Locale } from '@/lib/i18n';
+import { buildAlternateUrls, buildTopicDetailJsonLd, trimTitleCore } from '@/lib/seo';
+
+interface Props {
+  topic: EnrichedTopic;
+  locale: Locale;
+}
+
+const { topic, locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, topics } = getDataset();
+const tCopy = pickTopicCopy(topic, locale);
+const otherTopics = topics.filter((t) => t.slug !== topic.slug && (isEn ? t.enIndexable : t.isIndexable));
+const isNoindex = isEn ? !topic.enIndexable : !topic.isIndexable;
+const alternateUrls = buildAlternateUrls(`/topics/${topic.slug}/`, site.domain, topic.isIndexable, topic.enIndexable);
+
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Topics' : '主题索引', path: localizedPath('/topics/', locale) },
+  { name: tCopy.name, path: localizedPath(`/topics/${topic.slug}/`, locale) },
+];
+const jsonLd = buildTopicDetailJsonLd(site, topic, breadcrumbs, locale);
+
+const title = isEn
+  ? trimTitleCore(`Top ${tCopy.name} Practitioners`, 54)
+  : trimTitleCore(`${tCopy.name} AI 实践者排行`, 36);
+const description = isEn
+  ? `${tCopy.description} Features ${topic.members.length} verified builders with direct links to prompts, repositories, and reproduction metrics.`
+  : `${tCopy.description} 当前收录 ${topic.members.length} 位上榜实践者及可复制提示词、开源仓库与复现证据。`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? `/og/en/topics/${topic.slug}.png` : `/og/topics/${topic.slug}.png`}
+  robots={isNoindex ? 'noindex, follow' : 'index, follow'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a><span class="breadcrumb-sep">/</span>
+    <a href={localizedPath('/topics/', locale)}>{isEn ? 'Topics' : '主题索引'}</a><span class="breadcrumb-sep">/</span>
+    <span>{tCopy.name}</span>
+  </nav>
+
+  <header class="hero-card surface-card rule-top-navy">
+    <div class="meta-row num">
+      <span class="code-badge">TOPIC · {topic.slug.toUpperCase()}</span>
+      <span>{topic.members.length} {isEn ? 'Verified Practitioners' : '位上榜实践者'}</span>
+    </div>
+    <h1>{isEn ? `${tCopy.name} — Ranked AI Practitioners` : `${tCopy.name}：AI 实践者排行`}</h1>
+    <p class="hero-lead">{tCopy.description}</p>
+  </header>
+
+  <section class="member-list">
+    {topic.members.map((profile) => {
+      const pCopy = pickPersonCopy(profile.person, locale);
+      const entry = profile.latestEntry;
+      const eCopy = entry ? pickEntryCopy(entry, locale) : null;
+      const href = localizedPath(`/people/${profile.person.id}/`, locale);
+      return (
+        <article class="m-card surface-card">
+          <div class="m-left">
+            <div class="meta-row">
+              {entry && <span class="navy-badge num">#{padRank(entry.rank)}</span>}
+              <h2 class="m-name"><a href={href}>{pCopy.name}</a></h2>
+              <span class="num muted">{profile.person.handle}</span>
+              <TestedSeal tested={Boolean(entry?.oliverTested)} size="sm" locale={locale} />
+            </div>
+            <p class="m-reason">{eCopy ? eCopy.oneLineReason : pCopy.bio}</p>
+            <div class="m-links num">
+              <a href={href} class="ml-primary">{isEn ? 'Full Dossier →' : '查看完整档案 →'}</a>
+              <a href={`${href}#evidences`}>
+                {isEn ? `${profile.person.evidences.length} ${profile.person.evidences.length === 1 ? 'Evidence' : 'Evidence Items'}` : `代表证据 ${profile.person.evidences.length} 条`}
+              </a>
+              {(profile.person.promptSnippets?.length ?? 0) > 0 && (
+                <a href={`${href}#prompts`}>{isEn ? 'Copyable Prompts' : '可复制提示词'}</a>
+              )}
+              {profile.reproductionCount > 0 && (
+                <a href={`${href}#reproductions`}>
+                  {isEn ? `${profile.reproductionCount} ${profile.reproductionCount === 1 ? 'Reproduction' : 'Reproductions'}` : `第三方复现 ${profile.reproductionCount} 条`}
+                </a>
+              )}
+            </div>
+          </div>
+          {entry && (
+            <div class="m-score">
+              <span class="ms-val num">{formatScore(entry.scores.total)}<small>/100</small></span>
+              <ScoreBar
+                reproducibility={entry.scores.reproducibility}
+                impact={entry.scores.impact}
+                consistency={entry.scores.consistency}
+                oliverBonus={entry.scores.oliverBonus}
+                height={6}
+              />
+              <span class="ms-sub num">
+                R {formatScore(entry.scores.reproducibility)} · B {formatScore(entry.scores.impact)} · S {formatScore(entry.scores.consistency)}
+              </span>
+            </div>
+          )}
+        </article>
+      );
+    })}
+  </section>
+
+  {otherTopics.length > 0 && (
+    <section class="other-sec">
+      <div class="section-header">
+        <h2>{isEn ? 'Explore Other Topics' : '探索其他实践主题'}</h2>
+        <a href={localizedPath('/topics/', locale)} class="section-meta">{isEn ? 'All Topics →' : '全部主题 →'}</a>
+      </div>
+      <div class="other-grid">
+        {otherTopics.map((ot) => {
+          const otCopy = pickTopicCopy(ot, locale);
+          return (
+            <a href={localizedPath(`/topics/${ot.slug}/`, locale)} class="ot-card surface-card">
+              <div class="ot-top num">
+                <span>{ot.slug}</span>
+                <span>{ot.members.length} {isEn ? 'builders' : '人'}</span>
+              </div>
+              <h3>{otCopy.name}</h3>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<style>
+  .member-list { display: flex; flex-direction: column; gap: 14px; margin-bottom: 34px; }
+  .m-card { display: grid; grid-template-columns: minmax(0, 1.8fr) 200px; gap: 20px; padding: 20px 22px; align-items: center; }
+  .m-left { display: flex; flex-direction: column; gap: 8px; }
+  .m-name { font-size: 20px; }
+  .m-name a { color: var(--ink-primary); }
+  .muted { color: var(--ink-muted); font-size: 13px; }
+  .m-reason { font-size: 14px; color: var(--ink-secondary); line-height: 1.65; }
+  .m-links { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12.5px; }
+  .ml-primary { font-weight: 700; color: var(--navy-authority); }
+  .m-score { display: flex; flex-direction: column; gap: 6px; padding-left: 18px; border-left: 1px solid var(--border-hairline); }
+  .ms-val { font-size: 26px; font-weight: 700; color: var(--navy-authority); line-height: 1.1; }
+  .ms-val small { font-size: 13px; color: var(--ink-muted); font-weight: 500; }
+  .ms-sub { font-size: 11.5px; color: var(--ink-muted); }
+  .other-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .ot-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; color: var(--ink-primary); }
+  .ot-card:hover { border-color: var(--navy-authority); text-decoration: none; }
+  .ot-top { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--ink-muted); }
+  .ot-card h3 { font-size: 16px; }
+  @media (max-width: 820px) {
+    .m-card, .other-grid { grid-template-columns: 1fr; }
+    .m-score { padding-left: 0; padding-top: 12px; border-left: none; border-top: 1px solid var(--border-hairline); }
+  }
+</style>

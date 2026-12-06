@@ -30,7 +30,12 @@
     {
       "title": "安装 Superpowers（Claude Code / Antigravity）",
       "sourceUrl": "https://github.com/obra/superpowers",
-      "code": "# Claude Code（官方插件市场）\n/plugin install superpowers@claude-plugins-official\n\n# Claude Code（Superpowers 插件市场）\n/plugin marketplace add obra/superpowers-marketplace\n/plugin install superpowers@superpowers-marketplace\n\n# Antigravity\nagy plugin install https://github.com/obra/superpowers"
+      "code": "# Claude Code（官方插件市场）\n/plugin install superpowers@claude-plugins-official\n\n# Claude Code（Superpowers 插件市场）\n/plugin marketplace add obra/superpowers-marketplace\n/plugin install superpowers@superpowers-marketplace\n\n# Antigravity\nagy plugin install https://github.com/obra/superpowers",
+      "i18n": {
+        "en": {
+          "title": "Install Superpowers (Claude Code / Antigravity)"
+        }
+      }
     }
   ],
   "evidences": [
@@ -46,7 +51,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Superpowers 1st anniversary: nearly 300k stars, 2M unique IPs in two weeks, 56M+ clones (author-reported)"
+        }
+      }
     },
     {
       "id": "EV-02",
@@ -60,7 +70,12 @@
       "stars": 332985,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "GitHub obra/superpowers"
+        }
+      }
     },
     {
       "id": "EV-03",
@@ -74,11 +89,27 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "New free plugin turning a software engineering role into an agent plugin"
+        }
+      }
     }
   ],
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "Jesse Vincent",
+      "displaySubtitle": "Superpowers Agent Skills Framework",
+      "bio": "Focus: Superpowers agent skills framework. Open-sourced the installable Superpowers framework with 332,985 GitHub stars (captured 2026-12-05).",
+      "focusAreas": [
+        "Superpowers Agent Skills Framework"
+      ],
+      "copyablePromptTitle": "GitHub obra/superpowers (Agent Skills Framework)"
+    }
+  }
 }

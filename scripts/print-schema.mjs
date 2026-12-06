@@ -1,9 +1,4 @@
-import {
-  siteSchema,
-  personSchema,
-  issueSchema,
-  watchlistSchema,
-} from './lib/validate-core.mjs';
+import { siteSchema, personSchema, issueSchema, watchlistSchema } from './lib/validate-core.mjs';
 
 function describeSchema(schema) {
   const def = schema._def;
@@ -45,21 +40,15 @@ function describeSchema(schema) {
       return out;
     }
     case 'ZodObject': {
-      const shape = def.shape();
       const properties = {};
       const required = [];
-      for (const [k, v] of Object.entries(shape)) {
+      for (const [k, v] of Object.entries(def.shape())) {
         const desc = describeSchema(v);
         if (!desc.optional) required.push(k);
         delete desc.optional;
         properties[k] = desc;
       }
-      return {
-        type: 'object',
-        additionalProperties: def.unknownKeys !== 'strict',
-        required,
-        properties,
-      };
+      return { type: 'object', additionalProperties: def.unknownKeys !== 'strict', required, properties };
     }
     case 'ZodEffects':
       return describeSchema(def.schema);
@@ -92,16 +81,16 @@ export function buildSchemaSnapshot() {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]?.replace(/\\/g, '/')}` || process.argv[1]?.endsWith('print-schema.mjs')) {
+if (process.argv[1]?.endsWith('print-schema.mjs')) {
   const target = process.argv[2];
   const snapshot = buildSchemaSnapshot();
   if (target) {
-    const matchKey = Object.keys(snapshot.files).find((k) => k.includes(target));
-    if (!matchKey) {
+    const key = Object.keys(snapshot.files).find((k) => k.includes(target));
+    if (!key) {
       console.error(`Unknown schema target "${target}". Available: site, people, issues, watchlist`);
       process.exit(1);
     }
-    console.log(JSON.stringify({ file: matchKey, schema: snapshot.files[matchKey] }, null, 2));
+    console.log(JSON.stringify({ file: key, schema: snapshot.files[key] }, null, 2));
   } else {
     console.log(JSON.stringify(snapshot, null, 2));
   }

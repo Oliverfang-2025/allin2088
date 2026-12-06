@@ -1,0 +1,107 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import RankingBoard from '@/components/RankingBoard.astro';
+import { getDataset, type EnrichedIssue } from '@/lib/data';
+import { formatIssueCode } from '@/lib/format';
+import { formatDateByLocale, localizedPath, pickIssueCopy, pickSiteName, type Locale } from '@/lib/i18n';
+import { buildAlternateUrls, buildIssueJsonLd } from '@/lib/seo';
+
+interface Props {
+  issue: EnrichedIssue;
+  locale: Locale;
+}
+
+const { issue, locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, latestIssue, enReadiness } = getDataset();
+const isLatest = issue.id === latestIssue.id;
+const issueCopy = pickIssueCopy(issue, locale);
+const latestCopy = pickIssueCopy(latestIssue, locale);
+const enReady = Boolean(enReadiness.issues.get(issue.id));
+const isNoindex = isEn && !enReady;
+const alternateUrls = buildAlternateUrls(`/issues/${issue.id}/`, site.domain, true, enReady);
+
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Archive' : '往期存档', path: localizedPath('/archive/', locale) },
+  { name: issueCopy.title, path: localizedPath(`/issues/${issue.id}/`, locale) },
+];
+const jsonLd = buildIssueJsonLd(site, issue, breadcrumbs, locale);
+
+const title = isEn
+  ? `${issueCopy.title} — Full Monthly Archive`
+  : `${issueCopy.title}完整存档（第 ${String(issue.issueNumber).padStart(2, '0')} 期）`;
+const description = isEn
+  ? `${pickSiteName(site, 'en')} ${issueCopy.title} snapshot (${issue.periodStart} to ${issue.periodEnd}): ${issue.stats.totalPeople} ranked practitioners, ${issue.stats.totalEvidences} evidence items, and ${issue.stats.totalReproductions} reproductions.`
+  : `${site.siteName} ${issueCopy.title}历史快照（${issue.periodStart} ~ ${issue.periodEnd}）：共收录 ${issue.stats.totalPeople} 位实践者、代表作品 ${issue.stats.totalEvidences} 条、第三方复现 ${issue.stats.totalReproductions} 条。`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? `/og/en/issues/${issue.id}.png` : `/og/issues/${issue.id}.png`}
+  ogType="article"
+  robots={isNoindex ? 'noindex, follow' : 'index, follow'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a><span class="breadcrumb-sep">/</span>
+    <a href={localizedPath('/archive/', locale)}>{isEn ? 'Archive' : '往期存档'}</a><span class="breadcrumb-sep">/</span>
+    <span>{issueCopy.title}</span>
+  </nav>
+
+  {!isLatest && (
+    <div class="archive-notice">
+      <span>{isEn ? `Viewing historical snapshot (${issueCopy.title}).` : `你正在查阅历史存档期号（${issueCopy.title}）。`}</span>
+      <a href={localizedPath('/', locale)} class="num">
+        {isEn ? `Go to Latest Edition (${latestCopy.title}) →` : `跳转至最新一期（${latestCopy.title}）→`}
+      </a>
+    </div>
+  )}
+
+  <section class="hero-card surface-card rule-top-navy">
+    <div class="ih-top">
+      <div class="meta-row num">
+        <span class="code-badge">ISSUE {String(issue.issueNumber).padStart(2, '0')} · {formatIssueCode(issue.id)}</span>
+        <span>{isEn ? `Captured: ${formatDateByLocale(issue.publishedAt, locale)}` : `抓取日期：${formatDateByLocale(issue.publishedAt, locale)}`}</span>
+        <span>{isEn ? `Window: ${issue.periodStart} ~ ${issue.periodEnd}` : `窗口：${issue.periodStart} ~ ${issue.periodEnd}`}</span>
+        {issue.status === 'draft' && <span class="draft-inline-tag">DRAFT</span>}
+        {issue.isDemo && <span class="demo-inline-tag">DEMO</span>}
+      </div>
+      <div class="btn-row num">
+        {issue.previousIssueId && (
+          <a href={localizedPath(`/issues/${issue.previousIssueId}/`, locale)} class="btn-outline">
+            ← {isEn ? `Prev (${issue.previousIssueId})` : `上一期 (${issue.previousIssueId})`}
+          </a>
+        )}
+        {issue.nextIssueId && (
+          <a href={localizedPath(`/issues/${issue.nextIssueId}/`, locale)} class="btn-outline">
+            {isEn ? `Next (${issue.nextIssueId})` : `下一期 (${issue.nextIssueId})`} →
+          </a>
+        )}
+      </div>
+    </div>
+
+    <h1>{isEn ? `${issueCopy.title} Monthly Snapshot` : `${issueCopy.title}${issue.status === 'draft' ? '（候选草稿）' : '完整榜单存档'}`}</h1>
+    <p class="hero-lead">{issueCopy.editorialNote}</p>
+
+    <div class="ih-stats num">
+      <span>{isEn ? 'Ranked: ' : '上榜人数：'}<strong>{issue.stats.totalPeople}</strong></span>
+      <span>{isEn ? 'Oliver Tested: ' : 'Oliver 实测：'}<strong>{issue.stats.testedCount}</strong></span>
+      <span>{isEn ? 'Evidence: ' : '代表作品证据：'}<strong>{issue.stats.totalEvidences}{isEn ? '' : ' 条'}</strong></span>
+      <span>{isEn ? 'Reproductions: ' : '第三方复现：'}<strong>{issue.stats.totalReproductions}{isEn ? '' : ' 条'}</strong></span>
+    </div>
+  </section>
+
+  <RankingBoard issue={issue} locale={locale} />
+</BaseLayout>
+
+<style>
+  .archive-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; margin-bottom: 16px; background: var(--navy-tint); border: 1px solid rgba(11, 45, 82, 0.24); font-size: 13.5px; }
+  .archive-notice a { font-weight: 600; }
+  .ih-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .ih-stats { display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 12px; border-top: 1px solid var(--border-hairline); font-size: 13px; color: var(--ink-secondary); }
+  .ih-stats strong { color: var(--ink-primary); }
+</style>

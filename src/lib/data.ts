@@ -1,7 +1,12 @@
 import path from 'node:path';
 import {
   validateAllData,
+  hasCompletePersonEn,
+  hasCompleteIssueEn,
+  hasCompleteWatchlistEn,
+  resolvePersonTopicSlugs,
   type SiteConfig,
+  type TopicDef,
   type Person,
   type MonthlyIssue,
   type IssueEntry,
@@ -35,6 +40,7 @@ export interface PersonHistoryPoint {
   issueId: string;
   issueNumber: number;
   issueTitle: string;
+  issueTitleEn: string | null;
   issueStatus: 'draft' | 'published';
   publishedAt: string;
   rank: number;
@@ -49,21 +55,47 @@ export interface PersonProfile {
   latestEntry: EnrichedIssueEntry | null;
   latestIssueId: string | null;
   latestIssueTitle: string | null;
+  latestIssueTitleEn: string | null;
   latestIssueStatus: 'draft' | 'published' | null;
   history: PersonHistoryPoint[];
   reproductionCount: number;
+}
+
+export interface EnrichedTopic extends TopicDef {
+  minPeople: number;
+  members: PersonProfile[];
+  isIndexable: boolean;
+  enIndexable: boolean;
+}
+
+export interface PersonRelations {
+  prevRank: PersonProfile | null;
+  nextRank: PersonProfile | null;
+  related: PersonProfile[];
+}
+
+export interface EnReadiness {
+  people: Map<string, boolean>;
+  issues: Map<string, boolean>;
+  watchlists: Map<string, boolean>;
 }
 
 export interface SiteDataset {
   site: SiteConfig;
   people: Person[];
   peopleMap: Map<string, Person>;
-  issues: EnrichedIssue[]; // ascending by id
-  issuesDesc: EnrichedIssue[]; // newest first
+  personProfiles: Map<string, PersonProfile>;
+  issues: EnrichedIssue[];
+  issuesDesc: EnrichedIssue[];
   latestIssue: EnrichedIssue;
-  watchlists: WeeklyWatchlist[]; // ascending by id
-  watchlistsDesc: WeeklyWatchlist[]; // newest first
+  watchlists: WeeklyWatchlist[];
+  watchlistsDesc: WeeklyWatchlist[];
   latestWatchlist: WeeklyWatchlist | null;
+  topics: EnrichedTopic[];
+  topicsMap: Map<string, EnrichedTopic>;
+  personTopicsMap: Map<string, EnrichedTopic[]>;
+  personRelationsMap: Map<string, PersonRelations>;
+  enReadiness: EnReadiness;
 }
 
 let cachedDataset: SiteDataset | null = null;
@@ -71,13 +103,9 @@ let cachedDataset: SiteDataset | null = null;
 export function getDataset(): SiteDataset {
   if (cachedDataset) return cachedDataset;
 
-  const dataDir = path.resolve(process.cwd(), 'data');
-  const result = validateAllData(dataDir);
-
+  const result = validateAllData(path.resolve(process.cwd(), 'data'));
   if (!result.ok || !result.data) {
-    throw new Error(
-      `数据校验失败，无法构建站点:\n${result.errors.map((e) => `  - ${e}`).join('\n')}`
-    );
+    throw new Error(`数据校验失败，无法构建站点:\n${result.errors.map((e: string) => `  - ${e}`).join('\n')}`);
   }
 
   const raw = result.data as {
@@ -88,16 +116,15 @@ export function getDataset(): SiteDataset {
     watchlists: WeeklyWatchlist[];
   };
 
-  const enrichedIssues: EnrichedIssue[] = raw.issues.map((issue, idx) => {
+  const issues: EnrichedIssue[] = raw.issues.map((issue, idx) => {
     const prevIssue = idx > 0 ? raw.issues[idx - 1] : null;
     const nextIssue = idx < raw.issues.length - 1 ? raw.issues[idx + 1] : null;
-    const prevRankMap = new Map<string, number>();
+    const prevRankMap = new Map(prevIssue?.entries.map((e) => [e.personId, e.rank]) ?? []);
 
-    if (prevIssue) {
-      for (const pe of prevIssue.entries) {
-        prevRankMap.set(pe.personId, pe.rank);
-      }
-    }
+    let testedCount = 0;
+    let newEntriesCount = 0;
+    let totalEvidences = 0;
+    let totalReproductions = 0;
 
     const entries: EnrichedIssueEntry[] = issue.entries.map((entry) => {
       const person = raw.peopleMap.get(entry.personId)!;
@@ -105,107 +132,176 @@ export function getDataset(): SiteDataset {
       const delta: RankDelta = prevIssue
         ? computeRankDelta(entry.rank, previousRank)
         : { kind: 'first', label: '首期', value: null };
-
+      const evidenceCount = person.evidences.length;
+      const reproductionCount = person.reproductions?.length ?? 0;
+      if (entry.oliverTested) testedCount++;
+      if (delta.kind === 'new') newEntriesCount++;
+      totalEvidences += evidenceCount;
+      totalReproductions += reproductionCount;
       return {
         ...entry,
         person,
         previousRank,
         delta,
-        evidenceCount: person.evidences.length,
-        reproductionCount: person.reproductions?.length ?? 0,
+        evidenceCount,
+        reproductionCount,
         promptSnippetCount: person.promptSnippets?.length ?? 0,
       };
     });
 
-    const testedCount = entries.filter((e) => e.oliverTested).length;
-    const newEntriesCount = entries.filter((e) => e.delta.kind === 'new').length;
-    const totalEvidences = entries.reduce((sum, e) => sum + e.evidenceCount, 0);
-    const totalReproductions = entries.reduce((sum, e) => sum + e.reproductionCount, 0);
-
     return {
       ...issue,
       entries,
-      previousIssueId: prevIssue ? prevIssue.id : null,
-      nextIssueId: nextIssue ? nextIssue.id : null,
-      stats: {
-        totalPeople: entries.length,
-        testedCount,
-        newEntriesCount,
-        totalEvidences,
-        totalReproductions,
-      },
+      previousIssueId: prevIssue?.id ?? null,
+      nextIssueId: nextIssue?.id ?? null,
+      stats: { totalPeople: entries.length, testedCount, newEntriesCount, totalEvidences, totalReproductions },
     };
   });
 
-  const issuesDesc = [...enrichedIssues].reverse();
-  const watchlistsDesc = [...raw.watchlists].reverse();
+  const personProfiles = new Map<string, PersonProfile>();
+  for (const person of raw.people) {
+    personProfiles.set(person.id, {
+      person,
+      latestEntry: null,
+      latestIssueId: null,
+      latestIssueTitle: null,
+      latestIssueTitleEn: null,
+      latestIssueStatus: null,
+      history: [],
+      reproductionCount: person.reproductions?.length ?? 0,
+    });
+  }
+  for (const issue of issues) {
+    for (const entry of issue.entries) {
+      const profile = personProfiles.get(entry.personId);
+      if (!profile) continue;
+      profile.history.push({
+        issueId: issue.id,
+        issueNumber: issue.issueNumber,
+        issueTitle: issue.title,
+        issueTitleEn: issue.i18n?.en?.title ?? null,
+        issueStatus: issue.status,
+        publishedAt: issue.publishedAt,
+        rank: entry.rank,
+        total: entry.scores.total,
+        oliverTested: entry.oliverTested,
+        scores: entry.scores,
+        oneLineReason: entry.oneLineReason,
+      });
+      profile.latestEntry = entry;
+      profile.latestIssueId = issue.id;
+      profile.latestIssueTitle = issue.title;
+      profile.latestIssueTitleEn = issue.i18n?.en?.title ?? null;
+      profile.latestIssueStatus = issue.status;
+    }
+  }
+
+  const enReadiness: EnReadiness = {
+    people: new Map(raw.people.map((p) => [p.id, hasCompletePersonEn(p)])),
+    issues: new Map(raw.issues.map((i) => [i.id, hasCompleteIssueEn(i)])),
+    watchlists: new Map(raw.watchlists.map((w) => [w.id, hasCompleteWatchlistEn(w)])),
+  };
+
+  const topicDefs = raw.site.topics ?? [];
+  const topicMemberIds = new Map<string, string[]>(topicDefs.map((t) => [t.slug, []]));
+  const personTopicSlugSet = new Map<string, Set<string>>();
+
+  for (const person of raw.people) {
+    const slugs = resolvePersonTopicSlugs(person, topicDefs);
+    personTopicSlugSet.set(person.id, new Set(slugs));
+    for (const slug of slugs) {
+      topicMemberIds.get(slug)?.push(person.id);
+    }
+  }
+
+  const compareProfiles = (a: PersonProfile, b: PersonProfile) => {
+    const ar = a.latestEntry?.rank ?? Number.MAX_SAFE_INTEGER;
+    const br = b.latestEntry?.rank ?? Number.MAX_SAFE_INTEGER;
+    if (ar !== br) return ar - br;
+    return a.person.id.localeCompare(b.person.id);
+  };
+
+  const topics: EnrichedTopic[] = topicDefs.map((def) => {
+    const members = (topicMemberIds.get(def.slug) ?? [])
+      .map((id) => personProfiles.get(id)!)
+      .filter(Boolean)
+      .sort(compareProfiles);
+    const minPeople = def.minPeopleForIndex ?? 3;
+    const isIndexable = members.length >= minPeople;
+    const enReadyCount = members.filter((m) => enReadiness.people.get(m.person.id)).length;
+    const enIndexable = isIndexable && enReadyCount >= minPeople;
+    return { ...def, minPeople, members, isIndexable, enIndexable };
+  });
+
+  const topicsMap = new Map(topics.map((t) => [t.slug, t]));
+  const personTopicsMap = new Map<string, EnrichedTopic[]>();
+  for (const person of raw.people) {
+    const slugs = [...(personTopicSlugSet.get(person.id) ?? [])];
+    personTopicsMap.set(
+      person.id,
+      slugs.map((s) => topicsMap.get(s)!).filter(Boolean)
+    );
+  }
+
+  const latestIssue = issues[issues.length - 1];
+  const rankedProfiles = latestIssue.entries
+    .map((e) => personProfiles.get(e.personId)!)
+    .filter(Boolean);
+  const rankIndexMap = new Map(rankedProfiles.map((p, idx) => [p.person.id, idx]));
+
+  const personRelationsMap = new Map<string, PersonRelations>();
+  for (const person of raw.people) {
+    const profile = personProfiles.get(person.id)!;
+    const idx = rankIndexMap.get(person.id);
+    const prevRank = idx !== undefined && idx > 0 ? rankedProfiles[idx - 1] : null;
+    const nextRank = idx !== undefined && idx < rankedProfiles.length - 1 ? rankedProfiles[idx + 1] : null;
+    const mySlugs = personTopicSlugSet.get(person.id) ?? new Set<string>();
+    const myScore = profile.latestEntry?.scores.total ?? 50;
+
+    const candidates = [...personProfiles.values()]
+      .filter((p) => p.person.id !== person.id)
+      .map((cand) => {
+        const candSlugs = personTopicSlugSet.get(cand.person.id) ?? new Set<string>();
+        let sharedTopics = 0;
+        for (const s of mySlugs) if (candSlugs.has(s)) sharedTopics++;
+        const isNeighbor = cand.person.id === prevRank?.person.id || cand.person.id === nextRank?.person.id;
+        const scoreDiff = Math.abs((cand.latestEntry?.scores.total ?? 50) - myScore);
+        return { cand, sharedTopics, isNeighbor, scoreDiff, rank: cand.latestEntry?.rank ?? 999 };
+      })
+      .sort((a, b) => {
+        if (a.isNeighbor !== b.isNeighbor) return a.isNeighbor ? 1 : -1;
+        if (b.sharedTopics !== a.sharedTopics) return b.sharedTopics - a.sharedTopics;
+        if (a.scoreDiff !== b.scoreDiff) return a.scoreDiff - b.scoreDiff;
+        return a.rank - b.rank;
+      });
+
+    personRelationsMap.set(person.id, {
+      prevRank,
+      nextRank,
+      related: candidates.slice(0, 3).map((x) => x.cand),
+    });
+  }
 
   cachedDataset = {
     site: raw.site,
     people: raw.people,
     peopleMap: raw.peopleMap,
-    issues: enrichedIssues,
-    issuesDesc,
-    latestIssue: enrichedIssues[enrichedIssues.length - 1],
+    personProfiles,
+    issues,
+    issuesDesc: [...issues].reverse(),
+    latestIssue,
     watchlists: raw.watchlists,
-    watchlistsDesc,
+    watchlistsDesc: [...raw.watchlists].reverse(),
     latestWatchlist: raw.watchlists.length > 0 ? raw.watchlists[raw.watchlists.length - 1] : null,
+    topics,
+    topicsMap,
+    personTopicsMap,
+    personRelationsMap,
+    enReadiness,
   };
-
   return cachedDataset;
 }
 
 export function getPersonProfile(personId: string): PersonProfile | null {
-  const ds = getDataset();
-  const person = ds.peopleMap.get(personId);
-  if (!person) return null;
-
-  const history: PersonHistoryPoint[] = [];
-  let latestEntry: EnrichedIssueEntry | null = null;
-  let latestIssueId: string | null = null;
-  let latestIssueTitle: string | null = null;
-  let latestIssueStatus: 'draft' | 'published' | null = null;
-
-  for (const issue of ds.issues) {
-    const found = issue.entries.find((e) => e.personId === personId);
-    if (found) {
-      history.push({
-        issueId: issue.id,
-        issueNumber: issue.issueNumber,
-        issueTitle: issue.title,
-        issueStatus: issue.status,
-        publishedAt: issue.publishedAt,
-        rank: found.rank,
-        total: found.scores.total,
-        oliverTested: found.oliverTested,
-        scores: found.scores,
-        oneLineReason: found.oneLineReason,
-      });
-    }
-  }
-
-  const inLatest = ds.latestIssue.entries.find((e) => e.personId === personId);
-  if (inLatest) {
-    latestEntry = inLatest;
-    latestIssueId = ds.latestIssue.id;
-    latestIssueTitle = ds.latestIssue.title;
-    latestIssueStatus = ds.latestIssue.status;
-  } else if (history.length > 0) {
-    const lastAppear = history[history.length - 1];
-    const issueObj = ds.issues.find((i) => i.id === lastAppear.issueId);
-    latestEntry = issueObj?.entries.find((e) => e.personId === personId) ?? null;
-    latestIssueId = lastAppear.issueId;
-    latestIssueTitle = lastAppear.issueTitle;
-    latestIssueStatus = lastAppear.issueStatus;
-  }
-
-  return {
-    person,
-    latestEntry,
-    latestIssueId,
-    latestIssueTitle,
-    latestIssueStatus,
-    history,
-    reproductionCount: person.reproductions?.length ?? 0,
-  };
+  return getDataset().personProfiles.get(personId) ?? null;
 }

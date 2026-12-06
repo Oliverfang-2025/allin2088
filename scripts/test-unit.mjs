@@ -3,7 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { round1, validateAllData } from './lib/validate-core.mjs';
+import {
+  hasCompleteIssueEn,
+  hasCompletePersonEn,
+  resolvePersonTopicSlugs,
+  round1,
+  validateAllData,
+} from './lib/validate-core.mjs';
 import { importRankingData } from './import-ranking-data.mjs';
 import { buildSchemaSnapshot } from './print-schema.mjs';
 import { lintRepo } from './lint-repo.mjs';
@@ -187,4 +193,76 @@ test('formatWatchlistEvidenceMetric handles stars fallback, zero values, custom 
   assert.equal(formatWatchlistEvidenceMetric({ bookmarks: 0, stars: 3400 }), '收藏 0');
   assert.equal(formatWatchlistEvidenceMetric({ bookmarks: null, stars: null }), '收藏 未获取');
   assert.equal(formatWatchlistEvidenceMetric({ bookmarks: null }), '收藏 未获取');
+  assert.equal(formatWatchlistEvidenceMetric({ bookmarks: 1250, stars: null }, 'en'), 'Bookmarks 1,250');
+  assert.equal(formatWatchlistEvidenceMetric({ bookmarks: null, stars: null }, 'en'), 'Bookmarks N/A');
+});
+
+test('importRankingData incremental mode preserves i18n.en across person/evidences/reproductions/snippets/issues and site topics/seo', () => {
+  const tmp = makeTempDir('allin2088-import-i18n-');
+  const src1 = path.join(tmp, 'src1');
+  const src2 = path.join(tmp, 'src2');
+  const dataDir = path.join(tmp, 'data');
+
+  try {
+    makeUpstreamFixture(src1, '2026-12');
+    importRankingData({ sourceDir: src1, dataDir, cleanMode: false });
+
+    // Inject bilingual fields, site topics & seo verification
+    const sitePath = path.join(dataDir, 'site.json');
+    const siteJson = JSON.parse(fs.readFileSync(sitePath, 'utf-8'));
+    siteJson.taglineEn = 'Monthly hands-on AI practitioners index.';
+    siteJson.seo = { googleSiteVerification: 'test-token-123' };
+    siteJson.topics = [
+      {
+        slug: 'coding-agents',
+        name: 'Coding Agents',
+        nameEn: 'Coding Agents',
+        description: '测试主题中文描述至少十个字。',
+        descriptionEn: 'Curated coding agents builders topic.',
+        matchKeywords: ['Coding Agents'],
+      },
+    ];
+    fs.writeFileSync(sitePath, JSON.stringify(siteJson, null, 2));
+
+    const personPath = path.join(dataDir, 'people/alicedev.json');
+    const personJson = JSON.parse(fs.readFileSync(personPath, 'utf-8'));
+    personJson.i18n = {
+      en: {
+        name: 'Alice Dev',
+        bio: 'Builds reproducible agent evaluation scripts with real metrics.',
+        focusAreas: ['Coding Agents', 'Evals'],
+        copyablePromptTitle: 'Audit Prompt EN',
+      },
+    };
+    personJson.evidences[0].i18n = { en: { title: 'Open-source agent eval script' } };
+    personJson.reproductions[0].i18n = { en: { title: 'Community repro: -30% tokens' } };
+    personJson.promptSnippets[0].i18n = { en: { title: 'Core Eval Prompt' } };
+    fs.writeFileSync(personPath, JSON.stringify(personJson, null, 2));
+
+    const issuePath = path.join(dataDir, 'issues/2026-12.json');
+    const issueJson = JSON.parse(fs.readFileSync(issuePath, 'utf-8'));
+    issueJson.i18n = {
+      en: {
+        title: 'December 2026 Edition',
+        editorialNote: 'Hands-on AI practitioners ranked by public reproducible evidence.',
+      },
+    };
+    issueJson.entries[0].i18n = { en: { oneLineReason: 'Published reproducible agent evals with metrics.' } };
+    fs.writeFileSync(issuePath, JSON.stringify(issueJson, null, 2));
+
+    // Re-import same month 2026-12 incrementally -> must preserve all i18n.en and site.topics/seo
+    makeUpstreamFixture(src2, '2026-12');
+    importRankingData({ sourceDir: src2, dataDir, cleanMode: false });
+
+    const validation = validateAllData(dataDir);
+    assert.equal(validation.ok, true, validation.errors.join('; '));
+    const rePerson = validation.data.peopleMap.get('alicedev');
+    const reIssue = validation.data.issues[0];
+    assert.equal(hasCompletePersonEn(rePerson), true);
+    assert.equal(hasCompleteIssueEn(reIssue), true);
+    assert.equal(validation.data.site.seo?.googleSiteVerification, 'test-token-123');
+    assert.deepEqual(resolvePersonTopicSlugs(rePerson, validation.data.site.topics), ['coding-agents']);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });

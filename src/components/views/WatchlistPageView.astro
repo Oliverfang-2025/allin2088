@@ -1,0 +1,101 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import WatchlistView from '@/components/WatchlistView.astro';
+import { getDataset } from '@/lib/data';
+import type { WeeklyWatchlist } from '@/lib/schema';
+import { localizedPath, pickWatchlistCopy, type Locale } from '@/lib/i18n';
+import { buildAlternateUrls, buildWatchlistJsonLd } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+  watchlist?: WeeklyWatchlist | null;
+  isLatest: boolean;
+}
+
+const { locale, watchlist = null, isLatest } = Astro.props;
+const isEn = locale === 'en';
+const { site, watchlistsDesc, latestIssue, enReadiness } = getDataset();
+
+const hasData = Boolean(watchlist);
+const enReady = watchlist ? Boolean(enReadiness.watchlists.get(watchlist.id)) : false;
+const isNoindex = !hasData || (isEn && !enReady);
+const zhPath = !isLatest && watchlist ? `/watchlist/${watchlist.id}/` : '/watchlist/';
+const alternateUrls = hasData ? buildAlternateUrls(zhPath, site.domain, true, enReady) : null;
+
+const wlCopy = watchlist ? pickWatchlistCopy(watchlist, locale) : null;
+const breadcrumbs =
+  !isLatest && watchlist
+    ? [
+        { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+        { name: isEn ? 'Watchlist' : '新晋观察名单', path: localizedPath('/watchlist/', locale) },
+        { name: watchlist.id, path: localizedPath(`/watchlist/${watchlist.id}/`, locale) },
+      ]
+    : [
+        { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+        { name: isEn ? 'Watchlist' : '新晋观察名单', path: localizedPath('/watchlist/', locale) },
+      ];
+
+const jsonLd = watchlist
+  ? buildWatchlistJsonLd(site, watchlist, breadcrumbs, locale, localizedPath(zhPath, locale))
+  : undefined;
+
+const title = watchlist && wlCopy
+  ? isEn
+    ? `Weekly Watchlist · ${wlCopy.weekLabel}`
+    : `新晋观察名单 · ${wlCopy.weekLabel}`
+  : isEn
+    ? 'Weekly Watchlist — Rising AI Builders'
+    : '新晋观察名单：每周高潜力 AI 实践者追踪';
+
+const description = watchlist && wlCopy
+  ? isEn
+    ? `${site.siteEnglishName} weekly watchlist (${watchlist.id}): tracks ${watchlist.candidates.length} rising hands-on AI builders and recent reproducible evidence.`
+    : `${site.siteName} 周度观察名单（${watchlist.id}）：收录 ${watchlist.candidates.length} 位高潜力实战者、观察理由与预估基础分。`
+  : isEn
+    ? `${site.siteEnglishName} weekly watchlist tracks rising hands-on AI builders whose public evidence is accumulating toward monthly ranking qualification.`
+    : `${site.siteName} 新晋观察名单每周发布一期，追踪通过实战门槛、公开证据尚待补充的潜力实践者。`;
+
+const ogImage = watchlist
+  ? (isEn ? `/og/en/watchlist/${watchlist.id}.png` : `/og/watchlist/${watchlist.id}.png`)
+  : (isEn ? '/og/en/default.png' : '/og/default.png');
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={ogImage}
+  robots={isNoindex ? 'noindex, follow' : 'index, follow'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  {!isLatest && watchlist && (
+    <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+      <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a><span class="breadcrumb-sep">/</span>
+      <a href={localizedPath('/watchlist/', locale)}>{isEn ? 'Watchlist' : '新晋观察名单'}</a><span class="breadcrumb-sep">/</span>
+      <span>{watchlist.id}</span>
+    </nav>
+  )}
+
+  {watchlist ? (
+    <WatchlistView watchlist={watchlist} allWatchlistsDesc={watchlistsDesc} isLatest={isLatest} locale={locale} />
+  ) : (
+    <header class="hero-card surface-card rule-top-navy">
+      <p class="eyebrow">WEEKLY WATCHLIST</p>
+      <h1>{isEn ? 'Weekly Watchlist' : '新晋观察名单'}</h1>
+      <p class="hero-lead">
+        {isEn
+          ? 'Published weekly to track rising AI practitioners who pass our hands-on threshold while accumulating reproducible evidence for the next monthly ranking. First edition is in preparation.'
+          : '每周一期，追踪已通过实战门槛、公开证据持续累积中的潜力实践者，达标后进入下月正榜。首期观察名单整理中。'}
+      </p>
+      <div class="btn-row" style="margin-top: 6px;">
+        <a href={localizedPath('/', locale)} class="btn-primary">
+          {isEn ? `View Current Leaderboard (${latestIssue.stats.totalPeople}) →` : `查看本月榜单（${latestIssue.stats.totalPeople} 人）→`}
+        </a>
+        <a href={localizedPath('/methodology/', locale) + '#certification'} class="btn-outline">
+          {isEn ? 'Eligibility Rules' : '查看收录标准'}
+        </a>
+      </div>
+    </header>
+  )}
+</BaseLayout>

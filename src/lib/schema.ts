@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import {
+  topicDefSchema,
   siteSchema,
   personSchema,
   evidenceSchema,
@@ -12,9 +13,14 @@ import {
   watchlistCandidateSchema,
   validateAllData,
   round1,
+  hasCompletePersonEn,
+  hasCompleteIssueEn,
+  hasCompleteWatchlistEn,
+  resolvePersonTopicSlugs,
 } from '../../scripts/lib/validate-core.mjs';
 
 export {
+  topicDefSchema,
   siteSchema,
   personSchema,
   evidenceSchema,
@@ -27,8 +33,13 @@ export {
   watchlistCandidateSchema,
   validateAllData,
   round1,
+  hasCompletePersonEn,
+  hasCompleteIssueEn,
+  hasCompleteWatchlistEn,
+  resolvePersonTopicSlugs,
 };
 
+export type TopicDef = z.infer<typeof topicDefSchema>;
 export type SiteConfig = z.infer<typeof siteSchema>;
 export type Evidence = z.infer<typeof evidenceSchema>;
 export type Reproduction = z.infer<typeof reproductionSchema>;

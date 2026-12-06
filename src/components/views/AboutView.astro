@@ -1,0 +1,133 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDataset } from '@/lib/data';
+import { localizedPath, type Locale } from '@/lib/i18n';
+import { buildAboutJsonLd, buildAlternateUrls } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, latestIssue, issues } = getDataset();
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'About' : '关于', path: localizedPath('/about/', locale) },
+];
+const jsonLd = buildAboutJsonLd(site, breadcrumbs, locale);
+const alternateUrls = buildAlternateUrls('/about/', site.domain, true, true);
+
+const title = isEn ? 'About AI Practitioners Index & Oliver Fang' : '关于 AI实践榜与主理人 Oliver Fang';
+const description = isEn
+  ? `Learn about ${site.siteEnglishName} (allin2088.com), curator ${site.curator.name} (${site.curator.xHandle}), zero-pay-to-rank independence, and public submission channels.`
+  : `了解 ${site.siteName}（allin2088.com）的项目初衷、站长 ${site.curator.name}（${site.curator.xHandle}）介绍、零付费上榜原则及公开联系方式。`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? '/og/en/default.png' : '/og/default.png'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a><span class="breadcrumb-sep">/</span>
+    <span>{isEn ? 'About' : '关于'}</span>
+  </nav>
+
+  <header class="hero-card surface-card rule-top-navy">
+    <p class="eyebrow">ABOUT · ALLIN2088.COM</p>
+    <h1>{isEn ? `About ${site.siteEnglishName}` : `关于「${site.siteName}」`}</h1>
+    <p class="hero-lead">
+      {isEn
+        ? 'An independent, verifiable monthly index of global AI practitioners: we rank only hands-on builders whose prompts and code others can reproduce.'
+        : '一份克制、可核验的 AI 实践者月度索引：只排亲手实战、公开可复现成果的人。'}
+    </p>
+  </header>
+
+  <div class="ab-grid">
+    <div class="ab-col">
+      <section class="ab-card surface-card">
+        <h2>{isEn ? 'Mission & Editorial Independence' : '定位与原则'}</h2>
+        <p>
+          {isEn ? (
+            <>
+              <strong>allin2088.com ({site.siteEnglishName})</strong> skips hype cycles, model benchmarks without workflows, and paid placements. Every monthly edition tracks builders who publish copyable prompts, repositories, and real metrics—see full rules in <a href={localizedPath('/methodology/', locale)}>Methodology</a> or browse <a href={localizedPath('/topics/', locale)}>Topics</a>.
+            </>
+          ) : (
+            <>
+              <strong>allin2088.com（AI实践榜）</strong> 不追热点、不排模型参数、不收买榜费用，只追踪把提示词、代码与真实效果公开出来、别人照做能成的实践者。每月 1 日更新月榜，每周更新观察名单，详见 <a href={localizedPath('/methodology/', locale)}>方法论</a> 或 <a href={localizedPath('/topics/', locale)}>主题索引</a>。
+            </>
+          )}
+        </p>
+        <ul class="pledge">
+          <li><strong>{isEn ? 'Zero Pay-to-Rank:' : '零付费上榜：'}</strong> {isEn ? 'No sponsored placements, advertorials, or paid reviews.' : '绝不接受赞助排名、软文置换或付费审核。'}</li>
+          <li><strong>{isEn ? 'Primary-Source Evidence:' : '公开可溯源：'}</strong> {isEn ? 'Every rank links directly to original posts, repositories, and capture dates.' : '每条排名均附原始链接与分项计分依据。'}</li>
+          <li><strong>{isEn ? 'Open Corrections:' : '开放纠错：'}</strong> {isEn ? 'Report aggregators, broken links, or missing reproductions for prompt verification.' : '发现搬运、数据失实或链接失效，核实后立即修正或撤榜。'}</li>
+        </ul>
+      </section>
+
+      <section class="ab-card surface-card">
+        <h2>{isEn ? `Curator · ${site.curator.name}` : `主理人 · ${site.curator.name}`}</h2>
+        <p>
+          {isEn
+            ? `${site.curator.name} is an AI practitioner and independent builder who tracks first-hand engineering workflows, reproduces high-signal prompts on real projects, and maintains this public index.`
+            : `${site.curator.name}，AI 实践者与独立构建者。长期筛选一手 AI 实战信源并在真实项目中亲手复现验证，将可复用的实践者索引沉淀为公开年鉴。`}
+        </p>
+        <div class="btn-row" style="margin-top: 6px;">
+          <a href={site.curator.xUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            {isEn ? `Follow on X (${site.curator.xHandle}) ↗` : `关注 X (${site.curator.xHandle}) ↗`}
+          </a>
+          <a href={site.curator.websiteUrl} target="_blank" rel="noopener noreferrer" class="btn-outline">
+            {isEn ? 'Personal Site (of2088.top) ↗' : '访问个人站 (of2088.top) ↗'}
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="ab-col">
+      <section class="ab-card surface-card rule-top-navy">
+        <p class="eyebrow">CONTACT &amp; SUBMISSIONS</p>
+        <h2>{isEn ? 'Contact & Leads' : '联系方式与线索推荐'}</h2>
+        <p>
+          {isEn
+            ? 'Nominate hands-on AI practitioners with reproducible public work, submit reproduction links, or report corrections:'
+            : '欢迎推荐符合「亲手实战、可复现、高收藏」标准的实践者，或就证据纠错、合作咨询联系主理人：'}
+        </p>
+        <dl class="kv">
+          <div><dt>{isEn ? 'X (Fastest Reply)' : 'X（最快回复）'}</dt><dd><a href={site.curator.xUrl} target="_blank" rel="noopener noreferrer" class="num">{site.curator.xHandle} ↗</a></dd></div>
+          <div><dt>{isEn ? 'Personal Website' : '个人网站'}</dt><dd><a href={site.curator.websiteUrl} target="_blank" rel="noopener noreferrer" class="num">www.of2088.top ↗</a></dd></div>
+          <div><dt>{isEn ? 'Public Email' : '公开邮箱'}</dt><dd><a href={`mailto:${site.curator.email}`} class="num">{site.curator.email}</a></dd></div>
+        </dl>
+      </section>
+
+      <section class="ab-card surface-card">
+        <p class="eyebrow">PUBLICATION STATUS &amp; FEEDS</p>
+        <h3 style="font-size: 18px;">{isEn ? 'Index Overview' : '出版概览'}</h3>
+        <dl class="kv num">
+          <div><dt>{isEn ? 'Current Edition' : '当前刊期'}</dt><dd>{isEn ? `Issue #${String(latestIssue.issueNumber).padStart(2, '0')} (${latestIssue.id})` : `第 ${String(latestIssue.issueNumber).padStart(2, '0')} 期 (${latestIssue.id})`}</dd></div>
+          <div><dt>{isEn ? 'Archived Editions' : '已归档月榜'}</dt><dd>{issues.length}{isEn ? '' : ' 期'}</dd></div>
+          <div><dt>{isEn ? 'Machine Indexes' : '机器可读索引'}</dt><dd><a href="/llms.txt">/llms.txt</a> · <a href={isEn ? '/en/rss.xml' : '/rss.xml'}>RSS</a></dd></div>
+        </dl>
+      </section>
+    </aside>
+  </div>
+</BaseLayout>
+
+<style>
+  .ab-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(290px, 1fr); gap: 22px; align-items: start; }
+  .ab-col, .ab-card { display: flex; flex-direction: column; gap: 18px; }
+  .ab-card { padding: 24px 26px; gap: 12px; }
+  .ab-card h2 { font-size: 21px; }
+  .ab-card p, .pledge { font-size: 14.5px; color: var(--ink-secondary); line-height: 1.75; }
+  .ab-card strong { color: var(--ink-primary); }
+  .pledge { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .kv { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+  .kv > div { padding-top: 10px; border-top: 1px solid var(--border-hairline); }
+  .kv dt { font: 11.5px var(--font-sans); color: var(--ink-muted); margin-bottom: 3px; }
+  .kv dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--ink-primary); }
+  @media (max-width: 860px) { .ab-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) { .ab-card { padding: 18px; } }
+</style>

@@ -1,971 +1,367 @@
 ---
 import type { EnrichedIssue } from '@/lib/data';
 import { formatScore, padRank } from '@/lib/format';
+import { formatDeltaLabel, localizedPath, pickEntryCopy, pickPersonCopy, type Locale } from '@/lib/i18n';
 import TestedSeal from './TestedSeal.astro';
 import ScoreBar from './ScoreBar.astro';
 
 interface Props {
   issue: EnrichedIssue;
+  locale?: Locale;
 }
 
-const { issue } = Astro.props;
-const boardId = `ranking-board-${issue.id}`;
-const hasPreviousIssue = issue.previousIssueId !== null;
+const { issue, locale = 'zh' } = Astro.props;
+const isEn = locale === 'en';
+const hasPrev = issue.previousIssueId !== null;
 const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).length;
 ---
 
-<section class="board-section" id={boardId} data-ranking-board>
+<section
+  class="board-section"
+  id={`ranking-board-${issue.id}`}
+  data-ranking-board
+  data-unit-label={isEn ? 'builders' : '人'}
+  data-empty-tested={isEn ? 'No Oliver field-tested entries in this edition yet.' : '当前暂无 Oliver 实测记录。'}
+  data-empty-default={isEn ? 'No matching practitioners found.' : '没有匹配的实践者。'}
+>
   <div class="board-toolbar">
-    <div class="filter-group" role="group" aria-label="榜单筛选">
+    <div class="filter-group" role="group" aria-label={isEn ? 'Leaderboard filters' : '榜单筛选'}>
       <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">
-        <span>全部</span>
-        <span class="filter-count num">{issue.stats.totalPeople}</span>
+        <span>{isEn ? 'All' : '全部'}</span><span class="f-cnt num">{issue.stats.totalPeople}</span>
       </button>
       <button type="button" class="filter-btn" data-filter="tested" aria-pressed="false">
-        <span class="tested-dot" aria-hidden="true">◆</span>
-        <span>仅看 Oliver 实测</span>
-        <span class="filter-count num">{issue.stats.testedCount}</span>
+        <span class="t-dot" aria-hidden="true">◆</span><span>{isEn ? 'Oliver Tested Only' : '仅看 Oliver 实测'}</span><span class="f-cnt num">{issue.stats.testedCount}</span>
       </button>
-      {hasPreviousIssue ? (
+      {hasPrev ? (
         <button type="button" class="filter-btn" data-filter="new" aria-pressed="false">
-          <span>本期新晋</span>
-          <span class="filter-count num">{issue.stats.newEntriesCount}</span>
+          <span>{isEn ? 'New Entries' : '本期新晋'}</span><span class="f-cnt num">{issue.stats.newEntriesCount}</span>
         </button>
       ) : (
         <button type="button" class="filter-btn" data-filter="has-repro" aria-pressed="false">
-          <span>含第三方复现</span>
-          <span class="filter-count num">{reproEntryCount}</span>
+          <span>{isEn ? 'With Reproductions' : '含第三方复现'}</span><span class="f-cnt num">{reproEntryCount}</span>
         </button>
       )}
     </div>
 
     <div class="toolbar-right">
       <label class="search-field">
-        <span class="sr-only">搜索实践者、账号或领域</span>
-        <input
-          type="search"
-          class="search-input"
-          placeholder="搜索姓名、@账号或领域..."
-          data-search-input
-        />
+        <span class="sr-only">{isEn ? 'Search practitioner, handle, or focus area' : '搜索实践者、账号或领域'}</span>
+        <input type="search" class="search-input" placeholder={isEn ? 'Search name, @handle, topic...' : '搜索姓名、@账号或领域...'} data-search-input />
       </label>
-
       <label class="sort-field">
-        <span class="sort-label">排序</span>
-        <select class="sort-select" data-sort-select aria-label="按评分维度排序">
-          <option value="rank">综合排名（默认）</option>
-          <option value="reproducibility">可复现优先（/40）</option>
-          <option value="impact">受益规模优先（/30）</option>
-          <option value="consistency">持续性优先（/20）</option>
+        <span>{isEn ? 'Sort' : '排序'}</span>
+        <select class="sort-select" data-sort-select aria-label={isEn ? 'Sort by score dimension' : '按评分维度排序'}>
+          <option value="rank">{isEn ? 'Overall Rank (Default)' : '综合排名（默认）'}</option>
+          <option value="reproducibility">{isEn ? 'Reproducibility (/40)' : '可复现优先（/40）'}</option>
+          <option value="impact">{isEn ? 'Impact (/30)' : '受益规模优先（/30）'}</option>
+          <option value="consistency">{isEn ? '90d Consistency (/20)' : '持续性优先（/20）'}</option>
         </select>
       </label>
     </div>
   </div>
 
-  <div class="score-legend-bar" aria-label="得分构成图例">
-    <span class="legend-chip"><i class="sw sw-repro"></i>可复现 40</span>
-    <span class="legend-chip"><i class="sw sw-impact"></i>受益规模 30</span>
-    <span class="legend-chip"><i class="sw sw-consist"></i>持续性 20</span>
-    <span class="legend-chip"><i class="sw sw-bonus"></i>实测 +10</span>
-    <span class="legend-result num" data-visible-count>
-      {issue.entries.length} / {issue.entries.length} 人
-    </span>
+  <div class="score-legend" aria-label={isEn ? 'Score breakdown legend' : '得分构成图例'}>
+    <span class="leg"><i class="sw sw-r"></i>{isEn ? 'Repro 40' : '可复现 40'}</span>
+    <span class="leg"><i class="sw sw-i"></i>{isEn ? 'Impact 30' : '受益规模 30'}</span>
+    <span class="leg"><i class="sw sw-c"></i>{isEn ? '90d 20' : '持续性 20'}</span>
+    <span class="leg"><i class="sw sw-b"></i>{isEn ? 'Tested +10' : '实测 +10'}</span>
+    <span class="leg-res num" data-visible-count>{issue.entries.length} / {issue.entries.length} {isEn ? 'builders' : '人'}</span>
   </div>
 
-  <!-- Desktop Table View -->
-  <div class="desktop-table-shell surface-card">
-    <table class="ranking-table">
-      <thead>
-        <tr>
-          <th class="col-rank">排名</th>
-          <th class="col-delta">{hasPreviousIssue ? '较上月' : '状态'}</th>
-          <th class="col-person">实践者</th>
-          <th class="col-reason">一句话上榜理由</th>
-          <th class="col-total">总分</th>
-          <th class="col-breakdown">
-            <span>分项得分</span>
-            <span class="th-sub num">复现/40 · 规模/30 · 持续/20 · 实测/+10</span>
-          </th>
-          <th class="col-seal">认证</th>
-        </tr>
-      </thead>
-      <tbody data-desktop-list>
-        {issue.entries.map((entry) => {
-          const searchHaystack = [
-            entry.person.name,
-            entry.person.handle,
-            entry.person.focusAreas.join(' '),
-            entry.oneLineReason,
-          ]
-            .join(' ')
-            .toLowerCase();
-          return (
-            <tr
-              class:list={[
-                'rank-row',
-                { 'is-top-1': entry.rank === 1, 'is-top-3': entry.rank === 2 || entry.rank === 3 },
-              ]}
-              data-entry-item
-              data-rank={entry.rank}
-              data-total={entry.scores.total}
-              data-repro={entry.scores.reproducibility}
-              data-impact={entry.scores.impact}
-              data-consist={entry.scores.consistency}
-              data-tested={entry.oliverTested ? '1' : '0'}
-              data-is-new={entry.delta.kind === 'new' ? '1' : '0'}
-              data-has-repro={entry.reproductionCount > 0 ? '1' : '0'}
-              data-search={searchHaystack}
-            >
-              <td class="col-rank">
-                <span class:list={['rank-num num', { 'rank-gold': entry.rank === 1 }]}>
-                  {padRank(entry.rank)}
-                </span>
-              </td>
-              <td class="col-delta">
-                <span class:list={['delta-pill', `delta-${entry.delta.kind}`]}>
-                  {entry.delta.label}
-                </span>
-              </td>
-              <td class="col-person">
-                <div class="person-cell">
-                  <div class="person-name-row">
-                    <a href={`/people/${entry.personId}/`} class="person-name">
-                      {entry.person.name}
-                    </a>
-                    {entry.person.isBenchmark && <span class="benchmark-tag">一号标杆</span>}
-                  </div>
-                  <div class="person-meta">
-                    <span class="person-handle num">{entry.person.handle}</span>
-                    <span class="person-platform">{entry.person.platform}</span>
-                  </div>
-                  <div class="person-tags">
-                    {entry.person.focusAreas.slice(0, 2).map((tag) => (
-                      <span class="mini-tag">{tag}</span>
-                    ))}
-                  </div>
-                </div>
-              </td>
-              <td class="col-reason">
-                <p class="reason-text">{entry.oneLineReason}</p>
-                <div class="reason-links num">
-                  <a href={`/people/${entry.personId}/#evidences`} class="evidence-link">
-                    代表作品 {entry.evidenceCount} 条 →
+  <div class="ranking-shell">
+    <div class="ranking-head" aria-hidden="true">
+      <span class="c-center">{isEn ? 'Rank' : '排名'}</span>
+      <span class="c-center">{hasPrev ? (isEn ? 'Delta' : '较上月') : (isEn ? 'Status' : '状态')}</span>
+      <span>{isEn ? 'Practitioner' : '实践者'}</span>
+      <span>{isEn ? 'Why Ranked' : '一句话上榜理由'}</span>
+      <span>{isEn ? 'Score' : '总分'}</span>
+      <span>{isEn ? 'Breakdown' : '分项得分'} <small class="th-sub num">{isEn ? 'R/40 · B/30 · S/20 · T/+10' : '复现/40 · 规模/30 · 持续/20 · 实测/+10'}</small></span>
+      <span class="c-right">{isEn ? 'Tier' : '认证'}</span>
+    </div>
+
+    <ol class="ranking-list" data-ranking-list>
+      {issue.entries.map((entry) => {
+        const pCopy = pickPersonCopy(entry.person, locale);
+        const eCopy = pickEntryCopy(entry, locale);
+        const personHref = localizedPath(`/people/${entry.personId}/`, locale);
+        const search = [entry.person.name, pCopy.name, entry.person.handle, pCopy.focusAreas.join(' '), eCopy.oneLineReason]
+          .join(' ')
+          .toLowerCase();
+        return (
+          <li
+            class:list={['rank-item', { 'is-top-1': entry.rank === 1, 'is-top-3': entry.rank === 2 || entry.rank === 3 }]}
+            data-entry-item
+            data-rank={entry.rank}
+            data-repro={entry.scores.reproducibility}
+            data-impact={entry.scores.impact}
+            data-consist={entry.scores.consistency}
+            data-tested={entry.oliverTested ? '1' : '0'}
+            data-is-new={entry.delta.kind === 'new' ? '1' : '0'}
+            data-has-repro={entry.reproductionCount > 0 ? '1' : '0'}
+            data-search={search}
+          >
+            <div class="ri-rank c-center">
+              <span class:list={['rank-num num', { 'rank-gold': entry.rank === 1 }]}>{padRank(entry.rank)}</span>
+            </div>
+
+            <div class="ri-delta c-center">
+              <span class:list={['delta-pill', `delta-${entry.delta.kind}`]}>{formatDeltaLabel(entry.delta, locale)}</span>
+            </div>
+
+            <div class="ri-person">
+              <div class="p-row">
+                <a href={personHref} class="p-name">{pCopy.name}</a>
+                {entry.person.isBenchmark && <span class="benchmark-tag">{isEn ? '#1 Benchmark' : '一号标杆'}</span>}
+              </div>
+              <div class="p-meta">
+                <span class="p-handle num">{entry.person.handle}</span>
+                <span class="p-plat num">{entry.person.platform}</span>
+              </div>
+              <div class="p-tags">
+                {pCopy.focusAreas.slice(0, 2).map((tag) => <span class="mini-tag">{tag}</span>)}
+              </div>
+            </div>
+
+            <div class="ri-reason">
+              <p class="reason-text">{eCopy.oneLineReason}</p>
+              <div class="reason-links num">
+                <a href={`${personHref}#evidences`} class="ev-link">
+                  {isEn ? `${entry.evidenceCount} ${entry.evidenceCount === 1 ? 'Evidence' : 'Evidence Items'} →` : `代表作品 ${entry.evidenceCount} 条 →`}
+                </a>
+                {entry.reproductionCount > 0 && (
+                  <a href={`${personHref}#reproductions`} class="repro-link">
+                    {isEn ? `${entry.reproductionCount} ${entry.reproductionCount === 1 ? 'Reproduction' : 'Reproductions'}` : `第三方复现 ${entry.reproductionCount} 条`}
                   </a>
-                  {entry.reproductionCount > 0 && (
-                    <a href={`/people/${entry.personId}/#reproductions`} class="repro-link">
-                      第三方复现 {entry.reproductionCount} 条
-                    </a>
-                  )}
-                  {entry.promptSnippetCount > 0 && (
-                    <a href={`/people/${entry.personId}/#prompts`} class="prompt-link">
-                      含可复制 Prompt
-                    </a>
-                  )}
-                </div>
-              </td>
-              <td class="col-total">
-                <div class="total-cell">
-                  <span class="total-score num">{formatScore(entry.scores.total)}</span>
-                  <ScoreBar
-                    reproducibility={entry.scores.reproducibility}
-                    impact={entry.scores.impact}
-                    consistency={entry.scores.consistency}
-                    oliverBonus={entry.scores.oliverBonus}
-                    height={5}
-                  />
-                </div>
-              </td>
-              <td class="col-breakdown">
-                <div class="breakdown-grid num">
-                  <span class="bd-item" title="可复现（满分 40）">
-                    <span class="bd-k">复</span>
-                    <span class="bd-v bd-repro">{formatScore(entry.scores.reproducibility)}</span>
-                  </span>
-                  <span class="bd-item" title="受益规模（满分 30）">
-                    <span class="bd-k">规</span>
-                    <span class="bd-v">{formatScore(entry.scores.impact)}</span>
-                  </span>
-                  <span class="bd-item" title="持续性（满分 20）">
-                    <span class="bd-k">续</span>
-                    <span class="bd-v">{formatScore(entry.scores.consistency)}</span>
-                  </span>
-                  <span class="bd-item" title="Oliver 实测加成（满分 +10）">
-                    <span class="bd-k">测</span>
-                    <span class:list={['bd-v', { 'bd-bonus': entry.scores.oliverBonus > 0 }]}>
-                      {entry.scores.oliverBonus > 0 ? `+${formatScore(entry.scores.oliverBonus)}` : '0'}
-                    </span>
-                  </span>
-                </div>
-              </td>
-              <td class="col-seal">
-                <TestedSeal tested={entry.oliverTested} size="sm" />
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+                )}
+                {entry.promptSnippetCount > 0 && (
+                  <a href={`${personHref}#prompts`} class="prompt-link">{isEn ? 'Copyable Prompts' : '含可复制 Prompt'}</a>
+                )}
+              </div>
+            </div>
+
+            <div class="ri-total">
+              <span class="total-score num">{formatScore(entry.scores.total)}</span>
+              <ScoreBar
+                reproducibility={entry.scores.reproducibility}
+                impact={entry.scores.impact}
+                consistency={entry.scores.consistency}
+                oliverBonus={entry.scores.oliverBonus}
+                height={5}
+              />
+            </div>
+
+            <div class="ri-breakdown num">
+              <span class="bd" title={isEn ? 'Reproducibility (/40)' : '可复现（满分 40）'}><span class="bd-k">{isEn ? 'R' : '复'}</span><span class="bd-v bd-r">{formatScore(entry.scores.reproducibility)}</span></span>
+              <span class="bd" title={isEn ? 'Impact (/30)' : '受益规模（满分 30）'}><span class="bd-k">{isEn ? 'B' : '规'}</span><span class="bd-v">{formatScore(entry.scores.impact)}</span></span>
+              <span class="bd" title={isEn ? '90-Day Consistency (/20)' : '持续性（满分 20）'}><span class="bd-k">{isEn ? 'S' : '续'}</span><span class="bd-v">{formatScore(entry.scores.consistency)}</span></span>
+              <span class="bd" title={isEn ? 'Oliver Field-Tested (+10)' : 'Oliver 实测加成（满分 +10）'}>
+                <span class="bd-k">{isEn ? 'T' : '测'}</span>
+                <span class:list={['bd-v', { 'bd-b': entry.scores.oliverBonus > 0 }]}>
+                  {entry.scores.oliverBonus > 0 ? `+${formatScore(entry.scores.oliverBonus)}` : '0'}
+                </span>
+              </span>
+            </div>
+
+            <div class="ri-seal c-right">
+              <TestedSeal tested={entry.oliverTested} size="sm" locale={locale} />
+            </div>
+          </li>
+        );
+      })}
+    </ol>
   </div>
 
-  <!-- Mobile Structured Card List View -->
-  <div class="mobile-card-list" data-mobile-list>
-    {issue.entries.map((entry) => {
-      const searchHaystack = [
-        entry.person.name,
-        entry.person.handle,
-        entry.person.focusAreas.join(' '),
-        entry.oneLineReason,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return (
-        <article
-          class:list={[
-            'mobile-rank-card surface-card',
-            { 'is-top-1': entry.rank === 1, 'is-top-3': entry.rank === 2 || entry.rank === 3 },
-          ]}
-          data-entry-item
-          data-rank={entry.rank}
-          data-total={entry.scores.total}
-          data-repro={entry.scores.reproducibility}
-          data-impact={entry.scores.impact}
-          data-consist={entry.scores.consistency}
-          data-tested={entry.oliverTested ? '1' : '0'}
-          data-is-new={entry.delta.kind === 'new' ? '1' : '0'}
-          data-has-repro={entry.reproductionCount > 0 ? '1' : '0'}
-          data-search={searchHaystack}
-        >
-          <div class="mc-head">
-            <div class="mc-rank-block">
-              <span class:list={['mc-rank num', { 'rank-gold': entry.rank === 1 }]}>
-                #{padRank(entry.rank)}
-              </span>
-              <span class:list={['delta-pill', `delta-${entry.delta.kind}`]}>
-                {entry.delta.label}
-              </span>
-            </div>
-            <div class="mc-score-block">
-              <TestedSeal tested={entry.oliverTested} size="sm" />
-              <span class="mc-total num">{formatScore(entry.scores.total)}</span>
-            </div>
-          </div>
-
-          <div class="mc-person">
-            <a href={`/people/${entry.personId}/`} class="mc-name">
-              {entry.person.name}
-            </a>
-            {entry.person.isBenchmark && <span class="benchmark-tag">一号标杆</span>}
-            <span class="person-handle num">{entry.person.handle}</span>
-          </div>
-
-          <p class="mc-reason">{entry.oneLineReason}</p>
-
-          <ScoreBar
-            reproducibility={entry.scores.reproducibility}
-            impact={entry.scores.impact}
-            consistency={entry.scores.consistency}
-            oliverBonus={entry.scores.oliverBonus}
-            height={5}
-          />
-
-          <div class="mc-breakdown num">
-            <div>
-              <span class="mc-bd-label">可复现</span>
-              <span class="mc-bd-val">{formatScore(entry.scores.reproducibility)}<small>/40</small></span>
-            </div>
-            <div>
-              <span class="mc-bd-label">规模</span>
-              <span class="mc-bd-val">{formatScore(entry.scores.impact)}<small>/30</small></span>
-            </div>
-            <div>
-              <span class="mc-bd-label">持续</span>
-              <span class="mc-bd-val">{formatScore(entry.scores.consistency)}<small>/20</small></span>
-            </div>
-            <div>
-              <span class="mc-bd-label">实测</span>
-              <span class:list={['mc-bd-val', { 'bd-bonus': entry.scores.oliverBonus > 0 }]}>
-                {entry.scores.oliverBonus > 0 ? `+${formatScore(entry.scores.oliverBonus)}` : '0'}
-              </span>
-            </div>
-          </div>
-
-          <div class="mc-footer">
-            <div class="person-tags">
-              {entry.person.focusAreas.slice(0, 2).map((tag) => (
-                <span class="mini-tag">{tag}</span>
-              ))}
-            </div>
-            <a href={`/people/${entry.personId}/`} class="evidence-link num">
-              档案与 {entry.evidenceCount} 条证据 →
-            </a>
-          </div>
-        </article>
-      );
-    })}
-  </div>
-
-  <div class="empty-filter-state surface-card" data-empty-state hidden>
-    <p data-empty-message>当前筛选条件下没有匹配的实践者。</p>
-    <button type="button" class="btn-outline" data-reset-filter>重置全部筛选</button>
+  <div class="empty-state surface-card" data-empty-state hidden>
+    <p data-empty-message>{isEn ? 'No matching practitioners for this filter.' : '当前筛选条件下没有匹配的实践者。'}</p>
+    <button type="button" class="btn-outline" data-reset-filter>{isEn ? 'Reset Filters' : '重置全部筛选'}</button>
   </div>
 </section>
 
 <script is:inline>
   (() => {
-    const boards = document.querySelectorAll('[data-ranking-board]');
-    boards.forEach((board) => {
-      const filterButtons = Array.from(board.querySelectorAll('[data-filter]'));
+    document.querySelectorAll('[data-ranking-board]').forEach((board) => {
+      const filterBtns = Array.from(board.querySelectorAll('[data-filter]'));
       const searchInput = board.querySelector('[data-search-input]');
       const sortSelect = board.querySelector('[data-sort-select]');
-      const desktopList = board.querySelector('[data-desktop-list]');
-      const mobileList = board.querySelector('[data-mobile-list]');
+      const list = board.querySelector('[data-ranking-list]');
       const countEl = board.querySelector('[data-visible-count]');
       const emptyEl = board.querySelector('[data-empty-state]');
       const emptyMsg = board.querySelector('[data-empty-message]');
       const resetBtn = board.querySelector('[data-reset-filter]');
+      if (!list) return;
 
-      if (!desktopList || !mobileList) return;
+      const items = Array.from(list.querySelectorAll('[data-entry-item]')).map((el) => ({
+        el,
+        rank: Number(el.dataset.rank),
+        repro: Number(el.dataset.repro),
+        impact: Number(el.dataset.impact),
+        consist: Number(el.dataset.consist),
+        tested: el.dataset.tested === '1',
+        isNew: el.dataset.isNew === '1',
+        hasRepro: el.dataset.hasRepro === '1',
+        search: el.dataset.search || '',
+      }));
 
-      const desktopItems = Array.from(desktopList.querySelectorAll('[data-entry-item]'));
-      const mobileItems = Array.from(mobileList.querySelectorAll('[data-entry-item]'));
-      const totalCount = desktopItems.length;
-
-      let activeFilter = 'all';
-      let searchQuery = '';
+      let filter = 'all';
+      let query = '';
       let sortBy = 'rank';
+      let lastSort = 'rank';
 
-      function matches(el) {
-        if (activeFilter === 'tested' && el.dataset.tested !== '1') return false;
-        if (activeFilter === 'new' && el.dataset.isNew !== '1') return false;
-        if (activeFilter === 'has-repro' && el.dataset.hasRepro !== '1') return false;
-        if (searchQuery && !(el.dataset.search || '').includes(searchQuery)) return false;
-        return true;
-      }
-
-      function compare(a, b) {
-        if (sortBy === 'reproducibility') {
-          return Number(b.dataset.repro) - Number(a.dataset.repro) || Number(a.dataset.rank) - Number(b.dataset.rank);
-        }
-        if (sortBy === 'impact') {
-          return Number(b.dataset.impact) - Number(a.dataset.impact) || Number(a.dataset.rank) - Number(b.dataset.rank);
-        }
-        if (sortBy === 'consistency') {
-          return Number(b.dataset.consist) - Number(a.dataset.consist) || Number(a.dataset.rank) - Number(b.dataset.rank);
-        }
-        return Number(a.dataset.rank) - Number(b.dataset.rank);
-      }
-
+      const keyMap = { reproducibility: 'repro', impact: 'impact', consistency: 'consist' };
       function apply() {
-        const sortedDesktop = [...desktopItems].sort(compare);
-        const sortedMobile = [...mobileItems].sort(compare);
-
-        let visibleCount = 0;
-        sortedDesktop.forEach((el) => {
-          const ok = matches(el);
-          el.hidden = !ok;
-          if (ok) visibleCount++;
-          desktopList.appendChild(el);
-        });
-
-        sortedMobile.forEach((el) => {
-          el.hidden = !matches(el);
-          mobileList.appendChild(el);
-        });
-
-        if (countEl) {
-          countEl.textContent = `${visibleCount} / ${totalCount} 人`;
+        if (sortBy !== lastSort) {
+          const k = keyMap[sortBy];
+          items.sort((a, b) => (k ? b[k] - a[k] || a.rank - b.rank : a.rank - b.rank));
+          const frag = document.createDocumentFragment();
+          for (const it of items) frag.appendChild(it.el);
+          list.appendChild(frag);
+          lastSort = sortBy;
         }
+        let visible = 0;
+        for (const it of items) {
+          const ok =
+            (filter !== 'tested' || it.tested) &&
+            (filter !== 'new' || it.isNew) &&
+            (filter !== 'has-repro' || it.hasRepro) &&
+            (!query || it.search.includes(query));
+          it.el.hidden = !ok;
+          if (ok) visible++;
+        }
+        if (countEl) countEl.textContent = `${visible} / ${items.length} ${board.dataset.unitLabel || '人'}`;
         if (emptyEl) {
-          emptyEl.hidden = visibleCount > 0;
-          if (visibleCount === 0 && emptyMsg) {
-            if (activeFilter === 'tested' && !searchQuery) {
-              emptyMsg.textContent = '当前暂无 Oliver 实测记录。';
-            } else {
-              emptyMsg.textContent = '没有匹配的实践者。';
-            }
+          emptyEl.hidden = visible > 0;
+          if (visible === 0 && emptyMsg) {
+            emptyMsg.textContent = filter === 'tested' && !query
+              ? (board.dataset.emptyTested || '当前暂无 Oliver 实测记录。')
+              : (board.dataset.emptyDefault || '没有匹配的实践者。');
           }
         }
       }
 
-      filterButtons.forEach((btn) => {
+      filterBtns.forEach((btn) =>
         btn.addEventListener('click', () => {
-          activeFilter = btn.dataset.filter || 'all';
-          filterButtons.forEach((b) => {
-            const isAct = b === btn;
-            b.classList.toggle('is-active', isAct);
-            b.setAttribute('aria-pressed', String(isAct));
+          filter = btn.dataset.filter || 'all';
+          filterBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-pressed', String(act));
           });
           apply();
+        })
+      );
+      searchInput?.addEventListener('input', (e) => { query = (e.target.value || '').trim().toLowerCase(); apply(); });
+      sortSelect?.addEventListener('change', (e) => { sortBy = e.target.value || 'rank'; apply(); });
+      resetBtn?.addEventListener('click', () => {
+        filter = 'all'; query = ''; sortBy = 'rank';
+        if (searchInput) searchInput.value = '';
+        if (sortSelect) sortSelect.value = 'rank';
+        filterBtns.forEach((b) => {
+          const act = b.dataset.filter === 'all';
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-pressed', String(act));
         });
+        apply();
       });
-
-      if (searchInput) {
-        searchInput.addEventListener('input', (e) => {
-          searchQuery = (e.target.value || '').trim().toLowerCase();
-          apply();
-        });
-      }
-
-      if (sortSelect) {
-        sortSelect.addEventListener('change', (e) => {
-          sortBy = e.target.value || 'rank';
-          apply();
-        });
-      }
-
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          activeFilter = 'all';
-          searchQuery = '';
-          sortBy = 'rank';
-          if (searchInput) searchInput.value = '';
-          if (sortSelect) sortSelect.value = 'rank';
-          filterButtons.forEach((b) => {
-            const isAct = b.dataset.filter === 'all';
-            b.classList.toggle('is-active', isAct);
-            b.setAttribute('aria-pressed', String(isAct));
-          });
-          apply();
-        });
-      }
     });
   })();
 </script>
 
 <style>
-  .board-section {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .board-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
+  .board-section { display: flex; flex-direction: column; gap: 12px; }
+  .board-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .filter-group, .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
   .filter-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 36px;
-    padding: 5px 12px;
-    background: var(--paper-surface);
-    border: 1px solid var(--border-medium);
-    border-radius: var(--radius-sharp);
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--ink-secondary);
-    cursor: pointer;
-    transition: border-color 0.15s ease, background-color 0.15s ease;
-  }
-
-  .filter-btn:hover {
-    border-color: var(--navy-authority);
-    color: var(--ink-primary);
-  }
-
-  .filter-btn.is-active {
-    background: var(--navy-authority);
-    border-color: var(--navy-authority);
-    color: #FFFFFF;
-  }
-
-  .filter-btn.is-active .filter-count {
-    background: rgba(255, 255, 255, 0.2);
-    color: #FFFFFF;
-  }
-
-  .filter-btn.is-active .tested-dot {
-    color: #FCA5A5;
-  }
-
-  .tested-dot {
-    color: var(--seal-vermilion);
-    font-size: 9px;
-  }
-
-  .filter-count {
-    padding: 0 5px;
-    background: var(--paper-subtle);
-    border-radius: 2px;
-    font-size: 11px;
-    color: var(--ink-muted);
-  }
-
-  .toolbar-right {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .search-input {
-    width: 220px;
-    min-height: 36px;
-    padding: 6px 10px;
-    background: var(--paper-surface);
-    border: 1px solid var(--border-medium);
-    border-radius: var(--radius-sharp);
-    font-size: 13px;
-  }
-
-  .search-input:focus {
-    outline: none;
-    border-color: var(--navy-authority);
-  }
-
-  .sort-field {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12.5px;
-    color: var(--ink-muted);
-  }
-
-  .sort-select {
-    min-height: 36px;
-    padding: 5px 10px;
-    background: var(--paper-surface);
-    border: 1px solid var(--border-medium);
-    border-radius: var(--radius-sharp);
-    font-size: 13px;
-    color: var(--ink-primary);
-    cursor: pointer;
-  }
-
-  .score-legend-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 16px;
-    padding: 8px 14px;
-    background: var(--paper-subtle);
-    border: 1px solid var(--border-hairline);
-    font-size: 12px;
-    color: var(--ink-secondary);
-  }
-
-  .legend-title {
-    font-weight: 600;
-    color: var(--ink-primary);
-  }
-
-  .legend-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .sw {
-    display: inline-block;
-    width: 10px;
-    height: 6px;
-    border-radius: 1px;
-  }
-
-  .sw-repro { background: var(--navy-authority); }
-  .sw-impact { background: var(--steel-impact); }
-  .sw-consist { background: #7C8FA6; }
-  .sw-bonus { background: var(--seal-vermilion); }
-
-  .legend-result {
-    margin-left: auto;
-    color: var(--ink-muted);
-    font-size: 11.5px;
-  }
-
-  /* Desktop Table */
-  .desktop-table-shell {
-    overflow-x: auto;
-    border-top: 2px solid var(--ink-primary);
-  }
-
-  .ranking-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-  }
-
-  .ranking-table th {
-    padding: 11px 12px;
-    background: var(--paper-subtle);
-    border-bottom: 1.5px solid var(--border-strong);
-    text-align: left;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ink-secondary);
-    vertical-align: middle;
-  }
-
-  .th-sub {
-    display: block;
-    font-size: 10px;
-    font-weight: 500;
-    color: var(--ink-muted);
-    margin-top: 2px;
-  }
-
-  .ranking-table td {
-    padding: 14px 12px;
-    border-bottom: 1px solid var(--border-hairline);
-    vertical-align: middle;
-  }
-
-  .rank-row {
-    transition: background-color 0.12s ease;
-  }
-
-  .rank-row:hover {
-    background: var(--paper-hover);
-  }
-
-  .rank-row:last-child td {
-    border-bottom: none;
-  }
-
-  .rank-row.is-top-1 td:first-child {
-    box-shadow: inset 3px 0 0 var(--seal-gold);
-  }
-
-  .rank-row.is-top-3 td:first-child {
-    box-shadow: inset 3px 0 0 var(--navy-authority);
-  }
-
-  .col-rank { width: 60px; text-align: center !important; }
-  .col-delta { width: 72px; text-align: center !important; }
-  .col-person { width: 224px; }
-  .col-reason { width: auto; }
-  .col-total { width: 92px; }
-  .col-breakdown { width: 226px; }
-  .col-seal { width: 106px; text-align: right !important; }
-
-  .rank-num {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--ink-primary);
-    letter-spacing: -0.02em;
-  }
-
-  .rank-gold {
-    color: var(--seal-gold);
-  }
-
-  .person-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .person-name-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .person-name {
-    font-size: 15.5px;
-    font-weight: 700;
-    color: var(--ink-primary);
-    line-height: 1.3;
-  }
-
-  .person-name:hover {
-    color: var(--navy-authority);
-  }
-
-  .person-meta {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 12px;
-  }
-
-  .person-handle {
-    color: var(--ink-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .person-platform {
-    padding: 0 5px;
-    background: var(--paper-subtle);
-    border: 1px solid var(--border-hairline);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--ink-secondary);
-    border-radius: 2px;
-  }
-
-  .person-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-top: 2px;
-  }
-
-  .mini-tag {
-    padding: 1px 6px;
-    background: var(--paper-canvas);
-    border: 1px solid var(--border-hairline);
-    font-size: 11px;
-    color: var(--ink-secondary);
-    border-radius: 2px;
-    max-width: 190px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .reason-text {
-    font-size: 13.5px;
-    color: var(--ink-primary);
-    line-height: 1.55;
-    margin-bottom: 6px;
-  }
-
-  .reason-links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-  }
-
-  .evidence-link {
-    font-weight: 600;
-    color: var(--navy-authority);
-  }
-
-  .repro-link {
-    padding: 1px 6px;
-    background: var(--delta-up-bg);
-    color: var(--delta-up);
-    font-weight: 600;
-    border-radius: 2px;
-  }
-
-  .prompt-link {
-    padding: 1px 6px;
-    background: var(--navy-tint);
-    color: var(--navy-authority);
-    font-weight: 600;
-    border-radius: 2px;
-  }
-
-  .total-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .total-score {
-    font-size: 21px;
-    font-weight: 700;
-    color: var(--navy-authority);
-    line-height: 1;
-  }
-
-  .breakdown-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 4px;
-  }
-
-  .bd-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 4px 2px;
-    background: var(--paper-canvas);
-    border: 1px solid var(--border-hairline);
-    border-radius: 2px;
-  }
-
-  .bd-k {
-    font-family: var(--font-sans);
-    font-size: 10px;
-    color: var(--ink-muted);
-    line-height: 1.2;
-  }
-
-  .bd-v {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--ink-primary);
-    line-height: 1.3;
-  }
-
-  .bd-repro {
-    color: var(--navy-authority);
-  }
-
-  .bd-bonus {
-    color: var(--seal-vermilion);
-    font-weight: 700;
-  }
-
-  /* Mobile Card List */
-  .mobile-card-list {
-    display: none;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .mobile-rank-card {
-    padding: 14px 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .mobile-rank-card.is-top-1 {
-    border-left: 3px solid var(--seal-gold);
-  }
-
-  .mobile-rank-card.is-top-3 {
-    border-left: 3px solid var(--navy-authority);
-  }
-
-  .mc-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
-  .mc-rank-block,
-  .mc-score-block {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .mc-rank {
-    font-size: 19px;
-    font-weight: 700;
-    color: var(--ink-primary);
-  }
-
-  .mc-total {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--navy-authority);
-    line-height: 1;
-  }
-
-  .mc-person {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 8px;
-  }
-
-  .mc-name {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--ink-primary);
-  }
-
-  .mc-reason {
-    font-size: 13.5px;
-    color: var(--ink-secondary);
-    line-height: 1.55;
-  }
-
-  .mc-breakdown {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .mc-breakdown > div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 6px 4px;
-    background: var(--paper-canvas);
-    border: 1px solid var(--border-hairline);
-    border-radius: 2px;
-  }
-
-  .mc-bd-label {
-    font-family: var(--font-sans);
-    font-size: 10.5px;
-    color: var(--ink-muted);
-  }
-
-  .mc-bd-val {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink-primary);
-  }
-
-  .mc-bd-val small {
-    font-size: 10px;
-    font-weight: 400;
-    color: var(--ink-muted);
-  }
-
-  .mc-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-top: 8px;
-    border-top: 1px solid var(--border-hairline);
-  }
-
-  .empty-filter-state {
-    padding: 36px 20px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    color: var(--ink-secondary);
-  }
-
+    display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 12px;
+    background: var(--paper-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-sharp);
+    font-size: 13px; font-weight: 500; color: var(--ink-secondary); cursor: pointer;
+  }
+  .filter-btn:hover { border-color: var(--navy-authority); color: var(--ink-primary); }
+  .filter-btn.is-active { background: var(--navy-authority); border-color: var(--navy-authority); color: #fff; }
+  .filter-btn.is-active .f-cnt { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .filter-btn.is-active .t-dot { color: #FCA5A5; }
+  .t-dot { color: var(--seal-vermilion); font-size: 9px; }
+  .f-cnt { padding: 0 5px; background: var(--paper-subtle); border-radius: 2px; font-size: 11px; color: var(--ink-muted); }
+  .search-input, .sort-select {
+    min-height: 36px; padding: 5px 10px; background: var(--paper-surface);
+    border: 1px solid var(--border-medium); border-radius: var(--radius-sharp); font-size: 13px;
+  }
+  .search-input { width: 220px; }
+  .search-input:focus { outline: none; border-color: var(--navy-authority); }
+  .sort-field { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-muted); }
+  .sort-select { color: var(--ink-primary); cursor: pointer; }
+  .score-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 8px 14px; background: var(--paper-subtle); border: 1px solid var(--border-hairline); font-size: 12px; color: var(--ink-secondary); }
+  .leg { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { display: inline-block; width: 10px; height: 6px; border-radius: 1px; }
+  .sw-r { background: var(--navy-authority); }
+  .sw-i { background: var(--steel-impact); }
+  .sw-c { background: #7C8FA6; }
+  .sw-b { background: var(--seal-vermilion); }
+  .leg-res { margin-left: auto; color: var(--ink-muted); font-size: 11.5px; }
+
+  .ranking-shell { background: var(--paper-surface); border: 1px solid var(--border-hairline); border-top: 2px solid var(--ink-primary); border-radius: var(--radius-sharp); }
+  .ranking-head, .rank-item { display: grid; grid-template-columns: 60px 72px 220px minmax(0, 1fr) 92px 218px 106px; align-items: center; }
+  .ranking-head { padding: 11px 12px; gap: 8px; background: var(--paper-subtle); border-bottom: 1.5px solid var(--border-strong); font-size: 12px; font-weight: 700; color: var(--ink-secondary); }
+  .th-sub { display: block; font-size: 10px; font-weight: 500; color: var(--ink-muted); margin-top: 2px; }
+  .ranking-list { margin: 0; padding: 0; list-style: none; }
+  .rank-item { padding: 14px 12px; gap: 8px; border-bottom: 1px solid var(--border-hairline); transition: background-color 0.12s ease; }
+  .rank-item:hover { background: var(--paper-hover); }
+  .rank-item:last-child { border-bottom: none; }
+  .rank-item.is-top-1 { box-shadow: inset 3px 0 0 var(--seal-gold); }
+  .rank-item.is-top-3 { box-shadow: inset 3px 0 0 var(--navy-authority); }
+  .c-center { text-align: center; }
+  .c-right { text-align: right; }
+  .rank-num { font-size: 20px; font-weight: 700; color: var(--ink-primary); letter-spacing: -0.02em; }
+  .rank-gold { color: var(--seal-gold); }
+  .ri-person { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .p-row, .p-meta, .p-tags, .reason-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .p-name { font-size: 15.5px; font-weight: 700; color: var(--ink-primary); }
+  .p-name:hover { color: var(--navy-authority); }
+  .p-handle { font-size: 12px; color: var(--ink-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .p-plat { padding: 0 5px; background: var(--paper-subtle); border: 1px solid var(--border-hairline); font-size: 10px; color: var(--ink-secondary); border-radius: 2px; }
+  .mini-tag { padding: 1px 6px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); font-size: 11px; color: var(--ink-secondary); border-radius: 2px; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .reason-text { font-size: 13.5px; line-height: 1.55; margin-bottom: 6px; }
+  .reason-links { gap: 8px 10px; font-size: 12px; }
+  .ev-link { font-weight: 600; color: var(--navy-authority); }
+  .repro-link { padding: 1px 6px; background: var(--delta-up-bg); color: var(--delta-up); font-weight: 600; border-radius: 2px; }
+  .prompt-link { padding: 1px 6px; background: var(--navy-tint); color: var(--navy-authority); font-weight: 600; border-radius: 2px; }
+  .ri-total { display: flex; flex-direction: column; gap: 6px; }
+  .total-score { font-size: 21px; font-weight: 700; color: var(--navy-authority); line-height: 1; }
+  .ri-breakdown { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .bd { display: flex; flex-direction: column; align-items: center; padding: 4px 2px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: 2px; }
+  .bd-k { font: 10px/1.2 var(--font-sans); color: var(--ink-muted); }
+  .bd-v { font-size: 12px; font-weight: 600; }
+  .bd-r { color: var(--navy-authority); }
+  .bd-b { color: var(--seal-vermilion); font-weight: 700; }
+  .empty-state { padding: 36px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--ink-secondary); }
+
+  /* Responsive Single-DOM Card Reflow on Mobile */
   @media (max-width: 960px) {
-    .desktop-table-shell {
-      display: none;
+    .ranking-head { display: none; }
+    .ranking-shell { background: transparent; border: none; }
+    .ranking-list { display: flex; flex-direction: column; gap: 12px; }
+    .rank-item {
+      grid-template-columns: auto auto 1fr auto;
+      grid-template-areas:
+        "rank delta seal total"
+        "person person person person"
+        "reason reason reason reason"
+        "bd bd bd bd";
+      padding: 14px 15px; gap: 10px 8px;
+      background: var(--paper-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp);
     }
-    .mobile-card-list {
-      display: flex;
-    }
-    .legend-result {
-      width: 100%;
-      margin-left: 0;
-    }
+    .rank-item:last-child { border-bottom: 1px solid var(--border-hairline); }
+    .ri-rank { grid-area: rank; text-align: left; }
+    .ri-delta { grid-area: delta; text-align: left; }
+    .ri-seal { grid-area: seal; justify-self: end; }
+    .ri-total { grid-area: total; align-items: flex-end; min-width: 58px; }
+    .ri-person { grid-area: person; }
+    .ri-reason { grid-area: reason; }
+    .ri-breakdown { grid-area: bd; }
+    .leg-res { width: 100%; margin-left: 0; }
   }
-
   @media (max-width: 640px) {
-    .toolbar-right {
-      width: 100%;
-    }
-    .search-field {
-      flex: 1 1 100%;
-    }
-    .search-input {
-      width: 100%;
-    }
-    .sort-field {
-      width: 100%;
-      justify-content: space-between;
-    }
-    .sort-select {
-      flex: 1;
-    }
+    .toolbar-right, .search-field, .search-input, .sort-field { width: 100%; }
+    .sort-field { justify-content: space-between; }
+    .sort-select { flex: 1; }
   }
 </style>

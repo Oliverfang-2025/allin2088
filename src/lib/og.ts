@@ -1,278 +1,478 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { Resvg } from '@resvg/resvg-js';
-import type { EnrichedIssue, PersonProfile } from './data';
+import { renderAsync, type ResvgRenderOptions } from '@resvg/resvg-js';
+import { getDataset, type EnrichedIssue, type EnrichedTopic, type PersonProfile } from './data';
 import type { SiteConfig, WeeklyWatchlist } from './schema';
-import { formatIssueCode, formatScore, padRank } from './format';
+import { escapeXml, formatIssueCode, formatScore, padRank, wrapText } from './format';
+import {
+  pickEntryCopy,
+  pickIssueCopy,
+  pickPersonCopy,
+  pickSiteTagline,
+  pickTopicCopy,
+  pickWatchlistCopy,
+  type Locale,
+} from './i18n';
 
-const FONT_CANDIDATES = [
-  // Project-local fonts (recommended for Linux/CI environments)
+type Anchor = 'start' | 'middle' | 'end';
+type FontRole = 'sans' | 'sansBold' | 'serif' | 'mono';
+
+interface TtfFont {
+  upm: number;
+  gid(cp: number): number;
+  advance(gid: number): number;
+  markup(gid: number, depth?: number): string;
+}
+
+const SANS_BOLD_FILES = [
   path.resolve(process.cwd(), 'src/assets/fonts/NotoSansSC-Bold.ttf'),
-  path.resolve(process.cwd(), 'src/assets/fonts/NotoSansSC-Regular.ttf'),
-  path.resolve(process.cwd(), 'src/assets/fonts/NotoSerifSC-Bold.ttf'),
-  // Windows fonts
   'C:\\Windows\\Fonts\\msyhbd.ttc',
-  'C:\\Windows\\Fonts\\msyh.ttc',
   'C:\\Windows\\Fonts\\simhei.ttf',
-  'C:\\Windows\\Fonts\\NotoSerif-Bold.ttf',
-  'C:\\Windows\\Fonts\\consolab.ttf',
-  // macOS fonts
   '/System/Library/Fonts/PingFang.ttc',
-  '/System/Library/Fonts/Hiragino Sans GB.ttc',
-  // Linux fonts
+  '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc',
+  '/usr/share/fonts/truetype/noto/NotoSansSC-Bold.ttf',
+];
+const SANS_REG_FILES = [path.resolve(process.cwd(), 'src/assets/fonts/NotoSansSC-Regular.ttf'), 'C:\\Windows\\Fonts\\msyh.ttc', ...SANS_BOLD_FILES];
+const SERIF_FILES = [path.resolve(process.cwd(), 'src/assets/fonts/NotoSerifSC-Bold.ttf'), 'C:\\Windows\\Fonts\\NotoSerif-Bold.ttf'];
+const MONO_FILES = ['C:\\Windows\\Fonts\\consolab.ttf'];
+const CFF_FALLBACK_FILES = [
   '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc',
   '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
-  '/usr/share/fonts/opentype/noto/NotoSerifCJK-Bold.ttc',
-  '/usr/share/fonts/truetype/noto/NotoSansSC-Bold.ttf',
-  '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc',
+  '/System/Library/Fonts/Hiragino Sans GB.ttc',
 ];
 
-let cachedFontFiles: string[] | null = null;
+function loadTtf(filePath: string): TtfFont | null {
+  if (!fs.existsSync(filePath)) return null;
+  const buf = fs.readFileSync(filePath);
+  const base = buf.toString('ascii', 0, 4) === 'ttcf' ? buf.readUInt32BE(12) : 0;
+  const sfnt = buf.readUInt32BE(base);
+  if (sfnt !== 0x00010000 && sfnt !== 0x74727565) return null;
 
-function resolveFontFiles(): string[] {
-  if (cachedFontFiles) return cachedFontFiles;
-  cachedFontFiles = FONT_CANDIDATES.filter((p) => fs.existsSync(p));
-  return cachedFontFiles;
-}
-
-function escapeXml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
-
-function visualLength(ch: string): number {
-  const code = ch.codePointAt(0) ?? 0;
-  return code > 0x2e80 ? 2 : 1.05;
-}
-
-function wrapText(text: string, maxUnitsPerLine: number, maxLines: number): string[] {
-  const chars = Array.from(text.trim());
-  const lines: string[] = [];
-  let current = '';
-  let units = 0;
-
-  for (let i = 0; i < chars.length; i++) {
-    const ch = chars[i];
-    const w = visualLength(ch);
-    if (units + w > maxUnitsPerLine && current.length > 0) {
-      lines.push(current);
-      if (lines.length >= maxLines) {
-        const last = lines[maxLines - 1];
-        lines[maxLines - 1] = last.slice(0, Math.max(1, last.length - 1)) + '…';
-        return lines;
-      }
-      current = ch;
-      units = w;
-    } else {
-      current += ch;
-      units += w;
-    }
+  const tbl: Record<string, number> = {};
+  for (let i = 0, n = buf.readUInt16BE(base + 4); i < n; i++) {
+    const o = base + 12 + i * 16;
+    tbl[buf.toString('ascii', o, o + 4)] = buf.readUInt32BE(o + 8);
   }
-  if (current) lines.push(current);
-  return lines.slice(0, maxLines);
+  if (!tbl.glyf || !tbl.loca || !tbl.cmap || !tbl.head || !tbl.hhea || !tbl.hmtx) return null;
+
+  const upm = buf.readUInt16BE(tbl.head + 18);
+  const locaFmt = buf.readInt16BE(tbl.head + 50);
+  const numHMetrics = buf.readUInt16BE(tbl.hhea + 34);
+  let fmt4 = -1;
+  let fmt12 = -1;
+  for (let i = 0, n = buf.readUInt16BE(tbl.cmap + 2); i < n; i++) {
+    const sub = tbl.cmap + buf.readUInt32BE(tbl.cmap + 8 + i * 8);
+    const fmt = buf.readUInt16BE(sub);
+    if (fmt === 12) fmt12 = sub;
+    else if (fmt === 4 && fmt4 < 0) fmt4 = sub;
+  }
+
+  const gid = (cp: number): number => {
+    if (fmt12 >= 0) {
+      let lo = 0;
+      let hi = buf.readUInt32BE(fmt12 + 12) - 1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        const g = fmt12 + 16 + mid * 12;
+        const start = buf.readUInt32BE(g);
+        const end = buf.readUInt32BE(g + 4);
+        if (cp < start) hi = mid - 1;
+        else if (cp > end) lo = mid + 1;
+        else return buf.readUInt32BE(g + 8) + (cp - start);
+      }
+      return 0;
+    }
+    if (fmt4 >= 0 && cp <= 0xffff) {
+      const segs = buf.readUInt16BE(fmt4 + 6) >> 1;
+      const endOff = fmt4 + 14;
+      const startOff = endOff + segs * 2 + 2;
+      const deltaOff = startOff + segs * 2;
+      const rangeOff = deltaOff + segs * 2;
+      let lo = 0;
+      let hi = segs - 1;
+      while (lo <= hi) {
+        const mid = (lo + hi) >> 1;
+        const end = buf.readUInt16BE(endOff + mid * 2);
+        const start = buf.readUInt16BE(startOff + mid * 2);
+        if (cp < start) hi = mid - 1;
+        else if (cp > end) lo = mid + 1;
+        else {
+          const ro = buf.readUInt16BE(rangeOff + mid * 2);
+          if (ro === 0) return (cp + buf.readInt16BE(deltaOff + mid * 2)) & 0xffff;
+          const g = buf.readUInt16BE(rangeOff + mid * 2 + ro + (cp - start) * 2);
+          return g === 0 ? 0 : (g + buf.readInt16BE(deltaOff + mid * 2)) & 0xffff;
+        }
+      }
+    }
+    return 0;
+  };
+
+  const advance = (g: number): number => buf.readUInt16BE(tbl.hmtx + Math.min(g, numHMetrics - 1) * 4);
+  const locaOffset = (g: number): number => (locaFmt ? buf.readUInt32BE(tbl.loca + g * 4) : buf.readUInt16BE(tbl.loca + g * 2) * 2);
+  const cache = new Map<number, string>();
+
+  const markup = (g: number, depth = 0): string => {
+    if (depth > 8) return '';
+    const hit = cache.get(g);
+    if (hit !== undefined) return hit;
+
+    const o1 = locaOffset(g);
+    const o2 = locaOffset(g + 1);
+    if (o1 >= o2 || tbl.glyf + o1 + 10 > buf.length) {
+      cache.set(g, '');
+      return '';
+    }
+
+    let p = tbl.glyf + o1;
+    const nContours = buf.readInt16BE(p);
+    p += 10;
+    let out = '';
+
+    if (nContours > 0) {
+      const ends = Array.from({ length: nContours }, () => { const v = buf.readUInt16BE(p); p += 2; return v; });
+      const nPts = ends[nContours - 1] + 1;
+      p += 2 + buf.readUInt16BE(p);
+      const flags = new Uint8Array(nPts);
+      for (let i = 0; i < nPts; i++) {
+        const f = buf[p++];
+        flags[i] = f;
+        if (f & 8) for (let r = buf[p++]; r > 0; r--) flags[++i] = f;
+      }
+      const readAxis = (shortBit: number, signBit: number) => {
+        const arr = new Int32Array(nPts);
+        for (let i = 0, v = 0; i < nPts; i++) {
+          const f = flags[i];
+          if (f & shortBit) v += f & signBit ? buf[p++] : -buf[p++];
+          else if (!(f & signBit)) { v += buf.readInt16BE(p); p += 2; }
+          arr[i] = v;
+        }
+        return arr;
+      };
+      const xs = readAxis(2, 16);
+      const ys = readAxis(4, 32);
+
+      let d = '';
+      for (let c = 0, start = 0; c < nContours; c++) {
+        const end = ends[c];
+        const len = end - start + 1;
+        const pts = Array.from({ length: len }, (_, k) => ({ x: xs[start + k], y: -ys[start + k], on: !!(flags[start + k] & 1) }));
+        let first = pts[0];
+        let idx0 = 0;
+        if (!first.on) {
+          const last = pts[len - 1];
+          first = last.on ? last : { x: (last.x + first.x) / 2, y: (last.y + first.y) / 2, on: true };
+          idx0 = last.on ? len - 1 : -1;
+        }
+        d += `M${first.x} ${first.y}`;
+        const i0 = idx0 === -1 ? 0 : (idx0 + 1) % len;
+        for (let s = 0, steps = idx0 === -1 ? len : len - 1; s < steps; s++) {
+          const pt = pts[(i0 + s) % len];
+          if (pt.on) {
+            d += `L${pt.x} ${pt.y}`;
+          } else {
+            const next = pts[(i0 + s + 1) % len];
+            d += next.on
+              ? (s++, `Q${pt.x} ${pt.y} ${next.x} ${next.y}`)
+              : `Q${pt.x} ${pt.y} ${(pt.x + next.x) / 2} ${(pt.y + next.y) / 2}`;
+          }
+        }
+        d += 'Z';
+        start = end + 1;
+      }
+      out = d ? `<path d="${d}"/>` : '';
+    } else if (nContours < 0) {
+      let flags = 0x20;
+      while (flags & 0x20) {
+        flags = buf.readUInt16BE(p);
+        const subGid = buf.readUInt16BE(p + 2);
+        p += 4;
+        let dx = flags & 1 ? buf.readInt16BE(p) : buf.readInt8(p);
+        let dy = flags & 1 ? buf.readInt16BE(p + 2) : buf.readInt8(p + 1);
+        p += flags & 1 ? 4 : 2;
+        if (!(flags & 2)) { dx = 0; dy = 0; }
+        let a = 1, b = 0, c = 0, d = 1;
+        if (flags & 8) { a = d = buf.readInt16BE(p) / 16384; p += 2; }
+        else if (flags & 64) { a = buf.readInt16BE(p) / 16384; d = buf.readInt16BE(p + 2) / 16384; p += 4; }
+        else if (flags & 128) {
+          a = buf.readInt16BE(p) / 16384; b = buf.readInt16BE(p + 2) / 16384;
+          c = buf.readInt16BE(p + 4) / 16384; d = buf.readInt16BE(p + 6) / 16384; p += 8;
+        }
+        const sub = markup(subGid, depth + 1);
+        if (sub) out += `<g transform="matrix(${a},${-b},${-c},${d},${dx},${-dy})">${sub}</g>`;
+      }
+    }
+
+    cache.set(g, out);
+    return out;
+  };
+
+  return { upm, gid, advance, markup };
 }
 
-const SANS_STACK = 'Microsoft YaHei, Noto Sans SC, SimHei, PingFang SC, sans-serif';
-const SERIF_STACK = 'Noto Serif, Microsoft YaHei, SimHei, Georgia, serif';
-const MONO_STACK = 'Consolas, Microsoft YaHei, monospace';
-
-function renderSvgToPng(svg: string): Uint8Array {
-  const fontFiles = resolveFontFiles();
-  const resvg = new Resvg(svg, {
-    fitTo: { mode: 'width', value: 1200 },
-    font: {
-      fontFiles,
-      loadSystemFonts: fontFiles.length === 0,
-      defaultFontFamily: 'Microsoft YaHei',
-    },
-  });
-  return resvg.render().asPng();
+interface FontKit {
+  mode: 'ttf' | 'fallback';
+  fingerprint: string;
+  fonts?: Record<FontRole, TtfFont>;
+  fallbackFiles: string[];
 }
 
-function baseFrame(innerContent: string, topRightMeta: string, footerLeft: string): string {
+const G = globalThis as unknown as {
+  __ogFontKit?: FontKit;
+  __ogMemCache?: Map<string, Uint8Array>;
+  __ogPrewarmPromise?: Promise<void>;
+};
+
+function pickFirstTtf(candidates: string[]) {
+  for (const p of candidates) {
+    const font = loadTtf(p);
+    if (font) return { path: p, font };
+  }
+  return null;
+}
+
+function getFontKit(): FontKit {
+  if (G.__ogFontKit) return G.__ogFontKit;
+  const bold = pickFirstTtf(SANS_BOLD_FILES);
+  if (bold) {
+    const reg = pickFirstTtf(SANS_REG_FILES) ?? bold;
+    const serif = pickFirstTtf(SERIF_FILES) ?? bold;
+    const mono = pickFirstTtf(MONO_FILES) ?? bold;
+    const stat = fs.statSync(bold.path);
+    return (G.__ogFontKit = {
+      mode: 'ttf',
+      fingerprint: `ttf-v1:${path.basename(bold.path)}:${stat.size}:${Math.trunc(stat.mtimeMs)}`,
+      fonts: { sans: reg.font, sansBold: bold.font, serif: serif.font, mono: mono.font },
+      fallbackFiles: [],
+    });
+  }
+  const fallbackFiles = [...CFF_FALLBACK_FILES, ...SANS_BOLD_FILES].filter((p) => fs.existsSync(p)).slice(0, 1);
+  return (G.__ogFontKit = { mode: 'fallback', fingerprint: `resvg-v1:${fallbackFiles.map((f) => path.basename(f)).join(',')}`, fallbackFiles });
+}
+
+function svgText(content: string, x: number, y: number, size: number, fill: string, role: FontRole = 'sans', anchor: Anchor = 'start', spacing = 0): string {
+  const clean = String(content).toWellFormed().replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '');
+  const kit = getFontKit();
+  if (kit.mode === 'ttf' && kit.fonts) {
+    const primary = kit.fonts[role];
+    const fallback = role === 'sans' ? kit.fonts.sans : kit.fonts.sansBold;
+    const items = Array.from(clean, (ch) => {
+      const cp = ch.codePointAt(0) ?? 0;
+      const pg = primary.gid(cp);
+      const font = pg !== 0 ? primary : fallback;
+      const g = pg !== 0 ? pg : fallback.gid(cp);
+      return { font, g, adv: (font.advance(g) / font.upm) * size };
+    });
+    const totalW = items.reduce((s, it) => s + it.adv, 0) + Math.max(0, items.length - 1) * spacing;
+    let cx = anchor === 'end' ? x - totalW : anchor === 'middle' ? x - totalW / 2 : x;
+    let body = '';
+    for (const it of items) {
+      const m = it.font.markup(it.g);
+      if (m) body += `<g transform="translate(${cx.toFixed(1)},${y}) scale(${(size / it.font.upm).toFixed(5)})">${m}</g>`;
+      cx += it.adv + spacing;
+    }
+    return body ? `<g fill="${fill}">${body}</g>` : '';
+  }
+  const weight = role === 'sansBold' || role === 'serif' ? '700' : '400';
+  const family = role === 'mono' ? 'Consolas, Noto Sans CJK SC, Microsoft YaHei, monospace' : 'Noto Sans CJK SC, Microsoft YaHei, SimHei, sans-serif';
+  const extra = `${anchor !== 'start' ? ` text-anchor="${anchor}"` : ''}${spacing ? ` letter-spacing="${spacing}"` : ''}`;
+  return `<text x="${x}" y="${y}" fill="${fill}" font-family="${family}" font-size="${size}" font-weight="${weight}"${extra}>${escapeXml(clean)}</text>`;
+}
+
+function baseFrame(inner: string, topRight: string, footerLeft: string, locale: Locale = 'zh'): string {
+  const brandTitle = locale === 'en' ? 'AI Practitioners Index' : 'AI实践榜';
+  const brandSub = locale === 'en' ? 'ALLIN2088.COM · VERIFIED AI BUILDERS RANKING' : 'ALLIN2088.COM · AI PRACTITIONERS INDEX';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#F7F8FA" />
-  <rect x="0" y="0" width="1200" height="72" fill="#0B2D52" />
-  <rect x="44" y="18" width="36" height="36" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.2" />
-  <text x="62" y="42" text-anchor="middle" fill="#FFFFFF" font-family="${SERIF_STACK}" font-size="18" font-weight="700">AI</text>
-  <rect x="70" y="44" width="7" height="7" fill="#9F1D22" />
-  <text x="96" y="37" fill="#FFFFFF" font-family="${SANS_STACK}" font-size="21" font-weight="700">AI实践榜</text>
-  <text x="96" y="56" fill="#CBD5E1" font-family="${MONO_STACK}" font-size="11" letter-spacing="1.6">ALLIN2088.COM · AI PRACTITIONERS INDEX</text>
-  <text x="1156" y="42" text-anchor="end" fill="#E2E8F0" font-family="${MONO_STACK}" font-size="15" font-weight="700">${escapeXml(topRightMeta)}</text>
-
-  <rect x="44" y="96" width="1112" height="456" fill="#FFFFFF" stroke="#DCE1E8" stroke-width="1.5" />
-  <rect x="44" y="96" width="1112" height="4" fill="#0B2D52" />
-  ${innerContent}
-
-  <line x1="44" y1="578" x2="1156" y2="578" stroke="#CBD3DE" stroke-width="1" />
-  <text x="44" y="606" fill="#475569" font-family="${SANS_STACK}" font-size="15">${escapeXml(footerLeft)}</text>
-  <text x="1156" y="606" text-anchor="end" fill="#0B2D52" font-family="${MONO_STACK}" font-size="15" font-weight="700">allin2088.com · @ofang2088</text>
-</svg>`;
+  <rect width="1200" height="630" fill="#F7F8FA"/><rect width="1200" height="72" fill="#0B2D52"/>
+  <rect x="44" y="18" width="36" height="36" fill="#FFF" fill-opacity="0.12" stroke="#FFF" stroke-opacity="0.45" stroke-width="1.2"/>
+  ${svgText('AI', 62, 42, 18, '#FFF', 'serif', 'middle')}<rect x="70" y="44" width="7" height="7" fill="#9F1D22"/>
+  ${svgText(brandTitle, 96, 37, 21, '#FFF', 'sansBold')}
+  ${svgText(brandSub, 96, 56, 11, '#CBD5E1', 'mono', 'start', 1.4)}
+  ${svgText(topRight, 1156, 42, 15, '#E2E8F0', 'mono', 'end')}
+  <rect x="44" y="96" width="1112" height="456" fill="#FFF" stroke="#DCE1E8" stroke-width="1.5"/>
+  <rect x="44" y="96" width="1112" height="4" fill="#0B2D52"/>
+  ${inner}
+  <line x1="44" y1="578" x2="1156" y2="578" stroke="#CBD3DE" stroke-width="1"/>
+  ${svgText(footerLeft, 44, 606, 15, '#475569', 'sans')}
+  ${svgText('allin2088.com · @ofang2088', 1156, 606, 15, '#0B2D52', 'mono', 'end')}</svg>`;
 }
 
-export function renderDefaultOg(site: SiteConfig, latestIssue: EnrichedIssue): Uint8Array {
-  const taglineLines = wrapText(site.tagline, 80, 2);
-  const top3 = latestIssue.entries.slice(0, 3);
-
-  const rows = top3
-    .map((e, i) => {
-      const y = 344 + i * 62;
-      const badgeSvg = e.oliverTested
-        ? `<rect x="866" y="${y + 11}" width="122" height="28" fill="#FDF2F2" stroke="#9F1D22" stroke-width="1.5" />
-           <text x="927" y="${y + 30}" text-anchor="middle" fill="#9F1D22" font-family="${SANS_STACK}" font-size="13" font-weight="700">◆ Oliver 实测</text>`
-        : e.person.isBenchmark
-          ? `<rect x="876" y="${y + 11}" width="112" height="28" fill="#FEF9EC" stroke="#9A6700" stroke-width="1.2" />
-             <text x="932" y="${y + 30}" text-anchor="middle" fill="#9A6700" font-family="${SANS_STACK}" font-size="13" font-weight="700">一号位标杆</text>`
-          : `<rect x="890" y="${y + 11}" width="98" height="28" fill="#EFF2F6" stroke="#CBD3DE" stroke-width="1" />
-             <text x="939" y="${y + 30}" text-anchor="middle" fill="#475569" font-family="${SANS_STACK}" font-size="12.5" font-weight="600">证据认证</text>`;
-
-      return `
-      <rect x="76" y="${y}" width="1048" height="50" fill="${i === 0 ? '#F8FAFC' : '#FFFFFF'}" stroke="#DCE1E8" stroke-width="1" />
-      <rect x="76" y="${y}" width="4" height="50" fill="${i === 0 ? '#9A6700' : '#0B2D52'}" />
-      <text x="104" y="${y + 32}" fill="${i === 0 ? '#9A6700' : '#0D1626'}" font-family="${MONO_STACK}" font-size="22" font-weight="700">#${padRank(e.rank)}</text>
-      <text x="176" y="${y + 31}" fill="#0D1626" font-family="${SANS_STACK}" font-size="20" font-weight="700">${escapeXml(e.person.name)}</text>
-      <text x="410" y="${y + 30}" fill="#64748B" font-family="${MONO_STACK}" font-size="16">${escapeXml(e.person.handle)}</text>
-      ${badgeSvg}
-      <text x="1098" y="${y + 32}" text-anchor="end" fill="#0B2D52" font-family="${MONO_STACK}" font-size="22" font-weight="700">${formatScore(e.scores.total)}</text>`;
-    })
-    .join('');
-
-  const statusSuffix = latestIssue.status === 'draft' ? ' · DRAFT' : '';
-  const inner = `
-    <text x="76" y="152" fill="#0B2D52" font-family="${MONO_STACK}" font-size="14" font-weight="700" letter-spacing="1.2">ISSUE ${String(latestIssue.issueNumber).padStart(2, '0')} · ${formatIssueCode(latestIssue.id)} MONTHLY EDITION${statusSuffix}</text>
-    <text x="76" y="214" fill="#0D1626" font-family="${SANS_STACK}" font-size="42" font-weight="700">${escapeXml(site.siteName)} · ${escapeXml(latestIssue.title)}${latestIssue.status === 'draft' ? '（草稿）' : ''}</text>
-    ${taglineLines
-      .map(
-        (line, idx) =>
-          `<text x="76" y="${258 + idx * 30}" fill="#475569" font-family="${SANS_STACK}" font-size="20">${escapeXml(line)}</text>`
-      )
-      .join('')}
-    <text x="76" y="330" fill="#64748B" font-family="${SANS_STACK}" font-size="14" font-weight="700">本期前列实践者（100 分制：可复现 40 · 受益规模 30 · 持续性 20 · Oliver 实测 +10）</text>
-    ${rows}
-  `;
-
-  return renderSvgToPng(
-    baseFrame(
-      inner,
-      `ISSUE ${String(latestIssue.issueNumber).padStart(2, '0')} · ${latestIssue.id}${statusSuffix}`,
-      `指标抓取：${latestIssue.publishedAt} · 共 ${latestIssue.stats.totalPeople} 位实践者、${latestIssue.stats.totalEvidences} 条公开证据`
-    )
-  );
+function buildIssueSvg(site: SiteConfig, issue: EnrichedIssue, locale: Locale = 'zh'): string {
+  const isEn = locale === 'en';
+  const issueCopy = pickIssueCopy(issue, locale);
+  const tagline = pickSiteTagline(site, locale);
+  const rows = issue.entries.slice(0, 3).map((e, i) => {
+    const pCopy = pickPersonCopy(e.person, locale);
+    const y = 344 + i * 62;
+    const badge = e.oliverTested
+      ? `<rect x="850" y="${y + 11}" width="138" height="28" fill="#FDF2F2" stroke="#9F1D22" stroke-width="1.5"/>${svgText(isEn ? '◆ Field-Tested' : '◆ Oliver 实测', 919, y + 30, 13, '#9F1D22', 'sansBold', 'middle')}`
+      : e.person.isBenchmark
+        ? `<rect x="862" y="${y + 11}" width="126" height="28" fill="#FEF9EC" stroke="#9A6700" stroke-width="1.2"/>${svgText(isEn ? '★ Benchmark' : '一号位标杆', 925, y + 30, 13, '#9A6700', 'sansBold', 'middle')}`
+        : `<rect x="876" y="${y + 11}" width="112" height="28" fill="#EFF2F6" stroke="#CBD3DE" stroke-width="1"/>${svgText(isEn ? 'Verified' : '证据认证', 932, y + 30, 12.5, '#475569', 'sans', 'middle')}`;
+    return `<rect x="76" y="${y}" width="1048" height="50" fill="${i === 0 ? '#F8FAFC' : '#FFF'}" stroke="#DCE1E8" stroke-width="1"/>
+      <rect x="76" y="${y}" width="4" height="50" fill="${i === 0 ? '#9A6700' : '#0B2D52'}"/>
+      ${svgText(`#${padRank(e.rank)}`, 104, y + 32, 22, i === 0 ? '#9A6700' : '#0D1626', 'mono')}
+      ${svgText(pCopy.name, 176, y + 31, 20, '#0D1626', 'sansBold')}
+      ${svgText(e.person.handle, 420, y + 30, 16, '#64748B', 'mono')}${badge}
+      ${svgText(formatScore(e.scores.total), 1098, y + 32, 22, '#0B2D52', 'mono', 'end')}`;
+  }).join('');
+  const suffix = issue.status === 'draft' ? ' · DRAFT' : '';
+  const heading = isEn
+    ? `${site.siteEnglishName} · ${issueCopy.title}`
+    : `${site.siteName} · ${issueCopy.title}${issue.status === 'draft' ? '（草稿）' : ''}`;
+  const subHead = isEn
+    ? 'Top Ranked Builders (100-Pt Rubric: Reproducibility 40 · Impact 30 · 90d Consistency 20 · Tested +10)'
+    : '本期前列实践者（100 分制：可复现 40 · 受益规模 30 · 持续性 20 · Oliver 实测 +10）';
+  const footer = isEn
+    ? `Captured: ${issue.publishedAt} · ${issue.stats.totalPeople} practitioners · ${issue.stats.totalEvidences} verified evidence items`
+    : `指标抓取：${issue.publishedAt} · 共 ${issue.stats.totalPeople} 位实践者、${issue.stats.totalEvidences} 条公开证据`;
+  const inner = `${svgText(`ISSUE ${String(issue.issueNumber).padStart(2, '0')} · ${formatIssueCode(issue.id)} MONTHLY EDITION${suffix}`, 76, 152, 14, '#0B2D52', 'mono', 'start', 1.2)}
+    ${svgText(heading, 76, 212, isEn ? 36 : 42, '#0D1626', 'sansBold')}
+    ${wrapText(tagline, isEn ? 88 : 80, 2).map((l, i) => svgText(l, 76, 256 + i * 28, isEn ? 18 : 20, '#475569', 'sans')).join('')}
+    ${svgText(subHead, 76, 330, 14, '#64748B', 'sansBold')}${rows}`;
+  return baseFrame(inner, `ISSUE ${String(issue.issueNumber).padStart(2, '0')} · ${issue.id}${suffix}`, footer, locale);
 }
 
-export function renderIssueOg(site: SiteConfig, issue: EnrichedIssue): Uint8Array {
-  return renderDefaultOg(site, issue);
-}
-
-export function renderPersonOg(profile: PersonProfile): Uint8Array {
-  const { person, latestEntry, latestIssueTitle, latestIssueStatus, reproductionCount } = profile;
-  const reason = latestEntry ? latestEntry.oneLineReason : person.bio;
-  const reasonLines = wrapText(reason, 72, 2);
-  const score = latestEntry?.scores;
-
-  const sealSvg = latestEntry?.oliverTested
-    ? `<rect x="854" y="136" width="262" height="54" fill="#FDF2F2" stroke="#9F1D22" stroke-width="2" />
-       <rect x="859" y="141" width="252" height="44" fill="none" stroke="#9F1D22" stroke-opacity="0.4" stroke-width="1" />
-       <text x="985" y="170" text-anchor="middle" fill="#9F1D22" font-family="${SANS_STACK}" font-size="20" font-weight="700">◆ Oliver 亲手实测认证</text>`
+function buildPersonSvg(profile: PersonProfile, locale: Locale = 'zh'): string {
+  const isEn = locale === 'en';
+  const { person, latestEntry, latestIssueTitle, latestIssueTitleEn, latestIssueStatus, reproductionCount } = profile;
+  const pCopy = pickPersonCopy(person, locale);
+  const s = latestEntry?.scores;
+  const seal = latestEntry?.oliverTested
+    ? `<rect x="854" y="136" width="262" height="54" fill="#FDF2F2" stroke="#9F1D22" stroke-width="2"/><rect x="859" y="141" width="252" height="44" fill="none" stroke="#9F1D22" stroke-opacity="0.4" stroke-width="1"/>${svgText(isEn ? '◆ Oliver Field-Tested' : '◆ Oliver 亲手实测认证', 985, 170, 19, '#9F1D22', 'sansBold', 'middle')}`
     : person.isBenchmark
-      ? `<rect x="886" y="136" width="230" height="50" fill="#FEF9EC" stroke="#9A6700" stroke-width="1.8" />
-         <text x="1001" y="168" text-anchor="middle" fill="#9A6700" font-family="${SANS_STACK}" font-size="19" font-weight="700">★ 一号位标杆 · 证据认证</text>`
-      : `<rect x="910" y="138" width="206" height="48" fill="#EFF2F6" stroke="#94A3B8" stroke-width="1.5" />
-         <text x="1013" y="168" text-anchor="middle" fill="#475569" font-family="${SANS_STACK}" font-size="18" font-weight="700">公开证据核验认证</text>`;
-
-  const scoreBoxes = score
-    ? `
-      <rect x="76" y="388" width="220" height="126" fill="#0B2D52" />
-      <text x="98" y="422" fill="#CBD5E1" font-family="${SANS_STACK}" font-size="15">综合总分 / 100</text>
-      <text x="98" y="486" fill="#FFFFFF" font-family="${MONO_STACK}" font-size="54" font-weight="700">${formatScore(score.total)}</text>
-
-      <rect x="316" y="388" width="188" height="126" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2" />
-      <text x="338" y="424" fill="#475569" font-family="${SANS_STACK}" font-size="15">可复现（/40）</text>
-      <text x="338" y="480" fill="#0B2D52" font-family="${MONO_STACK}" font-size="38" font-weight="700">${formatScore(score.reproducibility)}</text>
-
-      <rect x="520" y="388" width="188" height="126" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2" />
-      <text x="542" y="424" fill="#475569" font-family="${SANS_STACK}" font-size="15">受益规模（/30）</text>
-      <text x="542" y="480" fill="#2F6690" font-family="${MONO_STACK}" font-size="38" font-weight="700">${formatScore(score.impact)}</text>
-
-      <rect x="724" y="388" width="188" height="126" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2" />
-      <text x="746" y="424" fill="#475569" font-family="${SANS_STACK}" font-size="15">持续性（/20）</text>
-      <text x="746" y="480" fill="#475569" font-family="${MONO_STACK}" font-size="38" font-weight="700">${formatScore(score.consistency)}</text>
-
-      <rect x="928" y="388" width="188" height="126" fill="${score.oliverBonus > 0 ? '#FDF2F2' : '#F7F8FA'}" stroke="${score.oliverBonus > 0 ? '#D99B9E' : '#DCE1E8'}" stroke-width="1.2" />
-      <text x="950" y="424" fill="${score.oliverBonus > 0 ? '#9F1D22' : '#475569'}" font-family="${SANS_STACK}" font-size="15">实测加成（/+10）</text>
-      <text x="950" y="480" fill="${score.oliverBonus > 0 ? '#9F1D22' : '#64748B'}" font-family="${MONO_STACK}" font-size="38" font-weight="700">${score.oliverBonus > 0 ? `+${formatScore(score.oliverBonus)}` : '待测'}</text>
-    `
+      ? `<rect x="886" y="136" width="230" height="50" fill="#FEF9EC" stroke="#9A6700" stroke-width="1.8"/>${svgText(isEn ? '★ #1 Benchmark' : '★ 一号位标杆 · 证据认证', 1001, 168, 18, '#9A6700', 'sansBold', 'middle')}`
+      : `<rect x="910" y="138" width="206" height="48" fill="#EFF2F6" stroke="#94A3B8" stroke-width="1.5"/>${svgText(isEn ? 'Evidence Verified' : '公开证据核验认证', 1013, 168, 17, '#475569', 'sansBold', 'middle')}`;
+  const boxes = s
+    ? `<rect x="76" y="388" width="220" height="126" fill="#0B2D52"/>${svgText(isEn ? 'Total Score / 100' : '综合总分 / 100', 98, 422, 15, '#CBD5E1', 'sans')}${svgText(formatScore(s.total), 98, 486, 54, '#FFF', 'mono')}` +
+      [
+        [316, isEn ? 'Repro (/40)' : '可复现（/40）', formatScore(s.reproducibility), '#0B2D52', '#F7F8FA', '#DCE1E8', '#475569'],
+        [520, isEn ? 'Impact (/30)' : '受益规模（/30）', formatScore(s.impact), '#2F6690', '#F7F8FA', '#DCE1E8', '#475569'],
+        [724, isEn ? '90d Consist (/20)' : '持续性（/20）', formatScore(s.consistency), '#475569', '#F7F8FA', '#DCE1E8', '#475569'],
+        [928, isEn ? 'Tested (/+10)' : '实测加成（/+10）', s.oliverBonus > 0 ? `+${formatScore(s.oliverBonus)}` : (isEn ? 'Pending' : '待测'), s.oliverBonus > 0 ? '#9F1D22' : '#64748B', s.oliverBonus > 0 ? '#FDF2F2' : '#F7F8FA', s.oliverBonus > 0 ? '#D99B9E' : '#DCE1E8', s.oliverBonus > 0 ? '#9F1D22' : '#475569'],
+      ].map(([x, lbl, val, col, bg, bd, lc]) => `<rect x="${x}" y="388" width="188" height="126" fill="${bg}" stroke="${bd}" stroke-width="1.2"/>${svgText(String(lbl), Number(x) + 20, 424, 15, String(lc), 'sans')}${svgText(String(val), Number(x) + 20, 480, isEn && val === 'Pending' ? 28 : 38, String(col), 'mono')}`).join('')
     : '';
-
+  const issueLabel = isEn ? (latestIssueTitleEn ?? latestIssueTitle ?? 'Latest Edition') : (latestIssueTitle ?? '最新月榜');
   const rankLabel = latestEntry
-    ? `${latestIssueTitle ?? '最新月榜'} · 第 ${padRank(latestEntry.rank)} 名${latestIssueStatus === 'draft' ? ' · 候选草稿' : ''}`
-    : '实践者公开档案';
-
-  const metaLine = `${person.handle}  ·  代表作品 ${person.evidences.length} 条${reproductionCount > 0 ? `  ·  第三方复现 ${reproductionCount} 条` : ''}`;
-
-  const inner = `
-    <text x="76" y="154" fill="#0B2D52" font-family="${SANS_STACK}" font-size="18" font-weight="700">${escapeXml(rankLabel)}</text>
-    ${sealSvg}
-    <text x="76" y="226" fill="#0D1626" font-family="${SANS_STACK}" font-size="46" font-weight="700">${escapeXml(person.name)}</text>
-    <text x="76" y="264" fill="#64748B" font-family="${MONO_STACK}" font-size="20">${escapeXml(metaLine)}</text>
-    ${reasonLines
-      .map(
-        (line, idx) =>
-          `<text x="76" y="${312 + idx * 32}" fill="#334155" font-family="${SANS_STACK}" font-size="21">${escapeXml(line)}</text>`
-      )
-      .join('')}
-    ${scoreBoxes}
-  `;
-
-  return renderSvgToPng(
-    baseFrame(
-      inner,
-      latestEntry ? `RANK #${padRank(latestEntry.rank)}` : 'PRACTITIONER DOSSIER',
-      `指标抓取：${person.metricsCapturedAt ?? '2026-12-05'} · 查看完整公开证据与可复制提示词`
-    )
-  );
+    ? isEn
+      ? `${issueLabel} · Rank #${padRank(latestEntry.rank)}`
+      : `${issueLabel} · 第 ${padRank(latestEntry.rank)} 名${latestIssueStatus === 'draft' ? ' · 候选草稿' : ''}`
+    : isEn ? 'Practitioner Evidence Dossier' : '实践者公开档案';
+  const metaLine = isEn
+    ? `${person.handle}  ·  ${person.evidences.length} ${person.evidences.length === 1 ? 'evidence item' : 'evidence items'}${reproductionCount > 0 ? `  ·  ${reproductionCount} ${reproductionCount === 1 ? 'reproduction' : 'reproductions'}` : ''}`
+    : `${person.handle}  ·  代表作品 ${person.evidences.length} 条${reproductionCount > 0 ? `  ·  第三方复现 ${reproductionCount} 条` : ''}`;
+  const summaryLine = latestEntry ? pickEntryCopy(latestEntry, locale).oneLineReason : pCopy.bio;
+  const footer = isEn
+    ? `Captured: ${person.metricsCapturedAt ?? '2026-12-05'} · Full public evidence & copyable prompts`
+    : `指标抓取：${person.metricsCapturedAt ?? '2026-12-05'} · 查看完整公开证据与可复制提示词`;
+  const inner = `${svgText(rankLabel, 76, 154, 18, '#0B2D52', 'sansBold')}${seal}
+    ${svgText(pCopy.name, 76, 224, isEn && pCopy.name.length > 22 ? 38 : 46, '#0D1626', 'sansBold')}${svgText(metaLine, 76, 262, 19, '#64748B', 'mono')}
+    ${wrapText(summaryLine, isEn ? 82 : 72, 2).map((l, i) => svgText(l, 76, 310 + i * 31, isEn ? 19 : 21, '#334155', 'sans')).join('')}${boxes}`;
+  return baseFrame(inner, latestEntry ? `RANK #${padRank(latestEntry.rank)}` : 'PRACTITIONER DOSSIER', footer, locale);
 }
 
-export function renderWatchlistOg(watchlist: WeeklyWatchlist): Uint8Array {
-  const noteLines = wrapText(watchlist.editorialNote, 82, 2);
-  const cards = watchlist.candidates
-    .slice(0, 4)
-    .map((c, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const x = 76 + col * 536;
-      const y = 326 + row * 104;
-      return `
-        <rect x="${x}" y="${y}" width="512" height="86" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2" />
-        <text x="${x + 20}" y="${y + 34}" fill="#0D1626" font-family="${SANS_STACK}" font-size="20" font-weight="700">${escapeXml(c.name)}</text>
-        <text x="${x + 20}" y="${y + 62}" fill="#64748B" font-family="${MONO_STACK}" font-size="14">${escapeXml(c.handle)} · ${escapeXml(c.focusAreas.slice(0, 2).join(' / '))}</text>
-        <text x="${x + 492}" y="${y + 34}" text-anchor="end" fill="#64748B" font-family="${SANS_STACK}" font-size="12">预估基础分</text>
-        <text x="${x + 492}" y="${y + 64}" text-anchor="end" fill="#0B2D52" font-family="${MONO_STACK}" font-size="24" font-weight="700">${formatScore(c.estimatedScore.total)}</text>
-      `;
-    })
-    .join('');
-
-  const inner = `
-    <text x="76" y="152" fill="#0B2D52" font-family="${MONO_STACK}" font-size="14" font-weight="700" letter-spacing="1.2">WEEKLY WATCHLIST · ${watchlist.id.toUpperCase()}</text>
-    <text x="76" y="212" fill="#0D1626" font-family="${SANS_STACK}" font-size="42" font-weight="700">新晋观察名单 · ${escapeXml(watchlist.weekLabel)}</text>
-    ${noteLines
-      .map(
-        (line, idx) =>
-          `<text x="76" y="${256 + idx * 28}" fill="#475569" font-family="${SANS_STACK}" font-size="19">${escapeXml(line)}</text>`
-      )
-      .join('')}
-    ${cards}
-  `;
-
-  return renderSvgToPng(
-    baseFrame(
-      inner,
-      `${watchlist.windowStart} ~ ${watchlist.windowEnd}`,
-      '每周追踪高可复现潜力实践者 · 连续达标进入月度正榜'
-    )
-  );
+function buildWatchlistSvg(wl: WeeklyWatchlist, locale: Locale = 'zh'): string {
+  const isEn = locale === 'en';
+  const wlCopy = pickWatchlistCopy(wl, locale);
+  const cards = wl.candidates.slice(0, 4).map((c, idx) => {
+    const x = 76 + (idx % 2) * 536;
+    const y = 326 + Math.floor(idx / 2) * 104;
+    const name = isEn ? (c.i18n?.en?.name ?? c.name) : c.name;
+    const areas = (isEn ? (c.i18n?.en?.focusAreas ?? c.focusAreas) : c.focusAreas).slice(0, 2).join(' / ');
+    return `<rect x="${x}" y="${y}" width="512" height="86" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2"/>
+      ${svgText(name, x + 20, y + 34, 20, '#0D1626', 'sansBold')}
+      ${svgText(`${c.handle} · ${areas}`, x + 20, y + 62, 14, '#64748B', 'mono')}
+      ${svgText(isEn ? 'Est. Base' : '预估基础分', x + 492, y + 34, 12, '#64748B', 'sans', 'end')}
+      ${svgText(formatScore(c.estimatedScore.total), x + 492, y + 64, 24, '#0B2D52', 'mono', 'end')}`;
+  }).join('');
+  const heading = isEn ? `Weekly Watchlist · ${wlCopy.weekLabel}` : `新晋观察名单 · ${wlCopy.weekLabel}`;
+  const footer = isEn
+    ? 'Weekly tracking of rising reproducible AI builders'
+    : '每周追踪高可复现潜力实践者 · 连续达标进入月度正榜';
+  const inner = `${svgText(`WEEKLY WATCHLIST · ${wl.id.toUpperCase()}`, 76, 152, 14, '#0B2D52', 'mono', 'start', 1.2)}
+    ${svgText(heading, 76, 212, isEn ? 36 : 42, '#0D1626', 'sansBold')}
+    ${wrapText(wlCopy.editorialNote, isEn ? 88 : 82, 2).map((l, i) => svgText(l, 76, 256 + i * 28, 19, '#475569', 'sans')).join('')}${cards}`;
+  return baseFrame(inner, `${wl.windowStart} ~ ${wl.windowEnd}`, footer, locale);
 }
+
+function buildTopicSvg(site: SiteConfig, topic: EnrichedTopic, locale: Locale = 'zh'): string {
+  const isEn = locale === 'en';
+  const tCopy = pickTopicCopy(topic, locale);
+  const rows = topic.members.slice(0, 3).map((m, i) => {
+    const pCopy = pickPersonCopy(m.person, locale);
+    const y = 344 + i * 62;
+    const scoreStr = m.latestEntry ? formatScore(m.latestEntry.scores.total) : '--';
+    const rankStr = m.latestEntry ? `#${padRank(m.latestEntry.rank)}` : '--';
+    return `<rect x="76" y="${y}" width="1048" height="50" fill="${i === 0 ? '#F8FAFC' : '#FFF'}" stroke="#DCE1E8" stroke-width="1"/>
+      <rect x="76" y="${y}" width="4" height="50" fill="${i === 0 ? '#9A6700' : '#0B2D52'}"/>
+      ${svgText(rankStr, 104, y + 32, 22, i === 0 ? '#9A6700' : '#0D1626', 'mono')}
+      ${svgText(pCopy.name, 176, y + 31, 20, '#0D1626', 'sansBold')}
+      ${svgText(m.person.handle, 430, y + 30, 16, '#64748B', 'mono')}
+      ${svgText(scoreStr, 1098, y + 32, 22, '#0B2D52', 'mono', 'end')}`;
+  }).join('');
+  const sub = isEn
+    ? `${topic.members.length} Ranked Practitioners · Top Builders in This Topic`
+    : `收录 ${topic.members.length} 位上榜实践者 · 本主题前列代表`;
+  const footer = isEn
+    ? `${site.siteEnglishName} · Curated Topic Hub · ${topic.slug}`
+    : `${site.siteName} · 专题聚合索引 · ${topic.slug}`;
+  const inner = `${svgText(`TOPIC HUB · ${topic.slug.toUpperCase()}`, 76, 152, 14, '#0B2D52', 'mono', 'start', 1.2)}
+    ${svgText(tCopy.name, 76, 212, isEn ? 38 : 40, '#0D1626', 'sansBold')}
+    ${wrapText(tCopy.description, isEn ? 88 : 80, 2).map((l, i) => svgText(l, 76, 256 + i * 28, 18, '#475569', 'sans')).join('')}
+    ${svgText(sub, 76, 330, 14, '#64748B', 'sansBold')}${rows}`;
+  return baseFrame(inner, `${topic.members.length} ${isEn ? 'BUILDERS' : '位实践者'}`, footer, locale);
+}
+
+const CACHE_DIR = path.resolve(process.cwd(), '.astro/og-cache');
+const hashSvg = (svg: string) => crypto.createHash('sha256').update(getFontKit().fingerprint).update('\0').update(svg).digest('hex').slice(0, 24);
+
+async function rasterizeSvg(svg: string): Promise<Uint8Array> {
+  const mem = (G.__ogMemCache ??= new Map<string, Uint8Array>());
+  const key = hashSvg(svg);
+  const memHit = mem.get(key);
+  if (memHit) return memHit;
+
+  const useDisk = process.env.OG_NO_CACHE !== '1';
+  const cacheFile = path.join(CACHE_DIR, `${key}.png`);
+  if (useDisk && fs.existsSync(cacheFile)) {
+    const png = new Uint8Array(fs.readFileSync(cacheFile));
+    mem.set(key, png);
+    return png;
+  }
+  const kit = getFontKit();
+  const opts: ResvgRenderOptions = kit.mode === 'ttf'
+    ? { fitTo: { mode: 'width', value: 1200 }, font: { loadSystemFonts: false } }
+    : { fitTo: { mode: 'width', value: 1200 }, font: { fontFiles: kit.fallbackFiles, loadSystemFonts: kit.fallbackFiles.length === 0 } };
+  const png = new Uint8Array((await renderAsync(svg, opts)).asPng());
+  mem.set(key, png);
+  if (useDisk) { fs.mkdirSync(CACHE_DIR, { recursive: true }); fs.writeFileSync(cacheFile, png); }
+  return png;
+}
+
+function prewarmAllOg(): Promise<void> {
+  return (G.__ogPrewarmPromise ??= (async () => {
+    const ds = getDataset();
+    const locales: Locale[] = ['zh', 'en'];
+    const svgs = new Set<string>();
+    for (const loc of locales) {
+      for (const i of ds.issues) svgs.add(buildIssueSvg(ds.site, i, loc));
+      for (const p of ds.personProfiles.values()) svgs.add(buildPersonSvg(p, loc));
+      for (const w of ds.watchlists) svgs.add(buildWatchlistSvg(w, loc));
+      for (const t of ds.topics) svgs.add(buildTopicSvg(ds.site, t, loc));
+    }
+    await Promise.all([...svgs].map(rasterizeSvg));
+  })());
+}
+
+export const renderDefaultOg = async (site: SiteConfig, latestIssue: EnrichedIssue, locale: Locale = 'zh') =>
+  (await prewarmAllOg(), rasterizeSvg(buildIssueSvg(site, latestIssue, locale)));
+export const renderIssueOg = async (site: SiteConfig, issue: EnrichedIssue, locale: Locale = 'zh') =>
+  (await prewarmAllOg(), rasterizeSvg(buildIssueSvg(site, issue, locale)));
+export const renderPersonOg = async (profile: PersonProfile, locale: Locale = 'zh') =>
+  (await prewarmAllOg(), rasterizeSvg(buildPersonSvg(profile, locale)));
+export const renderWatchlistOg = async (watchlist: WeeklyWatchlist, locale: Locale = 'zh') =>
+  (await prewarmAllOg(), rasterizeSvg(buildWatchlistSvg(watchlist, locale)));
+export const renderTopicOg = async (site: SiteConfig, topic: EnrichedTopic, locale: Locale = 'zh') =>
+  (await prewarmAllOg(), rasterizeSvg(buildTopicSvg(site, topic, locale)));
+export const pngResponse = (png: Uint8Array) =>
+  new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' } });

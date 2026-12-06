@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths } from 'astro';
+import TopicDetailView from '@/components/views/TopicDetailView.astro';
+import { getDataset } from '@/lib/data';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  getDataset().topics.map((topic) => ({ params: { slug: topic.slug } }));
+
+const { slug } = Astro.params;
+const topic = slug ? getDataset().topicsMap.get(slug) : null;
+if (!topic) return Astro.redirect('/404/');
+---
+
+<TopicDetailView topic={topic} locale="en" />

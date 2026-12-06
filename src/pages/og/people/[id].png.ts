@@ -1,24 +1,11 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getDataset, getPersonProfile } from '@/lib/data';
-import { renderPersonOg } from '@/lib/og';
+import { pngResponse, renderPersonOg } from '@/lib/og';
 
-export const getStaticPaths: GetStaticPaths = () => {
-  const { people } = getDataset();
-  return people.map((p) => ({
-    params: { id: p.id },
-  }));
-};
+export const getStaticPaths: GetStaticPaths = () =>
+  getDataset().people.map((p) => ({ params: { id: p.id } }));
 
-export const GET: APIRoute = ({ params }) => {
+export const GET: APIRoute = async ({ params }) => {
   const profile = params.id ? getPersonProfile(params.id) : null;
-  if (!profile) {
-    return new Response('Not found', { status: 404 });
-  }
-  const png = renderPersonOg(profile);
-  return new Response(new Uint8Array(png), {
-    headers: {
-      'Content-Type': 'image/png',
-      'Cache-Control': 'public, max-age=86400',
-    },
-  });
+  return profile ? pngResponse(await renderPersonOg(profile)) : new Response('Not found', { status: 404 });
 };

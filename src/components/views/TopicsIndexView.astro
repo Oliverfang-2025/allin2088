@@ -1,0 +1,107 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDataset } from '@/lib/data';
+import { formatScore, padRank } from '@/lib/format';
+import { localizedPath, pickPersonCopy, pickTopicCopy, type Locale } from '@/lib/i18n';
+import { buildAlternateUrls, buildTopicsIndexJsonLd } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, topics } = getDataset();
+const visibleTopics = topics.filter((t) => (isEn ? t.enIndexable : t.isIndexable));
+const zhHasAny = topics.some((t) => t.isIndexable);
+const enHasAny = topics.some((t) => t.enIndexable);
+const isNoindex = isEn ? !enHasAny : !zhHasAny;
+const alternateUrls = buildAlternateUrls('/topics/', site.domain, zhHasAny, enHasAny);
+
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Topics' : '主题索引', path: localizedPath('/topics/', locale) },
+];
+const jsonLd = buildTopicsIndexJsonLd(site, visibleTopics, breadcrumbs, locale);
+
+const title = isEn ? 'Curated AI Practice Topics & Builder Hubs' : 'AI 实践主题索引：按领域筛选可复现实践者';
+const description = isEn
+  ? `Explore ${visibleTopics.length} curated AI practice topic hubs—including Coding Agents, Reproducible Prompts, AI Developer Tools, and Evals—backed by public evidence.`
+  : `按 ${visibleTopics.length} 个核心实战方向浏览 AI实践榜上榜者，涵盖 Coding Agents、可复现提示词、AI 工具开发与评测护栏，所有主题均附公开证据。`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? '/og/en/default.png' : '/og/default.png'}
+  robots={isNoindex ? 'noindex, follow' : 'index, follow'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a><span class="breadcrumb-sep">/</span>
+    <span>{isEn ? 'Topics' : '主题索引'}</span>
+  </nav>
+
+  <header class="hero-card surface-card rule-top-navy">
+    <p class="eyebrow">CURATED TOPIC HUBS · ANTI-THIN INDEX</p>
+    <h1>{isEn ? 'AI Practice Topics Index' : 'AI 实践主题索引'}</h1>
+    <p class="hero-lead">
+      {isEn
+        ? `Browse ranked hands-on AI practitioners grouped into ${visibleTopics.length} high-signal engineering topics. Every topic hub requires at least 3 verified practitioners before indexing.`
+        : `将全站上榜实践者按真实实战方向归类为 ${visibleTopics.length} 个核心主题聚合页。每个主题需收录至少 3 位公开证据齐全的实践者方可开放索引。`}
+    </p>
+  </header>
+
+  <section class="hub-grid">
+    {visibleTopics.map((topic) => {
+      const tCopy = pickTopicCopy(topic, locale);
+      return (
+        <article class="hub-card surface-card">
+          <div class="hub-head">
+            <span class="navy-badge num">{topic.slug.toUpperCase()}</span>
+            <span class="hub-cnt num">{topic.members.length} {isEn ? 'Practitioners' : '位实践者'}</span>
+          </div>
+          <h2 class="hub-title">
+            <a href={localizedPath(`/topics/${topic.slug}/`, locale)}>{tCopy.name}</a>
+          </h2>
+          <p class="hub-desc">{tCopy.description}</p>
+
+          <ul class="hub-list">
+            {topic.members.slice(0, 4).map((m) => (
+              <li>
+                <a href={localizedPath(`/people/${m.person.id}/`, locale)} class="hl-name">
+                  <span class="num muted">#{padRank(m.latestEntry?.rank ?? 0)}</span> {pickPersonCopy(m.person, locale).name}
+                  <span class="num muted"> {m.person.handle}</span>
+                </a>
+                {m.latestEntry && <span class="num hl-score">{formatScore(m.latestEntry.scores.total)}</span>}
+              </li>
+            ))}
+          </ul>
+
+          <a href={localizedPath(`/topics/${topic.slug}/`, locale)} class="btn-primary hub-cta">
+            {isEn ? `Explore ${topic.members.length} Builders →` : `查看该主题全部 ${topic.members.length} 位实践者 →`}
+          </a>
+        </article>
+      );
+    })}
+  </section>
+</BaseLayout>
+
+<style>
+  .hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .hub-card { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .hub-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .hub-cnt { font-size: 12.5px; font-weight: 700; color: var(--navy-authority); }
+  .hub-title { font-size: 21px; }
+  .hub-title a { color: var(--ink-primary); }
+  .hub-desc { font-size: 14px; color: var(--ink-secondary); line-height: 1.65; }
+  .hub-list { margin: 4px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--border-hairline); }
+  .hub-list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border-hairline); font-size: 13.5px; }
+  .hl-name { color: var(--ink-primary); font-weight: 600; }
+  .hl-score { font-weight: 700; color: var(--navy-authority); }
+  .muted { color: var(--ink-muted); font-weight: 500; }
+  .hub-cta { margin-top: auto; width: 100%; }
+  @media (max-width: 860px) { .hub-grid { grid-template-columns: 1fr; } }
+</style>

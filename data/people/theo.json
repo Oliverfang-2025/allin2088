@@ -35,7 +35,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Same-task model benchmark: Opus 8%, Fable ~30%, Neon 86% over 12 hours"
+        }
+      }
     },
     {
       "id": "EV-02",
@@ -49,11 +54,28 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Warning: using gpt-6.2-sol as reviewer pushed Neon from 400 lines to 5,000 lines"
+        }
+      }
     }
   ],
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "Theo",
+      "displaySubtitle": "T3 Code · Head-to-Head Model Benchmarks",
+      "bio": "Focus: T3 Code and head-to-head model benchmarks. Evaluates multiple models on the same real engineering task with completion percentages (e.g., Neon reaching 86% over 12 hours).",
+      "focusAreas": [
+        "T3 Code",
+        "Model Benchmarks"
+      ],
+      "copyablePromptTitle": "Same-task completion benchmark: Opus vs Fable vs Neon"
+    }
+  }
 }

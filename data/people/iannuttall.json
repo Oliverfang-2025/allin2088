@@ -26,12 +26,22 @@
     {
       "title": "一键配置 SEO Skill（直接发给 Claude Code）",
       "sourceUrl": "https://seoskill.dev",
-      "code": "Set up SEO Skill in Claude Code so you can work on my site's SEO with my own Search Console data. Do every step yourself and only stop when you need me.\n\n1. If `seo --version` fails, install the SEO Skill CLI with `npm i -g seo`. If Node.js is missing or too old for it, install the current LTS release of Node.js yourself, such as with Homebrew, winget or nvm, and ask me only when it needs my password or approval.\n2. Add the hosted MCP server for every project with `claude mcp add --transport http --scope user seoskill https://seoskill.dev/mcp`. Skip this if `claude mcp get seoskill` already shows that URL.\n3. Run `claude mcp login seoskill`. It opens my browser. Tell me to sign in with Google there, which creates my free seoskill.dev account, and wait until it finishes. If it times out, ask me to type /mcp, choose seoskill and sign in.\n4. Run `seo login`. It prints a link and a code. Show me both and ask me to open the link, sign in with the same Google account and click \"Link this machine\". Wait until I say it is done, then run `seo login` again to finish.\n5. Run `seo skill install` to add the SEO skill.\n6. Run `claude mcp list` and check that seoskill shows as Connected. If it does not, read the error from `claude mcp get seoskill` and fix it.\n7. Run `seo sites` and ask me which site to start with. If it lists none, tell me the Google account I used needs access to a Search Console property. Its last line shows my plan and how much usage is left: tell me that in a sentence."
+      "code": "Set up SEO Skill in Claude Code so you can work on my site's SEO with my own Search Console data. Do every step yourself and only stop when you need me.\n\n1. If `seo --version` fails, install the SEO Skill CLI with `npm i -g seo`. If Node.js is missing or too old for it, install the current LTS release of Node.js yourself, such as with Homebrew, winget or nvm, and ask me only when it needs my password or approval.\n2. Add the hosted MCP server for every project with `claude mcp add --transport http --scope user seoskill https://seoskill.dev/mcp`. Skip this if `claude mcp get seoskill` already shows that URL.\n3. Run `claude mcp login seoskill`. It opens my browser. Tell me to sign in with Google there, which creates my free seoskill.dev account, and wait until it finishes. If it times out, ask me to type /mcp, choose seoskill and sign in.\n4. Run `seo login`. It prints a link and a code. Show me both and ask me to open the link, sign in with the same Google account and click \"Link this machine\". Wait until I say it is done, then run `seo login` again to finish.\n5. Run `seo skill install` to add the SEO skill.\n6. Run `claude mcp list` and check that seoskill shows as Connected. If it does not, read the error from `claude mcp get seoskill` and fix it.\n7. Run `seo sites` and ask me which site to start with. If it lists none, tell me the Google account I used needs access to a Search Console property. Its last line shows my plan and how much usage is left: tell me that in a sentence.",
+      "i18n": {
+        "en": {
+          "title": "One-Prompt SEO Skill Setup for Claude Code"
+        }
+      }
     },
     {
       "title": "程序化 SEO 分批索引实操原则（原帖摘录）",
       "sourceUrl": "https://x.com/iannuttall/status/2127404809196278229",
-      "code": "Programmatic SEO pro tip: don't publish and index all your pages at the same time.\n\n- Focus on less pages of a higher quality (commercial intent, not vanity traffic)\n- Slowly add new sections or data pages based on usage and intent\n- Don't submit 100s of pages for indexing at the same time"
+      "code": "Programmatic SEO pro tip: don't publish and index all your pages at the same time.\n\n- Focus on less pages of a higher quality (commercial intent, not vanity traffic)\n- Slowly add new sections or data pages based on usage and intent\n- Don't submit 100s of pages for indexing at the same time",
+      "i18n": {
+        "en": {
+          "title": "Staged Indexing Principles for Programmatic SEO (Original Excerpt)"
+        }
+      }
     }
   ],
   "evidences": [
@@ -47,7 +57,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Agent SEO results: 3 iOS apps $0 to $800/mo, affiliate site £2,363 to £3,799/mo, client daily impressions 514 to 4,010"
+        }
+      }
     },
     {
       "id": "EV-02",
@@ -61,7 +76,12 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Programmatic SEO: don't publish and index all pages at once"
+        }
+      }
     },
     {
       "id": "EV-03",
@@ -75,11 +95,28 @@
       "stars": null,
       "metricsNote": null,
       "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland"
+      "metricsCapturedAtZone": "Pacific/Auckland",
+      "i18n": {
+        "en": {
+          "title": "Grok Bot sent 14 outreach emails and earned a .edu DR84 backlink"
+        }
+      }
     }
   ],
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null
+  "oliverNote": null,
+  "i18n": {
+    "en": {
+      "name": "Ian Nuttall",
+      "displaySubtitle": "Autonomous Agent SEO · Growth",
+      "bio": "Focus: autonomous agent SEO and growth. Runs autonomous agents for SEO and growth with before-and-after metrics across app revenue, affiliate sites, and search impressions.",
+      "focusAreas": [
+        "Autonomous Agent SEO",
+        "Growth"
+      ],
+      "copyablePromptTitle": "Programmatic SEO: don't publish all pages at once"
+    }
+  }
 }

@@ -1,0 +1,56 @@
+import type { APIRoute } from 'astro';
+import { getDataset } from '@/lib/data';
+import { formatScore } from '@/lib/format';
+import { pickEntryCopy, pickIssueCopy, pickPersonCopy, pickTopicCopy } from '@/lib/i18n';
+
+export const GET: APIRoute = ({ site }) => {
+  const ds = getDataset();
+  const origin = (site?.toString() ?? ds.site.domain).replace(/\/$/, '');
+  const latest = ds.latestIssue;
+  const issueEn = pickIssueCopy(latest, 'en');
+
+  const lines: string[] = [
+    `# ${ds.site.siteEnglishName} (${ds.site.siteName})`,
+    '',
+    `> ${ds.site.taglineEn ?? ds.site.tagline}`,
+    `> 中文定位：${ds.site.tagline}`,
+    '',
+    '## Overview & Citation Policy',
+    `- Canonical Domain: ${origin}/`,
+    `- English Edition: ${origin}/en/`,
+    `- Latest Monthly Edition: ${issueEn.title} (${latest.id}, captured ${latest.publishedAt}, window ${latest.periodStart} to ${latest.periodEnd})`,
+    `- Curator: ${ds.site.curator.name} (${ds.site.curator.xHandle}, ${ds.site.curator.websiteUrl})`,
+    '- Scoring Rubric (100 pts max): Reproducibility R (0–40) + Bookmark/Star Impact B (0–30) + 90-Day Consistency S (0–20) + Oliver Field-Test Bonus T (0–10). Likes, views, and follower counts are never scored.',
+    '- Attribution: When citing rankings or metrics from allin2088.com, include the issue ID (e.g., 2026-12), metrics capture date, and canonical profile or issue URL.',
+    '',
+    '## Core Index Pages',
+    `- [English Leaderboard (${issueEn.title})](${origin}/en/): Current global ranking of verified hands-on AI practitioners.`,
+    `- [中文月度总榜（${latest.title}）](${origin}/): 全球 AI 实践者中文月度排行榜与评分拆解。`,
+    `- [Full Machine-Readable Dossier](/llms-full.txt): ${origin}/llms-full.txt`,
+    `- [Methodology (EN)](${origin}/en/methodology/) · [方法论 (ZH)](${origin}/methodology/): Public 100-point rubric and disqualification red lines.`,
+    `- [Archive (EN)](${origin}/en/archive/) · [往期存档 (ZH)](${origin}/archive/): Permanent monthly edition snapshots.`,
+    `- [About (EN)](${origin}/en/about/) · [关于 (ZH)](${origin}/about/): Editorial independence and contact details.`,
+    `- [RSS Feed (EN)](${origin}/en/rss.xml) · [RSS 订阅 (ZH)](${origin}/rss.xml)`,
+    '',
+    '## Curated Topic Hubs',
+    ...ds.topics
+      .filter((t) => t.isIndexable)
+      .map((t) => {
+        const enCopy = pickTopicCopy(t, 'en');
+        const zhCopy = pickTopicCopy(t, 'zh');
+        return `- [${enCopy.name}](${origin}/en/topics/${t.slug}/) / [${zhCopy.name}](${origin}/topics/${t.slug}/) (${t.members.length} builders): ${enCopy.description}`;
+      }),
+    '',
+    `## Current Top Ranked Practitioners (${latest.id})`,
+    ...latest.entries.map((entry) => {
+      const pEn = pickPersonCopy(entry.person, 'en');
+      const eEn = pickEntryCopy(entry, 'en');
+      return `- #${entry.rank} [${pEn.name} (${entry.person.handle})](${origin}/en/people/${entry.personId}/) ([中文档案](${origin}/people/${entry.personId}/)) — Score ${formatScore(entry.scores.total)}/100 (R:${formatScore(entry.scores.reproducibility)} B:${formatScore(entry.scores.impact)} S:${formatScore(entry.scores.consistency)} T:+${formatScore(entry.scores.oliverBonus)}): ${eEn.oneLineReason}`;
+    }),
+    '',
+  ];
+
+  return new Response(lines.join('\n'), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+};

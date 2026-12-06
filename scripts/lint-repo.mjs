@@ -1,21 +1,50 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultRootDir = path.resolve(__dirname, '..');
+const ALWAYS_SKIP = new Set(['node_modules', 'dist', '.git', '.astro', '.wrangler', '_ranking-data']);
+const DEPRECATED_ID = 'demo' + 'Banner';
+const DEPRECATED_EXEMPT = new Set([
+  'scripts/lint-repo.mjs',
+  'scripts/test-unit.mjs',
+  'scripts/test-properties.mjs',
+  'package-lock.json',
+]);
+
+function loadIgnoreRules(rootDir) {
+  const ignorePath = path.join(rootDir, '.gitignore');
+  if (!fs.existsSync(ignorePath)) return [];
+  const rules = [];
+  for (const raw of fs.readFileSync(ignorePath, 'utf-8').split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith('#')) continue;
+    const negated = line.startsWith('!');
+    const pat = (negated ? line.slice(1) : line).replace(/\/+$/, '');
+    const re = new RegExp(`^${pat.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '[^/]*')}$`);
+    rules.push({ negated, pat, re });
+  }
+  return rules;
+}
+
+function isIgnored(name, rel, rules) {
+  let ignored = false;
+  for (const r of rules) {
+    if (r.re.test(name) || r.re.test(rel)) ignored = !r.negated;
+  }
+  return ignored;
+}
 
 function walkFiles(rootDir) {
+  const rules = loadIgnoreRules(rootDir);
   const results = [];
   const walk = (dir, rel = '') => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      if (['node_modules', 'dist', '.git', '.astro', '.wrangler', '_ranking-data'].includes(entry.name)) {
-        continue;
-      }
+      if (ALWAYS_SKIP.has(entry.name)) continue;
       const nextRel = rel ? `${rel}/${entry.name}` : entry.name;
-      const abs = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(abs, nextRel);
+      if (isIgnored(entry.name, nextRel, rules)) continue;
+      if (entry.isDirectory()) walk(path.join(dir, entry.name), nextRel);
       else results.push(nextRel);
     }
   };
@@ -23,101 +52,58 @@ function walkFiles(rootDir) {
   return results;
 }
 
-function listProjectFiles(rootDir) {
-  try {
-    const out = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], {
-      cwd: rootDir,
-      encoding: 'utf-8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    });
-    const files = out
-      .split(/\r?\n/)
-      .map((s) => s.trim())
-      .filter((f) => f && !f.startsWith('dist/') && !f.startsWith('.astro/') && !f.startsWith('node_modules/'));
-    if (files.length > 0) return files;
-  } catch {
-    // Fallback outside a git worktree
-  }
-  return walkFiles(rootDir);
-}
-
 export function lintRepo(rootDir = defaultRootDir) {
   const errors = [];
-  const files = listProjectFiles(rootDir);
-
-  // 1. Relative markdown links in .md files must resolve to existing files
+  const files = walkFiles(rootDir);
   const MD_LINK_RE = /\[[^\]]*\]\(([^)]+)\)/g;
-  for (const rel of files.filter((f) => f.endsWith('.md'))) {
+
+  for (const rel of files) {
+    if (rel.startsWith('src/') && /\.(?:js|mjs|cjs)$/.test(rel)) {
+      errors.push(`${rel}: src/ 目录下禁止放置无类型 JS 模块；请改用 TypeScript (.ts) 或将共享核心置于 scripts/lib/ 并由 src/lib/*.ts 提供显式类型封装`);
+    }
+    const checkMd = rel.endsWith('.md');
+    const checkDep = !DEPRECATED_EXEMPT.has(rel);
+    if (!checkMd && !checkDep) continue;
+
     const abs = path.join(rootDir, rel);
-    if (!fs.existsSync(abs)) continue;
     const content = fs.readFileSync(abs, 'utf-8');
-    let m;
-    while ((m = MD_LINK_RE.exec(content)) !== null) {
-      const href = m[1].trim();
-      if (!href || /^(https?:|mailto:|#)/.test(href)) continue;
-      const cleanTarget = href.split('#')[0].split('?')[0];
-      const resolved = path.resolve(path.dirname(abs), cleanTarget);
-      if (!fs.existsSync(resolved)) {
-        errors.push(`${rel}: 失效的相对链接 (${href})`);
+    if (checkDep && content.includes(DEPRECATED_ID)) {
+      errors.push(`${rel}: 仍包含已废弃字段名 "${DEPRECATED_ID}"（现已统一为 statusBanner）`);
+    }
+    if (checkMd) {
+      for (const m of content.matchAll(MD_LINK_RE)) {
+        const href = m[1].trim();
+        if (!href || /^(https?:|mailto:|#)/.test(href)) continue;
+        const target = href.split('#')[0].split('?')[0];
+        if (!fs.existsSync(path.resolve(path.dirname(abs), target))) {
+          errors.push(`${rel}: 失效的相对链接 (${href})`);
+        }
       }
     }
   }
 
-  // 2. Forbid deprecated demoBanner identifier
-  for (const rel of files) {
-    if (rel === 'scripts/lint-repo.mjs' || rel === 'scripts/test-unit.mjs' || rel === 'package-lock.json') continue;
-    const abs = path.join(rootDir, rel);
-    if (!fs.existsSync(abs)) continue;
-    const content = fs.readFileSync(abs, 'utf-8');
-    if (content.includes('demoBanner')) {
-      errors.push(`${rel}: 仍包含已废弃字段名 "demoBanner"（现已统一为 statusBanner）`);
-    }
-  }
-
-  // 3. Forbid untyped JS modules inside src/ (keep src/ strictly .ts/.astro/.css; shared JS belongs in scripts/lib/)
-  for (const rel of files) {
-    if (rel.startsWith('src/') && /\.(?:js|mjs|cjs)$/.test(rel)) {
-      errors.push(
-        `${rel}: src/ 目录下禁止放置无类型 JS 模块；请改用 TypeScript (.ts) 或将共享核心置于 scripts/lib/ 并由 src/lib/*.ts 提供显式类型封装`
-      );
-    }
-  }
-
-  // 4. site.json domain must match astro.config.mjs site
   const siteJsonPath = path.join(rootDir, 'data/site.json');
   const astroConfigPath = path.join(rootDir, 'astro.config.mjs');
   if (fs.existsSync(siteJsonPath) && fs.existsSync(astroConfigPath)) {
     const siteJson = JSON.parse(fs.readFileSync(siteJsonPath, 'utf-8'));
-    const astroConfig = fs.readFileSync(astroConfigPath, 'utf-8');
-    const siteMatch = astroConfig.match(/site:\s*['"]([^'"]+)['"]/);
+    const siteMatch = fs.readFileSync(astroConfigPath, 'utf-8').match(/site:\s*['"]([^'"]+)['"]/);
     if (!siteMatch || siteMatch[1].replace(/\/$/, '') !== siteJson.domain.replace(/\/$/, '')) {
-      errors.push(
-        `astro.config.mjs [site] (${siteMatch?.[1] ?? 'missing'}) 与 data/site.json [domain] (${siteJson.domain}) 不一致`
-      );
+      errors.push(`astro.config.mjs [site] (${siteMatch?.[1] ?? 'missing'}) 与 data/site.json [domain] (${siteJson.domain}) 不一致`);
     }
   }
 
-  // 5. wrangler.jsonc assets.directory must point to ./dist
   const wranglerPath = path.join(rootDir, 'wrangler.jsonc');
-  if (fs.existsSync(wranglerPath)) {
-    const wranglerRaw = fs.readFileSync(wranglerPath, 'utf-8');
-    if (!/"directory"\s*:\s*"\.\/dist"/.test(wranglerRaw)) {
-      errors.push('wrangler.jsonc: assets.directory 必须指向 "./dist"');
-    }
+  if (fs.existsSync(wranglerPath) && !/"directory"\s*:\s*"\.\/dist"/.test(fs.readFileSync(wranglerPath, 'utf-8'))) {
+    errors.push('wrangler.jsonc: assets.directory 必须指向 "./dist"');
   }
 
-  // 6. Every `npm run <script>` in .github/workflows/ci.yml must exist in package.json
   const pkgPath = path.join(rootDir, 'package.json');
   const ciPath = path.join(rootDir, '.github/workflows/ci.yml');
   if (fs.existsSync(pkgPath) && fs.existsSync(ciPath)) {
     const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));
     const ciRaw = fs.readFileSync(ciPath, 'utf-8');
-    const scriptRe = /\bnpm run ([a-zA-Z0-9:_-]+)/g;
-    let m;
-    while ((m = scriptRe.exec(ciRaw)) !== null) {
-      if (!pkg.scripts?.[m[1]]) {
-        errors.push(`.github/workflows/ci.yml 引用了不存在的 npm script: "${m[1]}"`);
-      }
+    for (const m of ciRaw.matchAll(/\bnpm run ([a-zA-Z0-9:_-]+)/g)) {
+      if (!pkg.scripts?.[m[1]]) errors.push(`.github/workflows/ci.yml 引用了不存在的 npm script: "${m[1]}"`);
     }
   }
 
