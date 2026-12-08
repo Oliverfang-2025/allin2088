@@ -559,6 +559,14 @@ test('[Proof P11] buildModelsDataset & buildDigestDataset always satisfy strict 
         if (i > 0) assert.ok(ds.entries[i].eciScore <= ds.entries[i - 1].eciScore);
         if (ds.entries[i].inputPricePerM !== null) assert.ok(ds.entries[i].inputPricePerM >= 0);
       }
+      if (ds.recentReleases) {
+        const seenR = new Set();
+        for (let i = 0; i < ds.recentReleases.length; i++) {
+          assert.ok(!seenR.has(ds.recentReleases[i].id));
+          seenR.add(ds.recentReleases[i].id);
+          if (i > 0) assert.ok(ds.recentReleases[i].releaseDate <= ds.recentReleases[i - 1].releaseDate);
+        }
+      }
     },
     { runs: 80 }
   );

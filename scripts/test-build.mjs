@@ -139,6 +139,10 @@ assertFileExists('llms.txt');
 assertFileExists('llms-full.txt');
 assertRssFeed('rss.xml');
 assertRssFeed('en/rss.xml');
+assertRssFeed('digest/rss.xml');
+assertRssFeed('en/digest/rss.xml');
+assertFileExists('digest/daily.json');
+assertFileExists('digest/brief.txt');
 const sitemapAbs = assertFileExists('sitemap.xml');
 const sitemapXml = sitemapAbs ? fs.readFileSync(sitemapAbs, 'utf-8') : '';
 
@@ -147,6 +151,7 @@ const ogFiles = [
   'og/default.png', 'og/en/default.png',
   'og/models.png', 'og/en/models.png',
   'og/digest.png', 'og/en/digest.png',
+  'og/subscribe.png', 'og/en/subscribe.png',
 ];
 for (const p of people) {
   ogFiles.push(`og/people/${p.id}.png`, `og/en/people/${p.id}.png`);
@@ -167,6 +172,7 @@ const expectedPages = [
   'index.html', 'en/index.html',
   'models/index.html', 'en/models/index.html',
   'digest/index.html', 'en/digest/index.html',
+  'subscribe/index.html', 'en/subscribe/index.html',
   'topics/index.html', 'en/topics/index.html',
   'methodology/index.html', 'en/methodology/index.html',
   'watchlist/index.html', 'en/watchlist/index.html',

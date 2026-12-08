@@ -490,6 +490,34 @@ function buildDigestSvg(site: SiteConfig, digest: DailyDigest, locale: Locale = 
   return baseFrame(inner, `${digest.items.length} UPDATES`, footer, locale);
 }
 
+function buildSubscribeSvg(site: SiteConfig, locale: Locale = 'zh'): string {
+  const isEn = locale === 'en';
+  const heading = isEn ? 'Subscribe · Daily AI Digest & Model Alerts' : '免费订阅 · 每日 AI 精选与模型榜推送';
+  const lead = isEn
+    ? 'Get daily 08:35 CST briefings via Email (Brevo Double Opt-in), Feishu / WeCom / DingTalk Group Bots, or zero-signup RSS feeds.'
+    : '每天 08:35 自动送达：支持免费邮箱双确认订阅、飞书 / 企业微信 / 钉钉群机器人卡片推送，以及免注册 RSS 与社群播报稿。';
+  const cards = [
+    [76, isEn ? 'Email Briefing' : '邮箱订阅', isEn ? 'Daily or Weekly · 1-Click Unsubscribe' : '每日 / 每周 · 双确认 · 一键退订'],
+    [438, isEn ? 'Group Bot Webhook' : '飞书 / 企微 / 钉钉', isEn ? 'Interactive Card · Unlimited Group Size' : '官方群机器人卡片 · 0 元不限人数'],
+    [800, isEn ? 'RSS & Daily Brief' : 'RSS & 社群播报稿', isEn ? '/digest/rss.xml · Copy-Ready Brief' : '/digest/rss.xml · 一键复制播报'],
+  ]
+    .map(
+      ([x, title, sub]) =>
+        `<rect x="${x}" y="352" width="324" height="148" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2"/>
+        <rect x="${x}" y="352" width="324" height="4" fill="#0B2D52"/>
+        ${svgText(String(title), Number(x) + 20, 404, 22, '#0D1626', 'sansBold')}
+        ${wrapText(String(sub), 26, 2).map((l, idx) => svgText(l, Number(x) + 20, 444 + idx * 24, 15, '#475569', 'sans')).join('')}`
+    )
+    .join('');
+  const footer = isEn
+    ? `${site.siteEnglishName} · Free Subscription Center · allin2088.com/en/subscribe/`
+    : `${site.siteName} · 免费订阅中心 · allin2088.com/subscribe/`;
+  const inner = `${svgText('FREE DAILY DISPATCH · 08:35 CST', 76, 152, 14, '#0B2D52', 'mono', 'start', 1.2)}
+    ${svgText(heading, 76, 212, isEn ? 34 : 38, '#0D1626', 'sansBold')}
+    ${wrapText(lead, isEn ? 88 : 80, 2).map((l, i) => svgText(l, 76, 256 + i * 28, 18, '#475569', 'sans')).join('')}${cards}`;
+  return baseFrame(inner, 'FREE PUSH', footer, locale);
+}
+
 const CACHE_DIR = path.resolve(process.cwd(), '.astro/og-cache');
 const hashSvg = (svg: string) => crypto.createHash('sha256').update(getFontKit().fingerprint).update('\0').update(svg).digest('hex').slice(0, 24);
 
@@ -528,6 +556,7 @@ function prewarmAllOg(): Promise<void> {
       for (const t of ds.topics) svgs.add(buildTopicSvg(ds.site, t, loc));
       if (ds.models) svgs.add(buildModelsSvg(ds.site, ds.models, loc));
       if (ds.digest) svgs.add(buildDigestSvg(ds.site, ds.digest, loc));
+      svgs.add(buildSubscribeSvg(ds.site, loc));
     }
     await Promise.all([...svgs].map(rasterizeSvg));
   })());
@@ -547,5 +576,7 @@ export const renderModelsOg = async (site: SiteConfig, models: ModelsLeaderboard
   (await prewarmAllOg(), rasterizeSvg(buildModelsSvg(site, models, locale)));
 export const renderDigestOg = async (site: SiteConfig, digest: DailyDigest, locale: Locale = 'zh') =>
   (await prewarmAllOg(), rasterizeSvg(buildDigestSvg(site, digest, locale)));
+export const renderSubscribeOg = async (site: SiteConfig, locale: Locale = 'zh') =>
+  (await prewarmAllOg(), rasterizeSvg(buildSubscribeSvg(site, locale)));
 export const pngResponse = (png: Uint8Array) =>
   new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' } });

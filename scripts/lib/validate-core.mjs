@@ -78,6 +78,10 @@ export const siteSchema = strictObj({
     googleSiteVerification: str(4, 160).optional(),
     bingSiteVerification: str(4, 160).optional(),
   }).optional(),
+  subscription: strictObj({
+    apiBaseUrl: httpUrlSchema,
+    turnstileSiteKey: z.string().max(120).optional(),
+  }).optional(),
   topics: z.array(topicDefSchema).min(1).optional(),
   scoring: strictObj({
     maxTotal: z.literal(100), maxReproducibility: z.literal(40), maxImpact: z.literal(30),
@@ -253,6 +257,19 @@ export const modelEntrySchema = strictObj({
   sourceUrl: httpUrlSchema,
 });
 
+export const recentModelReleaseSchema = strictObj({
+  id: z.string().regex(MODEL_ID_RE, 'recentRelease.id 格式不合法'),
+  name: str(1, 120),
+  organization: str(1, 80),
+  isChinaLab: z.boolean(),
+  releaseDate: dateStringSchema,
+  openRouterId: str(1, 120),
+  inputPricePerM: boundedDecimalSchema(0, null, 4, '输入价格').nullable(),
+  outputPricePerM: boundedDecimalSchema(0, null, 4, '输出价格').nullable(),
+  contextLength: nonNegInt('上下文长度').nullable(),
+  sourceUrl: httpUrlSchema,
+});
+
 export const modelsLeaderboardSchema = strictObj({
   capturedAt: z.string().regex(ISO_TS_RE, 'capturedAt 必须为 UTC ISO 时间戳'),
   capturedDate: dateStringSchema,
@@ -275,6 +292,7 @@ export const modelsLeaderboardSchema = strictObj({
     chineseLabCount: nonNegInt('国产模型数'),
   }),
   entries: z.array(modelEntrySchema).min(1, '模型榜至少包含 1 个模型').max(100),
+  recentReleases: z.array(recentModelReleaseSchema).max(20).optional(),
 });
 
 export const digestCategorySchema = z.enum(['models', 'tools', 'engineering', 'papers', 'practitioners']);
@@ -285,6 +303,7 @@ export const digestSourceSchema = strictObj({
   nameEn: str(1, 80),
   url: httpUrlSchema,
   feedUrl: httpUrlSchema,
+  region: z.enum(['cn', 'global']).optional(),
   fetchedCount: nonNegInt('抓取条数'),
   status: z.enum(['ok', 'error']),
 });
@@ -301,6 +320,7 @@ export const digestItemSchema = strictObj({
   url: httpUrlSchema,
   publishedAt: dateStringSchema,
   lang: z.enum(['zh', 'en']),
+  region: z.enum(['cn', 'global']).optional(),
   tags: z.array(str(1, 32)).max(4),
   i18n: strictObj({
     en: strictObj({
@@ -512,6 +532,20 @@ export function validateDataset(raw) {
       }
       if (models.stats.chineseLabCount !== expectedChinese) {
         errors.push(`data/models.json [stats.chineseLabCount]: 统计值 (${models.stats.chineseLabCount}) 与实际国产模型数 (${expectedChinese}) 不一致`);
+      }
+      if (models.recentReleases) {
+        const seenRecentIds = new Set();
+        const seenRecentOrIds = new Set();
+        models.recentReleases.forEach((rel, i) => {
+          const px = `data/models.json [recentReleases[${i}] (${rel.id})]`;
+          if (seenRecentIds.has(rel.id)) errors.push(`${px}: 存在重复的新模型 id "${rel.id}"`);
+          seenRecentIds.add(rel.id);
+          if (seenRecentOrIds.has(rel.openRouterId)) errors.push(`${px}: 存在重复的 openRouterId "${rel.openRouterId}"`);
+          seenRecentOrIds.add(rel.openRouterId);
+          if (i > 0 && rel.releaseDate > models.recentReleases[i - 1].releaseDate) {
+            errors.push(`${px}: 上线日期 (${rel.releaseDate}) 晚于上一条 (${models.recentReleases[i - 1].releaseDate})，必须按日期倒序排列`);
+          }
+        });
       }
     }
   }

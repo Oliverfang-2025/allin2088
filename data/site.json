@@ -20,6 +20,10 @@
     "messageEn": "Rankings update regularly from verifiable public evidence."
   },
   "seo": {},
+  "subscription": {
+    "apiBaseUrl": "https://subscribe.allin2088.com",
+    "turnstileSiteKey": ""
+  },
   "topics": [
     {
       "slug": "coding-agents",

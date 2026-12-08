@@ -17,6 +17,7 @@ import { formatWatchlistEvidenceMetric } from './lib/format-core.mjs';
 import {
   buildDigestDataset,
   buildModelsDataset,
+  parseCnHfModels,
   parseCsv,
   parseRssOrAtom,
 } from './lib/sync-core.mjs';
@@ -333,4 +334,61 @@ test('sync-core parseRssOrAtom and buildDigestDataset enforce AI filter, dedupe,
   assert.ok(!ds.items[0].title.includes('[CHECK]'));
   assert.equal(ds.items[1].url, 'https://blog.cloudflare.com/ai-workers');
   assert.ok(ds.items[0].publishedAt >= ds.items[1].publishedAt);
+});
+
+test('sync-core parseCnHfModels, Chinese anti-promo filtering, and OpenRouter recentReleases radar', () => {
+  const hfSource = { id: 'cn-hf-models', name: '国产大模型官方开源发布', nameEn: 'China AI Labs Open-Weights Releases', url: 'https://huggingface.co/models', feedUrl: 'https://huggingface.co/api/models', defaultCategory: 'models', lang: 'zh', region: 'cn', weight: 10, aiFilter: false, antiPromo: false };
+  const qbitSource = { id: 'qbitai', name: '量子位', nameEn: 'QbitAI', url: 'https://www.qbitai.com/', feedUrl: 'https://www.qbitai.com/feed', defaultCategory: 'models', lang: 'zh', region: 'cn', weight: 9, aiFilter: true, antiPromo: true };
+
+  const hfItems = parseCnHfModels(
+    [
+      {
+        lab: { author: 'Qwen', orgZh: '通义千问 Qwen', orgEn: 'Qwen (Alibaba)' },
+        models: [
+          { id: 'Qwen/Qwen4-35B-A3B', createdAt: '2026-12-03T10:00:00Z', likes: 5000, pipeline_tag: 'text-generation' },
+          { id: 'Qwen/Qwen4-35B-A3B-FP8', createdAt: '2026-12-03T11:00:00Z', likes: 500, pipeline_tag: 'text-generation' },
+        ],
+      },
+    ],
+    hfSource,
+    '2026-12-08T12:00:00Z'
+  );
+  assert.equal(hfItems.length, 1, 'should skip FP8 quantization derivative');
+  assert.ok(hfItems[0].i18n?.en?.title && hfItems[0].i18n?.en?.summary, 'cn-hf-models must emit bilingual i18n.en');
+
+  const qbitXml = `<rss><channel>
+    <item><title>倒计时1天！明天一起MEET2027！</title><link>https://www.qbitai.com/promo</link><pubDate>Tue, 08 Dec 2026 08:00:00 GMT</pubDate><description>活动预告</description></item>
+    <item><title>比亚迪11月销量超50万辆创新高</title><link>https://www.qbitai.com/car</link><pubDate>Tue, 08 Dec 2026 07:00:00 GMT</pubDate><description>新能源销量报告</description></item>
+    <item><title>MiniMax 开源 MFlashKV 推理加速方案</title><link>https://www.qbitai.com/minimax</link><pubDate>Tue, 08 Dec 2026 06:00:00 GMT</pubDate><description>国产大模型 KV Cache 成本下降 99.4%</description></item>
+  </channel></rss>`;
+
+  const ds = buildDigestDataset(
+    [
+      { source: hfSource, status: 'ok', items: hfItems },
+      { source: qbitSource, status: 'ok', items: parseRssOrAtom(qbitXml, qbitSource) },
+    ],
+    '2026-12-08T12:00:00Z'
+  );
+  assert.equal(digestSchema.safeParse(ds).success, true);
+  assert.equal(ds.items.length, 2, 'promo and car-sales items must be filtered out');
+  assert.equal(ds.items[0].region, 'cn');
+  assert.equal(ds.items[1].region, 'cn');
+
+  // OpenRouter recentReleases excludes already-ranked ECI model and keeps brand-new China lab launch
+  const csv = [
+    'Model,Display name,eci,eci_ci_low,eci_ci_high,date,Organization,Country (of organization),Model accessibility,Accessibility group',
+    'Alpha Pro,Alpha Pro,170.5,168.0,173.0,2026-11-18,OpenAI,United States of America,API access,Closed weights',
+  ].join('\n');
+  const nowSec = Math.floor(new Date('2026-12-08T12:00:00Z').getTime() / 1000);
+  const orPayload = {
+    data: [
+      { id: 'openai/alpha-pro', name: 'OpenAI: Alpha Pro', created: nowSec - 86400 * 5, pricing: { prompt: '0.000003', completion: '0.000015' }, context_length: 1000000 },
+      { id: 'minimax/minimax-m4', name: 'MiniMax: MiniMax M4', created: nowSec - 86400 * 3, pricing: { prompt: '0.0000008', completion: '0.0000031' }, context_length: 1000000 },
+    ],
+  };
+  const modelsDs = buildModelsDataset(csv, orPayload, '2026-12-08T12:00:00Z');
+  assert.equal(modelsLeaderboardSchema.safeParse(modelsDs).success, true);
+  assert.equal(modelsDs.recentReleases?.length, 1);
+  assert.equal(modelsDs.recentReleases[0].openRouterId, 'minimax/minimax-m4');
+  assert.equal(modelsDs.recentReleases[0].isChinaLab, true);
 });

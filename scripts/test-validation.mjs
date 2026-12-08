@@ -156,6 +156,13 @@ const cases = [
   ['27. data/digest.json 存在重复原文链接或乱序日期', ({ editDigest }) => {
     editDigest((d) => { d.items[1].url = d.items[0].url; });
   }, '存在重复原文链接'],
+  ['28. data/models.json recentReleases 日期未按倒序排列', ({ editModels }) => {
+    editModels((m) => {
+      if (m.recentReleases && m.recentReleases.length >= 2) {
+        m.recentReleases[1].releaseDate = '2026-12-31';
+      }
+    });
+  }, '必须按日期倒序排列'],
 ];
 
 let failedCount = 0;

@@ -1,0 +1,598 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDataset } from '@/lib/data';
+import { localizedPath, type Locale } from '@/lib/i18n';
+import { buildAlternateUrls, buildSubscribeJsonLd } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, digest, models } = getDataset();
+
+const origin = site.domain.replace(/\/$/, '');
+const apiBaseUrl = site.subscription?.apiBaseUrl ?? 'https://subscribe.allin2088.com';
+const turnstileSiteKey = site.subscription?.turnstileSiteKey?.trim() ?? '';
+
+const alternateUrls = buildAlternateUrls('/subscribe/', site.domain, true, true);
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Subscribe' : '免费订阅', path: localizedPath('/subscribe/', locale) },
+];
+const jsonLd = buildSubscribeJsonLd(site, breadcrumbs, locale);
+
+const dateStr = digest?.capturedDate ?? models?.capturedDate ?? '';
+const cnPreview = (digest?.items ?? []).filter((i) => i.region === 'cn').slice(0, 4);
+const glPreview = (digest?.items ?? []).filter((i) => i.region !== 'cn').slice(0, 4);
+const top3Models = (models?.entries ?? []).slice(0, 3);
+
+const enDigestPreview = (digest?.items ?? [])
+  .filter((i) => Boolean(i.i18n?.en?.title?.trim() && i.i18n?.en?.summary?.trim()))
+  .slice(0, 6);
+
+const briefPreviewText = isEn
+  ? [
+      `[AI Practitioners Index · Daily Digest] ${dateStr}`,
+      '',
+      ...(enDigestPreview.length > 0
+        ? [
+            'Top Primary AI Updates',
+            ...enDigestPreview.map((it, i) => `${i + 1}. ${it.i18n!.en!.title} (${it.sourceNameEn})\n   ${it.url}`),
+            '',
+          ]
+        : []),
+      ...(top3Models.length > 0
+        ? [
+            'Top 3 Models (Epoch ECI)',
+            ...top3Models.map((m) => `#${m.rank} ${m.name} (${m.organization}) ECI ${m.eciScore.toFixed(1)}`),
+            '',
+          ]
+        : []),
+      `Full Digest: ${origin}/en/digest/  |  Models: ${origin}/en/models/`,
+    ].join('\n')
+  : [
+      `【AI实践榜 · 每日精选】${dateStr}`,
+      '',
+      ...(cnPreview.length > 0
+        ? ['▎国内 AI 动态', ...cnPreview.map((it, i) => `${i + 1}. ${it.title}（${it.sourceName}）\n   ${it.url}`), '']
+        : []),
+      ...(glPreview.length > 0
+        ? ['▎海外一手发布', ...glPreview.map((it, i) => `${i + 1}. ${it.title}（${it.sourceName}）\n   ${it.url}`), '']
+        : []),
+      ...(top3Models.length > 0
+        ? [
+            '▎大模型实测榜 Top 3（Epoch ECI）',
+            ...top3Models.map((m) => `#${m.rank} ${m.name}（${m.organization}）ECI ${m.eciScore.toFixed(1)}`),
+            '',
+          ]
+        : []),
+      `完整版：${origin}/digest/  |  模型榜：${origin}/models/`,
+    ].join('\n');
+
+const title = isEn
+  ? 'Subscribe: Daily AI Digest & Model Alerts'
+  : '订阅每日 AI 精选与模型榜推送';
+const description = isEn
+  ? 'Subscribe free to allin2088 daily AI digest and model leaderboard updates via Email (Double Opt-in), Feishu / WeCom / DingTalk group bots, or zero-signup RSS feeds.'
+  : '免费订阅 AI实践榜（allin2088.com）每日 08:35 推送：支持邮箱双确认日报/周报、飞书/企业微信/钉钉群机器人卡片，以及免注册 RSS 与社群播报稿。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? '/og/en/subscribe.png' : '/og/subscribe.png'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{isEn ? 'Subscribe' : '免费订阅'}</span>
+  </nav>
+
+  <header class="hero-card surface-card rule-top-navy">
+    <p class="eyebrow">FREE DAILY PUSH · 08:35 CST · ZERO SPAM</p>
+    <h1>{isEn ? 'Subscribe to Daily AI Digest & Model Alerts' : '免费订阅每日 AI 精选与模型榜推送'}</h1>
+    <p class="hero-lead">
+      {isEn
+        ? 'Never miss frontier model releases, China open-weights launches, or practical builder updates. Choose verified Email briefings (Brevo Double Opt-in with 1-click unsubscribe), Feishu / WeCom / DingTalk group bot cards, or zero-signup RSS feeds.'
+        : '不用每天记着打开网站——每天北京时间 08:35 自动把国内与海外一手 AI 精选、Epoch ECI 模型榜与新模型动态送到你的邮箱或工作群。全部免费，支持一键退订。'}
+    </p>
+  </header>
+
+  <div
+    class="sub-grid"
+    data-subscribe-root
+    data-api-base={apiBaseUrl}
+    data-turnstile-sitekey={turnstileSiteKey}
+    data-locale={locale}
+  >
+    <!-- Card 1: Email Newsletter -->
+    <section class="sub-card surface-card rule-top-navy">
+      <div class="card-head">
+        <span class="navy-badge num">CHANNEL 01 · EMAIL</span>
+        <span class="free-pill">{isEn ? 'Double Opt-in · 1-Click Unsubscribe' : '双确认 · 一键退订'}</span>
+      </div>
+      <h2>{isEn ? 'Email Briefing' : '邮箱订阅（日报 / 周报）'}</h2>
+      <p class="card-desc">
+        {isEn
+          ? 'Clean, scannable briefings delivered by Brevo with direct primary-source links and model pricing highlights.'
+          : '由 Brevo 免费发信通道投递，精炼排版无广告；支持选每日 08:35 速递或每周一重磅汇总。'}
+      </p>
+
+      <form class="sub-form" data-email-form novalidate>
+        <label class="field">
+          <span>{isEn ? 'Email Address' : '接收邮箱'}</span>
+          <input
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="text-input"
+          />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>{isEn ? 'Frequency' : '推送频率'}</span>
+            <select name="frequency" class="select-input">
+              <option value="daily">{isEn ? 'Daily (08:35 CST)' : '每日精选（08:35）'}</option>
+              <option value="weekly">{isEn ? 'Weekly (Mondays)' : '每周汇总（周一）'}</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>{isEn ? 'Content Scope' : '内容范围'}</span>
+            <select name="region" class="select-input">
+              <option value="all">{isEn ? 'China + Global' : '国内 AI + 海外一手'}</option>
+              <option value="cn">{isEn ? 'China AI Focus' : '仅国内 AI 动态'}</option>
+              <option value="global">{isEn ? 'Global Primary Only' : '仅海外一手动态'}</option>
+            </select>
+          </label>
+        </div>
+
+        <input type="hidden" name="locale" value={locale} />
+        {turnstileSiteKey && <div class="turnstile-slot" data-turnstile-slot="email"></div>}
+
+        <button type="submit" class="btn-primary submit-btn" data-email-submit>
+          {isEn ? 'Send Confirmation Email →' : '发送确认邮件 →'}
+        </button>
+
+        <p class="form-status" data-email-status role="status" aria-live="polite" hidden></p>
+      </form>
+    </section>
+
+    <!-- Card 2: Feishu / WeCom / DingTalk Bot Webhook -->
+    <section class="sub-card surface-card rule-top-navy">
+      <div class="card-head">
+        <span class="navy-badge num">CHANNEL 02 · BOT WEBHOOK</span>
+        <span class="free-pill">{isEn ? 'Feishu · WeCom · DingTalk' : '飞书 · 企业微信 · 钉钉'}</span>
+      </div>
+      <h2>{isEn ? 'Group Bot Card Push' : '飞书 / 企微 / 钉钉群机器人'}</h2>
+      <p class="card-desc">
+        {isEn
+          ? 'Paste your official group bot webhook URL. We immediately send a welcome card to verify delivery, then push daily cards at 08:35 CST with zero group-size limits.'
+          : '填入你自己的官方群机器人 Webhook 地址：提交后会立即发一条测试欢迎卡片验证连通性，之后每天 08:35 自动推送，不限群人数。'}
+      </p>
+
+      <form class="sub-form" data-webhook-form novalidate>
+        <div class="field-row">
+          <label class="field">
+            <span>{isEn ? 'Platform' : '群机器人平台'}</span>
+            <select name="provider" class="select-input" data-provider-select>
+              <option value="feishu">{isEn ? 'Feishu / Lark Bot' : '飞书群机器人'}</option>
+              <option value="wecom">{isEn ? 'WeCom Bot' : '企业微信群机器人'}</option>
+              <option value="dingtalk">{isEn ? 'DingTalk Bot' : '钉钉群机器人'}</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>{isEn ? 'Frequency' : '推送频率'}</span>
+            <select name="frequency" class="select-input">
+              <option value="daily">{isEn ? 'Daily (08:35 CST)' : '每日卡片（08:35）'}</option>
+              <option value="weekly">{isEn ? 'Weekly (Mondays)' : '每周汇总（周一）'}</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>{isEn ? 'Official Webhook URL' : '官方群机器人 Webhook 地址'}</span>
+          <input
+            type="url"
+            name="webhookUrl"
+            required
+            placeholder="https://open.feishu.cn/open-apis/bot/v2/hook/..."
+            class="text-input num"
+            data-webhook-url
+          />
+        </label>
+
+        <div class="field-row">
+          <label class="field" data-secret-wrap>
+            <span>{isEn ? 'Signing Secret (Optional)' : '加签密钥 Secret（可选）'}</span>
+            <input
+              type="password"
+              name="signingSecret"
+              autocomplete="off"
+              placeholder={isEn ? 'If enabled in bot settings' : '若机器人开启了签名校验请填写'}
+              class="text-input num"
+            />
+          </label>
+
+          <label class="field">
+            <span>{isEn ? 'Content Scope' : '内容范围'}</span>
+            <select name="region" class="select-input">
+              <option value="all">{isEn ? 'China + Global' : '国内 AI + 海外一手'}</option>
+              <option value="cn">{isEn ? 'China AI Focus' : '仅国内 AI 动态'}</option>
+              <option value="global">{isEn ? 'Global Primary Only' : '仅海外一手动态'}</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>{isEn ? 'Group Label (Optional)' : '备注群名称（可选）'}</span>
+          <input
+            type="text"
+            name="label"
+            maxlength="40"
+            placeholder={isEn ? 'e.g. AI Engineering Team' : '例如：研发 AI 每日情报群'}
+            class="text-input"
+          />
+        </label>
+
+        {turnstileSiteKey && <div class="turnstile-slot" data-turnstile-slot="webhook"></div>}
+
+        <button type="submit" class="btn-primary submit-btn" data-webhook-submit>
+          {isEn ? 'Verify & Enable Bot Push →' : '立即发测试卡并开启推送 →'}
+        </button>
+
+        <p class="form-status" data-webhook-status role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <details class="setup-guide">
+        <summary>{isEn ? '30-Second Webhook Setup Guide' : '30 秒获取官方群机器人 Webhook 指南'}</summary>
+        <ul>
+          <li><strong>{isEn ? 'Feishu / Lark' : '飞书'}</strong>{isEn ? ': ' : '：'}{isEn ? 'Group Settings → Bots → Add Custom Bot → copy https://open.feishu.cn/open-apis/bot/v2/hook/... (optional signature verification).' : '群设置 → 群机器人 → 添加自定义机器人 → 复制 https://open.feishu.cn/open-apis/bot/v2/hook/...（如开启签名校验请同时填入 Secret）。'}</li>
+          <li><strong>{isEn ? 'WeCom' : '企业微信'}</strong>{isEn ? ': ' : '：'}{isEn ? 'Group Settings → Group Bots → Add Bot → copy https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=...' : '群右上角 → 群机器人 → 添加机器人 → 复制 https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=...'}</li>
+          <li><strong>{isEn ? 'DingTalk' : '钉钉'}</strong>{isEn ? ': ' : '：'}{isEn ? 'Group Settings → Smart Assistant → Custom Bot → enable Signing (recommended) and copy Webhook + Secret.' : '群设置 → 智能群助手 → 添加自定义机器人 → 推荐开启「加签」并复制 Webhook 与 SEC 开头的密钥。'}</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+
+  <!-- Card 3: Zero-Signup RSS & Copy-Ready Daily Brief -->
+  <section class="rss-section surface-card">
+    <div class="section-header">
+      <h2>{isEn ? 'Zero-Signup RSS Feeds & Copy-Ready Daily Brief' : '免注册 RSS 订阅与社群一键复制日报'}</h2>
+      <span class="section-meta num">CHANNEL 03 · 100% STATIC & UNLIMITED</span>
+    </div>
+
+    <div class="rss-grid">
+      <div class="rss-list">
+        <div class="rss-item">
+          <div>
+            <strong>{isEn ? 'Daily AI Digest RSS (Chinese + Global)' : '每日 AI 精选动态 RSS（中文 + 海外）'}</strong>
+            <code class="rss-url num">{origin}/digest/rss.xml</code>
+          </div>
+          <div class="rss-actions">
+            <button type="button" class="btn-outline copy-btn" data-copy-text={`${origin}/digest/rss.xml`}>
+              {isEn ? 'Copy URL' : '复制地址'}
+            </button>
+            <a href="/digest/rss.xml" class="btn-outline">{isEn ? 'Open' : '查看'}</a>
+          </div>
+        </div>
+
+        <div class="rss-item">
+          <div>
+            <strong>{isEn ? 'Daily AI Digest RSS (English Pure)' : 'Daily AI Digest RSS（纯英文版）'}</strong>
+            <code class="rss-url num">{origin}/en/digest/rss.xml</code>
+          </div>
+          <div class="rss-actions">
+            <button type="button" class="btn-outline copy-btn" data-copy-text={`${origin}/en/digest/rss.xml`}>
+              {isEn ? 'Copy URL' : '复制地址'}
+            </button>
+            <a href="/en/digest/rss.xml" class="btn-outline">{isEn ? 'Open' : '查看'}</a>
+          </div>
+        </div>
+
+        <div class="rss-item">
+          <div>
+            <strong>{isEn ? 'Monthly Practitioners Index RSS' : 'AI实践榜月度总榜 RSS'}</strong>
+            <code class="rss-url num">{origin}{isEn ? '/en/rss.xml' : '/rss.xml'}</code>
+          </div>
+          <div class="rss-actions">
+            <button type="button" class="btn-outline copy-btn" data-copy-text={`${origin}${isEn ? '/en/rss.xml' : '/rss.xml'}`}>
+              {isEn ? 'Copy URL' : '复制地址'}
+            </button>
+            <a href={isEn ? '/en/rss.xml' : '/rss.xml'} class="btn-outline">{isEn ? 'Open' : '查看'}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="brief-box">
+        <div class="brief-head">
+          <div>
+            <strong>{isEn ? "Today's Copy-Ready WeChat / Group Brief" : '今日微信群 / 公众号一键复制日报'}</strong>
+            <span class="brief-sub num">{dateStr} · /digest/brief.txt</span>
+          </div>
+          <button type="button" class="btn-primary copy-btn" data-copy-brief>
+            {isEn ? 'Copy Daily Brief' : '一键复制今日日报'}
+          </button>
+        </div>
+        <pre class="brief-pre num" data-brief-text>{briefPreviewText}</pre>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-subscribe-root]');
+    if (!root) return;
+    const isEn = root.dataset.locale === 'en';
+    const defaultBase = (root.dataset.apiBase || 'https://subscribe.allin2088.com').replace(/\/$/, '');
+    const siteKey = (root.dataset.turnstileSitekey || '').trim();
+
+    // Allow ?api= override ONLY on localhost / 127.0.0.1 for local E2E testing
+    let apiBase = defaultBase;
+    if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+      const override = new URLSearchParams(location.search).get('api');
+      if (override && /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?$/i.test(override)) {
+        apiBase = override.replace(/\/$/, '');
+      }
+    }
+
+    // Optional Turnstile explicit widget lifecycle
+    const widgetIds = {};
+    if (siteKey) {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      script.defer = true;
+      script.onload = () => {
+        if (!window.turnstile) return;
+        root.querySelectorAll('[data-turnstile-slot]').forEach((el) => {
+          const action = el.dataset.turnstileSlot;
+          widgetIds[action] = window.turnstile.render(el, { sitekey: siteKey, action: `subscribe_${action}` });
+        });
+      };
+      document.head.appendChild(script);
+    }
+
+    function getTurnstileToken(slotName) {
+      if (!siteKey || !window.turnstile || widgetIds[slotName] === undefined) return '';
+      return window.turnstile.getResponse(widgetIds[slotName]) || '';
+    }
+    function resetTurnstile(slotName) {
+      if (siteKey && window.turnstile && widgetIds[slotName] !== undefined) {
+        window.turnstile.reset(widgetIds[slotName]);
+      }
+    }
+
+    function setStatus(el, text, ok) {
+      if (!el) return;
+      el.hidden = false;
+      el.textContent = text;
+      el.classList.toggle('is-ok', Boolean(ok));
+      el.classList.toggle('is-err', !ok);
+    }
+
+    // Provider placeholder switch
+    const providerSelect = root.querySelector('[data-provider-select]');
+    const webhookUrlInput = root.querySelector('[data-webhook-url]');
+    const secretWrap = root.querySelector('[data-secret-wrap]');
+    const placeholders = {
+      feishu: 'https://open.feishu.cn/open-apis/bot/v2/hook/...',
+      wecom: 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=...',
+      dingtalk: 'https://oapi.dingtalk.com/robot/send?access_token=...',
+    };
+    function syncProviderUi() {
+      const p = providerSelect?.value || 'feishu';
+      if (webhookUrlInput) webhookUrlInput.placeholder = placeholders[p] || placeholders.feishu;
+      if (secretWrap) secretWrap.hidden = p === 'wecom';
+    }
+    providerSelect?.addEventListener('change', syncProviderUi);
+    syncProviderUi();
+
+    // Email subscribe submit
+    const emailForm = root.querySelector('[data-email-form]');
+    const emailBtn = root.querySelector('[data-email-submit]');
+    const emailStatus = root.querySelector('[data-email-status]');
+    emailForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(emailForm);
+      const email = String(fd.get('email') || '').trim();
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setStatus(emailStatus, isEn ? 'Please enter a valid email address.' : '请输入有效的邮箱地址。', false);
+        return;
+      }
+      if (emailBtn) emailBtn.disabled = true;
+      setStatus(emailStatus, isEn ? 'Submitting...' : '正在发送确认邮件...', true);
+      try {
+        const res = await fetch(`${apiBase}/api/subscribe/email`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            frequency: fd.get('frequency') || 'daily',
+            region: fd.get('region') || 'all',
+            locale: fd.get('locale') || (isEn ? 'en' : 'zh'),
+            turnstileToken: getTurnstileToken('email'),
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setStatus(
+            emailStatus,
+            data.error || (isEn ? 'Subscription failed. Please try again later.' : '订阅请求失败，请稍后重试。'),
+            false
+          );
+        } else {
+          setStatus(
+            emailStatus,
+            data.message ||
+              (isEn
+                ? 'Confirmation email sent! Please check your inbox and click the link to activate.'
+                : '确认邮件已发出！请前往邮箱点击确认链接即可生效。'),
+            true
+          );
+          emailForm.reset();
+        }
+      } catch {
+        setStatus(
+          emailStatus,
+          isEn
+            ? 'Subscription service is currently offline or unreachable. You can use RSS feeds below right now.'
+            : '推送服务暂未连接，可先使用下方免注册 RSS 或稍后重试。',
+          false
+        );
+      } finally {
+        resetTurnstile('email');
+        if (emailBtn) emailBtn.disabled = false;
+      }
+    });
+
+    // Webhook subscribe submit
+    const webhookForm = root.querySelector('[data-webhook-form]');
+    const webhookBtn = root.querySelector('[data-webhook-submit]');
+    const webhookStatus = root.querySelector('[data-webhook-status]');
+    webhookForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(webhookForm);
+      const webhookUrl = String(fd.get('webhookUrl') || '').trim();
+      if (!webhookUrl) {
+        setStatus(webhookStatus, isEn ? 'Please enter your official bot webhook URL.' : '请输入官方群机器人 Webhook 地址。', false);
+        return;
+      }
+      if (webhookBtn) webhookBtn.disabled = true;
+      setStatus(webhookStatus, isEn ? 'Sending welcome test card...' : '正在发送测试卡片验证连通性...', true);
+      try {
+        const res = await fetch(`${apiBase}/api/subscribe/webhook`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            provider: fd.get('provider') || 'feishu',
+            webhookUrl,
+            signingSecret: String(fd.get('signingSecret') || '').trim(),
+            label: String(fd.get('label') || '').trim(),
+            frequency: fd.get('frequency') || 'daily',
+            region: fd.get('region') || 'all',
+            turnstileToken: getTurnstileToken('webhook'),
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          setStatus(
+            webhookStatus,
+            data.error || (isEn ? 'Webhook verification failed. Please check the URL and secret.' : 'Webhook 验证失败，请检查官方地址或签名密钥。'),
+            false
+          );
+        } else {
+          setStatus(
+            webhookStatus,
+            data.message ||
+              (isEn
+                ? 'Welcome card delivered! Daily push is now active for your group.'
+                : '测试欢迎卡片已送达！每日 08:35 推送已开启。'),
+            true
+          );
+          webhookForm.reset();
+          syncProviderUi();
+        }
+      } catch {
+        setStatus(
+          webhookStatus,
+          isEn
+            ? 'Push service is unreachable right now. You can use RSS feeds below immediately.'
+            : '推送服务暂未连接，可先使用下方免注册 RSS 或稍后重试。',
+          false
+        );
+      } finally {
+        resetTurnstile('webhook');
+        if (webhookBtn) webhookBtn.disabled = false;
+      }
+    });
+
+    // Copy buttons (RSS URLs & Daily Brief)
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      const prev = btn.textContent;
+      btn.textContent = isEn ? 'Copied!' : '已复制 ✓';
+      setTimeout(() => { btn.textContent = prev; }, 1800);
+    }
+
+    document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+      btn.addEventListener('click', () => copyText(btn.dataset.copyText || '', btn));
+    });
+    const briefBtn = document.querySelector('[data-copy-brief]');
+    const briefEl = document.querySelector('[data-brief-text]');
+    briefBtn?.addEventListener('click', () => copyText(briefEl?.textContent || '', briefBtn));
+  })();
+</script>
+
+<style>
+  .sub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
+  .sub-card { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .free-pill { font-size: 11.5px; color: var(--delta-up); background: var(--delta-up-bg); padding: 2px 8px; border-radius: 2px; font-weight: 600; }
+  .sub-card h2 { font-size: 21px; }
+  .card-desc { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.65; }
+  .sub-form { display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+  .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--ink-secondary); }
+  .text-input, .select-input {
+    width: 100%; min-height: 38px; padding: 7px 10px;
+    background: var(--paper-canvas); border: 1px solid var(--border-medium); border-radius: var(--radius-sharp);
+    font-size: 13.5px; font-weight: 400; color: var(--ink-primary);
+  }
+  .text-input:focus, .select-input:focus { outline: none; border-color: var(--navy-authority); background: var(--paper-surface); }
+  .submit-btn { width: 100%; }
+  .submit-btn:disabled { opacity: 0.65; cursor: wait; }
+  .form-status { padding: 10px 12px; border-radius: var(--radius-sharp); font-size: 13px; line-height: 1.55; }
+  .form-status.is-ok { background: var(--delta-up-bg); color: var(--delta-up); border: 1px solid rgba(20, 108, 67, 0.28); }
+  .form-status.is-err { background: var(--delta-down-bg); color: var(--delta-down); border: 1px solid var(--seal-vermilion-border); }
+  .setup-guide { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border-hairline); font-size: 12.5px; color: var(--ink-secondary); }
+  .setup-guide summary { cursor: pointer; font-weight: 600; color: var(--navy-authority); }
+  .setup-guide ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; line-height: 1.6; }
+
+  .rss-section { padding: 22px 24px; }
+  .rss-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px; align-items: start; }
+  .rss-list { display: flex; flex-direction: column; gap: 12px; }
+  .rss-item { padding: 12px 14px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); display: flex; flex-direction: column; gap: 8px; }
+  .rss-item strong { display: block; font-size: 14px; color: var(--ink-primary); margin-bottom: 3px; }
+  .rss-url { display: block; font-size: 12px; color: var(--ink-secondary); word-break: break-all; }
+  .rss-actions { display: flex; gap: 8px; }
+  .copy-btn { min-height: 34px; padding: 5px 12px; font-size: 12.5px; }
+  .brief-box { padding: 14px 16px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); display: flex; flex-direction: column; gap: 10px; }
+  .brief-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .brief-head strong { display: block; font-size: 14px; color: var(--ink-primary); }
+  .brief-sub { font-size: 11.5px; color: var(--ink-muted); }
+  .brief-pre {
+    margin: 0; padding: 12px; background: var(--paper-surface); border: 1px solid var(--border-hairline);
+    font-size: 12px; line-height: 1.6; color: var(--ink-primary); white-space: pre-wrap; word-break: break-word;
+    max-height: 280px; overflow-y: auto;
+  }
+
+  @media (max-width: 960px) {
+    .sub-grid, .rss-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .sub-card, .rss-section { padding: 18px; }
+    .field-row { grid-template-columns: 1fr; }
+  }
+</style>

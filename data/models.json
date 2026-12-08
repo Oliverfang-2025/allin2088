@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T12:36:44.305Z",
+  "capturedAt": "2026-12-08T12:58:44.218Z",
   "capturedDate": "2026-12-08",
   "methodology": {
     "name": "Epoch AI 综合能力指数（ECI）+ OpenRouter 实时 API 定价",
@@ -1106,6 +1106,152 @@
       "outputPricePerM": 5.8,
       "contextLength": 1048576,
       "sourceUrl": "https://openrouter.ai/z-ai/glm-5.2"
+    }
+  ],
+  "recentReleases": [
+    {
+      "id": "qwen-qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "organization": "Alibaba (Qwen)",
+      "isChinaLab": true,
+      "releaseDate": "2026-12-04",
+      "openRouterId": "qwen/qwen4-35b-a3b",
+      "inputPricePerM": 0.06,
+      "outputPricePerM": 0.36,
+      "contextLength": 1048576,
+      "sourceUrl": "https://openrouter.ai/qwen/qwen4-35b-a3b"
+    },
+    {
+      "id": "minimax-minimax-m4",
+      "name": "MiniMax M4",
+      "organization": "MiniMax",
+      "isChinaLab": true,
+      "releaseDate": "2026-12-03",
+      "openRouterId": "minimax/minimax-m4",
+      "inputPricePerM": 0.8,
+      "outputPricePerM": 3.1,
+      "contextLength": 1000000,
+      "sourceUrl": "https://openrouter.ai/minimax/minimax-m4"
+    },
+    {
+      "id": "z-ai-glm-5.4",
+      "name": "GLM 5.4",
+      "organization": "Z.ai (Zhipu)",
+      "isChinaLab": true,
+      "releaseDate": "2026-12-02",
+      "openRouterId": "z-ai/glm-5.4",
+      "inputPricePerM": 1.4,
+      "outputPricePerM": 4.4,
+      "contextLength": 1048576,
+      "sourceUrl": "https://openrouter.ai/z-ai/glm-5.4"
+    },
+    {
+      "id": "amazon-ergo-1.0",
+      "name": "Amazon Ergo",
+      "organization": "Amazon",
+      "isChinaLab": false,
+      "releaseDate": "2026-12-01",
+      "openRouterId": "amazon/ergo-1.0",
+      "inputPricePerM": 1,
+      "outputPricePerM": 3,
+      "contextLength": 1048576,
+      "sourceUrl": "https://openrouter.ai/amazon/ergo-1.0"
+    },
+    {
+      "id": "mistralai-pixtral-large-2502",
+      "name": "Pixtral Large 2502",
+      "organization": "Mistral AI",
+      "isChinaLab": false,
+      "releaseDate": "2026-11-20",
+      "openRouterId": "mistralai/pixtral-large-2502",
+      "inputPricePerM": 2,
+      "outputPricePerM": 6,
+      "contextLength": 128000,
+      "sourceUrl": "https://openrouter.ai/mistralai/pixtral-large-2502"
+    },
+    {
+      "id": "tencent-hy4-flash",
+      "name": "Hy4 flash",
+      "organization": "Tencent",
+      "isChinaLab": true,
+      "releaseDate": "2026-11-16",
+      "openRouterId": "tencent/hy4-flash",
+      "inputPricePerM": 0.07,
+      "outputPricePerM": 0.281,
+      "contextLength": 1048576,
+      "sourceUrl": "https://openrouter.ai/tencent/hy4-flash"
+    },
+    {
+      "id": "baidu-ernie-5.5-flash-preview",
+      "name": "ERNIE-5.5-Flash-Preview",
+      "organization": "Baidu",
+      "isChinaLab": true,
+      "releaseDate": "2026-11-10",
+      "openRouterId": "baidu/ernie-5.5-flash-preview",
+      "inputPricePerM": 0.28,
+      "outputPricePerM": 1.13,
+      "contextLength": 1024000,
+      "sourceUrl": "https://openrouter.ai/baidu/ernie-5.5-flash-preview"
+    },
+    {
+      "id": "baidu-ernie-light-dt-1.0-intl",
+      "name": "ERNIE-Light-DT-1.0",
+      "organization": "Baidu",
+      "isChinaLab": true,
+      "releaseDate": "2026-11-10",
+      "openRouterId": "baidu/ernie-light-dt-1.0-intl",
+      "inputPricePerM": 1.13,
+      "outputPricePerM": 3.94,
+      "contextLength": 1024000,
+      "sourceUrl": "https://openrouter.ai/baidu/ernie-light-dt-1.0-intl"
+    },
+    {
+      "id": "anthropic-claude-mythos-5.2",
+      "name": "Claude Mythos 5.2",
+      "organization": "Anthropic",
+      "isChinaLab": false,
+      "releaseDate": "2026-11-09",
+      "openRouterId": "anthropic/claude-mythos-5.2",
+      "inputPricePerM": 8,
+      "outputPricePerM": 40,
+      "contextLength": 1000000,
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-mythos-5.2"
+    },
+    {
+      "id": "google-gemini-omni-1.2-flash",
+      "name": "Gemini Omni 1.2 Flash",
+      "organization": "Google DeepMind",
+      "isChinaLab": false,
+      "releaseDate": "2026-11-05",
+      "openRouterId": "google/gemini-omni-1.2-flash",
+      "inputPricePerM": 1.5,
+      "outputPricePerM": 9,
+      "contextLength": 131072,
+      "sourceUrl": "https://openrouter.ai/google/gemini-omni-1.2-flash"
+    },
+    {
+      "id": "tencent-hy4",
+      "name": "Hy4",
+      "organization": "Tencent",
+      "isChinaLab": true,
+      "releaseDate": "2026-11-04",
+      "openRouterId": "tencent/hy4",
+      "inputPricePerM": 0.834,
+      "outputPricePerM": 2.501,
+      "contextLength": 1048576,
+      "sourceUrl": "https://openrouter.ai/tencent/hy4"
+    },
+    {
+      "id": "google-gemini-omni-1.1-flash",
+      "name": "Gemini Omni 1.1 Flash",
+      "organization": "Google DeepMind",
+      "isChinaLab": false,
+      "releaseDate": "2026-11-04",
+      "openRouterId": "google/gemini-omni-1.1-flash",
+      "inputPricePerM": 1.5,
+      "outputPricePerM": 9,
+      "contextLength": 131072,
+      "sourceUrl": "https://openrouter.ai/google/gemini-omni-1.1-flash"
     }
   ]
 }

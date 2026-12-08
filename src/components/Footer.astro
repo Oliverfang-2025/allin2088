@@ -50,7 +50,9 @@ const { site, latestIssue } = getDataset();
         <li><a href={site.curator.xUrl} target="_blank" rel="noopener noreferrer">X / Twitter ({site.curator.xHandle})</a></li>
         <li><a href={site.curator.websiteUrl} target="_blank" rel="noopener noreferrer">{isEn ? 'Oliver Personal Site (of2088.top)' : 'Oliver 个人站 (of2088.top)'}</a></li>
         <li><a href={`mailto:${site.curator.email}`}>{isEn ? `Contact & Corrections (${site.curator.email})` : `联系与纠错 (${site.curator.email})`}</a></li>
-        <li><a href={isEn ? '/en/rss.xml' : '/rss.xml'}>{isEn ? 'RSS Feed (/en/rss.xml)' : 'RSS 订阅 (/rss.xml)'}</a></li>
+        <li><a href={localizedPath('/subscribe/', locale)}>{isEn ? 'Subscribe (Email / Bot / RSS)' : '免费订阅每日推送（邮箱 / 飞书）'}</a></li>
+        <li><a href={isEn ? '/en/digest/rss.xml' : '/digest/rss.xml'}>{isEn ? 'Daily Digest RSS (/en/digest/rss.xml)' : '每日精选 RSS (/digest/rss.xml)'}</a></li>
+        <li><a href={isEn ? '/en/rss.xml' : '/rss.xml'}>{isEn ? 'Leaderboard RSS (/en/rss.xml)' : '月榜 RSS 订阅 (/rss.xml)'}</a></li>
         <li><a href="/llms.txt">{isEn ? 'AI Search Index (/llms.txt)' : 'AI 检索索引 (/llms.txt)'}</a></li>
         <li><a href={isEn ? '/' : '/en/'}>{isEn ? '中文版 (allin2088.com)' : 'English Edition (/en/)'}</a></li>
       </ul>

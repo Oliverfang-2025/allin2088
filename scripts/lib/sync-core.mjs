@@ -4,7 +4,88 @@ import { isValidCalendarDate } from './validate-core.mjs';
 export const EPOCH_ECI_CSV_URL = 'https://epoch.ai/data/eci_scores.csv';
 export const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models';
 
+export const CHINA_HF_LABS = [
+  { author: 'Qwen', orgZh: '通义千问 Qwen', orgEn: 'Qwen (Alibaba)' },
+  { author: 'deepseek-ai', orgZh: 'DeepSeek 深度求索', orgEn: 'DeepSeek' },
+  { author: 'moonshotai', orgZh: '月之暗面 Kimi', orgEn: 'Moonshot AI (Kimi)' },
+  { author: 'zai-org', orgZh: '智谱 GLM', orgEn: 'Z.ai (Zhipu GLM)' },
+  { author: 'MiniMaxAI', orgZh: 'MiniMax', orgEn: 'MiniMax' },
+  { author: 'inclusionAI', orgZh: '蚂蚁百灵 InclusionAI', orgEn: 'InclusionAI (Ant)' },
+  { author: 'ByteDance-Seed', orgZh: '字节豆包 Seed', orgEn: 'ByteDance Seed' },
+  { author: 'tencent', orgZh: '腾讯混元 / 元宝', orgEn: 'Tencent AI' },
+];
+
 export const PRIMARY_DIGEST_SOURCES = [
+  {
+    id: 'cn-hf-models',
+    name: '国产大模型官方开源发布',
+    nameEn: 'China AI Labs Open-Weights Releases',
+    url: 'https://huggingface.co/models',
+    feedUrl: 'https://huggingface.co/api/models',
+    kind: 'hf-cn-models',
+    defaultCategory: 'models',
+    lang: 'zh',
+    region: 'cn',
+    weight: 10,
+    aiFilter: false,
+    antiPromo: false,
+  },
+  {
+    id: 'qbitai',
+    name: '量子位',
+    nameEn: 'QbitAI',
+    url: 'https://www.qbitai.com/',
+    feedUrl: 'https://www.qbitai.com/feed',
+    kind: 'rss',
+    defaultCategory: 'models',
+    lang: 'zh',
+    region: 'cn',
+    weight: 9,
+    aiFilter: true,
+    antiPromo: true,
+  },
+  {
+    id: 'infoq-cn',
+    name: 'InfoQ 中文',
+    nameEn: 'InfoQ China',
+    url: 'https://www.infoq.cn/',
+    feedUrl: 'https://www.infoq.cn/feed',
+    kind: 'rss',
+    defaultCategory: 'engineering',
+    lang: 'zh',
+    region: 'cn',
+    weight: 9,
+    aiFilter: true,
+    antiPromo: true,
+  },
+  {
+    id: 'oschina',
+    name: '开源中国 OSChina',
+    nameEn: 'OSChina',
+    url: 'https://www.oschina.net/',
+    feedUrl: 'https://www.oschina.net/news/rss',
+    kind: 'rss',
+    defaultCategory: 'tools',
+    lang: 'zh',
+    region: 'cn',
+    weight: 8,
+    aiFilter: true,
+    antiPromo: true,
+  },
+  {
+    id: 'ruanyifeng',
+    name: '阮一峰科技爱好者周刊',
+    nameEn: 'Ruan Yifeng Tech Weekly',
+    url: 'https://www.ruanyifeng.com/blog/',
+    feedUrl: 'https://www.ruanyifeng.com/blog/atom.xml',
+    kind: 'rss',
+    defaultCategory: 'practitioners',
+    lang: 'zh',
+    region: 'cn',
+    weight: 9,
+    aiFilter: true,
+    antiPromo: false,
+  },
   {
     id: 'openai',
     name: 'OpenAI 官方新闻',
@@ -14,6 +95,7 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'rss',
     defaultCategory: 'models',
     lang: 'en',
+    region: 'global',
     weight: 10,
     aiFilter: false,
   },
@@ -26,6 +108,7 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'rss',
     defaultCategory: 'models',
     lang: 'en',
+    region: 'global',
     weight: 10,
     aiFilter: false,
   },
@@ -38,6 +121,7 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'rss',
     defaultCategory: 'models',
     lang: 'en',
+    region: 'global',
     weight: 9,
     aiFilter: false,
   },
@@ -50,6 +134,7 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'rss',
     defaultCategory: 'models',
     lang: 'en',
+    region: 'cn',
     weight: 9,
     aiFilter: false,
   },
@@ -62,6 +147,7 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'rss',
     defaultCategory: 'tools',
     lang: 'en',
+    region: 'global',
     weight: 9,
     aiFilter: false,
   },
@@ -74,6 +160,7 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'hf-papers',
     defaultCategory: 'papers',
     lang: 'en',
+    region: 'global',
     weight: 8,
     aiFilter: false,
   },
@@ -86,6 +173,7 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'rss',
     defaultCategory: 'tools',
     lang: 'en',
+    region: 'global',
     weight: 9,
     aiFilter: false,
   },
@@ -98,6 +186,7 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'rss',
     defaultCategory: 'practitioners',
     lang: 'en',
+    region: 'global',
     weight: 9,
     aiFilter: false,
   },
@@ -110,6 +199,7 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'rss',
     defaultCategory: 'engineering',
     lang: 'en',
+    region: 'global',
     weight: 8,
     aiFilter: true,
   },
@@ -122,6 +212,7 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'rss',
     defaultCategory: 'tools',
     lang: 'en',
+    region: 'global',
     weight: 8,
     aiFilter: true,
   },
@@ -134,15 +225,41 @@ export const PRIMARY_DIGEST_SOURCES = [
     kind: 'rss',
     defaultCategory: 'engineering',
     lang: 'en',
+    region: 'global',
     weight: 8,
     aiFilter: true,
   },
 ];
 
 const AI_TOPIC_RE =
-  /\b(ai|llm|llms|agent|agents|agentic|model|models|gpt|claude|gemini|deepseek|qwen|kimi|minimax|glm|llama|mcp|prompt|prompts|eval|evals|inference|token|tokens|rag|copilot|codex|vibe coding|benchmark|benchmarks|reasoning|transformer|diffusion|multimodal|ai sdk|embedding|vector|gpu|neural|machine learning)\b/i;
+  /(\b(ai|llm|llms|agent|agents|agentic|model|models|gpt|claude|sonnet|opus|gemini|deepseek|qwen|kimi|minimax|glm|llama|mcp|prompt|prompts|eval|evals|inference|token|tokens|rag|copilot|codex|vibe coding|benchmark|benchmarks|reasoning|transformer|diffusion|multimodal|ai sdk|embedding|vector db|vector database|vector search|gpu|neural|machine learning|sota)\b|人工智能|大模型|智能体|基模|算力|多模态|文生图|文生视频|提示词|开源模型|端侧|推理模型|通义千问|千问|豆包|混元|智谱|文心|百灵|讯飞|星火|月之暗面|深度求索|火山引擎|昇腾|向量数据库)/i;
 
-const VARIANT_SUFFIX_RE = /:(?:free|batch|extended|thinking|beta|nitro|floor|tee|online)$/i;
+const PROMO_NOISE_RE =
+  /(倒计时\d*天|线下沙龙|大会将于|活动预告|购票|免费领票|早鸟票|年度好物|销量超\d+万|会面，深耕.*新能源|直播预约)/i;
+
+const QUANT_DERIVATIVE_RE = /(?:[-_](?:fp8|fp4|gguf|awq|gptq|bf16|int4|int8|exl2|mlx|nvfp4|w4a16|w8a8))$/i;
+
+const VARIANT_SUFFIX_RE = /:(?:free|batch|extended|thinking|beta|nitro|floor|tee|online|exacto)$/i;
+
+const RADAR_LABS = {
+  qwen: { org: 'Alibaba (Qwen)', china: true },
+  deepseek: { org: 'DeepSeek', china: true },
+  moonshotai: { org: 'Moonshot AI', china: true },
+  'z-ai': { org: 'Z.ai (Zhipu)', china: true },
+  minimax: { org: 'MiniMax', china: true },
+  bytedance: { org: 'ByteDance Seed', china: true },
+  tencent: { org: 'Tencent', china: true },
+  baidu: { org: 'Baidu', china: true },
+  alibaba: { org: 'Alibaba', china: true },
+  anthropic: { org: 'Anthropic', china: false },
+  openai: { org: 'OpenAI', china: false },
+  google: { org: 'Google DeepMind', china: false },
+  meta: { org: 'Meta AI', china: false },
+  'meta-llama': { org: 'Meta AI', china: false },
+  'x-ai': { org: 'xAI', china: false },
+  mistralai: { org: 'Mistral AI', china: false },
+  amazon: { org: 'Amazon', china: false },
+};
 const XML_CTRL_RE = /[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g;
 
 const NAMED_ENTITIES = {
@@ -397,6 +514,64 @@ export function buildModelsDataset(eciCsvText, openRouterPayload, nowIso = new D
     chineseLabCount: entries.filter((e) => e.country === 'China').length,
   };
 
+  // Build Recently Launched Models Radar (last 45 days on OpenRouter, not yet in ECI Top N)
+  const rankedOrIds = new Set(entries.map((e) => e.openRouterId).filter(Boolean));
+  const rankedNormNames = new Set(entries.map((e) => normalizeModelKey(e.name)));
+  const nowSec = Math.floor(new Date(capturedAt).getTime() / 1000);
+  const cutoffSec = nowSec - 45 * 86400;
+  const recentUsedIds = new Set();
+  const recentRaw = [];
+
+  for (const m of orList) {
+    if (!m || typeof m.id !== 'string' || VARIANT_SUFFIX_RE.test(m.id)) continue;
+    const createdSec = Number(m.created);
+    if (!Number.isFinite(createdSec) || createdSec < cutoffSec || createdSec > nowSec + 86400) continue;
+    const [prefix, slugRaw] = m.id.split('/');
+    const lab = RADAR_LABS[prefix?.toLowerCase()];
+    if (!lab || !slugRaw) continue;
+    if (rankedOrIds.has(m.id)) continue;
+
+    const cleanName = String(m.name || slugRaw).replace(/^[^:]+:\s*/, '').trim().slice(0, 120);
+    if (!cleanName || rankedNormNames.has(normalizeModelKey(cleanName))) continue;
+    if (/\bpro\b/i.test(cleanName) && rankedNormNames.has(normalizeModelKey(cleanName.replace(/\bpro\b/gi, '')))) continue;
+
+    const releaseDate = new Date(createdSec * 1000).toISOString().slice(0, 10);
+    if (!isValidCalendarDate(releaseDate)) continue;
+
+    const rawIn = Number(m.pricing?.prompt);
+    const rawOut = Number(m.pricing?.completion);
+    const inputPricePerM = Number.isFinite(rawIn) && rawIn >= 0 ? roundTo(rawIn * 1e6, 4) : null;
+    const outputPricePerM = Number.isFinite(rawOut) && rawOut >= 0 ? roundTo(rawOut * 1e6, 4) : null;
+    const rawCtx = Number(m.context_length);
+    const contextLength = Number.isInteger(rawCtx) && rawCtx > 0 ? rawCtx : null;
+
+    let rid = slugifyModelId(m.id.replace('/', '-'));
+    if (recentUsedIds.has(rid)) continue;
+    recentUsedIds.add(rid);
+
+    recentRaw.push({
+      id: rid,
+      name: cleanName,
+      organization: lab.org,
+      isChinaLab: lab.china,
+      releaseDate,
+      openRouterId: m.id.slice(0, 120),
+      inputPricePerM,
+      outputPricePerM,
+      contextLength,
+      sourceUrl: `https://openrouter.ai/${m.id}`,
+    });
+  }
+
+  const recentReleases = recentRaw
+    .sort((a, b) => {
+      const d = b.releaseDate.localeCompare(a.releaseDate);
+      if (d !== 0) return d;
+      if (a.isChinaLab !== b.isChinaLab) return a.isChinaLab ? -1 : 1;
+      return a.name.localeCompare(b.name);
+    })
+    .slice(0, 12);
+
   return {
     capturedAt,
     capturedDate,
@@ -423,6 +598,7 @@ export function buildModelsDataset(eciCsvText, openRouterPayload, nowIso = new D
     },
     stats,
     entries,
+    ...(recentReleases.length > 0 ? { recentReleases } : {}),
   };
 }
 
@@ -462,7 +638,7 @@ function truncateClean(str, maxLen) {
 }
 
 export function sanitizeExcerpt(raw, fallback, maxLen = 280) {
-  const text = stripHtml(raw);
+  const text = stripHtml(raw).replace(/^点击查看原文[>》\s]*$/i, '').trim();
   if (text.length < 16) return truncateClean(fallback, maxLen);
   return truncateClean(text, maxLen);
 }
@@ -544,9 +720,57 @@ export function parseRssOrAtom(xmlText, sourceMeta) {
     const publishedAt = parseDateToYmd(dateRaw);
     if (!title || title.length < 2 || !url || !publishedAt) continue;
 
-    const fallbackEn = `Official update published by ${sourceMeta.nameEn}. Open the primary source link to read the full technical details.`;
-    const summary = sanitizeExcerpt(summaryRaw, fallbackEn, 280);
+    const fallback =
+      sourceMeta.lang === 'zh'
+        ? `${sourceMeta.name} 发布的 AI 动态，点击直达一手原文阅读完整内容。`
+        : `Official update published by ${sourceMeta.nameEn}. Open the primary source link to read the full technical details.`;
+    const summary = sanitizeExcerpt(summaryRaw, fallback, 280);
     out.push({ title, url, publishedAt, summary });
+  }
+  return out;
+}
+
+export function parseCnHfModels(orgPayloads, sourceMeta, nowIso = new Date().toISOString()) {
+  const capturedDate = normalizeIsoTimestamp(nowIso).slice(0, 10);
+  const cutoffDate = addDaysYmd(capturedDate, -90);
+  const out = [];
+
+  for (const { lab, models } of orgPayloads) {
+    if (!Array.isArray(models)) continue;
+    const picked = [];
+    for (const m of models) {
+      const repoId = typeof m?.id === 'string' ? m.id.trim() : '';
+      if (!repoId || !repoId.includes('/')) continue;
+      const modelShort = repoId.split('/').slice(1).join('/');
+      if (QUANT_DERIVATIVE_RE.test(modelShort)) continue;
+      const publishedAt = parseDateToYmd(m.createdAt ?? m.lastModified);
+      if (!publishedAt || publishedAt < cutoffDate) continue;
+
+      const likes = Number.isFinite(Number(m.likes)) ? Number(m.likes) : 0;
+      const pipeline = typeof m.pipeline_tag === 'string' && m.pipeline_tag ? m.pipeline_tag : 'open-weights';
+      const url = canonicalizeUrl(`https://huggingface.co/${repoId}`);
+      if (!url) continue;
+
+      const titleZh = `${lab.orgZh} 开源发布 ${modelShort}`;
+      const summaryZh = `${lab.orgZh} 在 Hugging Face 官方仓库开源发布 ${repoId}（任务类型：${pipeline}${likes > 0 ? `，社区 Likes ${likes}` : ''}），点击直达模型权重与技术卡片。`;
+      const titleEn = `${lab.orgEn} open-weights release: ${modelShort}`;
+      const summaryEn = `Official Hugging Face open-weights release ${repoId} by ${lab.orgEn} (${pipeline}${likes > 0 ? `, ${likes} community likes` : ''}). Open the model card for weights and specs.`;
+
+      picked.push({
+        title: titleZh,
+        originalTitle: titleEn,
+        url,
+        publishedAt,
+        summary: summaryZh,
+        likes,
+        i18n: { en: { title: titleEn, summary: summaryEn } },
+      });
+    }
+    picked.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || b.likes - a.likes);
+    for (const item of picked.slice(0, 2)) {
+      const { likes: _l, ...clean } = item;
+      out.push(clean);
+    }
   }
   return out;
 }
@@ -573,25 +797,27 @@ export function classifyDigestItem(title, summary, sourceMeta) {
   const text = `${title} ${summary}`;
   let category = sourceMeta.defaultCategory || 'tools';
 
-  if (sourceMeta.id === 'simonw') {
+  if (sourceMeta.id === 'simonw' || sourceMeta.id === 'ruanyifeng') {
     category = 'practitioners';
-  } else if (sourceMeta.id === 'hf-papers' || /\b(arxiv|paper|preprint|technical report|benchmark)\b/i.test(text)) {
+  } else if (sourceMeta.id === 'cn-hf-models') {
+    category = 'models';
+  } else if (sourceMeta.id === 'hf-papers' || /(\b(arxiv|paper|preprint|technical report|benchmark)\b|论文|基准评测)/i.test(text)) {
     category = 'papers';
-  } else if (/\b(security|vulnerability|patching|post-quantum|cryptography|sandbox|guardrail|safety|eval|evaluation)\b/i.test(text)) {
+  } else if (/(\b(security|vulnerability|patching|post-quantum|cryptography|sandbox|guardrail|safety|eval|evaluation)\b|安全|抗量子|漏洞|评估|评测|架构|算力|推理加速|服务器)/i.test(text)) {
     category = 'engineering';
-  } else if (/\b(release|introducing|announcing|model|weights|gemma|gemini|gpt|claude|qwen|deepseek|llama|kimi|minimax)\b/i.test(text)) {
+  } else if (/(\b(release|introducing|announcing|model|weights|gemma|gemini|gpt|claude|qwen|deepseek|llama|kimi|minimax|sota)\b|发布|基模|模型|千问|混元|豆包|百灵|智谱|文心|讯飞)/i.test(text)) {
     category = sourceMeta.defaultCategory === 'tools' ? 'tools' : 'models';
-  } else if (/\b(sdk|cli|agent|copilot|workflow|mcp|plugin|editor|ide|api)\b/i.test(text)) {
+  } else if (/(\b(sdk|cli|agent|copilot|workflow|mcp|plugin|editor|ide|api)\b|智能体|开源版|构建平台|工作流|插件)/i.test(text)) {
     category = 'tools';
   }
 
   const tagRules = [
-    ['Coding Agents', /\b(coding agent|copilot|codex|claude code|agentic|agent)\b/i],
-    ['Open Weights', /\b(open[- ]weights?|open[- ]source|huggingface|qwen|deepseek|gemma|llama)\b/i],
-    ['Security', /\b(security|vulnerability|patching|cryptography|guardrail|safety)\b/i],
-    ['Evals', /\b(eval|evals|evaluation|benchmark|ablation)\b/i],
-    ['CLI & SDK', /\b(cli|sdk|workflow|api|mcp|datasette)\b/i],
-    ['Research', /\b(paper|research|science|cancer|reasoning|architecture)\b/i],
+    ['Coding Agents', /(\b(coding agent|copilot|codex|claude code|agentic|agent)\b|智能体|编程)/i],
+    ['Open Weights', /(\b(open[- ]weights?|open[- ]source|huggingface|qwen|deepseek|gemma|llama)\b|开源|千问|百灵)/i],
+    ['Security', /(\b(security|vulnerability|patching|cryptography|guardrail|safety)\b|安全|抗量子|漏洞)/i],
+    ['Evals', /(\b(eval|evals|evaluation|benchmark|ablation)\b|评测|评估|基准)/i],
+    ['CLI & SDK', /(\b(cli|sdk|workflow|api|mcp|datasette)\b|工作流|平台)/i],
+    ['Research', /(\b(paper|research|science|cancer|reasoning|architecture)\b|论文|研究|决策模型)/i],
   ];
   const tags = [];
   for (const [label, re] of tagRules) {
@@ -610,7 +836,7 @@ function addDaysYmd(ymd, deltaDays) {
 export function buildDigestDataset(
   sourceResults,
   nowIso = new Date().toISOString(),
-  { maxItems = 36, maxPerSource = 6 } = {}
+  { maxItems = 44, maxPerSource = 5 } = {}
 ) {
   const capturedAt = normalizeIsoTimestamp(nowIso);
   const capturedDate = capturedAt.slice(0, 10);
@@ -623,6 +849,7 @@ export function buildDigestDataset(
     const meta = res.source;
     const rawItems = Array.isArray(res.items) ? res.items : [];
     const acceptedForSource = [];
+    const region = meta.region === 'cn' ? 'cn' : 'global';
 
     for (const raw of rawItems) {
       const url = canonicalizeUrl(raw.url);
@@ -630,17 +857,32 @@ export function buildDigestDataset(
       const title = truncateClean(stripHtml(raw.title), 240);
       if (!url || !publishedAt || publishedAt > maxAllowedDate || title.length < 2) continue;
 
-      const fallbackEn = `Official technical update from ${meta.nameEn}. Read the full primary post at the source link.`;
-      const summary = sanitizeExcerpt(raw.summary, fallbackEn, 280);
-      if (meta.aiFilter && !AI_TOPIC_RE.test(`${title} ${summary}`)) continue;
+      const fallback =
+        meta.lang === 'zh'
+          ? `${meta.name} 发布的 AI 动态，点击直达一手原文阅读完整内容。`
+          : `Official technical update from ${meta.nameEn}. Read the full primary post at the source link.`;
+      const summary = sanitizeExcerpt(raw.summary, fallback, 280);
+      const combined = `${title} ${summary}`;
+      if (meta.antiPromo && PROMO_NOISE_RE.test(combined)) continue;
+      if (meta.aiFilter && !AI_TOPIC_RE.test(combined)) continue;
 
       const { category, tags } = classifyDigestItem(title, summary, meta);
       const id = crypto.createHash('sha256').update(url).digest('hex').slice(0, 16);
+      const i18nBlock = raw.i18n?.en?.title
+        ? {
+            en: {
+              title: truncateClean(stripHtml(raw.i18n.en.title), 240),
+              summary: truncateClean(stripHtml(raw.i18n.en.summary || raw.i18n.en.title), 280),
+            },
+          }
+        : meta.lang === 'en'
+          ? { en: { title, summary } }
+          : undefined;
 
       acceptedForSource.push({
         id,
         title,
-        originalTitle: null,
+        originalTitle: raw.originalTitle ? truncateClean(stripHtml(raw.originalTitle), 240) : null,
         summary,
         category,
         sourceId: meta.id,
@@ -649,9 +891,10 @@ export function buildDigestDataset(
         url,
         publishedAt,
         lang: meta.lang || 'en',
+        region,
         tags,
         weight: meta.weight ?? 5,
-        ...(meta.lang === 'en' ? { i18n: { en: { title, summary } } } : {}),
+        ...(i18nBlock ? { i18n: i18nBlock } : {}),
       });
     }
 
@@ -670,6 +913,7 @@ export function buildDigestDataset(
       nameEn: meta.nameEn,
       url: meta.url,
       feedUrl: meta.feedUrl,
+      region,
       fetchedCount: perSourceSorted.length,
       status: res.status === 'ok' ? 'ok' : 'error',
     });

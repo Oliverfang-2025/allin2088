@@ -563,3 +563,25 @@ export function buildDigestJsonLd(
     ],
   };
 }
+
+export function buildSubscribeJsonLd(site: SiteConfig, breadcrumbs: BreadcrumbItem[], locale: Locale) {
+  const url = new URL(localizedPath('/subscribe/', locale), site.domain).toString();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(site),
+      breadcrumbNode(breadcrumbs, site.domain),
+      {
+        '@type': 'WebPage',
+        name: locale === 'en' ? 'Subscribe to Daily AI Digest & Model Alerts' : '免费订阅每日 AI 精选与模型榜推送',
+        description:
+          locale === 'en'
+            ? 'Free daily or weekly AI briefings via Email (Double Opt-in), Feishu / WeCom / DingTalk group bot webhooks, and RSS feeds.'
+            : '免费订阅 allin2088 每日 AI 精选与模型榜推送，支持邮箱双确认、飞书/企业微信/钉钉群机器人与 RSS。',
+        url,
+        inLanguage: locale === 'en' ? 'en' : 'zh-CN',
+        isPartOf: { '@id': `${site.domain}/#website-${locale}` },
+      },
+    ],
+  };
+}

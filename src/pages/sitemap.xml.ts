@@ -23,6 +23,7 @@ export const GET: APIRoute = ({ site }) => {
     { zhPath: '/archive/', lastmod: pub, zhIndexable: true, enIndexable: true },
     { zhPath: '/methodology/', lastmod: pub, zhIndexable: true, enIndexable: true },
     { zhPath: '/about/', lastmod: pub, zhIndexable: true, enIndexable: true },
+    { zhPath: '/subscribe/', lastmod: ds.digest?.capturedDate ?? pub, zhIndexable: true, enIndexable: true },
   ];
 
   if (ds.models) {

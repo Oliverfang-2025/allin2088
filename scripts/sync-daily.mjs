@@ -3,12 +3,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { modelsLeaderboardSchema, digestSchema } from './lib/validate-core.mjs';
 import {
+  CHINA_HF_LABS,
   EPOCH_ECI_CSV_URL,
   OPENROUTER_MODELS_URL,
   PRIMARY_DIGEST_SOURCES,
   buildDigestDataset,
   buildModelsDataset,
   maybeEnrichDigestWithLlm,
+  parseCnHfModels,
   parseHfDailyPapers,
   parseRssOrAtom,
 } from './lib/sync-core.mjs';
@@ -67,8 +69,9 @@ async function syncModels({ strict = false } = {}) {
     }
 
     writeJsonAtomic(outPath, parsed.data);
+    const radarCnt = parsed.data.recentReleases?.length ?? 0;
     console.log(
-      `[SYNC MODELS OK] 收录 ${parsed.data.stats.totalModels} 个模型（含官方价 ${parsed.data.stats.pricedCount} 个 · 开源权重 ${parsed.data.stats.openWeightsCount} 个 · 国产 ${parsed.data.stats.chineseLabCount} 个）-> data/models.json`
+      `[SYNC MODELS OK] 收录 ${parsed.data.stats.totalModels} 个模型（含官方价 ${parsed.data.stats.pricedCount} 个 · 开源权重 ${parsed.data.stats.openWeightsCount} 个 · 国产 ${parsed.data.stats.chineseLabCount} 个 · 近期新模型雷达 ${radarCnt} 个）-> data/models.json`
     );
     return true;
   } catch (err) {
@@ -86,6 +89,21 @@ async function syncDigest({ strict = false, noLlm = false } = {}) {
   try {
     const settled = await Promise.allSettled(
       PRIMARY_DIGEST_SOURCES.map(async (source) => {
+        if (source.kind === 'hf-cn-models') {
+          const orgSettled = await Promise.allSettled(
+            CHINA_HF_LABS.map(async (lab) => {
+              const url = `https://huggingface.co/api/models?author=${encodeURIComponent(lab.author)}&sort=createdAt&direction=-1&limit=6`;
+              const body = await fetchWithTimeout(url, 15000);
+              return { lab, models: JSON.parse(body) };
+            })
+          );
+          const orgPayloads = orgSettled
+            .filter((r) => r.status === 'fulfilled')
+            .map((r) => r.value);
+          if (orgPayloads.length === 0) throw new Error('全部国产厂商 Hugging Face API 请求失败');
+          const items = parseCnHfModels(orgPayloads, source, new Date().toISOString());
+          return { source, status: 'ok', items };
+        }
         const body = await fetchWithTimeout(source.feedUrl, 15000);
         const items =
           source.kind === 'hf-papers'
@@ -118,8 +136,9 @@ async function syncDigest({ strict = false, noLlm = false } = {}) {
     }
 
     writeJsonAtomic(outPath, parsed.data);
+    const cnCount = parsed.data.items.filter((i) => i.region === 'cn').length;
     console.log(
-      `[SYNC DIGEST OK] 同步 ${parsed.data.items.length} 条精选（信源成功 ${okSources}/${PRIMARY_DIGEST_SOURCES.length} · LLM 增强: ${parsed.data.aiSummarized ? '是' : '否'}）-> data/digest.json`
+      `[SYNC DIGEST OK] 同步 ${parsed.data.items.length} 条精选（国内 AI ${cnCount} 条 · 海外 ${parsed.data.items.length - cnCount} 条 · 信源成功 ${okSources}/${PRIMARY_DIGEST_SOURCES.length} · LLM 增强: ${parsed.data.aiSummarized ? '是' : '否'}）-> data/digest.json`
     );
     return true;
   } catch (err) {

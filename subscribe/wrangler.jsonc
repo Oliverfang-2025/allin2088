@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "allin2088-subscribe",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "routes": [
+    { "pattern": "subscribe.allin2088.com", "custom_domain": true }
+  ],
+  "triggers": {
+    "crons": ["35 0 * * *"]
+  },
+  "vars": {
+    "SITE_ORIGIN": "https://allin2088.com",
+    "DIGEST_JSON_URL": "https://allin2088.com/digest/daily.json",
+    "BREVO_SENDER_EMAIL": "digest@allin2088.com",
+    "BREVO_SENDER_NAME": "allin2088 AI实践榜",
+    "DAILY_EMAIL_CAP": "280",
+    "TURNSTILE_HOSTNAMES": "allin2088.com,www.allin2088.com"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "allin2088-subscribe-db",
+      "database_id": "ff0d3a3c-d927-4a75-8ca6-bfaa8d22bff3",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

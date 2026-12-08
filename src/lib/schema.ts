@@ -12,6 +12,7 @@ import {
   watchlistSchema,
   watchlistCandidateSchema,
   modelEntrySchema,
+  recentModelReleaseSchema,
   modelsLeaderboardSchema,
   digestCategorySchema,
   digestSourceSchema,
@@ -39,6 +40,7 @@ export {
   watchlistSchema,
   watchlistCandidateSchema,
   modelEntrySchema,
+  recentModelReleaseSchema,
   modelsLeaderboardSchema,
   digestCategorySchema,
   digestSourceSchema,
@@ -65,6 +67,7 @@ export type MonthlyIssue = z.infer<typeof issueSchema>;
 export type WatchlistCandidate = z.infer<typeof watchlistCandidateSchema>;
 export type WeeklyWatchlist = z.infer<typeof watchlistSchema>;
 export type ModelEntry = z.infer<typeof modelEntrySchema>;
+export type RecentModelRelease = z.infer<typeof recentModelReleaseSchema>;
 export type ModelsLeaderboard = z.infer<typeof modelsLeaderboardSchema>;
 export type DigestCategory = z.infer<typeof digestCategorySchema>;
 export type DigestSource = z.infer<typeof digestSourceSchema>;

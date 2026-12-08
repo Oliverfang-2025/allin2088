@@ -21,7 +21,16 @@ interface Props {
 const { locale } = Astro.props;
 const isEn = locale === 'en';
 const { site, latestIssue, latestWatchlist, issues, topics, models, digest, enDigestItems, enReadiness } = getDataset();
-const previewDigestItems = (isEn ? enDigestItems : (digest?.items ?? [])).slice(0, 4);
+const previewDigestItems = (() => {
+  if (isEn) return enDigestItems.slice(0, 4);
+  const all = digest?.items ?? [];
+  const cn = all.filter((i) => i.region === 'cn').slice(0, 2);
+  const gl = all.filter((i) => i.region !== 'cn').slice(0, 2);
+  if (cn.length > 0 && gl.length > 0) {
+    return [...cn, ...gl].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 4);
+  }
+  return all.slice(0, 4);
+})();
 const previewModels = (models?.entries ?? []).slice(0, 5);
 function fmtShortUsd(val: number | null): string {
   if (val === null) return isEn ? 'N/A' : '未获取';
@@ -170,7 +179,10 @@ const directAnswer = isEn
             {previewDigestItems.map((item) => (
               <li>
                 <div class="dd-meta num">
-                  <span>{isEn ? item.sourceNameEn : item.sourceName}</span>
+                  <span class="dd-src">
+                    {!isEn && item.region === 'cn' && <span class="dd-cn">国内</span>}
+                    {isEn ? item.sourceNameEn : item.sourceName}
+                  </span>
                   <span>{item.publishedAt}</span>
                 </div>
                 <a href={item.url} target="_blank" rel="noopener noreferrer" class="dd-title">
@@ -290,7 +302,9 @@ const directAnswer = isEn
   .dm-price { font-size: 12px; color: var(--ink-secondary); white-space: nowrap; }
   .dm-score { text-align: right; font-weight: 700; color: var(--navy-authority); font-size: 14px; }
   .dd-list li { display: flex; flex-direction: column; gap: 3px; padding: 9px 0; border-bottom: 1px solid var(--border-hairline); }
-  .dd-meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11.5px; color: var(--ink-muted); }
+  .dd-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--ink-muted); }
+  .dd-src { display: inline-flex; align-items: center; gap: 5px; }
+  .dd-cn { padding: 0 5px; border-radius: 2px; font-family: var(--font-sans); font-size: 10px; font-weight: 700; background: var(--seal-vermilion-bg); color: var(--seal-vermilion); border: 1px solid var(--seal-vermilion-border); }
   .dd-title { font-size: 13.5px; font-weight: 600; color: var(--ink-primary); line-height: 1.45; }
   .dd-title:hover { color: var(--navy-authority); }
   .guidance-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: 20px; margin-bottom: 32px; }

@@ -42,6 +42,8 @@ const categoryCounts = new Map<DigestCategory, number>(categoryOrder.map((c) => 
 for (const item of visibleItems) {
   categoryCounts.set(item.category, (categoryCounts.get(item.category) ?? 0) + 1);
 }
+const cnCount = visibleItems.filter((i) => i.region === 'cn').length;
+const globalCount = visibleItems.length - cnCount;
 
 const title = isEn
   ? 'AI Daily Digest: Primary Lab & Builder Updates'
@@ -93,8 +95,8 @@ const description = digest
       <p class="hero-lead">
         {digest
           ? isEn
-            ? `Directly aggregates ${visibleItems.length} high-signal technical releases from ${okSources.length} primary sources—frontier labs, developer tool changelogs, Hugging Face Daily Papers, and ranked practitioners. Every card links straight to the original announcement.`
-            : `由 GitHub Actions 每日定时直连 ${okSources.length} 个一手官方博客、论文库与上榜实践者信源，去重筛选 ${visibleItems.length} 条模型发布、工具更新与工程实战动态，每条均附原始出处直链。`
+            ? `Directly aggregates ${visibleItems.length} high-signal technical releases from ${okSources.length} primary sources—frontier labs, open-weights China labs, developer tool changelogs, Hugging Face Daily Papers, and ranked practitioners. Every card links straight to the original announcement.`
+            : `由 GitHub Actions 每日定时直连 ${okSources.length} 个国内与海外一手信源（含国产大模型开源发布、量子位、InfoQ、开源中国及海外官方实验室），去重筛选 ${visibleItems.length} 条动态（国内 AI ${cnCount} 条 · 海外 ${globalCount} 条），全部直链原始出处。`
           : isEn
             ? 'Daily primary-source AI digest is currently initializing.'
             : '每日一手 AI 精选动态正在首次同步中。'}
@@ -122,20 +124,36 @@ const description = digest
       data-unit-label={isEn ? 'items' : '条动态'}
     >
       <div class="board-toolbar">
-        <div class="filter-group" role="group" aria-label={isEn ? 'Category filters' : '按分类筛选'}>
-          <button type="button" class="filter-btn is-active" data-d-cat="all" aria-pressed="true">
-            <span>{isEn ? 'All' : '全部'}</span><span class="f-cnt num">{visibleItems.length}</span>
-          </button>
-          {categoryOrder.map((cat) => {
-            const cnt = categoryCounts.get(cat) ?? 0;
-            if (cnt === 0) return null;
-            return (
-              <button type="button" class="filter-btn" data-d-cat={cat} aria-pressed="false">
-                <span>{isEn ? CATEGORY_LABELS[cat].en : CATEGORY_LABELS[cat].zh}</span>
-                <span class="f-cnt num">{cnt}</span>
+        <div class="filter-rows">
+          {cnCount > 0 && globalCount > 0 && (
+            <div class="filter-group" role="group" aria-label={isEn ? 'Region filters' : '按地区筛选'}>
+              <button type="button" class="filter-btn region-btn is-active" data-d-region="all" aria-pressed="true">
+                <span>{isEn ? 'All Regions' : '全部地区'}</span><span class="f-cnt num">{visibleItems.length}</span>
               </button>
-            );
-          })}
+              <button type="button" class="filter-btn region-btn" data-d-region="cn" aria-pressed="false">
+                <span>{isEn ? 'China AI' : '国内 AI'}</span><span class="f-cnt num">{cnCount}</span>
+              </button>
+              <button type="button" class="filter-btn region-btn" data-d-region="global" aria-pressed="false">
+                <span>{isEn ? 'Global Primary' : '海外一手'}</span><span class="f-cnt num">{globalCount}</span>
+              </button>
+            </div>
+          )}
+
+          <div class="filter-group" role="group" aria-label={isEn ? 'Category filters' : '按分类筛选'}>
+            <button type="button" class="filter-btn is-active" data-d-cat="all" aria-pressed="true">
+              <span>{isEn ? 'All' : '全部'}</span><span class="f-cnt num">{visibleItems.length}</span>
+            </button>
+            {categoryOrder.map((cat) => {
+              const cnt = categoryCounts.get(cat) ?? 0;
+              if (cnt === 0) return null;
+              return (
+                <button type="button" class="filter-btn" data-d-cat={cat} aria-pressed="false">
+                  <span>{isEn ? CATEGORY_LABELS[cat].en : CATEGORY_LABELS[cat].zh}</span>
+                  <span class="f-cnt num">{cnt}</span>
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         <div class="toolbar-right">
@@ -177,17 +195,22 @@ const description = digest
           const catLabel = isEn ? CATEGORY_LABELS[item.category].en : CATEGORY_LABELS[item.category].zh;
           const showEnBadge = !isEn && !digest.aiSummarized && item.lang === 'en';
           const search = [itemTitle, item.originalTitle ?? '', itemSummary, srcLabel, item.tags.join(' ')].join(' ').toLowerCase();
+          const region = item.region ?? 'global';
           return (
             <article
               class="digest-card surface-card"
               data-digest-card
               data-item-id={item.id}
               data-cat={item.category}
+              data-region={region}
               data-source={item.sourceId}
               data-search={search}
             >
               <div class="dc-meta num">
                 <span class:list={['cat-pill', `cat-${item.category}`]}>{catLabel}</span>
+                {region === 'cn' && (
+                  <span class="region-cn">{isEn ? 'China Lab' : '国内 AI'}</span>
+                )}
                 <span class="dc-source">{srcLabel}</span>
                 {showEnBadge && <span class="lang-pill">EN 原文</span>}
                 <time class="dc-date" datetime={item.publishedAt}>{item.publishedAt}</time>
@@ -219,6 +242,21 @@ const description = digest
     </section>
   )}
 
+  <section class="sub-banner surface-card">
+    <div class="sb-text">
+      <strong>{isEn ? 'Get this digest delivered daily at 08:35 CST' : '每天早上 08:35 自动把今日精选送到你手里'}</strong>
+      <p>
+        {isEn
+          ? 'Free Email newsletter (Brevo Double Opt-in), Feishu / WeCom / DingTalk group bot cards, or zero-signup RSS.'
+          : '支持免费邮箱双确认、飞书 / 企业微信 / 钉钉群机器人自动卡片，以及免注册 RSS 与社群播报稿。'}
+      </p>
+    </div>
+    <div class="btn-row">
+      <a href={localizedPath('/subscribe/', locale)} class="btn-primary">{isEn ? 'Subscribe Free →' : '免费订阅每日推送 →'}</a>
+      <a href={isEn ? '/en/digest/rss.xml' : '/digest/rss.xml'} class="btn-outline num">RSS XML</a>
+    </div>
+  </section>
+
   {digest && (
     <section class="sources-box surface-card">
       <div class="section-header">
@@ -242,6 +280,7 @@ const description = digest
 <script is:inline>
   (() => {
     document.querySelectorAll('[data-digest-board]').forEach((board) => {
+      const regionBtns = Array.from(board.querySelectorAll('[data-d-region]'));
       const catBtns = Array.from(board.querySelectorAll('[data-d-cat]'));
       const sourceSelect = board.querySelector('[data-d-source]');
       const searchInput = board.querySelector('[data-d-search]');
@@ -250,11 +289,13 @@ const description = digest
       const resetBtn = board.querySelector('[data-d-reset]');
       const cards = Array.from(board.querySelectorAll('[data-digest-card]')).map((el) => ({
         el,
+        region: el.dataset.region || 'global',
         cat: el.dataset.cat || '',
         source: el.dataset.source || '',
         search: el.dataset.search || '',
       }));
 
+      let activeRegion = 'all';
       let activeCat = 'all';
       let activeSource = 'all';
       let query = '';
@@ -263,6 +304,7 @@ const description = digest
         let visible = 0;
         for (const c of cards) {
           const ok =
+            (activeRegion === 'all' || c.region === activeRegion) &&
             (activeCat === 'all' || c.cat === activeCat) &&
             (activeSource === 'all' || c.source === activeSource) &&
             (!query || c.search.includes(query));
@@ -273,6 +315,17 @@ const description = digest
         if (emptyEl) emptyEl.hidden = visible > 0;
       }
 
+      regionBtns.forEach((btn) =>
+        btn.addEventListener('click', () => {
+          activeRegion = btn.dataset.dRegion || 'all';
+          regionBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-pressed', String(act));
+          });
+          apply();
+        })
+      );
       catBtns.forEach((btn) =>
         btn.addEventListener('click', () => {
           activeCat = btn.dataset.dCat || 'all';
@@ -287,9 +340,14 @@ const description = digest
       sourceSelect?.addEventListener('change', (e) => { activeSource = e.target.value || 'all'; apply(); });
       searchInput?.addEventListener('input', (e) => { query = (e.target.value || '').trim().toLowerCase(); apply(); });
       resetBtn?.addEventListener('click', () => {
-        activeCat = 'all'; activeSource = 'all'; query = '';
+        activeRegion = 'all'; activeCat = 'all'; activeSource = 'all'; query = '';
         if (sourceSelect) sourceSelect.value = 'all';
         if (searchInput) searchInput.value = '';
+        regionBtns.forEach((b) => {
+          const act = b.dataset.dRegion === 'all';
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-pressed', String(act));
+        });
         catBtns.forEach((b) => {
           const act = b.dataset.dCat === 'all';
           b.classList.toggle('is-active', act);
@@ -312,8 +370,10 @@ const description = digest
   .m-val { font-size: 22px; font-weight: 700; line-height: 1.15; }
 
   .digest-section { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
-  .board-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .board-toolbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .filter-rows { display: flex; flex-direction: column; gap: 8px; }
   .filter-group, .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .region-btn.is-active { background: var(--seal-vermilion); border-color: var(--seal-vermilion); color: #fff; }
   .filter-btn {
     display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 11px;
     background: var(--paper-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-sharp);
@@ -344,6 +404,7 @@ const description = digest
   .cat-engineering { background: var(--seal-vermilion-bg); color: var(--seal-vermilion); }
   .cat-papers { background: var(--seal-gold-bg); color: var(--seal-gold); }
   .cat-practitioners { background: var(--paper-subtle); color: var(--ink-primary); border: 1px solid var(--border-medium); }
+  .region-cn { padding: 1px 6px; border-radius: 2px; font-family: var(--font-sans); font-size: 10.5px; font-weight: 700; background: var(--seal-vermilion-bg); color: var(--seal-vermilion); border: 1px solid var(--seal-vermilion-border); }
   .dc-source { font-family: var(--font-sans); font-weight: 600; color: var(--ink-secondary); }
   .lang-pill { padding: 0 5px; background: var(--paper-canvas); border: 1px solid var(--border-medium); font-size: 10px; color: var(--ink-muted); }
   .dc-date { margin-left: auto; }
@@ -357,6 +418,9 @@ const description = digest
   .empty-state { padding: 36px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--ink-secondary); }
 
   .sources-box { padding: 20px 24px; }
+  .sub-banner { padding: 18px 22px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border-left: 3px solid var(--seal-vermilion); }
+  .sb-text strong { display: block; font-size: 15.5px; color: var(--ink-primary); margin-bottom: 3px; }
+  .sb-text p { font-size: 13px; color: var(--ink-secondary); }
   .sources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
   .src-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); font-size: 13px; color: var(--ink-primary); }
   .src-item:hover { border-color: var(--navy-authority); text-decoration: none; }
