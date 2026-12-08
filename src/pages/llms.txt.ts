@@ -32,7 +32,6 @@ export const GET: APIRoute = ({ site }) => {
     `- [AI Model Leaderboard (EN)](${origin}/en/models/) · [大模型实测榜 (ZH)](${origin}/models/): Daily Epoch AI ECI (CC BY 4.0) capability scores & OpenRouter live API pricing.`,
     `- [AI Daily Digest (EN)](${origin}/en/digest/) · [AI 精选动态 (ZH)](${origin}/digest/): Daily primary-source releases from frontier labs, engineering blogs, papers, and ranked builders.`,
     `- [About (EN)](${origin}/en/about/) · [关于 (ZH)](${origin}/about/): Editorial independence and contact details.`,
-    `- [Subscribe (EN)](${origin}/en/subscribe/) · [订阅推送 (ZH)](${origin}/subscribe/): Free email newsletter, Feishu/WeCom/DingTalk bot webhooks, and RSS feeds.`,
     `- [RSS Feeds]: Leaderboard [EN](${origin}/en/rss.xml) · [ZH](${origin}/rss.xml) | Daily Digest [EN](${origin}/en/digest/rss.xml) · [ZH](${origin}/digest/rss.xml)`,
     '',
     '## Curated Topic Hubs',

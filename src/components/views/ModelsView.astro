@@ -327,20 +327,6 @@ const description = models
   )}
 
   {models && (
-    <section class="sub-banner surface-card">
-      <div class="sb-text">
-        <strong>{isEn ? 'Track new flagship & China AI model launches automatically' : '订阅大模型榜单与新上线模型速递'}</strong>
-        <p>
-          {isEn
-            ? 'Receive daily or weekly briefings via free Email, Feishu / WeCom / DingTalk group bots, or RSS.'
-            : '免费接收每日 08:35 精选与新模型雷达推送（邮箱 / 飞书 / 企微 / 钉钉 / RSS）。'}
-        </p>
-      </div>
-      <a href={localizedPath('/subscribe/', locale)} class="btn-primary">{isEn ? 'Subscribe Free →' : '免费订阅推送 →'}</a>
-    </section>
-  )}
-
-  {models && (
     <section class="method-box surface-card">
       <div class="section-header">
         <h2>{isEn ? 'Methodology & Open Data Attribution' : '评分口径与开放数据署名'}</h2>
@@ -540,9 +526,6 @@ const description = models
   .rc-link { margin-top: 4px; align-self: flex-start; }
 
   .method-box { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
-  .sub-banner { padding: 18px 22px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border-left: 3px solid var(--seal-vermilion); }
-  .sb-text strong { display: block; font-size: 15.5px; color: var(--ink-primary); margin-bottom: 3px; }
-  .sb-text p { font-size: 13px; color: var(--ink-secondary); }
   .method-text { font-size: 14px; color: var(--ink-primary); line-height: 1.7; }
   .method-note { font-size: 13px; color: var(--ink-secondary); line-height: 1.65; }
   .source-list { display: flex; flex-wrap: wrap; gap: 10px 14px; padding-top: 4px; }

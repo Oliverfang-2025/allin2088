@@ -60,7 +60,6 @@ export const GET: APIRoute = ({ site }) => {
 
   lines.push(`完整版与往期归档：${origin}/digest/`);
   lines.push(`大模型榜单与价格：${origin}/models/`);
-  lines.push(`免费订阅每日推送：${origin}/subscribe/`);
   lines.push('');
 
   return new Response(lines.join('\n'), {

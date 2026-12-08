@@ -242,21 +242,6 @@ const description = digest
     </section>
   )}
 
-  <section class="sub-banner surface-card">
-    <div class="sb-text">
-      <strong>{isEn ? 'Get this digest delivered daily at 08:35 CST' : '每天早上 08:35 自动把今日精选送到你手里'}</strong>
-      <p>
-        {isEn
-          ? 'Free Email newsletter (Brevo Double Opt-in), Feishu / WeCom / DingTalk group bot cards, or zero-signup RSS.'
-          : '支持免费邮箱双确认、飞书 / 企业微信 / 钉钉群机器人自动卡片，以及免注册 RSS 与社群播报稿。'}
-      </p>
-    </div>
-    <div class="btn-row">
-      <a href={localizedPath('/subscribe/', locale)} class="btn-primary">{isEn ? 'Subscribe Free →' : '免费订阅每日推送 →'}</a>
-      <a href={isEn ? '/en/digest/rss.xml' : '/digest/rss.xml'} class="btn-outline num">RSS XML</a>
-    </div>
-  </section>
-
   {digest && (
     <section class="sources-box surface-card">
       <div class="section-header">
@@ -418,9 +403,6 @@ const description = digest
   .empty-state { padding: 36px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--ink-secondary); }
 
   .sources-box { padding: 20px 24px; }
-  .sub-banner { padding: 18px 22px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; border-left: 3px solid var(--seal-vermilion); }
-  .sb-text strong { display: block; font-size: 15.5px; color: var(--ink-primary); margin-bottom: 3px; }
-  .sb-text p { font-size: 13px; color: var(--ink-secondary); }
   .sources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
   .src-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); font-size: 13px; color: var(--ink-primary); }
   .src-item:hover { border-color: var(--navy-authority); text-decoration: none; }

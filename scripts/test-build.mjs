@@ -151,7 +151,6 @@ const ogFiles = [
   'og/default.png', 'og/en/default.png',
   'og/models.png', 'og/en/models.png',
   'og/digest.png', 'og/en/digest.png',
-  'og/subscribe.png', 'og/en/subscribe.png',
 ];
 for (const p of people) {
   ogFiles.push(`og/people/${p.id}.png`, `og/en/people/${p.id}.png`);
@@ -172,7 +171,6 @@ const expectedPages = [
   'index.html', 'en/index.html',
   'models/index.html', 'en/models/index.html',
   'digest/index.html', 'en/digest/index.html',
-  'subscribe/index.html', 'en/subscribe/index.html',
   'topics/index.html', 'en/topics/index.html',
   'methodology/index.html', 'en/methodology/index.html',
   'watchlist/index.html', 'en/watchlist/index.html',
