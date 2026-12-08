@@ -85,10 +85,14 @@ jobs:
           npx wrangler deploy
 
       - name: Trigger daily subscription dispatch (optional)
-        if: (steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch') && secrets.SUBSCRIBE_DISPATCH_SECRET != ''
+        if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         env:
           SUBSCRIBE_DISPATCH_SECRET: ${{ secrets.SUBSCRIBE_DISPATCH_SECRET }}
         run: |
+          if [ -z "$SUBSCRIBE_DISPATCH_SECRET" ]; then
+            echo "SUBSCRIBE_DISPATCH_SECRET not configured; skipping immediate dispatch (Worker Cron at 08:35 CST handles daily push)."
+            exit 0
+          fi
           curl --fail-with-body -sS -X POST "https://subscribe.allin2088.com/api/dispatch" \
             -H "Authorization: Bearer ${SUBSCRIBE_DISPATCH_SECRET}" \
             -H "Content-Type: application/json" \

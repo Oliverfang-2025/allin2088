@@ -106,6 +106,11 @@ export function lintRepo(rootDir = defaultRootDir) {
       for (const m of wfRaw.matchAll(/\bnpm run ([a-zA-Z0-9:_-]+)/g)) {
         if (!pkg.scripts?.[m[1]]) errors.push(`.github/workflows/${file} 引用了不存在的 npm script: "${m[1]}"`);
       }
+      for (const line of wfRaw.split(/\r?\n/)) {
+        if (/^\s*if\s*:/.test(line) && /\bsecrets\./.test(line)) {
+          errors.push(`.github/workflows/${file}: step/job 的 if 条件中不能直接引用 secrets.*，请通过 env 传入并在 run 中判断`);
+        }
+      }
     }
   }
 
