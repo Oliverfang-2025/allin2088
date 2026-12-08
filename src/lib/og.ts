@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { renderAsync, type ResvgRenderOptions } from '@resvg/resvg-js';
 import { getDataset, type EnrichedIssue, type EnrichedTopic, type PersonProfile } from './data';
-import type { SiteConfig, WeeklyWatchlist } from './schema';
+import type { DailyDigest, ModelsLeaderboard, SiteConfig, WeeklyWatchlist } from './schema';
 import { escapeXml, formatIssueCode, formatScore, padRank, wrapText } from './format';
 import {
   pickEntryCopy,
@@ -423,6 +423,73 @@ function buildTopicSvg(site: SiteConfig, topic: EnrichedTopic, locale: Locale = 
   return baseFrame(inner, `${topic.members.length} ${isEn ? 'BUILDERS' : '位实践者'}`, footer, locale);
 }
 
+function formatOgPrice(inP: number | null, outP: number | null, isEn: boolean): string {
+  if (inP === null || outP === null) return isEn ? 'Price N/A' : '价格未获取';
+  const fmt = (n: number) => (n >= 1 ? n.toFixed(2) : n.toFixed(3).replace(/0+$/, '').replace(/\.$/, ''));
+  return `$${fmt(inP)} / $${fmt(outP)}`;
+}
+
+function buildModelsSvg(site: SiteConfig, models: ModelsLeaderboard, locale: Locale = 'zh'): string {
+  const isEn = locale === 'en';
+  const rows = models.entries.slice(0, 3).map((m, i) => {
+    const y = 344 + i * 62;
+    const price = formatOgPrice(m.inputPricePerM, m.outputPricePerM, isEn);
+    const badge = m.isOpenWeights
+      ? `<rect x="742" y="${y + 11}" width="112" height="28" fill="#ECF7F1" stroke="#146C43" stroke-width="1.2"/>${svgText(isEn ? 'Open' : '开源权重', 798, y + 30, 12.5, '#146C43', 'sansBold', 'middle')}`
+      : `<rect x="742" y="${y + 11}" width="112" height="28" fill="#EFF2F6" stroke="#CBD3DE" stroke-width="1"/>${svgText(isEn ? 'Closed API' : '闭源 API', 798, y + 30, 12.5, '#475569', 'sans', 'middle')}`;
+    return `<rect x="76" y="${y}" width="1048" height="50" fill="${i === 0 ? '#F8FAFC' : '#FFF'}" stroke="#DCE1E8" stroke-width="1"/>
+      <rect x="76" y="${y}" width="4" height="50" fill="${i === 0 ? '#9A6700' : '#0B2D52'}"/>
+      ${svgText(`#${padRank(m.rank)}`, 104, y + 32, 22, i === 0 ? '#9A6700' : '#0D1626', 'mono')}
+      ${svgText(m.name.slice(0, 26), 176, y + 31, 20, '#0D1626', 'sansBold')}
+      ${svgText(m.organization.slice(0, 18), 520, y + 30, 15, '#64748B', 'mono')}${badge}
+      ${svgText(price, 998, y + 30, 14, '#475569', 'mono', 'end')}
+      ${svgText(m.eciScore.toFixed(1), 1102, y + 32, 22, '#0B2D52', 'mono', 'end')}`;
+  }).join('');
+  const heading = isEn ? 'AI Model Leaderboard · ECI & API Pricing' : '大模型实测榜 · Epoch ECI 与实时 API 价格';
+  const lead = isEn
+    ? `${models.stats.totalModels} ranked LLMs (${models.stats.openWeightsCount} open weights, ${models.stats.pricedCount} with live OpenRouter pricing). Synced daily.`
+    : `收录 ${models.stats.totalModels} 个主流模型（开源权重 ${models.stats.openWeightsCount} 个 · 含实时价 ${models.stats.pricedCount} 个 · 国产 ${models.stats.chineseLabCount} 个），每日同步。`;
+  const sub = isEn ? 'Top 3 by Epoch Capabilities Index (ECI · CC BY 4.0)' : '当前 Epoch AI 综合能力指数（ECI）前三名';
+  const footer = isEn
+    ? `${site.siteEnglishName} · Synced ${models.capturedDate} · Epoch AI (CC BY) + OpenRouter`
+    : `${site.siteName} · 同步于 ${models.capturedDate} · Epoch AI (CC BY) + OpenRouter`;
+  const inner = `${svgText(`MODEL LEADERBOARD · ${models.capturedDate}`, 76, 152, 14, '#0B2D52', 'mono', 'start', 1.2)}
+    ${svgText(heading, 76, 212, isEn ? 34 : 38, '#0D1626', 'sansBold')}
+    ${wrapText(lead, isEn ? 88 : 80, 2).map((l, i) => svgText(l, 76, 256 + i * 28, 18, '#475569', 'sans')).join('')}
+    ${svgText(sub, 76, 330, 14, '#64748B', 'sansBold')}${rows}`;
+  return baseFrame(inner, `${models.stats.totalModels} MODELS`, footer, locale);
+}
+
+function buildDigestSvg(site: SiteConfig, digest: DailyDigest, locale: Locale = 'zh'): string {
+  const isEn = locale === 'en';
+  const items = digest.items.slice(0, 3);
+  const rows = items.map((item, i) => {
+    const y = 344 + i * 62;
+    const title = isEn ? (item.i18n?.en?.title ?? item.title) : item.title;
+    const src = isEn ? item.sourceNameEn : item.sourceName;
+    const line = wrapText(title, isEn ? 62 : 52, 1)[0] ?? title.slice(0, 48);
+    return `<rect x="76" y="${y}" width="1048" height="50" fill="${i === 0 ? '#F8FAFC' : '#FFF'}" stroke="#DCE1E8" stroke-width="1"/>
+      <rect x="76" y="${y}" width="4" height="50" fill="#0B2D52"/>
+      ${svgText(item.publishedAt.slice(5), 98, y + 31, 15, '#64748B', 'mono')}
+      ${svgText(line, 174, y + 31, 18, '#0D1626', 'sansBold')}
+      ${svgText(src.slice(0, 20), 1102, y + 30, 14, '#0B2D52', 'mono', 'end')}`;
+  }).join('');
+  const okCount = digest.sources.filter((s) => s.status === 'ok').length;
+  const heading = isEn ? 'AI Daily Digest · Primary Lab & Builder Feed' : 'AI 精选动态 · 一手官方发布与工程实践';
+  const lead = isEn
+    ? `${digest.items.length} curated primary-source updates across ${okCount} labs, tools, papers, and builders. Direct source links, synced daily.`
+    : `直连 ${okCount} 个官方博客、开源社区与实践者一手信源，精选 ${digest.items.length} 条高信噪比动态，每日定时同步。`;
+  const sub = isEn ? 'Latest Verified Primary Updates' : '最新一手精选动态';
+  const footer = isEn
+    ? `${site.siteEnglishName} · Daily Primary Digest · Synced ${digest.capturedDate}`
+    : `${site.siteName} · 一手信源每日精选 · 同步于 ${digest.capturedDate}`;
+  const inner = `${svgText(`PRIMARY AI DIGEST · ${digest.capturedDate}`, 76, 152, 14, '#0B2D52', 'mono', 'start', 1.2)}
+    ${svgText(heading, 76, 212, isEn ? 34 : 38, '#0D1626', 'sansBold')}
+    ${wrapText(lead, isEn ? 88 : 80, 2).map((l, i) => svgText(l, 76, 256 + i * 28, 18, '#475569', 'sans')).join('')}
+    ${svgText(sub, 76, 330, 14, '#64748B', 'sansBold')}${rows}`;
+  return baseFrame(inner, `${digest.items.length} UPDATES`, footer, locale);
+}
+
 const CACHE_DIR = path.resolve(process.cwd(), '.astro/og-cache');
 const hashSvg = (svg: string) => crypto.createHash('sha256').update(getFontKit().fingerprint).update('\0').update(svg).digest('hex').slice(0, 24);
 
@@ -459,6 +526,8 @@ function prewarmAllOg(): Promise<void> {
       for (const p of ds.personProfiles.values()) svgs.add(buildPersonSvg(p, loc));
       for (const w of ds.watchlists) svgs.add(buildWatchlistSvg(w, loc));
       for (const t of ds.topics) svgs.add(buildTopicSvg(ds.site, t, loc));
+      if (ds.models) svgs.add(buildModelsSvg(ds.site, ds.models, loc));
+      if (ds.digest) svgs.add(buildDigestSvg(ds.site, ds.digest, loc));
     }
     await Promise.all([...svgs].map(rasterizeSvg));
   })());
@@ -474,5 +543,9 @@ export const renderWatchlistOg = async (watchlist: WeeklyWatchlist, locale: Loca
   (await prewarmAllOg(), rasterizeSvg(buildWatchlistSvg(watchlist, locale)));
 export const renderTopicOg = async (site: SiteConfig, topic: EnrichedTopic, locale: Locale = 'zh') =>
   (await prewarmAllOg(), rasterizeSvg(buildTopicSvg(site, topic, locale)));
+export const renderModelsOg = async (site: SiteConfig, models: ModelsLeaderboard, locale: Locale = 'zh') =>
+  (await prewarmAllOg(), rasterizeSvg(buildModelsSvg(site, models, locale)));
+export const renderDigestOg = async (site: SiteConfig, digest: DailyDigest, locale: Locale = 'zh') =>
+  (await prewarmAllOg(), rasterizeSvg(buildDigestSvg(site, digest, locale)));
 export const pngResponse = (png: Uint8Array) =>
   new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' } });

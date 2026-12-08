@@ -3,10 +3,13 @@ import path from 'node:path';
 import { z } from 'zod';
 
 const DATE_RE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+const ISO_TS_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
 const ISSUE_ID_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
 const WATCHLIST_ID_RE = /^\d{4}-w(0[1-9]|[1-4]\d|5[0-3])$/;
 const PERSON_ID_RE = /^[a-z0-9][a-z0-9_-]*$/;
 const TOPIC_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const MODEL_ID_RE = /^[a-z0-9][a-z0-9._-]{1,100}$/;
+const DIGEST_ID_RE = /^[a-z0-9][a-z0-9_-]{5,64}$/;
 const UNFETCHED_NOTE_RE = /未获取|没抓到|无法获取|暂不可用|\bN\/A\b/i;
 
 export const round1 = (num) => Math.round(num * 10) / 10;
@@ -42,6 +45,13 @@ const nonNegInt = (msg) => z.number().int(`${msg}必须为整数`).min(0, `${msg
 const scoreDecimalSchema = (min, max, label) =>
   z.number().finite(`${label} 必须是有效数字`).min(min, `${label} 不能小于 ${min}`).max(max, `${label} 不能大于 ${max}`)
     .refine((v) => !Object.is(v, -0) && Number(v.toFixed(1)) === v, { message: `${label} 最多保留 1 位小数且不得为 -0` });
+const boundedDecimalSchema = (min, max, digits, label) => {
+  let s = z.number().finite(`${label} 必须是有效数字`).min(min, `${label} 不能小于 ${min}`);
+  if (max !== null) s = s.max(max, `${label} 不能大于 ${max}`);
+  return s.refine((v) => !Object.is(v, -0) && Number(v.toFixed(digits)) === v, {
+    message: `${label} 最多保留 ${digits} 位小数且不得为 -0`,
+  });
+};
 
 export const topicDefSchema = strictObj({
   slug: z.string().regex(TOPIC_SLUG_RE, '主题 slug 仅允许小写字母、数字与连字符'),
@@ -224,6 +234,90 @@ export const watchlistSchema = strictObj({
   }).optional(),
 });
 
+export const modelEntrySchema = strictObj({
+  rank: z.number().int().min(1),
+  id: z.string().regex(MODEL_ID_RE, 'model.id 格式不合法'),
+  name: str(1, 120),
+  organization: str(1, 80),
+  country: str(1, 80),
+  releaseDate: dateStringSchema.nullable(),
+  eciScore: boundedDecimalSchema(0, 300, 2, 'ECI 综合评分'),
+  eciCiLow: boundedDecimalSchema(0, 300, 2, 'ECI 置信下界').nullable(),
+  eciCiHigh: boundedDecimalSchema(0, 300, 2, 'ECI 置信上界').nullable(),
+  isOpenWeights: z.boolean(),
+  accessibility: str(1, 80),
+  openRouterId: str(1, 120).nullable(),
+  inputPricePerM: boundedDecimalSchema(0, null, 4, '输入价格').nullable(),
+  outputPricePerM: boundedDecimalSchema(0, null, 4, '输出价格').nullable(),
+  contextLength: nonNegInt('上下文长度').nullable(),
+  sourceUrl: httpUrlSchema,
+});
+
+export const modelsLeaderboardSchema = strictObj({
+  capturedAt: z.string().regex(ISO_TS_RE, 'capturedAt 必须为 UTC ISO 时间戳'),
+  capturedDate: dateStringSchema,
+  methodology: strictObj({
+    name: str(2, 100),
+    nameEn: str(2, 120),
+    summary: str(10, 500),
+    summaryEn: str(10, 600),
+    sources: z.array(strictObj({
+      name: str(1, 80),
+      url: httpUrlSchema,
+      license: str(1, 80),
+      licenseUrl: httpUrlSchema.optional(),
+    })).min(1),
+  }),
+  stats: strictObj({
+    totalModels: nonNegInt('模型总数'),
+    openWeightsCount: nonNegInt('开源模型数'),
+    pricedCount: nonNegInt('含价格模型数'),
+    chineseLabCount: nonNegInt('国产模型数'),
+  }),
+  entries: z.array(modelEntrySchema).min(1, '模型榜至少包含 1 个模型').max(100),
+});
+
+export const digestCategorySchema = z.enum(['models', 'tools', 'engineering', 'papers', 'practitioners']);
+
+export const digestSourceSchema = strictObj({
+  id: z.string().regex(TOPIC_SLUG_RE, 'source.id 仅允许小写字母、数字与连字符'),
+  name: str(1, 80),
+  nameEn: str(1, 80),
+  url: httpUrlSchema,
+  feedUrl: httpUrlSchema,
+  fetchedCount: nonNegInt('抓取条数'),
+  status: z.enum(['ok', 'error']),
+});
+
+export const digestItemSchema = strictObj({
+  id: z.string().regex(DIGEST_ID_RE, 'digest item.id 格式不合法'),
+  title: str(2, 260),
+  originalTitle: str(2, 260).nullable(),
+  summary: str(4, 600),
+  category: digestCategorySchema,
+  sourceId: z.string().regex(TOPIC_SLUG_RE, 'sourceId 格式不合法'),
+  sourceName: str(1, 80),
+  sourceNameEn: str(1, 80),
+  url: httpUrlSchema,
+  publishedAt: dateStringSchema,
+  lang: z.enum(['zh', 'en']),
+  tags: z.array(str(1, 32)).max(4),
+  i18n: strictObj({
+    en: strictObj({
+      title: str(2, 260).optional(),
+      summary: str(4, 600).optional(),
+    }).optional(),
+  }).optional(),
+});
+
+export const digestSchema = strictObj({
+  capturedAt: z.string().regex(ISO_TS_RE, 'capturedAt 必须为 UTC ISO 时间戳'),
+  capturedDate: dateStringSchema,
+  aiSummarized: z.boolean(),
+  sources: z.array(digestSourceSchema).min(1, '精选动态至少配置 1 个一手信源'),
+  items: z.array(digestItemSchema).min(1, '精选动态至少包含 1 条记录').max(80),
+});
+
 function readJsonFile(filePath, errors) {
   try { return JSON.parse(fs.readFileSync(filePath, 'utf-8')); }
   catch (err) { errors.push(`${filePath}: JSON 解析失败 — ${err instanceof Error ? err.message : String(err)}`); return null; }
@@ -244,11 +338,17 @@ export function loadRawData(dataDir) {
   const errors = [];
   const sitePath = path.join(dataDir, 'site.json');
   const site = fs.existsSync(sitePath) ? readJsonFile(sitePath, errors) : (errors.push('data/site.json: 文件不存在'), null);
+  const modelsPath = path.join(dataDir, 'models.json');
+  const models = fs.existsSync(modelsPath) ? readJsonFile(modelsPath, errors) : null;
+  const digestPath = path.join(dataDir, 'digest.json');
+  const digest = fs.existsSync(digestPath) ? readJsonFile(digestPath, errors) : null;
   return {
     site,
     peopleFiles: readJsonDir(path.join(dataDir, 'people'), 'data/people', errors),
     issueFiles: readJsonDir(path.join(dataDir, 'issues'), 'data/issues', errors),
     watchlistFiles: readJsonDir(path.join(dataDir, 'watchlist'), 'data/watchlist', errors, true),
+    models,
+    digest,
     errors,
   };
 }
@@ -379,10 +479,74 @@ export function validateDataset(raw) {
   }
   watchlists.sort((a, b) => a.id.localeCompare(b.id));
 
+  let models = null;
+  if (raw.models != null) {
+    const parsed = modelsLeaderboardSchema.safeParse(raw.models);
+    if (!parsed.success) collectZodErrors('data/models.json', parsed.error, errors);
+    else {
+      models = parsed.data;
+      const seenModelIds = new Set();
+      models.entries.forEach((m, i) => {
+        const px = `data/models.json [entries[${i}] (${m.id})]`;
+        if (m.rank !== i + 1) errors.push(`${px}: rank 必须从 1 开始严格连续递增，期望 ${i + 1}，实际 ${m.rank}`);
+        if (seenModelIds.has(m.id)) errors.push(`${px}: 存在重复的模型 id "${m.id}"`);
+        seenModelIds.add(m.id);
+        if (i > 0 && m.eciScore > models.entries[i - 1].eciScore) {
+          errors.push(`${px}: 第 ${m.rank} 名 ECI 分数 (${m.eciScore}) 高于前一名 (${models.entries[i - 1].eciScore})，排名顺序冲突`);
+        }
+        if (m.eciCiLow !== null && m.eciCiHigh !== null && m.eciCiLow > m.eciCiHigh) {
+          errors.push(`${px}: eciCiLow (${m.eciCiLow}) 不得大于 eciCiHigh (${m.eciCiHigh})`);
+        }
+      });
+      const expectedOpen = models.entries.filter((e) => e.isOpenWeights).length;
+      const expectedPriced = models.entries.filter((e) => e.inputPricePerM !== null && e.outputPricePerM !== null).length;
+      const expectedChinese = models.entries.filter((e) => e.country === 'China').length;
+      if (models.stats.totalModels !== models.entries.length) {
+        errors.push(`data/models.json [stats.totalModels]: 统计值 (${models.stats.totalModels}) 与 entries 数量 (${models.entries.length}) 不一致`);
+      }
+      if (models.stats.openWeightsCount !== expectedOpen) {
+        errors.push(`data/models.json [stats.openWeightsCount]: 统计值 (${models.stats.openWeightsCount}) 与实际开源模型数 (${expectedOpen}) 不一致`);
+      }
+      if (models.stats.pricedCount !== expectedPriced) {
+        errors.push(`data/models.json [stats.pricedCount]: 统计值 (${models.stats.pricedCount}) 与实际含价格模型数 (${expectedPriced}) 不一致`);
+      }
+      if (models.stats.chineseLabCount !== expectedChinese) {
+        errors.push(`data/models.json [stats.chineseLabCount]: 统计值 (${models.stats.chineseLabCount}) 与实际国产模型数 (${expectedChinese}) 不一致`);
+      }
+    }
+  }
+
+  let digest = null;
+  if (raw.digest != null) {
+    const parsed = digestSchema.safeParse(raw.digest);
+    if (!parsed.success) collectZodErrors('data/digest.json', parsed.error, errors);
+    else {
+      digest = parsed.data;
+      const sourceIds = new Set();
+      digest.sources.forEach((src, i) => {
+        if (sourceIds.has(src.id)) errors.push(`data/digest.json [sources[${i}]]: 存在重复信源 id "${src.id}"`);
+        sourceIds.add(src.id);
+      });
+      const seenItemIds = new Set();
+      const seenUrls = new Set();
+      digest.items.forEach((item, i) => {
+        const px = `data/digest.json [items[${i}] (${item.id})]`;
+        if (seenItemIds.has(item.id)) errors.push(`${px}: 存在重复条目 id "${item.id}"`);
+        seenItemIds.add(item.id);
+        if (seenUrls.has(item.url)) errors.push(`${px}: 存在重复原文链接 "${item.url}"`);
+        seenUrls.add(item.url);
+        if (!sourceIds.has(item.sourceId)) errors.push(`${px} [sourceId]: 引用的信源 "${item.sourceId}" 未在 sources 中定义`);
+        if (i > 0 && item.publishedAt > digest.items[i - 1].publishedAt) {
+          errors.push(`${px} [publishedAt]: 发布日期 (${item.publishedAt}) 晚于上一条 (${digest.items[i - 1].publishedAt})，必须按日期倒序排列`);
+        }
+      });
+    }
+  }
+
   return {
     ok: errors.length === 0,
     errors,
-    data: errors.length === 0 ? { site, people: Array.from(peopleMap.values()), peopleMap, issues, watchlists } : null,
+    data: errors.length === 0 ? { site, people: Array.from(peopleMap.values()), peopleMap, issues, watchlists, models, digest } : null,
   };
 }
 
@@ -419,6 +583,11 @@ export function hasCompleteWatchlistEn(wl) {
     if (!c.i18n?.en?.reason || !c.i18n.en.recentEvidenceTitle) return false;
   }
   return true;
+}
+
+export function hasCompleteDigestItemEn(item) {
+  if (!item) return false;
+  return item.lang === 'en' || Boolean(item.i18n?.en?.title && item.i18n?.en?.summary);
 }
 
 export function resolvePersonTopicSlugs(person, topics = []) {

@@ -14,6 +14,13 @@ import { importRankingData } from './import-ranking-data.mjs';
 import { buildSchemaSnapshot } from './print-schema.mjs';
 import { lintRepo } from './lint-repo.mjs';
 import { formatWatchlistEvidenceMetric } from './lib/format-core.mjs';
+import {
+  buildDigestDataset,
+  buildModelsDataset,
+  parseCsv,
+  parseRssOrAtom,
+} from './lib/sync-core.mjs';
+import { digestSchema, modelsLeaderboardSchema } from './lib/validate-core.mjs';
 
 function makeTempDir(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -92,10 +99,12 @@ test('round1 rounds floating point sums cleanly to 1 decimal place', () => {
   assert.equal(round1(40), 40);
 });
 
-test('buildSchemaSnapshot exposes all 4 data contracts from live Zod schemas', () => {
+test('buildSchemaSnapshot exposes all 6 data contracts from live Zod schemas', () => {
   const snap = buildSchemaSnapshot();
   assert.deepEqual(Object.keys(snap.files).sort(), [
+    'data/digest.json',
     'data/issues/YYYY-MM.json',
+    'data/models.json',
     'data/people/<id>.json',
     'data/site.json',
     'data/watchlist/YYYY-wWW.json',
@@ -265,4 +274,63 @@ test('importRankingData incremental mode preserves i18n.en across person/evidenc
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('sync-core parseCsv and buildModelsDataset join Epoch ECI with OpenRouter pricing and skip variants', () => {
+  const csv = [
+    'Model,Display name,eci,eci_ci_low,eci_ci_high,date,Organization,Country (of organization),Model accessibility,Accessibility group',
+    '"Alpha, v1",Alpha Pro,170.5,168.0,173.0,2026-11-18,OpenAI,United States of America,API access,Closed weights',
+    'Beta Open,Beta Open,165.2,162.5,168.1,2026-11-10,DeepSeek,China,Open weights (unrestricted),Open weights',
+    'Gamma Unpriced,Gamma Unpriced,160.0,,,bad-date,LabX,France,API access,Closed weights',
+  ].join('\n');
+  assert.equal(parseCsv(csv)[1][0], 'Alpha, v1');
+
+  const orPayload = {
+    data: [
+      { id: 'openai/alpha-pro:free', name: 'OpenAI: Alpha Pro (free)', pricing: { prompt: '0', completion: '0' }, context_length: 128000 },
+      { id: 'openai/alpha-pro', name: 'OpenAI: Alpha Pro', pricing: { prompt: '0.000003', completion: '0.000015' }, context_length: 1000000 },
+      { id: 'deepseek/beta-open', name: 'DeepSeek: Beta Open', pricing: { prompt: '0.0000005', completion: '0.000002' }, context_length: 256000 },
+    ],
+  };
+
+  const ds = buildModelsDataset(csv, orPayload, '2026-12-08T12:00:00Z');
+  assert.equal(modelsLeaderboardSchema.safeParse(ds).success, true);
+  assert.equal(ds.stats.totalModels, 3);
+  assert.equal(ds.stats.openWeightsCount, 1);
+  assert.equal(ds.stats.pricedCount, 2);
+  assert.equal(ds.stats.chineseLabCount, 1);
+  assert.equal(ds.entries[0].inputPricePerM, 3);
+  assert.equal(ds.entries[0].outputPricePerM, 15);
+  assert.equal(ds.entries[0].openRouterId, 'openai/alpha-pro');
+  assert.equal(ds.entries[1].isOpenWeights, true);
+  assert.equal(ds.entries[2].releaseDate, null);
+  assert.equal(ds.entries[2].inputPricePerM, null);
+});
+
+test('sync-core parseRssOrAtom and buildDigestDataset enforce AI filter, dedupe, [CHECK] scrub, and date order', () => {
+  const srcA = { id: 'openai', name: 'OpenAI', nameEn: 'OpenAI', url: 'https://openai.com/', feedUrl: 'https://openai.com/news/rss.xml', defaultCategory: 'models', lang: 'en', weight: 10, aiFilter: false };
+  const srcB = { id: 'cloudflare', name: 'Cloudflare', nameEn: 'Cloudflare', url: 'https://blog.cloudflare.com/', feedUrl: 'https://blog.cloudflare.com/rss/', defaultCategory: 'engineering', lang: 'en', weight: 8, aiFilter: true };
+
+  const rssXml = `<rss><channel>
+    <item><title><![CDATA[New LLM Agent Release [CHECK]]]></title><link>https://openai.com/index/a?utm_source=x</link><pubDate>Tue, 08 Dec 2026 08:00:00 GMT</pubDate><description><![CDATA[<p>Details about &amp; coding agent evals.</p>]]></description></item>
+    <item><title>Duplicate Link</title><link>https://openai.com/index/a</link><pubDate>Mon, 07 Dec 2026 08:00:00 GMT</pubDate><description>Dup</description></item>
+  </channel></rss>`;
+  const atomXml = `<feed>
+    <entry><title>BGP Routing Update</title><link rel="alternate" href="https://blog.cloudflare.com/bgp"/><updated>2026-12-08T01:00:00Z</updated><summary>Pure networking and edge routing improvements.</summary></entry>
+    <entry><title>AI Inference on Workers</title><link rel="alternate" href="https://blog.cloudflare.com/ai-workers"/><updated>2026-12-07T01:00:00Z</updated><summary>Faster LLM inference benchmarks.</summary></entry>
+  </feed>`;
+
+  const ds = buildDigestDataset(
+    [
+      { source: srcA, status: 'ok', items: parseRssOrAtom(rssXml, srcA) },
+      { source: srcB, status: 'ok', items: parseRssOrAtom(atomXml, srcB) },
+    ],
+    '2026-12-08T12:00:00Z'
+  );
+  assert.equal(digestSchema.safeParse(ds).success, true);
+  assert.equal(ds.items.length, 2);
+  assert.equal(ds.items[0].url, 'https://openai.com/index/a');
+  assert.ok(!ds.items[0].title.includes('[CHECK]'));
+  assert.equal(ds.items[1].url, 'https://blog.cloudflare.com/ai-workers');
+  assert.ok(ds.items[0].publishedAt >= ds.items[1].publishedAt);
 });

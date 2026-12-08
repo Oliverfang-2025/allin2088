@@ -98,12 +98,14 @@ export function lintRepo(rootDir = defaultRootDir) {
   }
 
   const pkgPath = path.join(rootDir, 'package.json');
-  const ciPath = path.join(rootDir, '.github/workflows/ci.yml');
-  if (fs.existsSync(pkgPath) && fs.existsSync(ciPath)) {
+  const workflowsDir = path.join(rootDir, '.github/workflows');
+  if (fs.existsSync(pkgPath) && fs.existsSync(workflowsDir)) {
     const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));
-    const ciRaw = fs.readFileSync(ciPath, 'utf-8');
-    for (const m of ciRaw.matchAll(/\bnpm run ([a-zA-Z0-9:_-]+)/g)) {
-      if (!pkg.scripts?.[m[1]]) errors.push(`.github/workflows/ci.yml 引用了不存在的 npm script: "${m[1]}"`);
+    for (const file of fs.readdirSync(workflowsDir).filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'))) {
+      const wfRaw = fs.readFileSync(path.join(workflowsDir, file), 'utf-8');
+      for (const m of wfRaw.matchAll(/\bnpm run ([a-zA-Z0-9:_-]+)/g)) {
+        if (!pkg.scripts?.[m[1]]) errors.push(`.github/workflows/${file} 引用了不存在的 npm script: "${m[1]}"`);
+      }
     }
   }
 

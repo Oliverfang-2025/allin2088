@@ -11,6 +11,8 @@ All ranking content is driven by `data/*.json` and validated by [validate-core.m
    - `/issues/YYYY-MM/` & `/en/issues/YYYY-MM/`: permanent monthly edition archive.
    - `/people/<id>/` & `/en/people/<id>/`: practitioner evidence dossier & copyable prompts.
    - `/topics/<slug>/` & `/en/topics/<slug>/`: curated topic hub (indexable only when `>= 3` practitioners match).
+   - `/models/` & `/en/models/`: daily AI model leaderboard (Epoch AI ECI CC BY 4.0 + OpenRouter live API pricing).
+   - `/digest/` & `/en/digest/`: daily primary-source AI digest (direct lab, engineering, paper, and practitioner feeds).
 3. **Zero fabricated claims**: Never invent metrics, quotes, or `oliverNote` entries. Unfetched metrics must be `null`. Any unverified placeholder must use `[CHECK]` (hard-blocked by `npm run test:build`).
 4. **Originality moat**: Every indexable page must carry verifiable primary links, capture dates, score breakdowns, and reproducible prompts or third-party reproductions. Prioritize adding real `oliverNote` field tests for top practitioners.
 5. **Strict bilingual isolation**: Never publish mixed-language `/en/` pages to search indexes. Entries missing complete `i18n.en` automatically render `noindex, follow` and stay out of `sitemap.xml` and `hreflang`.
@@ -22,4 +24,5 @@ All ranking content is driven by `data/*.json` and validated by [validate-core.m
 - `npm test` — repo lint, data validation, negative tests, unit tests, property tests, `astro check`
 - `npm run build && npm run test:build` — static build + automated SEO/GEO/hreflang/inbound-link/OG PNG gates
 - `npm run import:ranking` — incremental data import (preserves `i18n.en`, `oliverNote`, `topics`, and `seo`)
+- `npm run sync:daily` — daily primary-source sync for `data/models.json` and `data/digest.json`
 - `npm run deploy:dry-run` — verify Cloudflare Workers Static Assets bundle

@@ -1,0 +1,378 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDataset } from '@/lib/data';
+import { formatDateByLocale, localizedPath, type Locale } from '@/lib/i18n';
+import { buildAlternateUrls, buildDigestJsonLd } from '@/lib/seo';
+import type { DigestCategory } from '@/lib/schema';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, digest, enDigestItems, enReadiness } = getDataset();
+
+const visibleItems = isEn ? enDigestItems : (digest?.items ?? []);
+const zhIndexable = Boolean(digest && digest.items.length >= 3);
+const enIndexable = enReadiness.digest;
+const isNoindex = isEn ? !enIndexable : !zhIndexable;
+const alternateUrls = buildAlternateUrls('/digest/', site.domain, zhIndexable, enIndexable);
+
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'AI Digest' : 'AI 精选动态', path: localizedPath('/digest/', locale) },
+];
+const jsonLd = digest ? buildDigestJsonLd(site, digest, visibleItems, breadcrumbs, locale) : undefined;
+
+const okSources = (digest?.sources ?? []).filter((s) => s.status === 'ok');
+const activeSourceOptions = [...new Map(visibleItems.map((it) => [it.sourceId, isEn ? it.sourceNameEn : it.sourceName])).entries()]
+  .sort((a, b) => a[1].localeCompare(b[1], isEn ? 'en' : 'zh-CN'));
+
+const CATEGORY_LABELS: Record<DigestCategory, { zh: string; en: string }> = {
+  models: { zh: '模型发布', en: 'Models' },
+  tools: { zh: '开发工具', en: 'Tools & SDKs' },
+  engineering: { zh: '工程与安全', en: 'Engineering' },
+  papers: { zh: '前沿论文', en: 'Papers' },
+  practitioners: { zh: '实践者专栏', en: 'Practitioners' },
+};
+
+const categoryOrder: DigestCategory[] = ['models', 'tools', 'engineering', 'papers', 'practitioners'];
+const categoryCounts = new Map<DigestCategory, number>(categoryOrder.map((c) => [c, 0]));
+for (const item of visibleItems) {
+  categoryCounts.set(item.category, (categoryCounts.get(item.category) ?? 0) + 1);
+}
+
+const title = isEn
+  ? 'AI Daily Digest: Primary Lab & Builder Updates'
+  : 'AI 精选动态：一手官方发布与工程实践';
+const description = digest
+  ? isEn
+    ? `Daily primary-source AI digest tracking ${visibleItems.length} curated updates across ${okSources.length} frontier labs, engineering blogs, daily papers, and ranked builders. Synced ${digest.capturedDate}.`
+    : `直连 ${okSources.length} 个官方博客、研究论文与上榜实践者一手信源，每日自动同步 ${visibleItems.length} 条高信噪比 AI 精选动态（更新于 ${digest.capturedDate}），全部附一手原文链接。`
+  : isEn
+    ? 'Daily curated primary-source AI news and engineering updates synced for hands-on builders.'
+    : '直连一手官方博客与实践者信源的每日 AI 精选动态。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? '/og/en/digest.png' : '/og/digest.png'}
+  robots={isNoindex ? 'noindex, follow' : 'index, follow'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{isEn ? 'AI Digest' : 'AI 精选动态'}</span>
+  </nav>
+
+  <section class="masthead surface-card rule-top-navy">
+    <div class="m-left">
+      <div class="meta-row num">
+        <span class="code-badge">DAILY PRIMARY DIGEST</span>
+        {digest && (
+          <span>
+            {isEn
+              ? `Synced: ${formatDateByLocale(digest.capturedDate, locale)}`
+              : `每日同步：${formatDateByLocale(digest.capturedDate, locale)}`}
+          </span>
+        )}
+        {digest && (
+          <span class="mode-tag">
+            {digest.aiSummarized
+              ? (isEn ? 'BILINGUAL AI SUMMARY' : '中英双语精编')
+              : (isEn ? 'VERBATIM OFFICIAL EXCERPTS' : '一手官方原文摘要')}
+          </span>
+        )}
+      </div>
+      <h1>{isEn ? 'AI Daily Digest: Primary Lab & Builder Updates' : 'AI 精选动态：一手官方发布与工程实践'}</h1>
+      <p class="hero-lead">
+        {digest
+          ? isEn
+            ? `Directly aggregates ${visibleItems.length} high-signal technical releases from ${okSources.length} primary sources—frontier labs, developer tool changelogs, Hugging Face Daily Papers, and ranked practitioners. Every card links straight to the original announcement.`
+            : `由 GitHub Actions 每日定时直连 ${okSources.length} 个一手官方博客、论文库与上榜实践者信源，去重筛选 ${visibleItems.length} 条模型发布、工具更新与工程实战动态，每条均附原始出处直链。`
+          : isEn
+            ? 'Daily primary-source AI digest is currently initializing.'
+            : '每日一手 AI 精选动态正在首次同步中。'}
+      </p>
+    </div>
+
+    {digest && (
+      <div class="m-metrics">
+        <div class="m-cell">
+          <span class="m-lbl">{isEn ? 'Curated Items' : '本期精选'}</span>
+          <span class="m-val num">{visibleItems.length}</span>
+        </div>
+        <div class="m-cell">
+          <span class="m-lbl">{isEn ? 'Primary Sources' : '一手信源'}</span>
+          <span class="m-val num">{okSources.length}/{digest.sources.length}</span>
+        </div>
+      </div>
+    )}
+  </section>
+
+  {digest && visibleItems.length > 0 && (
+    <section
+      class="digest-section"
+      data-digest-board
+      data-unit-label={isEn ? 'items' : '条动态'}
+    >
+      <div class="board-toolbar">
+        <div class="filter-group" role="group" aria-label={isEn ? 'Category filters' : '按分类筛选'}>
+          <button type="button" class="filter-btn is-active" data-d-cat="all" aria-pressed="true">
+            <span>{isEn ? 'All' : '全部'}</span><span class="f-cnt num">{visibleItems.length}</span>
+          </button>
+          {categoryOrder.map((cat) => {
+            const cnt = categoryCounts.get(cat) ?? 0;
+            if (cnt === 0) return null;
+            return (
+              <button type="button" class="filter-btn" data-d-cat={cat} aria-pressed="false">
+                <span>{isEn ? CATEGORY_LABELS[cat].en : CATEGORY_LABELS[cat].zh}</span>
+                <span class="f-cnt num">{cnt}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div class="toolbar-right">
+          <label class="sort-field">
+            <span>{isEn ? 'Source' : '信源'}</span>
+            <select class="sort-select" data-d-source aria-label={isEn ? 'Filter by primary source' : '按一手信源筛选'}>
+              <option value="all">{isEn ? 'All Sources' : '全部一手信源'}</option>
+              {activeSourceOptions.map(([id, label]) => (
+                <option value={id}>{label}</option>
+              ))}
+            </select>
+          </label>
+          <label class="search-field">
+            <span class="sr-only">{isEn ? 'Search title, summary, or tag' : '搜索标题、摘要或标签'}</span>
+            <input
+              type="search"
+              class="search-input"
+              placeholder={isEn ? 'Search headlines, topics...' : '搜索标题、摘要或关键词...'}
+              data-d-search
+            />
+          </label>
+        </div>
+      </div>
+
+      <div class="score-legend">
+        <span>
+          {isEn
+            ? 'Sorted chronologically by primary publication date (newest first), capped per source for balanced coverage.'
+            : '按一手发布日期倒序排列，并对单信源限流以防刷屏；点击标题可直达原始出处。'}
+        </span>
+        <span class="leg-res num" data-d-count>{visibleItems.length} / {visibleItems.length} {isEn ? 'items' : '条动态'}</span>
+      </div>
+
+      <div class="digest-grid" data-d-list>
+        {visibleItems.map((item) => {
+          const itemTitle = isEn ? (item.i18n?.en?.title ?? item.title) : item.title;
+          const itemSummary = isEn ? (item.i18n?.en?.summary ?? item.summary) : item.summary;
+          const srcLabel = isEn ? item.sourceNameEn : item.sourceName;
+          const catLabel = isEn ? CATEGORY_LABELS[item.category].en : CATEGORY_LABELS[item.category].zh;
+          const showEnBadge = !isEn && !digest.aiSummarized && item.lang === 'en';
+          const search = [itemTitle, item.originalTitle ?? '', itemSummary, srcLabel, item.tags.join(' ')].join(' ').toLowerCase();
+          return (
+            <article
+              class="digest-card surface-card"
+              data-digest-card
+              data-item-id={item.id}
+              data-cat={item.category}
+              data-source={item.sourceId}
+              data-search={search}
+            >
+              <div class="dc-meta num">
+                <span class:list={['cat-pill', `cat-${item.category}`]}>{catLabel}</span>
+                <span class="dc-source">{srcLabel}</span>
+                {showEnBadge && <span class="lang-pill">EN 原文</span>}
+                <time class="dc-date" datetime={item.publishedAt}>{item.publishedAt}</time>
+              </div>
+
+              <h2 class="dc-title">
+                <a href={item.url} target="_blank" rel="noopener noreferrer">{itemTitle}</a>
+              </h2>
+
+              <p class="dc-summary">{itemSummary}</p>
+
+              <div class="dc-footer">
+                <div class="dc-tags">
+                  {item.tags.map((tag) => <span class="tag-chip">{tag}</span>)}
+                </div>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" class="dc-link num">
+                  {isEn ? 'Primary Source ↗' : '阅读一手原文 ↗'}
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="empty-state surface-card" data-d-empty hidden>
+        <p>{isEn ? 'No digest items match the current filter.' : '当前筛选条件下没有匹配的精选动态。'}</p>
+        <button type="button" class="btn-outline" data-d-reset>{isEn ? 'Reset Filters' : '重置全部筛选'}</button>
+      </div>
+    </section>
+  )}
+
+  {digest && (
+    <section class="sources-box surface-card">
+      <div class="section-header">
+        <h2>{isEn ? 'Tracked Primary Sources' : '直连一手信源清单'}</h2>
+        <span class="section-meta num">{okSources.length} / {digest.sources.length} ACTIVE · SYNCED DAILY 08:30 CST</span>
+      </div>
+      <div class="sources-grid">
+        {digest.sources.map((src) => (
+          <a href={src.url} target="_blank" rel="noopener noreferrer" class="src-item">
+            <span class="src-name">{isEn ? src.nameEn : src.name}</span>
+            <span class:list={['src-status num', src.status === 'ok' ? 'is-ok' : 'is-err']}>
+              {src.status === 'ok' ? `${src.fetchedCount}` : 'ERR'}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-digest-board]').forEach((board) => {
+      const catBtns = Array.from(board.querySelectorAll('[data-d-cat]'));
+      const sourceSelect = board.querySelector('[data-d-source]');
+      const searchInput = board.querySelector('[data-d-search]');
+      const countEl = board.querySelector('[data-d-count]');
+      const emptyEl = board.querySelector('[data-d-empty]');
+      const resetBtn = board.querySelector('[data-d-reset]');
+      const cards = Array.from(board.querySelectorAll('[data-digest-card]')).map((el) => ({
+        el,
+        cat: el.dataset.cat || '',
+        source: el.dataset.source || '',
+        search: el.dataset.search || '',
+      }));
+
+      let activeCat = 'all';
+      let activeSource = 'all';
+      let query = '';
+
+      function apply() {
+        let visible = 0;
+        for (const c of cards) {
+          const ok =
+            (activeCat === 'all' || c.cat === activeCat) &&
+            (activeSource === 'all' || c.source === activeSource) &&
+            (!query || c.search.includes(query));
+          c.el.hidden = !ok;
+          if (ok) visible++;
+        }
+        if (countEl) countEl.textContent = `${visible} / ${cards.length} ${board.dataset.unitLabel || '条动态'}`;
+        if (emptyEl) emptyEl.hidden = visible > 0;
+      }
+
+      catBtns.forEach((btn) =>
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.dCat || 'all';
+          catBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-pressed', String(act));
+          });
+          apply();
+        })
+      );
+      sourceSelect?.addEventListener('change', (e) => { activeSource = e.target.value || 'all'; apply(); });
+      searchInput?.addEventListener('input', (e) => { query = (e.target.value || '').trim().toLowerCase(); apply(); });
+      resetBtn?.addEventListener('click', () => {
+        activeCat = 'all'; activeSource = 'all'; query = '';
+        if (sourceSelect) sourceSelect.value = 'all';
+        if (searchInput) searchInput.value = '';
+        catBtns.forEach((b) => {
+          const act = b.dataset.dCat === 'all';
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-pressed', String(act));
+        });
+        apply();
+      });
+    });
+  })();
+</script>
+
+<style>
+  .masthead { display: grid; grid-template-columns: minmax(0, 2fr) minmax(230px, 0.85fr); gap: 24px; padding: 20px 24px; margin-bottom: 20px; }
+  .m-left { display: flex; flex-direction: column; gap: 8px; }
+  .m-left h1 { font-size: 27px; line-height: 1.24; }
+  .mode-tag { padding: 1px 7px; background: var(--paper-subtle); border: 1px solid var(--border-medium); color: var(--ink-secondary); font-size: 11px; font-weight: 600; }
+  .m-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: center; }
+  .m-cell { display: flex; flex-direction: column; padding: 12px 14px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); }
+  .m-lbl { font-size: 11.5px; color: var(--ink-muted); margin-bottom: 2px; }
+  .m-val { font-size: 22px; font-weight: 700; line-height: 1.15; }
+
+  .digest-section { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .board-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .filter-group, .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .filter-btn {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 11px;
+    background: var(--paper-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-sharp);
+    font-size: 13px; font-weight: 500; color: var(--ink-secondary); cursor: pointer;
+  }
+  .filter-btn:hover { border-color: var(--navy-authority); color: var(--ink-primary); }
+  .filter-btn.is-active { background: var(--navy-authority); border-color: var(--navy-authority); color: #fff; }
+  .filter-btn.is-active .f-cnt { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .f-cnt { padding: 0 5px; background: var(--paper-subtle); border-radius: 2px; font-size: 11px; color: var(--ink-muted); }
+  .search-input, .sort-select {
+    min-height: 36px; padding: 5px 10px; background: var(--paper-surface);
+    border: 1px solid var(--border-medium); border-radius: var(--radius-sharp); font-size: 13px;
+  }
+  .search-input { width: 210px; }
+  .search-input:focus { outline: none; border-color: var(--navy-authority); }
+  .sort-field { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-muted); }
+  .sort-select { color: var(--ink-primary); cursor: pointer; }
+  .score-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 14px; background: var(--paper-subtle); border: 1px solid var(--border-hairline); font-size: 12px; color: var(--ink-secondary); }
+  .leg-res { color: var(--ink-muted); font-size: 11.5px; }
+
+  .digest-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .digest-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; transition: border-color 0.14s ease; }
+  .digest-card:hover { border-color: var(--navy-authority); }
+  .dc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 11.5px; color: var(--ink-muted); }
+  .cat-pill { padding: 1px 7px; border-radius: 2px; font-family: var(--font-sans); font-size: 11px; font-weight: 600; }
+  .cat-models { background: var(--navy-tint); color: var(--navy-authority); }
+  .cat-tools { background: var(--delta-up-bg); color: var(--delta-up); }
+  .cat-engineering { background: var(--seal-vermilion-bg); color: var(--seal-vermilion); }
+  .cat-papers { background: var(--seal-gold-bg); color: var(--seal-gold); }
+  .cat-practitioners { background: var(--paper-subtle); color: var(--ink-primary); border: 1px solid var(--border-medium); }
+  .dc-source { font-family: var(--font-sans); font-weight: 600; color: var(--ink-secondary); }
+  .lang-pill { padding: 0 5px; background: var(--paper-canvas); border: 1px solid var(--border-medium); font-size: 10px; color: var(--ink-muted); }
+  .dc-date { margin-left: auto; }
+  .dc-title { font-size: 17px; line-height: 1.38; }
+  .dc-title a { color: var(--ink-primary); }
+  .dc-title a:hover { color: var(--navy-authority); }
+  .dc-summary { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.66; }
+  .dc-footer { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-hairline); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .dc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dc-link { font-size: 12px; font-weight: 600; color: var(--navy-authority); margin-left: auto; }
+  .empty-state { padding: 36px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--ink-secondary); }
+
+  .sources-box { padding: 20px 24px; }
+  .sources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .src-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 12px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); font-size: 13px; color: var(--ink-primary); }
+  .src-item:hover { border-color: var(--navy-authority); text-decoration: none; }
+  .src-name { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .src-status { padding: 1px 6px; font-size: 11px; font-weight: 700; border-radius: 2px; flex-shrink: 0; }
+  .src-status.is-ok { background: var(--delta-up-bg); color: var(--delta-up); }
+  .src-status.is-err { background: var(--delta-down-bg); color: var(--delta-down); }
+
+  @media (max-width: 960px) {
+    .masthead, .digest-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .masthead, .digest-card, .sources-box { padding: 18px; }
+    .m-left h1 { font-size: 22px; }
+    .toolbar-right, .search-field, .search-input, .sort-field { width: 100%; }
+    .sort-field { justify-content: space-between; }
+    .sort-select { flex: 1; }
+  }
+</style>

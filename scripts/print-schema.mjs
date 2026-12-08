@@ -1,4 +1,11 @@
-import { siteSchema, personSchema, issueSchema, watchlistSchema } from './lib/validate-core.mjs';
+import {
+  siteSchema,
+  personSchema,
+  issueSchema,
+  watchlistSchema,
+  modelsLeaderboardSchema,
+  digestSchema,
+} from './lib/validate-core.mjs';
 
 function describeSchema(schema) {
   const def = schema._def;
@@ -65,6 +72,8 @@ export function buildSchemaSnapshot() {
       'data/people/<id>.json': describeSchema(personSchema),
       'data/issues/YYYY-MM.json': describeSchema(issueSchema),
       'data/watchlist/YYYY-wWW.json': describeSchema(watchlistSchema),
+      'data/models.json': describeSchema(modelsLeaderboardSchema),
+      'data/digest.json': describeSchema(digestSchema),
     },
     crossFileInvariants: [
       'Filename stem must equal internal id for people/<id>.json, issues/YYYY-MM.json, and watchlist/YYYY-wWW.json',
@@ -77,6 +86,8 @@ export function buildSchemaSnapshot() {
       'Published non-demo latest issue cannot keep site.statusBanner enabled with tone draft/demo',
       'Unfetched bookmarks/stars must be null (not 0 when metricsNote states unfetched)',
       'watchlist estimatedScore.total must equal round1(reproducibility + impact + consistency)',
+      'models.entries[].rank must be contiguous 1..N with unique id, non-increasing eciScore, eciCiLow <= eciCiHigh, and matching stats counts',
+      'digest.items[] must have unique id and url, reference defined sources[].id, and be sorted descending by publishedAt',
     ],
   };
 }
@@ -87,7 +98,7 @@ if (process.argv[1]?.endsWith('print-schema.mjs')) {
   if (target) {
     const key = Object.keys(snapshot.files).find((k) => k.includes(target));
     if (!key) {
-      console.error(`Unknown schema target "${target}". Available: site, people, issues, watchlist`);
+      console.error(`Unknown schema target "${target}". Available: site, people, issues, watchlist, models, digest`);
       process.exit(1);
     }
     console.log(JSON.stringify({ file: key, schema: snapshot.files[key] }, null, 2));

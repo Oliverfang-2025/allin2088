@@ -6,15 +6,18 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import {
+  digestSchema,
   isValidCalendarDate,
   isoWeeksInYear,
   issueEntrySchema,
   loadRawData,
+  modelsLeaderboardSchema,
   round1,
   validateAllData,
   validateDataset,
   watchlistSchema,
 } from './lib/validate-core.mjs';
+import { buildDigestDataset, buildModelsDataset } from './lib/sync-core.mjs';
 import {
   computeRankDelta,
   escapeXml,
@@ -71,6 +74,8 @@ function cloneSnap() {
     peopleFiles: baseRaw.peopleFiles.map((x) => ({ file: x.file, data: structuredClone(x.data) })),
     issueFiles: baseRaw.issueFiles.map((x) => ({ file: x.file, data: structuredClone(x.data) })),
     watchlistFiles: baseRaw.watchlistFiles.map((x) => ({ file: x.file, data: structuredClone(x.data) })),
+    models: structuredClone(baseRaw.models),
+    digest: structuredClone(baseRaw.digest),
     errors: [],
   };
 }
@@ -311,14 +316,16 @@ test('[Bugs 72d06c4 & 8c4966c] incremental importRankingData preserves snippets/
   }
 });
 
-test('[Bug 0714904] CI workflow uses npm install (never npm ci), runs valid scripts including test:properties', () => {
-  const ci = fs.readFileSync(path.join(rootDir, '.github/workflows/ci.yml'), 'utf-8');
+test('[Bug 0714904] CI workflows use npm install (never npm ci), run valid scripts including test:properties', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(rootDir, 'package.json'), 'utf-8'));
-  assert.ok(!/\bnpm ci\b/.test(ci), 'ci.yml must not use npm ci');
-  assert.ok(/\bnpm install\b/.test(ci));
-  assert.ok(ci.includes('npm run test:properties'));
-  for (const m of ci.matchAll(/\bnpm run ([a-zA-Z0-9:_-]+)/g)) {
-    assert.ok(pkg.scripts[m[1]], `missing npm script ${m[1]}`);
+  for (const wf of ['ci.yml', 'sync-daily.yml']) {
+    const raw = fs.readFileSync(path.join(rootDir, '.github/workflows', wf), 'utf-8');
+    assert.ok(!/\bnpm ci\b/.test(raw), `${wf} must not use npm ci`);
+    assert.ok(/\bnpm install\b/.test(raw), `${wf} must use npm install`);
+    assert.ok(raw.includes('npm run test:properties'), `${wf} must run test:properties`);
+    for (const m of raw.matchAll(/\bnpm run ([a-zA-Z0-9:_-]+)/g)) {
+      assert.ok(pkg.scripts[m[1]], `${wf} missing npm script ${m[1]}`);
+    }
   }
 });
 
@@ -516,4 +523,70 @@ test('[Proof P10 / CE4 & CE5] importRankingData atomicity on invalid data, backf
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('[Proof P11] buildModelsDataset & buildDigestDataset always satisfy strict schemas and monotonicity', () => {
+  forall(
+    'sync-models-schema-invariants',
+    (rng) => {
+      const n = randInt(rng, 2, 12);
+      const rows = ['Model,Display name,eci,eci_ci_low,eci_ci_high,date,Organization,Country (of organization),Model accessibility,Accessibility group'];
+      const orData = [];
+      for (let i = 0; i < n; i++) {
+        const score = randInt(rng, 10000, 19000) / 100;
+        const ciLow = Math.max(0, Number((score - randInt(rng, 100, 400) / 100).toFixed(2)));
+        const ciHigh = Math.min(300, Number((score + randInt(rng, 100, 400) / 100).toFixed(2)));
+        const open = rng() < 0.4;
+        const country = pick(rng, ['United States of America', 'China', 'France']);
+        const name = `Model ${i} v${randInt(rng, 1, 5)}`;
+        rows.push(`${name},${name},${score},${ciLow},${ciHigh},2026-11-${String(randInt(rng, 1, 28)).padStart(2, '0')},Org${i},${country},${open ? 'Open weights' : 'API access'},${open ? 'Open weights' : 'Closed weights'}`);
+        if (rng() < 0.7) {
+          orData.push({
+            id: `org${i}/model-${i}`,
+            name: `Org${i}: ${name}`,
+            pricing: { prompt: String(randInt(rng, 0, 1500) / 1e8), completion: String(randInt(rng, 0, 6000) / 1e8) },
+            context_length: pick(rng, [128000, 200000, 1000000]),
+          });
+        }
+      }
+      return { csv: rows.join('\n'), orData };
+    },
+    ({ csv, orData }) => {
+      const ds = buildModelsDataset(csv, { data: orData }, '2026-12-08T12:00:00Z');
+      assert.equal(modelsLeaderboardSchema.safeParse(ds).success, true);
+      for (let i = 0; i < ds.entries.length; i++) {
+        assert.equal(ds.entries[i].rank, i + 1);
+        if (i > 0) assert.ok(ds.entries[i].eciScore <= ds.entries[i - 1].eciScore);
+        if (ds.entries[i].inputPricePerM !== null) assert.ok(ds.entries[i].inputPricePerM >= 0);
+      }
+    },
+    { runs: 80 }
+  );
+
+  forall(
+    'sync-digest-schema-invariants',
+    (rng) => {
+      const src = { id: 'lab-a', name: 'Lab A', nameEn: 'Lab A', url: 'https://example.com/', feedUrl: 'https://example.com/rss.xml', defaultCategory: 'models', lang: 'en', weight: 9, aiFilter: false };
+      const count = randInt(rng, 2, 10);
+      const items = Array.from({ length: count }, (_, i) => ({
+        title: `Release ${i} AI model [CHECK]`,
+        url: `https://example.com/post-${randInt(rng, 0, 5)}?utm_medium=social`,
+        publishedAt: `2026-12-${String(randInt(rng, 1, 8)).padStart(2, '0')}`,
+        summary: `Benchmark summary for release ${i}.`,
+      }));
+      return [{ source: src, status: 'ok', items }];
+    },
+    (results) => {
+      const ds = buildDigestDataset(results, '2026-12-08T12:00:00Z');
+      assert.equal(digestSchema.safeParse(ds).success, true);
+      const urls = new Set();
+      for (let i = 0; i < ds.items.length; i++) {
+        assert.ok(!urls.has(ds.items[i].url));
+        urls.add(ds.items[i].url);
+        assert.ok(!ds.items[i].title.includes('[CHECK]'));
+        if (i > 0) assert.ok(ds.items[i].publishedAt <= ds.items[i - 1].publishedAt);
+      }
+    },
+    { runs: 80 }
+  );
 });

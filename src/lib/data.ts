@@ -4,6 +4,7 @@ import {
   hasCompletePersonEn,
   hasCompleteIssueEn,
   hasCompleteWatchlistEn,
+  hasCompleteDigestItemEn,
   resolvePersonTopicSlugs,
   type SiteConfig,
   type TopicDef,
@@ -11,6 +12,9 @@ import {
   type MonthlyIssue,
   type IssueEntry,
   type WeeklyWatchlist,
+  type ModelsLeaderboard,
+  type DailyDigest,
+  type DigestItem,
 } from './schema';
 import { computeRankDelta, type RankDelta } from './format';
 
@@ -78,6 +82,8 @@ export interface EnReadiness {
   people: Map<string, boolean>;
   issues: Map<string, boolean>;
   watchlists: Map<string, boolean>;
+  models: boolean;
+  digest: boolean;
 }
 
 export interface SiteDataset {
@@ -91,6 +97,9 @@ export interface SiteDataset {
   watchlists: WeeklyWatchlist[];
   watchlistsDesc: WeeklyWatchlist[];
   latestWatchlist: WeeklyWatchlist | null;
+  models: ModelsLeaderboard | null;
+  digest: DailyDigest | null;
+  enDigestItems: DigestItem[];
   topics: EnrichedTopic[];
   topicsMap: Map<string, EnrichedTopic>;
   personTopicsMap: Map<string, EnrichedTopic[]>;
@@ -114,6 +123,8 @@ export function getDataset(): SiteDataset {
     peopleMap: Map<string, Person>;
     issues: MonthlyIssue[];
     watchlists: WeeklyWatchlist[];
+    models: ModelsLeaderboard | null;
+    digest: DailyDigest | null;
   };
 
   const issues: EnrichedIssue[] = raw.issues.map((issue, idx) => {
@@ -196,10 +207,14 @@ export function getDataset(): SiteDataset {
     }
   }
 
+  const enDigestItems = (raw.digest?.items ?? []).filter((item) => hasCompleteDigestItemEn(item));
+
   const enReadiness: EnReadiness = {
     people: new Map(raw.people.map((p) => [p.id, hasCompletePersonEn(p)])),
     issues: new Map(raw.issues.map((i) => [i.id, hasCompleteIssueEn(i)])),
     watchlists: new Map(raw.watchlists.map((w) => [w.id, hasCompleteWatchlistEn(w)])),
+    models: Boolean(raw.models && raw.models.entries.length >= 3),
+    digest: enDigestItems.length >= 3,
   };
 
   const topicDefs = raw.site.topics ?? [];
@@ -293,6 +308,9 @@ export function getDataset(): SiteDataset {
     watchlists: raw.watchlists,
     watchlistsDesc: [...raw.watchlists].reverse(),
     latestWatchlist: raw.watchlists.length > 0 ? raw.watchlists[raw.watchlists.length - 1] : null,
+    models: raw.models,
+    digest: raw.digest,
+    enDigestItems,
     topics,
     topicsMap,
     personTopicsMap,

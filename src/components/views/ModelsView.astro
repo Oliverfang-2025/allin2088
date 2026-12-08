@@ -1,0 +1,510 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDataset } from '@/lib/data';
+import { padRank } from '@/lib/format';
+import { formatDateByLocale, localizedPath, type Locale } from '@/lib/i18n';
+import { buildAlternateUrls, buildModelsJsonLd } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, models, enReadiness } = getDataset();
+
+const zhIndexable = Boolean(models && models.entries.length >= 3);
+const enIndexable = enReadiness.models;
+const isNoindex = isEn ? !enIndexable : !zhIndexable;
+const alternateUrls = buildAlternateUrls('/models/', site.domain, zhIndexable, enIndexable);
+
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Model Index' : '大模型实测榜', path: localizedPath('/models/', locale) },
+];
+const jsonLd = models ? buildModelsJsonLd(site, models, breadcrumbs, locale) : undefined;
+
+const entries = models?.entries ?? [];
+const top3 = entries.slice(0, 3);
+const minEci = entries.length ? Math.min(...entries.map((e) => e.eciScore)) : 100;
+const maxEci = entries.length ? Math.max(...entries.map((e) => e.eciScore)) : 180;
+const eciSpan = Math.max(1, maxEci - minEci);
+
+const openCount = entries.filter((e) => e.isOpenWeights).length;
+const closedCount = entries.length - openCount;
+const chinaCount = entries.filter((e) => e.country === 'China').length;
+const budgetCount = entries.filter((e) => e.inputPricePerM !== null && e.inputPricePerM <= 2).length;
+
+function fmtUsd(val: number | null): string {
+  if (val === null) return isEn ? 'N/A' : '未获取';
+  if (val === 0) return '$0';
+  if (val >= 1) return `$${val.toFixed(2).replace(/\.00$/, '')}`;
+  return `$${val.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')}`;
+}
+
+function fmtCtx(val: number | null): string {
+  if (val === null) return isEn ? 'N/A' : '未获取';
+  if (val >= 1_000_000) return `${(val / 1_000_000).toFixed(val % 1_000_000 === 0 ? 0 : 2).replace(/\.?0+$/, '')}M`;
+  return `${Math.round(val / 1000)}K`;
+}
+
+const title = isEn
+  ? 'AI Model Leaderboard: ECI Scores & API Pricing'
+  : '大模型实测榜：Epoch ECI 与 API 价格';
+const topNames = top3.map((m) => `${m.name} (${m.eciScore.toFixed(1)})`).join(isEn ? ', ' : '、');
+const description = models
+  ? isEn
+    ? `Daily LLM ranking combining Epoch AI ECI (CC BY 4.0) capability scores and live OpenRouter API pricing across ${models.stats.totalModels} models. Leading: ${topNames}. Synced ${models.capturedDate}.`
+    : `基于 Epoch AI 综合能力指数（ECI，CC BY 4.0）与 OpenRouter 实时 API 定价，每日同步 ${models.stats.totalModels} 个主流大模型（含 ${models.stats.openWeightsCount} 个开源权重、${models.stats.chineseLabCount} 个国产模型）。前列：${topNames}。`
+  : isEn
+    ? 'Daily AI model leaderboard backed by Epoch AI ECI capability scores and OpenRouter API pricing.'
+    : '基于 Epoch AI 开源能力指数与 OpenRouter 实时 API 定价的大模型实测排行榜。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? '/og/en/models.png' : '/og/models.png'}
+  robots={isNoindex ? 'noindex, follow' : 'index, follow'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{isEn ? 'Model Index' : '大模型实测榜'}</span>
+  </nav>
+
+  <section class="masthead surface-card rule-top-navy">
+    <div class="m-left">
+      <div class="meta-row num">
+        <span class="code-badge">DAILY MODEL INDEX · CC BY 4.0</span>
+        {models && (
+          <span>
+            {isEn
+              ? `Synced: ${formatDateByLocale(models.capturedDate, locale)}`
+              : `每日同步：${formatDateByLocale(models.capturedDate, locale)}`}
+          </span>
+        )}
+      </div>
+      <h1>{isEn ? 'AI Model Leaderboard (Epoch ECI & Live API Pricing)' : '大模型实测排行榜（Epoch ECI 与实时 API 价格）'}</h1>
+      <p class="hero-lead">
+        {models
+          ? isEn
+            ? `Tracks ${models.stats.totalModels} frontier and open-weights LLMs using Epoch AI's CC BY 4.0 Epoch Capabilities Index (ECI) with 95% confidence intervals, joined daily with OpenRouter API pricing and context specs. Current leaders: ${topNames}.`
+            : `采用 Epoch AI 公开许可（CC BY 4.0）的综合能力指数（ECI）及 95% 置信区间，每日关联 OpenRouter 公开目录同步 ${models.stats.totalModels} 个主流大模型的实时每百万 Token 定价与上下文窗口。当前前列：${topNames}。`
+          : isEn
+            ? 'Model benchmark data is currently initializing via daily sync.'
+            : '大模型实测数据正在首次同步中。'}
+      </p>
+    </div>
+
+    {models && (
+      <div class="m-metrics">
+        <div class="m-cell">
+          <span class="m-lbl">{isEn ? 'Ranked Models' : '收录模型'}</span>
+          <span class="m-val num">{models.stats.totalModels}</span>
+        </div>
+        <div class="m-cell m-open">
+          <span class="m-lbl">{isEn ? 'Open Weights' : '开源权重'}</span>
+          <span class="m-val num">{models.stats.openWeightsCount}</span>
+        </div>
+        <div class="m-cell">
+          <span class="m-lbl">{isEn ? 'Live API Pricing' : '含实时报价'}</span>
+          <span class="m-val num">{models.stats.pricedCount}</span>
+        </div>
+        <div class="m-cell">
+          <span class="m-lbl">{isEn ? 'China Labs' : '国产模型'}</span>
+          <span class="m-val num">{models.stats.chineseLabCount}</span>
+        </div>
+      </div>
+    )}
+  </section>
+
+  {models && (
+    <section
+      class="board-section"
+      data-models-board
+      data-unit-label={isEn ? 'models' : '个模型'}
+    >
+      <div class="board-toolbar">
+        <div class="filter-group" role="group" aria-label={isEn ? 'Model filters' : '模型筛选'}>
+          <button type="button" class="filter-btn is-active" data-m-filter="all" aria-pressed="true">
+            <span>{isEn ? 'All' : '全部'}</span><span class="f-cnt num">{entries.length}</span>
+          </button>
+          <button type="button" class="filter-btn" data-m-filter="open" aria-pressed="false">
+            <span>{isEn ? 'Open Weights' : '开源权重'}</span><span class="f-cnt num">{openCount}</span>
+          </button>
+          <button type="button" class="filter-btn" data-m-filter="closed" aria-pressed="false">
+            <span>{isEn ? 'Closed API' : '闭源 API'}</span><span class="f-cnt num">{closedCount}</span>
+          </button>
+          <button type="button" class="filter-btn" data-m-filter="china" aria-pressed="false">
+            <span>{isEn ? 'China Labs' : '国产模型'}</span><span class="f-cnt num">{chinaCount}</span>
+          </button>
+          <button type="button" class="filter-btn" data-m-filter="budget" aria-pressed="false">
+            <span>{isEn ? 'Budget (≤ $2/M)' : '高性价比 (≤ $2/M)'}</span><span class="f-cnt num">{budgetCount}</span>
+          </button>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="search-field">
+            <span class="sr-only">{isEn ? 'Search model or organization' : '搜索模型或厂商'}</span>
+            <input
+              type="search"
+              class="search-input"
+              placeholder={isEn ? 'Search model, lab, country...' : '搜索模型、厂商或国家...'}
+              data-m-search
+            />
+          </label>
+          <label class="sort-field">
+            <span>{isEn ? 'Sort' : '排序'}</span>
+            <select class="sort-select" data-m-sort aria-label={isEn ? 'Sort models' : '模型排序方式'}>
+              <option value="eci">{isEn ? 'ECI Score (Default)' : '综合能力 ECI（默认）'}</option>
+              <option value="price-in">{isEn ? 'Lowest Input Price' : '输入价格从低到高'}</option>
+              <option value="price-out">{isEn ? 'Lowest Output Price' : '输出价格从低到高'}</option>
+              <option value="context">{isEn ? 'Largest Context' : '上下文从大到小'}</option>
+              <option value="date">{isEn ? 'Newest Release' : '最新发布日期'}</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="score-legend">
+        <span>
+          {isEn
+            ? 'Prices shown in USD per 1M input / output tokens from OpenRouter public catalog. Missing values are explicitly shown as N/A.'
+            : '价格为 OpenRouter 公开目录的每百万 Token 输入 / 输出美元价；未收录报价的模型如实标注「未获取」。'}
+        </span>
+        <span class="leg-res num" data-m-count>{entries.length} / {entries.length} {isEn ? 'models' : '个模型'}</span>
+      </div>
+
+      <div class="models-shell">
+        <div class="models-head" aria-hidden="true">
+          <span class="c-center">{isEn ? 'Rank' : '名次'}</span>
+          <span>{isEn ? 'Model & Lab' : '模型与厂商'}</span>
+          <span>{isEn ? 'ECI Score (95% CI)' : 'ECI 综合评分（95% CI）'}</span>
+          <span class="c-center">{isEn ? 'Released' : '上线日期'}</span>
+          <span class="c-center">{isEn ? 'Context' : '上下文'}</span>
+          <span class="c-right">{isEn ? 'API Price / 1M (In / Out)' : 'API 价格 / 百万 Token（入 / 出）'}</span>
+          <span class="c-right">{isEn ? 'Source' : '来源'}</span>
+        </div>
+
+        <ol class="models-list" data-m-list>
+          {entries.map((m) => {
+            const pct = Math.max(8, Math.min(100, Math.round(((m.eciScore - minEci) / eciSpan) * 100)));
+            const search = [m.name, m.organization, m.country, m.openRouterId ?? '', m.isOpenWeights ? 'open weights 开源' : 'closed 闭源']
+              .join(' ')
+              .toLowerCase();
+            return (
+              <li
+                class:list={['model-row', { 'is-top-1': m.rank === 1, 'is-top-3': m.rank === 2 || m.rank === 3 }]}
+                data-model-row
+                data-model-id={m.id}
+                data-rank={m.rank}
+                data-eci={m.eciScore}
+                data-open={m.isOpenWeights ? '1' : '0'}
+                data-china={m.country === 'China' ? '1' : '0'}
+                data-budget={m.inputPricePerM !== null && m.inputPricePerM <= 2 ? '1' : '0'}
+                data-price-in={m.inputPricePerM ?? ''}
+                data-price-out={m.outputPricePerM ?? ''}
+                data-context={m.contextLength ?? ''}
+                data-date={m.releaseDate ?? ''}
+                data-search={search}
+              >
+                <div class="mr-rank c-center">
+                  <span class:list={['rank-num num', { 'rank-gold': m.rank === 1 }]}>{padRank(m.rank)}</span>
+                </div>
+
+                <div class="mr-model">
+                  <div class="mr-name-line">
+                    <span class="mr-name">{m.name}</span>
+                    <span class:list={['weight-pill', m.isOpenWeights ? 'is-open' : 'is-closed']}>
+                      {m.isOpenWeights ? (isEn ? 'Open' : '开源') : (isEn ? 'Closed' : '闭源')}
+                    </span>
+                  </div>
+                  <div class="mr-meta">
+                    <span>{m.organization}</span>
+                    <span class="dot" aria-hidden="true">·</span>
+                    <span class="muted">{m.country}</span>
+                  </div>
+                </div>
+
+                <div class="mr-eci">
+                  <div class="eci-top num">
+                    <strong class="eci-val">{m.eciScore.toFixed(2)}</strong>
+                    {m.eciCiLow !== null && m.eciCiHigh !== null && (
+                      <span class="eci-ci">{m.eciCiLow.toFixed(1)}–{m.eciCiHigh.toFixed(1)}</span>
+                    )}
+                  </div>
+                  <div class="eci-track" aria-hidden="true">
+                    <span class="eci-fill" style={`width: ${pct}%`}></span>
+                  </div>
+                </div>
+
+                <div class="mr-date c-center num">
+                  <span class="m-cell-lbl">{isEn ? 'Released' : '上线'}</span>
+                  <span>{m.releaseDate ?? (isEn ? 'N/A' : '未获取')}</span>
+                </div>
+
+                <div class="mr-ctx c-center num">
+                  <span class="m-cell-lbl">{isEn ? 'Context' : '上下文'}</span>
+                  <span>{fmtCtx(m.contextLength)}</span>
+                </div>
+
+                <div class="mr-price c-right num">
+                  <span class="m-cell-lbl">{isEn ? 'Price / 1M' : '价格 / 1M'}</span>
+                  {m.inputPricePerM !== null && m.outputPricePerM !== null ? (
+                    <span class="price-pair">
+                      <strong>{fmtUsd(m.inputPricePerM)}</strong>
+                      <span class="muted"> / </span>
+                      <span>{fmtUsd(m.outputPricePerM)}</span>
+                    </span>
+                  ) : (
+                    <span class="muted">{isEn ? 'N/A' : '未获取'}</span>
+                  )}
+                </div>
+
+                <div class="mr-src c-right num">
+                  <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer" class="src-link">
+                    {m.openRouterId ? 'OpenRouter ↗' : 'Epoch AI ↗'}
+                  </a>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+
+      <div class="empty-state surface-card" data-m-empty hidden>
+        <p>{isEn ? 'No models match the current filter.' : '当前筛选条件下没有匹配的模型。'}</p>
+        <button type="button" class="btn-outline" data-m-reset>{isEn ? 'Reset Filters' : '重置全部筛选'}</button>
+      </div>
+    </section>
+  )}
+
+  {models && (
+    <section class="method-box surface-card">
+      <div class="section-header">
+        <h2>{isEn ? 'Methodology & Open Data Attribution' : '评分口径与开放数据署名'}</h2>
+        <span class="section-meta num">SYNCED DAILY AT 08:30 CST</span>
+      </div>
+      <p class="method-text">{isEn ? models.methodology.summaryEn : models.methodology.summary}</p>
+      <p class="method-note">
+        {isEn
+          ? 'Note: ECI scores are statistical estimates across multiple public benchmarks—models with overlapping 95% confidence intervals should be treated as closely matched in general capability.'
+          : '提示：ECI 为跨多项公开评测的统计综合指数，当两个模型的 95% 置信区间明显重叠时，综合实力非常接近，选型时建议结合任务场景与 API 成本一并考量。'}
+      </p>
+      <div class="source-list">
+        {models.methodology.sources.map((src) => (
+          <div class="source-chip">
+            <a href={src.url} target="_blank" rel="noopener noreferrer" class="source-name">{src.name} ↗</a>
+            <span class="tag-chip num">
+              {src.licenseUrl ? (
+                <a href={src.licenseUrl} target="_blank" rel="noopener noreferrer">{src.license}</a>
+              ) : (
+                src.license
+              )}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-models-board]').forEach((board) => {
+      const filterBtns = Array.from(board.querySelectorAll('[data-m-filter]'));
+      const searchInput = board.querySelector('[data-m-search]');
+      const sortSelect = board.querySelector('[data-m-sort]');
+      const list = board.querySelector('[data-m-list]');
+      const countEl = board.querySelector('[data-m-count]');
+      const emptyEl = board.querySelector('[data-m-empty]');
+      const resetBtn = board.querySelector('[data-m-reset]');
+      if (!list) return;
+
+      const rows = Array.from(list.querySelectorAll('[data-model-row]')).map((el) => ({
+        el,
+        rank: Number(el.dataset.rank),
+        eci: Number(el.dataset.eci),
+        open: el.dataset.open === '1',
+        china: el.dataset.china === '1',
+        budget: el.dataset.budget === '1',
+        priceIn: el.dataset.priceIn === '' ? Number.POSITIVE_INFINITY : Number(el.dataset.priceIn),
+        priceOut: el.dataset.priceOut === '' ? Number.POSITIVE_INFINITY : Number(el.dataset.priceOut),
+        context: el.dataset.context === '' ? -1 : Number(el.dataset.context),
+        date: el.dataset.date || '',
+        search: el.dataset.search || '',
+      }));
+
+      let filter = 'all';
+      let query = '';
+      let sortBy = 'eci';
+      let lastSort = 'eci';
+
+      function apply() {
+        if (sortBy !== lastSort) {
+          rows.sort((a, b) => {
+            if (sortBy === 'price-in') return a.priceIn - b.priceIn || a.rank - b.rank;
+            if (sortBy === 'price-out') return a.priceOut - b.priceOut || a.rank - b.rank;
+            if (sortBy === 'context') return b.context - a.context || a.rank - b.rank;
+            if (sortBy === 'date') return b.date.localeCompare(a.date) || a.rank - b.rank;
+            return a.rank - b.rank;
+          });
+          const frag = document.createDocumentFragment();
+          for (const r of rows) frag.appendChild(r.el);
+          list.appendChild(frag);
+          lastSort = sortBy;
+        }
+        let visible = 0;
+        for (const r of rows) {
+          const ok =
+            (filter === 'all' ||
+              (filter === 'open' && r.open) ||
+              (filter === 'closed' && !r.open) ||
+              (filter === 'china' && r.china) ||
+              (filter === 'budget' && r.budget)) &&
+            (!query || r.search.includes(query));
+          r.el.hidden = !ok;
+          if (ok) visible++;
+        }
+        if (countEl) countEl.textContent = `${visible} / ${rows.length} ${board.dataset.unitLabel || '个模型'}`;
+        if (emptyEl) emptyEl.hidden = visible > 0;
+      }
+
+      filterBtns.forEach((btn) =>
+        btn.addEventListener('click', () => {
+          filter = btn.dataset.mFilter || 'all';
+          filterBtns.forEach((b) => {
+            const act = b === btn;
+            b.classList.toggle('is-active', act);
+            b.setAttribute('aria-pressed', String(act));
+          });
+          apply();
+        })
+      );
+      searchInput?.addEventListener('input', (e) => { query = (e.target.value || '').trim().toLowerCase(); apply(); });
+      sortSelect?.addEventListener('change', (e) => { sortBy = e.target.value || 'eci'; apply(); });
+      resetBtn?.addEventListener('click', () => {
+        filter = 'all'; query = ''; sortBy = 'eci';
+        if (searchInput) searchInput.value = '';
+        if (sortSelect) sortSelect.value = 'eci';
+        filterBtns.forEach((b) => {
+          const act = b.dataset.mFilter === 'all';
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-pressed', String(act));
+        });
+        apply();
+      });
+    });
+  })();
+</script>
+
+<style>
+  .masthead { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(280px, 1fr); gap: 24px; padding: 20px 24px; margin-bottom: 20px; }
+  .m-left { display: flex; flex-direction: column; gap: 8px; }
+  .m-left h1 { font-size: 27px; line-height: 1.24; }
+  .m-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: center; }
+  .m-cell { display: flex; flex-direction: column; padding: 10px 14px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); }
+  .m-open { background: var(--delta-up-bg); border-color: rgba(20, 108, 67, 0.3); }
+  .m-lbl { font-size: 11.5px; color: var(--ink-muted); margin-bottom: 2px; }
+  .m-open .m-lbl, .m-open .m-val { color: var(--delta-up); }
+  .m-val { font-size: 22px; font-weight: 700; line-height: 1.15; }
+
+  .board-section { display: flex; flex-direction: column; gap: 12px; margin-bottom: 28px; }
+  .board-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .filter-group, .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .filter-btn {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 11px;
+    background: var(--paper-surface); border: 1px solid var(--border-medium); border-radius: var(--radius-sharp);
+    font-size: 13px; font-weight: 500; color: var(--ink-secondary); cursor: pointer;
+  }
+  .filter-btn:hover { border-color: var(--navy-authority); color: var(--ink-primary); }
+  .filter-btn.is-active { background: var(--navy-authority); border-color: var(--navy-authority); color: #fff; }
+  .filter-btn.is-active .f-cnt { background: rgba(255, 255, 255, 0.2); color: #fff; }
+  .f-cnt { padding: 0 5px; background: var(--paper-subtle); border-radius: 2px; font-size: 11px; color: var(--ink-muted); }
+  .search-input, .sort-select {
+    min-height: 36px; padding: 5px 10px; background: var(--paper-surface);
+    border: 1px solid var(--border-medium); border-radius: var(--radius-sharp); font-size: 13px;
+  }
+  .search-input { width: 210px; }
+  .search-input:focus { outline: none; border-color: var(--navy-authority); }
+  .sort-field { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ink-muted); }
+  .sort-select { color: var(--ink-primary); cursor: pointer; }
+  .score-legend { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 8px 14px; background: var(--paper-subtle); border: 1px solid var(--border-hairline); font-size: 12px; color: var(--ink-secondary); }
+  .leg-res { color: var(--ink-muted); font-size: 11.5px; }
+
+  .models-shell { background: var(--paper-surface); border: 1px solid var(--border-hairline); border-top: 2px solid var(--ink-primary); border-radius: var(--radius-sharp); }
+  .models-head, .model-row { display: grid; grid-template-columns: 58px minmax(0, 1.55fr) minmax(175px, 1.05fr) 104px 86px 158px 102px; align-items: center; gap: 10px; }
+  .models-head { padding: 11px 12px; background: var(--paper-subtle); border-bottom: 1.5px solid var(--border-strong); font-size: 12px; font-weight: 700; color: var(--ink-secondary); }
+  .models-list { margin: 0; padding: 0; list-style: none; }
+  .model-row { padding: 12px; border-bottom: 1px solid var(--border-hairline); transition: background-color 0.12s ease; }
+  .model-row:hover { background: var(--paper-hover); }
+  .model-row:last-child { border-bottom: none; }
+  .model-row.is-top-1 { box-shadow: inset 3px 0 0 var(--seal-gold); }
+  .model-row.is-top-3 { box-shadow: inset 3px 0 0 var(--navy-authority); }
+  .c-center { text-align: center; }
+  .c-right { text-align: right; }
+  .rank-num { font-size: 18px; font-weight: 700; color: var(--ink-primary); }
+  .rank-gold { color: var(--seal-gold); }
+  .mr-model { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .mr-name-line { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .mr-name { font-size: 14.5px; font-weight: 700; color: var(--ink-primary); }
+  .weight-pill { padding: 1px 6px; border-radius: 2px; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+  .weight-pill.is-open { background: var(--delta-up-bg); color: var(--delta-up); border: 1px solid rgba(20, 108, 67, 0.25); }
+  .weight-pill.is-closed { background: var(--paper-subtle); color: var(--ink-secondary); border: 1px solid var(--border-hairline); }
+  .mr-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12px; color: var(--ink-secondary); }
+  .dot { opacity: 0.45; }
+  .muted { color: var(--ink-muted); }
+  .mr-eci { display: flex; flex-direction: column; gap: 5px; }
+  .eci-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .eci-val { font-size: 17px; color: var(--navy-authority); }
+  .eci-ci { font-size: 11px; color: var(--ink-muted); }
+  .eci-track { height: 5px; background: var(--paper-subtle); border-radius: 1px; overflow: hidden; }
+  .eci-fill { display: block; height: 100%; background: var(--navy-authority); }
+  .mr-date, .mr-ctx, .mr-price { font-size: 12.5px; color: var(--ink-primary); }
+  .m-cell-lbl { display: none; font: 500 11px/1.2 var(--font-sans); color: var(--ink-muted); }
+  .src-link { font-size: 12px; font-weight: 600; color: var(--navy-authority); white-space: nowrap; }
+  .empty-state { padding: 36px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--ink-secondary); }
+
+  .method-box { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .method-text { font-size: 14px; color: var(--ink-primary); line-height: 1.7; }
+  .method-note { font-size: 13px; color: var(--ink-secondary); line-height: 1.65; }
+  .source-list { display: flex; flex-wrap: wrap; gap: 10px 14px; padding-top: 4px; }
+  .source-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); font-size: 13px; }
+  .source-name { font-weight: 600; }
+
+  @media (max-width: 960px) {
+    .masthead { grid-template-columns: 1fr; }
+    .models-head { display: none; }
+    .models-shell { background: transparent; border: none; }
+    .models-list { display: flex; flex-direction: column; gap: 10px; }
+    .model-row {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        "rank model src"
+        "eci eci eci"
+        "date ctx price";
+      background: var(--paper-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp);
+      padding: 14px;
+    }
+    .model-row:last-child { border-bottom: 1px solid var(--border-hairline); }
+    .mr-rank { grid-area: rank; text-align: left; }
+    .mr-model { grid-area: model; }
+    .mr-src { grid-area: src; align-self: start; }
+    .mr-eci { grid-area: eci; }
+    .mr-date { grid-area: date; text-align: left; display: flex; flex-direction: column; gap: 2px; }
+    .mr-ctx { grid-area: ctx; text-align: left; display: flex; flex-direction: column; gap: 2px; }
+    .mr-price { grid-area: price; text-align: right; display: flex; flex-direction: column; gap: 2px; }
+    .m-cell-lbl { display: block; }
+  }
+  @media (max-width: 640px) {
+    .masthead, .method-box { padding: 18px; }
+    .m-left h1 { font-size: 22px; }
+    .toolbar-right, .search-field, .search-input, .sort-field { width: 100%; }
+    .sort-field { justify-content: space-between; }
+    .sort-select { flex: 1; }
+  }
+</style>

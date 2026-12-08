@@ -7,6 +7,7 @@
   "scripts": {
     "dev": "astro dev",
     "import:ranking": "node scripts/import-ranking-data.mjs",
+    "sync:daily": "node scripts/sync-daily.mjs",
     "schema": "node scripts/print-schema.mjs",
     "lint": "node scripts/lint-repo.mjs",
     "validate": "node scripts/validate-data.mjs",

@@ -11,11 +11,18 @@ import {
   issueEntrySchema,
   watchlistSchema,
   watchlistCandidateSchema,
+  modelEntrySchema,
+  modelsLeaderboardSchema,
+  digestCategorySchema,
+  digestSourceSchema,
+  digestItemSchema,
+  digestSchema,
   validateAllData,
   round1,
   hasCompletePersonEn,
   hasCompleteIssueEn,
   hasCompleteWatchlistEn,
+  hasCompleteDigestItemEn,
   resolvePersonTopicSlugs,
 } from '../../scripts/lib/validate-core.mjs';
 
@@ -31,11 +38,18 @@ export {
   issueEntrySchema,
   watchlistSchema,
   watchlistCandidateSchema,
+  modelEntrySchema,
+  modelsLeaderboardSchema,
+  digestCategorySchema,
+  digestSourceSchema,
+  digestItemSchema,
+  digestSchema,
   validateAllData,
   round1,
   hasCompletePersonEn,
   hasCompleteIssueEn,
   hasCompleteWatchlistEn,
+  hasCompleteDigestItemEn,
   resolvePersonTopicSlugs,
 };
 
@@ -50,3 +64,9 @@ export type IssueEntry = z.infer<typeof issueEntrySchema>;
 export type MonthlyIssue = z.infer<typeof issueSchema>;
 export type WatchlistCandidate = z.infer<typeof watchlistCandidateSchema>;
 export type WeeklyWatchlist = z.infer<typeof watchlistSchema>;
+export type ModelEntry = z.infer<typeof modelEntrySchema>;
+export type ModelsLeaderboard = z.infer<typeof modelsLeaderboardSchema>;
+export type DigestCategory = z.infer<typeof digestCategorySchema>;
+export type DigestSource = z.infer<typeof digestSourceSchema>;
+export type DigestItem = z.infer<typeof digestItemSchema>;
+export type DailyDigest = z.infer<typeof digestSchema>;

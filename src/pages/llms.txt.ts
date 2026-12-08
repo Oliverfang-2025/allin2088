@@ -29,6 +29,8 @@ export const GET: APIRoute = ({ site }) => {
     `- [Full Machine-Readable Dossier](/llms-full.txt): ${origin}/llms-full.txt`,
     `- [Methodology (EN)](${origin}/en/methodology/) · [方法论 (ZH)](${origin}/methodology/): Public 100-point rubric and disqualification red lines.`,
     `- [Archive (EN)](${origin}/en/archive/) · [往期存档 (ZH)](${origin}/archive/): Permanent monthly edition snapshots.`,
+    `- [AI Model Leaderboard (EN)](${origin}/en/models/) · [大模型实测榜 (ZH)](${origin}/models/): Daily Epoch AI ECI (CC BY 4.0) capability scores & OpenRouter live API pricing.`,
+    `- [AI Daily Digest (EN)](${origin}/en/digest/) · [AI 精选动态 (ZH)](${origin}/digest/): Daily primary-source releases from frontier labs, engineering blogs, papers, and ranked builders.`,
     `- [About (EN)](${origin}/en/about/) · [关于 (ZH)](${origin}/about/): Editorial independence and contact details.`,
     `- [RSS Feed (EN)](${origin}/en/rss.xml) · [RSS 订阅 (ZH)](${origin}/rss.xml)`,
     '',
@@ -48,6 +50,24 @@ export const GET: APIRoute = ({ site }) => {
       return `- #${entry.rank} [${pEn.name} (${entry.person.handle})](${origin}/en/people/${entry.personId}/) ([中文档案](${origin}/people/${entry.personId}/)) — Score ${formatScore(entry.scores.total)}/100 (R:${formatScore(entry.scores.reproducibility)} B:${formatScore(entry.scores.impact)} S:${formatScore(entry.scores.consistency)} T:+${formatScore(entry.scores.oliverBonus)}): ${eEn.oneLineReason}`;
     }),
     '',
+    ...(ds.models
+      ? [
+          `## AI Model Leaderboard (Epoch ECI + OpenRouter Pricing · ${ds.models.capturedDate})`,
+          '- Attribution: Epoch AI ECI (CC BY 4.0, https://epoch.ai/benchmarks/eci) + OpenRouter Models API (https://openrouter.ai/models).',
+          ...ds.models.entries.slice(0, 10).map((m) => {
+            const price = m.inputPricePerM !== null && m.outputPricePerM !== null ? `$${m.inputPricePerM}/$${m.outputPricePerM} per 1M` : 'price N/A';
+            return `- #${m.rank} ${m.name} (${m.organization}) — ECI ${m.eciScore} (${m.isOpenWeights ? 'Open Weights' : 'Closed API'}, ${price}): ${m.sourceUrl}`;
+          }),
+          '',
+        ]
+      : []),
+    ...(ds.digest
+      ? [
+          `## Latest Primary-Source AI Digest (${ds.digest.capturedDate})`,
+          ...ds.digest.items.slice(0, 10).map((item) => `- [${item.publishedAt}] ${item.i18n?.en?.title ?? item.title} (${item.sourceNameEn}): ${item.url}`),
+          '',
+        ]
+      : []),
   ];
 
   return new Response(lines.join('\n'), {

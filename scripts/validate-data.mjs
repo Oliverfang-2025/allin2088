@@ -13,9 +13,13 @@ if (!result.ok) {
   process.exit(1);
 }
 
-const { people, issues, watchlists, site } = result.data;
+const { people, issues, watchlists, site, models, digest } = result.data;
 const latest = issues[issues.length - 1];
 const wlText = watchlists.length
   ? `周观察 ${watchlists.length} 期（最新 ${watchlists[watchlists.length - 1].id}）`
   : '周观察 0 期（待发布）';
-console.log(`[DATA VALIDATION PASSED] ${site.siteName} | 实践者 ${people.length} 人 | 月榜 ${issues.length} 期（最新 ${latest.id} · ${latest.status}）| ${wlText}`);
+const extra = [
+  models ? `模型榜 ${models.entries.length} 个（${models.capturedDate}）` : null,
+  digest ? `精选动态 ${digest.items.length} 条（${digest.capturedDate}）` : null,
+].filter(Boolean);
+console.log(`[DATA VALIDATION PASSED] ${site.siteName} | 实践者 ${people.length} 人 | 月榜 ${issues.length} 期（最新 ${latest.id} · ${latest.status}）| ${wlText}${extra.length ? ` | ${extra.join(' | ')}` : ''}`);

@@ -1,0 +1,869 @@
+{
+  "capturedAt": "2026-12-08T12:36:47.508Z",
+  "capturedDate": "2026-12-08",
+  "aiSummarized": false,
+  "sources": [
+    {
+      "id": "openai",
+      "name": "OpenAI 官方新闻",
+      "nameEn": "OpenAI News",
+      "url": "https://openai.com/news/",
+      "feedUrl": "https://openai.com/news/rss.xml",
+      "fetchedCount": 6,
+      "status": "ok"
+    },
+    {
+      "id": "deepmind",
+      "name": "Google DeepMind 博客",
+      "nameEn": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/",
+      "feedUrl": "https://deepmind.google/blog/rss.xml",
+      "fetchedCount": 6,
+      "status": "ok"
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI 官方博客",
+      "nameEn": "Google AI Blog",
+      "url": "https://blog.google/technology/ai/",
+      "feedUrl": "https://blog.google/technology/ai/rss/",
+      "fetchedCount": 6,
+      "status": "ok"
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问 Qwen 博客",
+      "nameEn": "Qwen Official Blog",
+      "url": "https://qwenlm.github.io/blog/",
+      "feedUrl": "https://qwenlm.github.io/blog/index.xml",
+      "fetchedCount": 6,
+      "status": "ok"
+    },
+    {
+      "id": "hf-blog",
+      "name": "Hugging Face 博客",
+      "nameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog",
+      "feedUrl": "https://huggingface.co/blog/feed.xml",
+      "fetchedCount": 6,
+      "status": "ok"
+    },
+    {
+      "id": "hf-papers",
+      "name": "Hugging Face 每日论文",
+      "nameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers",
+      "feedUrl": "https://huggingface.co/api/daily_papers?limit=12",
+      "fetchedCount": 6,
+      "status": "ok"
+    },
+    {
+      "id": "github-ai",
+      "name": "GitHub AI & ML 博客",
+      "nameEn": "GitHub AI & ML Blog",
+      "url": "https://github.blog/ai-and-ml/",
+      "feedUrl": "https://github.blog/ai-and-ml/feed/",
+      "fetchedCount": 6,
+      "status": "ok"
+    },
+    {
+      "id": "simonw",
+      "name": "Simon Willison 实战笔记",
+      "nameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/",
+      "feedUrl": "https://simonwillison.net/atom/everything/",
+      "fetchedCount": 6,
+      "status": "ok"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare 工程博客",
+      "nameEn": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/",
+      "feedUrl": "https://blog.cloudflare.com/rss/",
+      "fetchedCount": 6,
+      "status": "ok"
+    },
+    {
+      "id": "vercel",
+      "name": "Vercel AI & 更新日志",
+      "nameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog",
+      "feedUrl": "https://vercel.com/atom",
+      "fetchedCount": 6,
+      "status": "ok"
+    },
+    {
+      "id": "trailofbits",
+      "name": "Trail of Bits 安全研究",
+      "nameEn": "Trail of Bits Blog",
+      "url": "https://blog.trailofbits.com/",
+      "feedUrl": "https://blog.trailofbits.com/index.xml",
+      "fetchedCount": 6,
+      "status": "ok"
+    }
+  ],
+  "items": [
+    {
+      "id": "21baa3a3dd6fd4ff",
+      "title": "Post-quantum SSH on the Hub",
+      "originalTitle": null,
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "engineering",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Post-quantum SSH on the Hub",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+        }
+      }
+    },
+    {
+      "id": "36c77eddb00c1847",
+      "title": "A patching playbook built from 500+ merged fixes",
+      "originalTitle": null,
+      "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window for exploitation. We created the…",
+      "category": "engineering",
+      "sourceId": "trailofbits",
+      "sourceName": "Trail of Bits 安全研究",
+      "sourceNameEn": "Trail of Bits Blog",
+      "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "tags": [
+        "Security"
+      ],
+      "i18n": {
+        "en": {
+          "title": "A patching playbook built from 500+ merged fixes",
+          "summary": "Agents can rapidly exploit unpatched vulnerabilities to compromise the systems you depend on. Today we’re sharing a patching playbook that helps you build, test, and review fixes more quickly, leading to faster merges that narrow the window for exploitation. We created the…"
+        }
+      }
+    },
+    {
+      "id": "c4a9eb42b1afa60c",
+      "title": "Workflow SDK adds durable rate limits",
+      "originalTitle": null,
+      "summary": "The Workflow SDK now has experimental_rateLimit() , which lets you control how often your workflows call an API, a model provider, or anything else you put behind a key. Every run in a project and environment shares the key's limit, so a thousand runs started at once stay under…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits",
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Workflow SDK adds durable rate limits",
+          "summary": "The Workflow SDK now has experimental_rateLimit() , which lets you control how often your workflows call an API, a model provider, or anything else you put behind a key. Every run in a project and environment shares the key's limit, so a thousand runs started at once stay under…"
+        }
+      }
+    },
+    {
+      "id": "3c8e42a7c31f40c7",
+      "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+      "originalTitle": null,
+      "summary": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7) I've expanded the scope of my advent calendar series to include other projects in the wider Datasette ecosystem, so today's video is about LLM . I demonstrate the two…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/7/llm/",
+      "publishedAt": "2026-12-07",
+      "lang": "en",
+      "tags": [
+        "CLI & SDK",
+        "Research"
+      ],
+      "i18n": {
+        "en": {
+          "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+          "summary": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7) I've expanded the scope of my advent calendar series to include other projects in the wider Datasette ecosystem, so today's video is about LLM . I demonstrate the two…"
+        }
+      }
+    },
+    {
+      "id": "8968235e411dff2d",
+      "title": "A web app for running live transcription through Cohere Transcribe 2",
+      "originalTitle": null,
+      "summary": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+      "publishedAt": "2026-12-07",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "A web app for running live transcription through Cohere Transcribe 2",
+          "summary": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live…"
+        }
+      }
+    },
+    {
+      "id": "9c2a900d50a2f11e",
+      "title": "LLM UI Smells & How to Avoid Them",
+      "originalTitle": null,
+      "summary": "LLM UI Smells & How to Avoid Them Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc . The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+      "publishedAt": "2026-12-07",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "LLM UI Smells & How to Avoid Them",
+          "summary": "LLM UI Smells & How to Avoid Them Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc . The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in…"
+        }
+      }
+    },
+    {
+      "id": "a0bc238f53fc8d13",
+      "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+      "originalTitle": null,
+      "summary": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index. The post Copilot Fusion: #1 among coding agents, at one-third the cost…",
+      "category": "tools",
+      "sourceId": "github-ai",
+      "sourceName": "GitHub AI & ML 博客",
+      "sourceNameEn": "GitHub AI & ML Blog",
+      "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "publishedAt": "2026-12-07",
+      "lang": "en",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK",
+        "Research"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Copilot Fusion: #1 among coding agents, at one-third the cost",
+          "summary": "Copilot Fusion chooses the models, workflow, and reasoning effort for every turn of an agentic coding task. Here's how we built it, and how it ranked first on the Artificial Analysis Coding Agent Index. The post Copilot Fusion: #1 among coding agents, at one-third the cost…"
+        }
+      }
+    },
+    {
+      "id": "c1172191f043c57f",
+      "title": "datasette-llm 0.3a0",
+      "originalTitle": null,
+      "summary": "Release: datasette-llm 0.3a0 Users with the new manage-llm-models permission can choose the default model for each purpose, and which models are allowed or blocked, at /-/llm . Settings in datasette.yaml take priority. Changes are stored in Datasette's internal database, and…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+      "publishedAt": "2026-12-07",
+      "lang": "en",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "datasette-llm 0.3a0",
+          "summary": "Release: datasette-llm 0.3a0 Users with the new manage-llm-models permission can choose the default model for each purpose, and which models are allowed or blocked, at /-/llm . Settings in datasette.yaml take priority. Changes are stored in Datasette's internal database, and…"
+        }
+      }
+    },
+    {
+      "id": "d46886757902f8d6",
+      "title": "Harness Adapters for All, Now!",
+      "originalTitle": null,
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "tools",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "publishedAt": "2026-12-07",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Harness Adapters for All, Now!",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+        }
+      }
+    },
+    {
+      "id": "e247d10d144848f4",
+      "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+      "originalTitle": null,
+      "summary": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open.",
+      "category": "engineering",
+      "sourceId": "google-ai",
+      "sourceName": "Google AI 官方博客",
+      "sourceNameEn": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "publishedAt": "2026-12-07",
+      "lang": "en",
+      "tags": [
+        "Evals"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Join Google and Kaggle’s new AI Evaluation Intensive",
+          "summary": "Google is launching a new 5-Day AI Evaluation Intensive course with Kaggle, and registration is now open."
+        }
+      }
+    },
+    {
+      "id": "3159b97282b2cc36",
+      "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
+      "originalTitle": null,
+      "summary": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6) Datasette Apps are HTML+JavaScript applications that live inside Datasette, running in a sandbox that allows them controlled access to run queries against attached databases. In…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+      "publishedAt": "2026-12-06",
+      "lang": "en",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
+          "summary": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6) Datasette Apps are HTML+JavaScript applications that live inside Datasette, running in a sandbox that allows them controlled access to run queries against attached databases. In…"
+        }
+      }
+    },
+    {
+      "id": "10bcbc8af7d6184a",
+      "title": "WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild",
+      "originalTitle": null,
+      "summary": "Driven by large-scale, multi-domain 3D data, recent monocular 3D detectors generalize across novel categories, scenes, and cameras. However, most only support simple, direct prompts (e.g., category names, points, boxes) to identify targets. Natural requests, by contrast, often…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.11709",
+      "publishedAt": "2026-12-06",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild",
+          "summary": "Driven by large-scale, multi-domain 3D data, recent monocular 3D detectors generalize across novel categories, scenes, and cameras. However, most only support simple, direct prompts (e.g., category names, points, boxes) to identify targets. Natural requests, by contrast, often…"
+        }
+      }
+    },
+    {
+      "id": "3814af49b3882b4f",
+      "title": "LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction",
+      "originalTitle": null,
+      "summary": "Long-form audiovisual video production requires both narrative planning and fine-grained visual-acoustic synthesis, which neither standalone language models nor diffusion transformers achieve alone. We introduce LynnReal-Omni 2.0, an agentic multimodal video framework for…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.11071",
+      "publishedAt": "2026-12-06",
+      "lang": "en",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction",
+          "summary": "Long-form audiovisual video production requires both narrative planning and fine-grained visual-acoustic synthesis, which neither standalone language models nor diffusion transformers achieve alone. We introduce LynnReal-Omni 2.0, an agentic multimodal video framework for…"
+        }
+      }
+    },
+    {
+      "id": "cd274b9a67aa12a9",
+      "title": "PaperAvocado: Text-to-SVG Generation for Academic Illustrations",
+      "originalTitle": null,
+      "summary": "Academic methodology diagrams are widely used to illustrate model architectures and algorithmic workflows. However, existing generation methods often rely on raster images and iterative visual refinement, limiting editability and increasing inference costs. Although…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.11037",
+      "publishedAt": "2026-12-06",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "PaperAvocado: Text-to-SVG Generation for Academic Illustrations",
+          "summary": "Academic methodology diagrams are widely used to illustrate model architectures and algorithmic workflows. However, existing generation methods often rely on raster images and iterative visual refinement, limiting editability and increasing inference costs. Although…"
+        }
+      }
+    },
+    {
+      "id": "d1dee24b29fe27e0",
+      "title": "MIRAGE: Unlocking Proactive Video Understanding from Image Streams",
+      "originalTitle": null,
+      "summary": "A streaming video assistant must decide when to speak proactively, and remember what it has seen in the past in a memory-efficient manner. Learning when to speak or remain silent requires dense and fine-grained temporal annotation. To this end, we propose two complementary…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.11602",
+      "publishedAt": "2026-12-06",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "MIRAGE: Unlocking Proactive Video Understanding from Image Streams",
+          "summary": "A streaming video assistant must decide when to speak proactively, and remember what it has seen in the past in a memory-efficient manner. Learning when to speak or remain silent requires dense and fine-grained temporal annotation. To this end, we propose two complementary…"
+        }
+      }
+    },
+    {
+      "id": "df4dd8485d6ea669",
+      "title": "VSurf: Feed-forward Visual Surface Learning with Structured Scene States",
+      "originalTitle": null,
+      "summary": "Recovering coherent 3D surfaces from multi-view images is a fundamental task in computer vision. Existing visual geometry transformers produce redundant and potentially inconsistent per-view pointmaps, while methods based on spatially unstructured global states struggle to…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.10398",
+      "publishedAt": "2026-12-06",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "VSurf: Feed-forward Visual Surface Learning with Structured Scene States",
+          "summary": "Recovering coherent 3D surfaces from multi-view images is a fundamental task in computer vision. Existing visual geometry transformers produce redundant and potentially inconsistent per-view pointmaps, while methods based on spatially unstructured global states struggle to…"
+        }
+      }
+    },
+    {
+      "id": "f3df6b1f296de6f7",
+      "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
+      "originalTitle": null,
+      "summary": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evolutionary framework for the automated development…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.02290",
+      "publishedAt": "2026-12-06",
+      "lang": "en",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
+          "summary": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evolutionary framework for the automated development…"
+        }
+      }
+    },
+    {
+      "id": "4f74d0be62886077",
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "originalTitle": null,
+      "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+      "category": "engineering",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "publishedAt": "2026-12-05",
+      "lang": "en",
+      "tags": [
+        "Security"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+          "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected."
+        }
+      }
+    },
+    {
+      "id": "28dabc43588392fb",
+      "title": "datasette-llm 0.2a0",
+      "originalTitle": null,
+      "summary": "Release: datasette-llm 0.2a0 Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM . datasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+      "publishedAt": "2026-12-05",
+      "lang": "en",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "datasette-llm 0.2a0",
+          "summary": "Release: datasette-llm 0.2a0 Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM . datasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can…"
+        }
+      }
+    },
+    {
+      "id": "7dd96501f27b5a89",
+      "title": "Expanding AI access for California’s public servants",
+      "originalTitle": null,
+      "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "publishedAt": "2026-12-04",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Expanding AI access for California’s public servants",
+          "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote."
+        }
+      }
+    },
+    {
+      "id": "d5586bff1aad9fb6",
+      "title": "Sierra completes 3 months of work in 2 days with Codex",
+      "originalTitle": null,
+      "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "publishedAt": "2026-12-04",
+      "lang": "en",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Sierra completes 3 months of work in 2 days with Codex",
+          "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more."
+        }
+      }
+    },
+    {
+      "id": "4d233fcb8e8623e4",
+      "title": "Ash: a leading Physical AI model built for the edge",
+      "originalTitle": null,
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "tools",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
+      "publishedAt": "2026-12-04",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Ash: a leading Physical AI model built for the edge",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+        }
+      }
+    },
+    {
+      "id": "5eca8860eaebf67e",
+      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+      "originalTitle": null,
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "tools",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/qwen4",
+      "publishedAt": "2026-12-04",
+      "lang": "en",
+      "tags": [
+        "Open Weights"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+        }
+      }
+    },
+    {
+      "id": "57a96c67cacdc887",
+      "title": "Amazon Ergo 1.0 is now available in Token Pass",
+      "originalTitle": null,
+      "summary": "Amazon Ergo 1.0 is a featured model in Vercel Token Pass . Use Amazon’s open-weight model for agentic coding with a 1M-token context window and tool calling, with Zero Data Retention. Token Pass is an Early Access subscription for Pro teams. For $30 per team per month, you get…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/amazon-ergo-1-0-is-now-available-in-token-pass",
+      "publishedAt": "2026-12-04",
+      "lang": "en",
+      "tags": [
+        "Coding Agents",
+        "Open Weights"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Amazon Ergo 1.0 is now available in Token Pass",
+          "summary": "Amazon Ergo 1.0 is a featured model in Vercel Token Pass . Use Amazon’s open-weight model for agentic coding with a 1M-token context window and tool calling, with Zero Data Retention. Token Pass is an Early Access subscription for Pro teams. For $30 per team per month, you get…"
+        }
+      }
+    },
+    {
+      "id": "80ed4d323871d01d",
+      "title": "Vercel Drains can now deliver logs, traces, and analytics to Amazon S3",
+      "originalTitle": null,
+      "summary": "Vercel Drains can now deliver all seven of its data types directly to Amazon S3 without an additional forwarder. Previously, only Audit Logs supported S3 as a destination. The seven data types are: Logs and Traces Web Analytics events and Speed Insights datapoints AI Gateway…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/vercel-drains-can-now-deliver-logs-traces-and-analytics-to-amazon-s3",
+      "publishedAt": "2026-12-04",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Vercel Drains can now deliver logs, traces, and analytics to Amazon S3",
+          "summary": "Vercel Drains can now deliver all seven of its data types directly to Amazon S3 without an additional forwarder. Previously, only Audit Logs supported S3 as a destination. The seven data types are: Logs and Traces Web Analytics events and Speed Insights datapoints AI Gateway…"
+        }
+      }
+    },
+    {
+      "id": "b9ff5bbf9b400b0a",
+      "title": "Tinsel Alpha is now available in stealth for free on AI Gateway",
+      "originalTitle": null,
+      "summary": "Tinsel Alpha is now available on AI Gateway as a stealth preview, free to use during the stealth period. It is a small and capable model built for scalable coding and agent workflows, focused on repeated coding subtasks and tool calling. For multi-model workflows, use a larger…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/tinsel-alpha-is-now-available-in-stealth-for-free-on-ai-gateway",
+      "publishedAt": "2026-12-04",
+      "lang": "en",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Tinsel Alpha is now available in stealth for free on AI Gateway",
+          "summary": "Tinsel Alpha is now available on AI Gateway as a stealth preview, free to use during the stealth period. It is a small and capable model built for scalable coding and agent workflows, focused on repeated coding subtasks and tool calling. For multi-model workflows, use a larger…"
+        }
+      }
+    },
+    {
+      "id": "ffb2cf49aadd70c9",
+      "title": "Vercel CLI supports OIDC token exchange",
+      "originalTitle": null,
+      "summary": "You can now exchange OIDC tokens from trusted workloads, including GitHub workflows , for short-lived Vercel CLI access tokens. This is known as Workload Identity Federation (WIF), and it's a more secure alternative to long-lived Personal Access Tokens (PATs). Your team's OIDC…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/vercel-cli-supports-oidc-token-exchange",
+      "publishedAt": "2026-12-04",
+      "lang": "en",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Vercel CLI supports OIDC token exchange",
+          "summary": "You can now exchange OIDC tokens from trusted workloads, including GitHub workflows , for short-lived Vercel CLI access tokens. This is known as Workload Identity Federation (WIF), and it's a more secure alternative to long-lived Personal Access Tokens (PATs). Your team's OIDC…"
+        }
+      }
+    },
+    {
+      "id": "3e66faa090f5761e",
+      "title": "Pillsbury is rethinking access to its collective legal knowledge",
+      "originalTitle": null,
+      "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/business/customer-stories/pillsbury",
+      "publishedAt": "2026-12-03",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Pillsbury is rethinking access to its collective legal knowledge",
+          "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands."
+        }
+      }
+    },
+    {
+      "id": "4cb875fa8c036c79",
+      "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+      "originalTitle": null,
+      "summary": "NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/business/customer-stories/intuit",
+      "publishedAt": "2026-12-03",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
+          "summary": "NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation."
+        }
+      }
+    },
+    {
+      "id": "945434b71ed25cba",
+      "title": "How we measure alignment",
+      "originalTitle": null,
+      "summary": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/index/how-we-measure-alignment",
+      "publishedAt": "2026-12-03",
+      "lang": "en",
+      "tags": [
+        "Evals"
+      ],
+      "i18n": {
+        "en": {
+          "title": "How we measure alignment",
+          "summary": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short."
+        }
+      }
+    },
+    {
+      "id": "3a538bff38163b68",
+      "title": "3 Gemini holiday trends — and prompts to try",
+      "originalTitle": null,
+      "summary": "See what Gemini trends reveal about 2026 holiday gift shopping, travel plans, and kitchen swaps — plus prompts to try.",
+      "category": "models",
+      "sourceId": "google-ai",
+      "sourceName": "Google AI 官方博客",
+      "sourceNameEn": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
+      "publishedAt": "2026-12-03",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "3 Gemini holiday trends — and prompts to try",
+          "summary": "See what Gemini trends reveal about 2026 holiday gift shopping, travel plans, and kitchen swaps — plus prompts to try."
+        }
+      }
+    },
+    {
+      "id": "75e5dd0c4a7c72c1",
+      "title": "Introducing mid-conversation instructions in the Gemini API",
+      "originalTitle": null,
+      "summary": "Update system instructions and tools mid-conversation while preserving your prompt cache.",
+      "category": "models",
+      "sourceId": "google-ai",
+      "sourceName": "Google AI 官方博客",
+      "sourceNameEn": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+      "publishedAt": "2026-12-03",
+      "lang": "en",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Introducing mid-conversation instructions in the Gemini API",
+          "summary": "Update system instructions and tools mid-conversation while preserving your prompt cache."
+        }
+      }
+    },
+    {
+      "id": "c86dc9c84cf7f490",
+      "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "originalTitle": null,
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "tools",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "publishedAt": "2026-12-03",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+        }
+      }
+    },
+    {
+      "id": "cbe7fe7c43bf2c42",
+      "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+      "originalTitle": null,
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "tools",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
+      "publishedAt": "2026-12-03",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+        }
+      }
+    },
+    {
+      "id": "d6b6a32a1b442e60",
+      "title": "The latest AI news we announced in November 2026",
+      "originalTitle": null,
+      "summary": "Here are Google’s latest AI updates from November 2026",
+      "category": "models",
+      "sourceId": "google-ai",
+      "sourceName": "Google AI 官方博客",
+      "sourceNameEn": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/",
+      "publishedAt": "2026-12-03",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "The latest AI news we announced in November 2026",
+          "summary": "Here are Google’s latest AI updates from November 2026"
+        }
+      }
+    },
+    {
+      "id": "0595a30a1ecc8eed",
+      "title": "MAI-Transcribe-2.5 now available on AI Gateway",
+      "originalTitle": null,
+      "summary": "MAI-Transcribe-2.5 from Microsoft AI is now available on AI Gateway for transcribing recorded audio. It processes an hour of audio in under six seconds across 65 languages, with speaker diarization for multi-speaker recordings such as meetings, interviews, and support calls…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/mai-transcribe-2-5-now-available-on-ai-gateway",
+      "publishedAt": "2026-12-03",
+      "lang": "en",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "MAI-Transcribe-2.5 now available on AI Gateway",
+          "summary": "MAI-Transcribe-2.5 from Microsoft AI is now available on AI Gateway for transcribing recorded audio. It processes an hour of audio in under six seconds across 65 languages, with speaker diarization for multi-speaker recordings such as meetings, interviews, and support calls…"
+        }
+      }
+    }
+  ]
+}

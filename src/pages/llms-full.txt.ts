@@ -93,6 +93,31 @@ export const GET: APIRoute = ({ site }) => {
     }
   }
 
+  if (ds.models) {
+    lines.push(
+      '',
+      `## AI Model Leaderboard (Epoch ECI CC BY 4.0 + OpenRouter Live Pricing · ${ds.models.capturedDate})`,
+      `- Canonical URLs: ${origin}/en/models/ | ${origin}/models/`,
+      `- Stats: ${ds.models.stats.totalModels} models (${ds.models.stats.openWeightsCount} open weights, ${ds.models.stats.pricedCount} priced, ${ds.models.stats.chineseLabCount} China labs)`
+    );
+    for (const m of ds.models.entries.slice(0, 20)) {
+      const ci = m.eciCiLow !== null && m.eciCiHigh !== null ? ` [95% CI: ${m.eciCiLow}-${m.eciCiHigh}]` : '';
+      const price = m.inputPricePerM !== null && m.outputPricePerM !== null ? `$${m.inputPricePerM}/$${m.outputPricePerM} per 1M` : 'N/A';
+      lines.push(`- #${m.rank} ${m.name} (${m.organization}, ${m.releaseDate ?? 'N/A'}): ECI ${m.eciScore}${ci} | ${m.isOpenWeights ? 'Open Weights' : 'Closed API'} | API ${price} | ${m.sourceUrl}`);
+    }
+  }
+
+  if (ds.digest) {
+    lines.push(
+      '',
+      `## Latest Primary-Source AI Digest (${ds.digest.capturedDate})`,
+      `- Canonical URLs: ${origin}/en/digest/ | ${origin}/digest/`
+    );
+    for (const item of ds.digest.items.slice(0, 15)) {
+      lines.push(`- [${item.publishedAt}] ${item.i18n?.en?.title ?? item.title} (${item.sourceNameEn}, ${item.category}): ${item.url}`);
+    }
+  }
+
   lines.push('');
   return new Response(lines.join('\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },

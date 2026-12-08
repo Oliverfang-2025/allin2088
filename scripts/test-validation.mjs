@@ -25,6 +25,8 @@ function cloneWith(mutator) {
     peopleFiles: baseRaw.peopleFiles.map((x) => ({ ...x })),
     issueFiles: baseRaw.issueFiles.map((x) => ({ ...x })),
     watchlistFiles: baseRaw.watchlistFiles.map((x) => ({ ...x })),
+    models: baseRaw.models,
+    digest: baseRaw.digest,
     errors: [],
   };
   const editFile = (list, file, fn) => {
@@ -38,6 +40,8 @@ function cloneWith(mutator) {
     editSite: (fn) => { snap.site = structuredClone(snap.site); fn(snap.site); },
     editPerson: (id, fn) => editFile(snap.peopleFiles, `${id}.json`, fn),
     editIssue: (id, fn) => editFile(snap.issueFiles, `${id}.json`, fn),
+    editModels: (fn) => { snap.models = structuredClone(snap.models); fn(snap.models); },
+    editDigest: (fn) => { snap.digest = structuredClone(snap.digest); fn(snap.digest); },
   });
   return snap;
 }
@@ -140,6 +144,18 @@ const cases = [
   ['23. data/site.json seo 出现未知字段被 strict 模式拦截', ({ editSite }) => {
     editSite((s) => { s.seo = { unknownTracker: 'abc' }; });
   }, 'Unrecognized key'],
+  ['24. data/models.json 后一名 ECI 分数高于前一名', ({ editModels }) => {
+    editModels((m) => { m.entries[1].eciScore = Number((m.entries[0].eciScore + 1).toFixed(2)); });
+  }, '排名顺序冲突'],
+  ['25. data/models.json stats.openWeightsCount 与实际不符', ({ editModels }) => {
+    editModels((m) => { m.stats.openWeightsCount = m.stats.openWeightsCount + 1; });
+  }, 'stats.openWeightsCount'],
+  ['26. data/digest.json 条目引用未定义的 sourceId', ({ editDigest }) => {
+    editDigest((d) => { d.items[0].sourceId = 'unknown-source'; });
+  }, '未在 sources 中定义'],
+  ['27. data/digest.json 存在重复原文链接或乱序日期', ({ editDigest }) => {
+    editDigest((d) => { d.items[1].url = d.items[0].url; });
+  }, '存在重复原文链接'],
 ];
 
 let failedCount = 0;

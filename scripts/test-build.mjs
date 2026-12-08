@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  hasCompleteDigestItemEn,
   hasCompleteIssueEn,
   hasCompletePersonEn,
   hasCompleteWatchlistEn,
@@ -127,7 +128,7 @@ if (!dsResult.ok) {
   console.error('数据校验失败，无法检查构建产物。');
   process.exit(1);
 }
-const { site, people, issues, watchlists } = dsResult.data;
+const { site, people, issues, watchlists, models, digest } = dsResult.data;
 const origin = site.domain.replace(/\/$/, '');
 const topics = site.topics ?? [];
 
@@ -141,8 +142,12 @@ assertRssFeed('en/rss.xml');
 const sitemapAbs = assertFileExists('sitemap.xml');
 const sitemapXml = sitemapAbs ? fs.readFileSync(sitemapAbs, 'utf-8') : '';
 
-// 2. Verify OG PNG artifacts (zh + en + topics)
-const ogFiles = ['og/default.png', 'og/en/default.png'];
+// 2. Verify OG PNG artifacts (zh + en + topics + models + digest)
+const ogFiles = [
+  'og/default.png', 'og/en/default.png',
+  'og/models.png', 'og/en/models.png',
+  'og/digest.png', 'og/en/digest.png',
+];
 for (const p of people) {
   ogFiles.push(`og/people/${p.id}.png`, `og/en/people/${p.id}.png`);
 }
@@ -160,6 +165,8 @@ for (const og of ogFiles) assertValidPng(og);
 // 3. Ensure all expected HTML routes exist
 const expectedPages = [
   'index.html', 'en/index.html',
+  'models/index.html', 'en/models/index.html',
+  'digest/index.html', 'en/digest/index.html',
   'topics/index.html', 'en/topics/index.html',
   'methodology/index.html', 'en/methodology/index.html',
   'watchlist/index.html', 'en/watchlist/index.html',
@@ -398,6 +405,43 @@ for (const t of topics) {
   if (memberCount < minPeople && sitemapEntries.has(zhUrl)) {
     errors.push(`dist/sitemap.xml 不得收录成员数不足 ${minPeople} 人的主题页: ${zhUrl}`);
   }
+}
+
+// Verify models & digest rendered counts and sitemap indexability
+if (models) {
+  for (const rel of ['models/index.html', 'en/models/index.html']) {
+    const abs = path.join(distDir, rel);
+    if (fs.existsSync(abs)) {
+      const count = (fs.readFileSync(abs, 'utf-8').match(/<li\b[^>]*\bdata-model-row\b/g) ?? []).length;
+      if (count !== models.entries.length) {
+        errors.push(`dist/${rel} 渲染模型行数 (${count}) 与 data/models.json (${models.entries.length}) 不一致`);
+      }
+    }
+  }
+  const shouldIndexModels = models.entries.length >= 3;
+  for (const u of [`${origin}/models/`, `${origin}/en/models/`]) {
+    if (shouldIndexModels && !sitemapEntries.has(u)) errors.push(`dist/sitemap.xml 缺少模型榜页面: ${u}`);
+    if (!shouldIndexModels && sitemapEntries.has(u)) errors.push(`dist/sitemap.xml 不得收录条目不足的模型榜页面: ${u}`);
+  }
+}
+
+if (digest) {
+  const enItems = digest.items.filter((item) => hasCompleteDigestItemEn(item));
+  const checkDigestCount = (rel, expected) => {
+    const abs = path.join(distDir, rel);
+    if (!fs.existsSync(abs)) return;
+    const count = (fs.readFileSync(abs, 'utf-8').match(/<article\b[^>]*\bdata-digest-card\b/g) ?? []).length;
+    if (count !== expected) {
+      errors.push(`dist/${rel} 渲染精选卡片数 (${count}) 与预期 (${expected}) 不一致`);
+    }
+  };
+  checkDigestCount('digest/index.html', digest.items.length);
+  checkDigestCount('en/digest/index.html', enItems.length);
+  const zhDigestUrl = `${origin}/digest/`;
+  const enDigestUrl = `${origin}/en/digest/`;
+  if (digest.items.length >= 3 && !sitemapEntries.has(zhDigestUrl)) errors.push(`dist/sitemap.xml 缺少精选动态页: ${zhDigestUrl}`);
+  if (enItems.length >= 3 && !sitemapEntries.has(enDigestUrl)) errors.push(`dist/sitemap.xml 缺少英文精选动态页: ${enDigestUrl}`);
+  if (enItems.length < 3 && sitemapEntries.has(enDigestUrl)) errors.push(`dist/sitemap.xml 不得收录英文条目不足的精选页: ${enDigestUrl}`);
 }
 
 if (errors.length > 0) {

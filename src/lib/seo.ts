@@ -1,4 +1,4 @@
-import type { SiteConfig, WeeklyWatchlist } from './schema';
+import type { DailyDigest, DigestItem, ModelsLeaderboard, SiteConfig, WeeklyWatchlist } from './schema';
 import type { EnrichedIssue, EnrichedTopic, PersonProfile } from './data';
 import {
   localizedPath,
@@ -483,6 +483,80 @@ export function buildWatchlistJsonLd(
             url: c.personId
               ? new URL(localizedPath(`/people/${c.personId}/`, locale), site.domain).toString()
               : c.profileUrl,
+          })),
+        },
+      },
+    ],
+  };
+}
+
+export function buildModelsJsonLd(
+  site: SiteConfig,
+  models: ModelsLeaderboard,
+  breadcrumbs: BreadcrumbItem[],
+  locale: Locale
+) {
+  const url = new URL(localizedPath('/models/', locale), site.domain).toString();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(site),
+      breadcrumbNode(breadcrumbs, site.domain),
+      {
+        '@type': 'CollectionPage',
+        name: locale === 'en' ? 'AI Model Leaderboard — Epoch ECI & Live API Pricing' : '大模型实测榜 — Epoch ECI 与实时 API 价格',
+        description: locale === 'en' ? models.methodology.summaryEn : models.methodology.summary,
+        url,
+        inLanguage: locale === 'en' ? 'en' : 'zh-CN',
+        dateModified: models.capturedDate,
+        publisher: { '@id': `${site.domain}/#organization` },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: Math.min(30, models.entries.length),
+          itemListElement: models.entries.slice(0, 30).map((m) => ({
+            '@type': 'ListItem',
+            position: m.rank,
+            name: `${m.name} (${m.organization}) — ECI ${m.eciScore}`,
+            url: m.sourceUrl,
+          })),
+        },
+      },
+    ],
+  };
+}
+
+export function buildDigestJsonLd(
+  site: SiteConfig,
+  digest: DailyDigest,
+  items: DigestItem[],
+  breadcrumbs: BreadcrumbItem[],
+  locale: Locale
+) {
+  const url = new URL(localizedPath('/digest/', locale), site.domain).toString();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(site),
+      breadcrumbNode(breadcrumbs, site.domain),
+      {
+        '@type': 'CollectionPage',
+        name: locale === 'en' ? 'AI Daily Digest — Primary Lab & Builder Updates' : 'AI 精选动态 — 一手官方发布与工程实践',
+        description:
+          locale === 'en'
+            ? `Daily primary-source AI updates synced across ${digest.sources.length} official blogs, research papers, and practitioner feeds.`
+            : `每日同步 ${digest.sources.length} 个官方博客、研究论文与实践者一手信源的高信噪比 AI 精选动态。`,
+        url,
+        inLanguage: locale === 'en' ? 'en' : 'zh-CN',
+        dateModified: digest.capturedDate,
+        publisher: { '@id': `${site.domain}/#organization` },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: items.length,
+          itemListElement: items.map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: locale === 'en' ? (item.i18n?.en?.title ?? item.title) : item.title,
+            url: item.url,
           })),
         },
       },

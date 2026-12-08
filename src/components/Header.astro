@@ -18,6 +18,8 @@ const switchAria = isEn ? '切换到中文版' : 'Switch to English';
 
 const navItems = [
   { href: localizedPath('/', locale), label: isEn ? 'Leaderboard' : '本月榜单', match: (p: string) => p === homeHref },
+  { href: localizedPath('/digest/', locale), label: isEn ? 'AI Digest' : '精选动态', match: (p: string) => p.startsWith(localizedPath('/digest/', locale)) },
+  { href: localizedPath('/models/', locale), label: isEn ? 'Model Index' : '模型榜', match: (p: string) => p.startsWith(localizedPath('/models/', locale)) },
   { href: localizedPath('/topics/', locale), label: isEn ? 'Topics' : '主题', match: (p: string) => p.startsWith(localizedPath('/topics/', locale)) },
   { href: localizedPath('/watchlist/', locale), label: isEn ? 'Watchlist' : '新晋观察', match: (p: string) => p.startsWith(localizedPath('/watchlist/', locale)) },
   {
@@ -145,8 +147,8 @@ const navItems = [
   .brand-en { font-size: 10px; letter-spacing: 0.14em; color: var(--ink-muted); }
   .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
   .nav-list, .mobile-list { margin: 0; padding: 0; list-style: none; }
-  .nav-list { display: flex; gap: 4px; }
-  .nav-link { display: inline-flex; padding: 8px 11px; font-size: 14px; font-weight: 500; color: var(--ink-secondary); border-bottom: 2px solid transparent; white-space: nowrap; }
+  .nav-list { display: flex; gap: 2px; }
+  .nav-link { display: inline-flex; padding: 8px 9px; font-size: 13.5px; font-weight: 500; color: var(--ink-secondary); border-bottom: 2px solid transparent; white-space: nowrap; }
   .nav-link:hover { color: var(--navy-authority); text-decoration: none; }
   .nav-link.is-active { color: var(--navy-authority); font-weight: 600; border-bottom-color: var(--navy-authority); }
   .lang-switch {
@@ -168,7 +170,7 @@ const navItems = [
   .mobile-link { display: flex; justify-content: space-between; padding: 12px 4px; border-bottom: 1px solid var(--border-hairline); font-size: 15px; color: var(--ink-primary); }
   .mobile-link.is-active { color: var(--navy-authority); font-weight: 700; }
   .mobile-list li:last-child .mobile-link { border-bottom: none; }
-  @media (max-width: 960px) {
+  @media (max-width: 1080px) {
     .ledger-sub, .ledger-sep, .primary-nav { display: none; }
     .menu-btn { display: inline-flex; }
   }

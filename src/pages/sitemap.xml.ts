@@ -25,6 +25,24 @@ export const GET: APIRoute = ({ site }) => {
     { zhPath: '/about/', lastmod: pub, zhIndexable: true, enIndexable: true },
   ];
 
+  if (ds.models) {
+    pairs.push({
+      zhPath: '/models/',
+      lastmod: ds.models.capturedDate,
+      zhIndexable: ds.models.entries.length >= 3,
+      enIndexable: ds.enReadiness.models,
+    });
+  }
+
+  if (ds.digest) {
+    pairs.push({
+      zhPath: '/digest/',
+      lastmod: ds.digest.capturedDate,
+      zhIndexable: ds.digest.items.length >= 3,
+      enIndexable: ds.enReadiness.digest,
+    });
+  }
+
   if (ds.latestWatchlist) {
     pairs.push({
       zhPath: '/watchlist/',

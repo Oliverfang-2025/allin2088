@@ -17,6 +17,8 @@ Upgrade `allin2088.com` (AI实践榜 / AI Practitioners Index) from a Chinese-on
 | `/archive/` · `/en/archive/` | Archive Index | AI实践榜往期存档 / AI Practitioners Monthly Archive | Edition-by-edition KPI ledger & leader history | Always `index` | Page Worker |
 | `/about/` · `/en/about/` | About & Curator | 关于 AI实践榜 / About allin2088 Oliver Fang | Editorial independence pledge, curator identity, machine feeds | Always `index` | Page Worker |
 | `/watchlist/` · `/en/watchlist/` | Weekly Watchlist | 新晋 AI 实践者观察名单 / Weekly Rising AI Builders | 90-pt base estimate + recent evidence card | Auto `noindex` while empty | Data Worker |
+| `/models/` · `/en/models/` | Daily Model Leaderboard | 大模型实测榜 Epoch ECI / AI Model Leaderboard ECI & Pricing | Epoch AI ECI (CC BY 4.0) 95% CI + OpenRouter live API pricing & open-weights filter | `index` when `>= 3` models | Coordinator |
+| `/digest/` · `/en/digest/` | Daily Primary Digest | AI 精选动态一手发布 / AI Daily Primary-Source Digest | Direct official lab, tool, paper & builder feeds with primary links | `index` when `>= 3` items (`en` filtered by `hasCompleteDigestItemEn`) | Coordinator |
 | `/llms.txt` · `/llms-full.txt` · `/rss.xml` · `/en/rss.xml` | GEO & Syndication | AI crawler / ChatGPT / Claude / RSS discovery | Verifiable primary-source markdown dossier & XML feeds | Machine feeds | Coordinator |
 
 ## Shared Files & Single Owner
