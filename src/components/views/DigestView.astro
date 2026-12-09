@@ -50,14 +50,14 @@ const globalOnlyCount = visibleItems.length - cnDirectCount;
 
 const title = isEn
   ? 'AI Daily Digest: Primary Lab & Builder Updates'
-  : 'AI 精选动态：一手官方发布与工程实践';
+  : '每日 AI 实战动态：国内与海外一手发布';
 const description = digest
   ? isEn
     ? `Daily primary-source AI digest tracking ${visibleItems.length} curated updates across ${okSources.length} frontier labs, engineering blogs, daily papers, and ranked builders. Synced ${digest.capturedDate}.`
-    : `直连 ${okSources.length} 个官方博客、研究论文与上榜实践者一手信源，每日自动同步 ${visibleItems.length} 条高信噪比 AI 精选动态（更新于 ${digest.capturedDate}），全部附一手原文链接。`
+    : `AI实践榜每日 AI 实战动态：直连 ${okSources.length} 个国内直连与海外一手信源，自动同步 ${visibleItems.length} 条高信噪比动态（更新于 ${digest.capturedDate}），支持国内直连一键筛选并附原始出处。`
   : isEn
     ? 'Daily curated primary-source AI news and engineering updates synced for hands-on builders.'
-    : '直连一手官方博客与实践者信源的每日 AI 精选动态。';
+    : '直连国内与海外一手官方信源的每日 AI 实战精选动态。';
 ---
 
 <BaseLayout

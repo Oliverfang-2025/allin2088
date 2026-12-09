@@ -19,7 +19,9 @@
     "message": "数据按公开证据定期更新。",
     "messageEn": "Rankings update regularly from verifiable public evidence."
   },
-  "seo": {},
+  "seo": {
+    "indexNowKey": "d4ed0d4d8c3bdfb6451741005ea948d8"
+  },
   "subscription": {
     "apiBaseUrl": "https://subscribe.allin2088.com",
     "turnstileSiteKey": ""

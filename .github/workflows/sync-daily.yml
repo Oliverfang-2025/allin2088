@@ -84,6 +84,10 @@ jobs:
           fi
           npx wrangler deploy
 
+      - name: Notify IndexNow (Bing / ChatGPT / Yandex)
+        if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        run: npm run seo:indexnow
+
       - name: Trigger daily subscription dispatch (optional)
         if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         env:

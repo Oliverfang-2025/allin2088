@@ -21,12 +21,21 @@ import {
   parseCsv,
   parseRssOrAtom,
 } from './lib/sync-core.mjs';
-import { digestSchema, modelsLeaderboardSchema } from './lib/validate-core.mjs';
+import { digestSchema, modelsLeaderboardSchema, siteSchema } from './lib/validate-core.mjs';
 import {
   classifyUrlAccess,
   resolveChinaModelDirectLink,
   resolveCnHfModelMirror,
 } from './lib/access-core.mjs';
+import { buildIndexNowPayload, extractSitemapUrls } from './notify-indexnow.mjs';
+import {
+  CAMERA_PRESETS,
+  hitTestProjectedNodes,
+  layoutScoreNodes,
+  normalizeScorePoint,
+  projectPoint,
+  shortestAngleDelta,
+} from './lib/score-space-core.mjs';
 
 function makeTempDir(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -439,4 +448,150 @@ test('access-core classifies domestic vs global URLs and resolves verified China
     const mirror = resolveCnHfModelMirror(author);
     assert.ok(mirror && classifyUrlAccess(mirror) === 'cn-direct', `missing cn-direct ModelScope mirror for ${author}`);
   }
+});
+
+test('notify-indexnow extracts sitemap URLs, filters same-host, and validates Baidu/IndexNow site.seo fields', () => {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+  <urlset>
+    <url><loc>https://allin2088.com/</loc></url>
+    <url><loc>https://allin2088.com/digest/</loc></url>
+    <url><loc>https://allin2088.com/digest/</loc></url>
+    <url><loc>https://other.example/evil</loc></url>
+  </urlset>`;
+  const urls = extractSitemapUrls(xml);
+  assert.deepEqual(urls, [
+    'https://allin2088.com/',
+    'https://allin2088.com/digest/',
+    'https://other.example/evil',
+  ]);
+  const payload = buildIndexNowPayload(
+    { domain: 'https://allin2088.com', seo: { indexNowKey: 'abcdef1234567890' } },
+    urls
+  );
+  assert.equal(payload.host, 'allin2088.com');
+  assert.equal(payload.keyLocation, 'https://allin2088.com/abcdef1234567890.txt');
+  assert.deepEqual(payload.urlList, ['https://allin2088.com/', 'https://allin2088.com/digest/']);
+
+  const liveSite = JSON.parse(fs.readFileSync(path.resolve('data/site.json'), 'utf-8'));
+  assert.equal(
+    siteSchema.safeParse({
+      ...liveSite,
+      seo: { ...liveSite.seo, baiduSiteVerification: 'codeva-test1234', indexNowKey: 'abcdef1234567890' },
+    }).success,
+    true
+  );
+  assert.equal(
+    siteSchema.safeParse({
+      ...liveSite,
+      seo: { ...liveSite.seo, indexNowKey: 'short' },
+    }).success,
+    false
+  );
+});
+
+test('Score Space normalizes R/B/S into centered unit cube and enforces Cartesian orthogonal presets', () => {
+  assert.deepEqual(normalizeScorePoint({ reproducibility: 0, impact: 0, consistency: 0 }), {
+    x: -0.5,
+    y: -0.5,
+    z: 0.5,
+  });
+  assert.deepEqual(normalizeScorePoint({ reproducibility: 40, impact: 30, consistency: 20 }), {
+    x: 0.5,
+    y: 0.5,
+    z: -0.5,
+  });
+  // Clamps out-of-range inputs safely
+  assert.deepEqual(normalizeScorePoint({ reproducibility: 99, impact: -5, consistency: 40 }), {
+    x: 0.5,
+    y: 0.5,
+    z: 0.5,
+  });
+
+  const vp = { width: 460, height: 300 };
+  const lo = normalizeScorePoint({ reproducibility: 10, impact: 10, consistency: 5 });
+  const hiR = normalizeScorePoint({ reproducibility: 35, impact: 10, consistency: 5 });
+  const hiB = normalizeScorePoint({ reproducibility: 10, impact: 30, consistency: 5 });
+  const hiS = normalizeScorePoint({ reproducibility: 10, impact: 10, consistency: 20 });
+
+  // R×B top-down preset: higher R goes right, higher B goes up (smaller sy)
+  const rbLo = projectPoint(lo, CAMERA_PRESETS.rb, vp);
+  const rbHiR = projectPoint(hiR, CAMERA_PRESETS.rb, vp);
+  const rbHiB = projectPoint(hiB, CAMERA_PRESETS.rb, vp);
+  assert.ok(rbHiR.sx > rbLo.sx + 40, 'R×B preset must map higher R to the right');
+  assert.ok(rbHiB.sy < rbLo.sy - 40, 'R×B preset must map higher B upward');
+
+  // R×S front preset: higher R goes right, higher S goes up (smaller sy)
+  const rsLo = projectPoint(lo, CAMERA_PRESETS.rs, vp);
+  const rsHiR = projectPoint(hiR, CAMERA_PRESETS.rs, vp);
+  const rsHiS = projectPoint(hiS, CAMERA_PRESETS.rs, vp);
+  assert.ok(rsHiR.sx > rsLo.sx + 40, 'R×S preset must map higher R to the right');
+  assert.ok(rsHiS.sy < rsLo.sy - 40, 'R×S preset must map higher S upward');
+
+  assert.ok(Math.abs(shortestAngleDelta(0.1, Math.PI * 2 - 0.1) + 0.2) < 1e-6);
+});
+
+test('Score Space deterministic anti-overlap layout handles exact ties, 0-tested data, and Top 100 scale', () => {
+  // 100-builder stress fixture including 10 exact coordinate ties and 0 tested entries
+  const synthetic = Array.from({ length: 100 }, (_, i) => ({
+    id: `builder-${String(i + 1).padStart(3, '0')}`,
+    rank: i + 1,
+    oliverTested: false,
+    scores:
+      i < 10
+        ? { reproducibility: 20, impact: 20, consistency: 15, oliverBonus: 0, total: 55 }
+        : {
+            reproducibility: 10 + ((i * 7) % 31),
+            impact: [10, 20, 30][i % 3],
+            consistency: [10, 15, 20][i % 3],
+            oliverBonus: 0,
+            total: 40,
+          },
+  }));
+
+  const firstRun = layoutScoreNodes(synthetic);
+  const secondRun = layoutScoreNodes(synthetic);
+  assert.deepEqual(firstRun, secondRun, 'layoutScoreNodes must be strictly deterministic');
+
+  // Verify raw scores untouched, bounded offset, cube bounds, and no zero-distance collisions in tie group
+  for (const node of firstRun) {
+    assert.ok(node.x >= -0.486 && node.x <= 0.486);
+    assert.ok(node.y >= -0.486 && node.y <= 0.486);
+    assert.ok(node.z >= -0.486 && node.z <= 0.486);
+    const offset = Math.hypot(node.x - node.rawX, node.y - node.rawY, node.z - node.rawZ);
+    assert.ok(offset <= 0.062, `node ${node.id} offset ${offset} exceeded bound`);
+  }
+
+  const ties = firstRun.slice(0, 10);
+  for (let i = 0; i < ties.length; i++) {
+    for (let j = i + 1; j < ties.length; j++) {
+      const dist = Math.hypot(ties[i].x - ties[j].x, ties[i].y - ties[j].y, ties[i].z - ties[j].z);
+      assert.ok(dist > 0.01, `tied builders ${ties[i].id} & ${ties[j].id} collapsed at dist=${dist}`);
+    }
+  }
+
+  // Real current issue dataset check
+  const live = validateAllData(path.resolve(process.cwd(), 'data'));
+  assert.equal(live.ok, true);
+  const latest = live.data.issues[live.data.issues.length - 1];
+  const liveNodes = layoutScoreNodes(
+    latest.entries.map((e) => ({ id: e.personId, rank: e.rank, scores: e.scores }))
+  );
+  for (let i = 0; i < liveNodes.length; i++) {
+    for (let j = i + 1; j < liveNodes.length; j++) {
+      const d = Math.hypot(
+        liveNodes[i].x - liveNodes[j].x,
+        liveNodes[i].y - liveNodes[j].y,
+        liveNodes[i].z - liveNodes[j].z
+      );
+      assert.ok(d >= 0.03, `live builders ${liveNodes[i].id} & ${liveNodes[j].id} too close (${d})`);
+    }
+  }
+});
+
+test('Score Space hitTestProjectedNodes prioritizes matched nodes over dimmed ghosts', () => {
+  const ghost = { sx: 100, sy: 100, depth: 0.4, radius: 5, matched: false, node: { id: 'ghost' } };
+  const active = { sx: 106, sy: 103, depth: -0.1, radius: 5, matched: true, node: { id: 'active' } };
+  const hit = hitTestProjectedNodes([ghost, active], 101, 101, 20);
+  assert.equal(hit?.node.id, 'active');
+  assert.equal(hitTestProjectedNodes([ghost, active], 240, 240, 20), null);
 });

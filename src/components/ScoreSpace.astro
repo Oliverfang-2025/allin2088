@@ -1,0 +1,554 @@
+---
+import type { EnrichedIssue } from '@/lib/data';
+import { formatScore, safeJsonLd } from '@/lib/format';
+import { localizedPath, pickEntryCopy, pickPersonCopy, type Locale } from '@/lib/i18n';
+import type { ScoreSpacePayload } from '@/lib/score-space';
+
+interface Props {
+  issue: EnrichedIssue;
+  locale?: Locale;
+}
+
+const { issue, locale = 'zh' } = Astro.props;
+const isEn = locale === 'en';
+
+const payload: ScoreSpacePayload = {
+  issueId: issue.id,
+  locale,
+  testedCount: issue.stats.testedCount,
+  nodes: issue.entries.map((entry) => {
+    const pCopy = pickPersonCopy(entry.person, locale);
+    const eCopy = pickEntryCopy(entry, locale);
+    return {
+      id: entry.personId,
+      rank: entry.rank,
+      name: pCopy.name,
+      handle: entry.person.handle,
+      href: localizedPath(`/people/${entry.personId}/`, locale),
+      oneLineReason: eCopy.oneLineReason,
+      oliverTested: entry.oliverTested,
+      isBenchmark: Boolean(entry.person.isBenchmark),
+      scores: {
+        reproducibility: entry.scores.reproducibility,
+        impact: entry.scores.impact,
+        consistency: entry.scores.consistency,
+        oliverBonus: entry.scores.oliverBonus,
+        total: entry.scores.total,
+      },
+    };
+  }),
+};
+
+const leader = payload.nodes[0];
+const regionAria = isEn
+  ? `Interactive 3D Score Space plotting ${payload.nodes.length} ranked AI practitioners by Reproducibility, Impact, and 90-Day Consistency. Use Left and Right arrow keys to inspect builders, Enter to open dossier, Escape to clear.`
+  : `交互式三维评分空间，按可复现性、受益规模与90天持续性映射当期 ${payload.nodes.length} 位实践者。按左右方向键巡检实践者，按回车进入档案，按 Esc 清除锁定。`;
+---
+
+<div class="ss-shell" data-score-space data-issue-id={issue.id}>
+  <div class="ss-topbar">
+    <div class="ss-title-grp num">
+      <span class="ss-live-dot" aria-hidden="true"></span>
+      <span class="ss-kicker">{isEn ? 'SCORE SPACE · R×B×S' : '三维评分空间 · R×B×S'}</span>
+    </div>
+    <div class="ss-presets" role="group" aria-label={isEn ? 'Camera projection presets' : '坐标系视角切换'}>
+      <button type="button" class="ss-preset is-active num" data-ss-preset="iso" aria-pressed="true">3D</button>
+      <button type="button" class="ss-preset num" data-ss-preset="rb" aria-pressed="false">R×B</button>
+      <button type="button" class="ss-preset num" data-ss-preset="rs" aria-pressed="false">R×S</button>
+    </div>
+  </div>
+
+  <div
+    class="ss-stage"
+    data-ss-stage
+    tabindex="0"
+    role="region"
+    aria-label={regionAria}
+  >
+    <canvas class="ss-canvas" data-ss-canvas></canvas>
+
+    <div class="ss-empty" data-ss-empty hidden>
+      <span class="ss-empty-pill">{isEn ? 'No matching practitioners in current filter' : '当前筛选无匹配实践者'}</span>
+    </div>
+
+    <div class="ss-card" data-ss-card hidden>
+      <div class="ss-card-head">
+        <div class="ss-card-id">
+          <span class="ss-card-rank num" data-ss-card-rank>#01</span>
+          <strong class="ss-card-name" data-ss-card-name></strong>
+          <span class="ss-card-handle num" data-ss-card-handle></span>
+        </div>
+        <div class="ss-card-head-r">
+          <span class="ss-card-total num"><span data-ss-card-total>0</span><small>/100</small></span>
+          <button
+            type="button"
+            class="ss-card-close"
+            data-ss-card-close
+            aria-label={isEn ? 'Dismiss selection' : '关闭检视卡'}
+            hidden
+          >×</button>
+        </div>
+      </div>
+
+      <div class="ss-card-scores num">
+        <span class="ss-chip"><span>{isEn ? 'R' : '复'}</span><strong data-ss-card-r>0</strong><small>/40</small></span>
+        <span class="ss-chip"><span>{isEn ? 'B' : '规'}</span><strong data-ss-card-b>0</strong><small>/30</small></span>
+        <span class="ss-chip"><span>{isEn ? 'S' : '续'}</span><strong data-ss-card-s>0</strong><small>/20</small></span>
+        <span class="ss-chip ss-chip-t" data-ss-card-t-chip><span>{isEn ? 'T' : '测'}</span><strong data-ss-card-t>0</strong></span>
+      </div>
+
+      <p class="ss-card-reason" data-ss-card-reason></p>
+
+      <div class="ss-card-actions" data-ss-card-actions hidden>
+        <button type="button" class="ss-act-btn" data-ss-locate>
+          {isEn ? 'Locate in Board ↓' : '定位到榜单 ↓'}
+        </button>
+        <a href={leader?.href ?? localizedPath('/', locale)} class="ss-act-link" data-ss-profile>
+          {isEn ? 'View Dossier →' : '查看完整档案 →'}
+        </a>
+      </div>
+      <div class="ss-card-preview-tip num" data-ss-card-preview-tip>
+        {isEn ? 'Click node to lock actions' : '点击节点锁定操作'}
+      </div>
+    </div>
+
+    <noscript>
+      <div class="ss-noscript">
+        <p class="ss-ns-title num">{isEn ? '3D SCORE SPACE · STATIC SUMMARY' : '三维评分空间 · 静态摘要'}</p>
+        {leader && (
+          <p class="ss-ns-body">
+            {isEn
+              ? `#01 ${leader.name} (${leader.handle}) leads at R ${formatScore(leader.scores.reproducibility)}/40 · B ${formatScore(leader.scores.impact)}/30 · S ${formatScore(leader.scores.consistency)}/20 (Total ${formatScore(leader.scores.total)}). Enable JavaScript to orbit the 3D coordinate space.`
+              : `#01 ${leader.name}（${leader.handle}）以可复现 ${formatScore(leader.scores.reproducibility)}/40 · 规模 ${formatScore(leader.scores.impact)}/30 · 持续 ${formatScore(leader.scores.consistency)}/20（总分 ${formatScore(leader.scores.total)}）领跑。启用 JavaScript 可实时旋转交互浏览。`}
+          </p>
+        )}
+      </div>
+    </noscript>
+  </div>
+
+  <div class="ss-footer num">
+    <div class="ss-legend">
+      <span class="ss-leg"><i class="ss-dot ss-dot-gold"></i>#1</span>
+      <span class="ss-leg"><i class="ss-dot ss-dot-top3"></i>Top 2–3</span>
+      <span class="ss-leg"><i class="ss-dot ss-dot-tested"></i>{isEn ? 'Field-Tested' : '精选实测'}</span>
+    </div>
+    <span class="ss-hint" data-ss-hint>
+      {isEn ? 'Drag to orbit · Click to focus' : '拖拽旋转 · 点击检视'}
+    </span>
+  </div>
+
+  <script type="application/json" data-score-space-payload set:html={safeJsonLd(payload)} />
+</div>
+
+<script>
+  import { initAllScoreSpaces } from '@/lib/score-space-client';
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAllScoreSpaces, { once: true });
+  } else {
+    initAllScoreSpaces();
+  }
+</script>
+
+<style>
+  .ss-shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 312px;
+    background:
+      radial-gradient(ellipse at 74% 22%, rgba(28, 86, 146, 0.42) 0%, rgba(11, 45, 82, 0.28) 46%, rgba(6, 21, 41, 0.96) 100%),
+      #061529;
+    border: 1px solid #163A63;
+    border-radius: var(--radius-sharp);
+    color: #E2EEFA;
+    overflow: hidden;
+    box-shadow: inset 0 1px 0 rgba(245, 197, 91, 0.32), 0 1px 2px rgba(13, 22, 38, 0.08);
+  }
+  .ss-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(147, 197, 253, 0.08), rgba(245, 197, 91, 0.65) 48%, rgba(147, 197, 253, 0.45) 75%, rgba(147, 197, 253, 0.08));
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .ss-topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 11px 6px;
+    border-bottom: 1px solid rgba(147, 197, 253, 0.12);
+    background: rgba(5, 18, 36, 0.46);
+  }
+  .ss-title-grp {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .ss-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #F5C55B;
+    box-shadow: 0 0 8px rgba(245, 197, 91, 0.85);
+    flex-shrink: 0;
+  }
+  .ss-kicker {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(219, 234, 254, 0.9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ss-presets {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    background: rgba(6, 20, 39, 0.72);
+    border: 1px solid rgba(147, 197, 253, 0.2);
+    border-radius: var(--radius-sharp);
+    flex-shrink: 0;
+  }
+  .ss-preset {
+    padding: 2px 7px;
+    min-height: 22px;
+    border: 1px solid transparent;
+    border-radius: 1px;
+    background: transparent;
+    color: rgba(186, 214, 245, 0.78);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  }
+  .ss-preset:hover {
+    color: #fff;
+    background: rgba(147, 197, 253, 0.12);
+  }
+  .ss-preset.is-active {
+    background: rgba(245, 197, 91, 0.18);
+    border-color: rgba(245, 197, 91, 0.52);
+    color: #FDE68A;
+  }
+
+  .ss-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 244px;
+    outline: none;
+  }
+  .ss-stage:focus-visible {
+    box-shadow: inset 0 0 0 2px rgba(245, 197, 91, 0.78);
+  }
+  .ss-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .ss-empty {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    pointer-events: none;
+  }
+  .ss-empty-pill {
+    padding: 6px 12px;
+    background: rgba(6, 21, 41, 0.88);
+    border: 1px solid rgba(147, 197, 253, 0.28);
+    border-radius: var(--radius-sharp);
+    font-size: 12px;
+    color: rgba(219, 234, 254, 0.88);
+  }
+
+  .ss-card {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    z-index: 3;
+    max-width: 312px;
+    padding: 8px 10px;
+    background: rgba(6, 20, 40, 0.93);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(147, 197, 253, 0.34);
+    border-radius: var(--radius-sharp);
+    box-shadow: 0 10px 24px rgba(2, 10, 22, 0.54);
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ss-card.is-locked {
+    pointer-events: auto;
+    border-color: rgba(245, 197, 91, 0.65);
+  }
+  .ss-card.is-rank-1 {
+    border-left: 3px solid #F5C55B;
+  }
+  .ss-card.is-tested {
+    border-left: 3px solid #E04F55;
+  }
+  .ss-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ss-card-id {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    min-width: 0;
+  }
+  .ss-card-rank {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FDE68A;
+    flex-shrink: 0;
+  }
+  .ss-card-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ss-card-handle {
+    font-size: 11px;
+    color: rgba(186, 214, 245, 0.72);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ss-card-head-r {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .ss-card-total {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #93C5FD;
+  }
+  .ss-card.is-rank-1 .ss-card-total {
+    color: #F8D070;
+  }
+  .ss-card-total small {
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(186, 214, 245, 0.62);
+  }
+  .ss-card-close {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid rgba(147, 197, 253, 0.25);
+    border-radius: 2px;
+    background: rgba(147, 197, 253, 0.08);
+    color: #E2EEFA;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-grid;
+    place-items: center;
+  }
+  .ss-card-close:hover {
+    background: rgba(147, 197, 253, 0.22);
+  }
+
+  .ss-card-scores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .ss-chip {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 2px;
+    padding: 2px 4px;
+    background: rgba(147, 197, 253, 0.08);
+    border: 1px solid rgba(147, 197, 253, 0.16);
+    border-radius: 2px;
+    font-size: 10.5px;
+    color: rgba(186, 214, 245, 0.8);
+    white-space: nowrap;
+  }
+  .ss-chip strong {
+    color: #fff;
+    font-weight: 700;
+  }
+  .ss-chip small {
+    font-size: 9px;
+    color: rgba(186, 214, 245, 0.56);
+  }
+  .ss-chip-t.is-positive {
+    background: rgba(159, 29, 34, 0.34);
+    border-color: rgba(224, 79, 85, 0.62);
+    color: #FCA5A5;
+  }
+  .ss-chip-t.is-positive strong {
+    color: #FECACA;
+  }
+
+  .ss-card-reason {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: rgba(219, 234, 254, 0.86);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .ss-card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 3px;
+    border-top: 1px solid rgba(147, 197, 253, 0.14);
+  }
+  .ss-act-btn,
+  .ss-act-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 9px;
+    min-height: 26px;
+    border-radius: var(--radius-sharp);
+    font-size: 11.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+  .ss-act-btn {
+    background: rgba(147, 197, 253, 0.12);
+    border: 1px solid rgba(147, 197, 253, 0.3);
+    color: #E2EEFA;
+  }
+  .ss-act-btn:hover {
+    background: rgba(147, 197, 253, 0.22);
+    border-color: rgba(186, 230, 253, 0.55);
+  }
+  .ss-act-link {
+    background: #F5C55B;
+    border: 1px solid #F5C55B;
+    color: #081A30;
+  }
+  .ss-act-link:hover {
+    background: #FDE68A;
+    color: #081A30;
+    text-decoration: none;
+  }
+  .ss-card-preview-tip {
+    font-size: 10px;
+    color: rgba(186, 214, 245, 0.62);
+    letter-spacing: 0.03em;
+  }
+
+  .ss-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 11px 7px;
+    border-top: 1px solid rgba(147, 197, 253, 0.12);
+    background: rgba(5, 18, 36, 0.52);
+    font-size: 10px;
+    color: rgba(186, 214, 245, 0.72);
+  }
+  .ss-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ss-leg {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .ss-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .ss-dot-gold {
+    background: #F8D070;
+    box-shadow: 0 0 6px rgba(248, 208, 112, 0.8);
+  }
+  .ss-dot-top3 {
+    background: #BAE6FD;
+  }
+  .ss-dot-tested {
+    background: transparent;
+    border: 1.5px solid #E04F55;
+  }
+  .ss-hint {
+    white-space: nowrap;
+    color: rgba(186, 214, 245, 0.64);
+    transition: opacity 0.35s ease;
+  }
+  .ss-hint.is-dismissed {
+    opacity: 0;
+  }
+
+  .ss-noscript {
+    padding: 18px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ss-ns-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FDE68A;
+    letter-spacing: 0.08em;
+  }
+  .ss-ns-body {
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: rgba(219, 234, 254, 0.88);
+  }
+
+  @media (max-width: 1040px) {
+    .ss-shell { min-height: 280px; }
+    .ss-stage { min-height: 214px; }
+  }
+  @media (max-width: 640px) {
+    .ss-shell { min-height: 256px; }
+    .ss-stage { min-height: 190px; }
+    .ss-hint { display: none; }
+    .ss-card { max-width: none; padding: 8px 9px; }
+  }
+</style>

@@ -78,6 +78,8 @@ export const siteSchema = strictObj({
   seo: strictObj({
     googleSiteVerification: str(4, 160).optional(),
     bingSiteVerification: str(4, 160).optional(),
+    baiduSiteVerification: str(4, 160).optional(),
+    indexNowKey: z.string().regex(/^[a-zA-Z0-9-]{8,128}$/, 'indexNowKey 仅允许 8–128 位字母、数字或连字符').optional(),
   }).optional(),
   subscription: strictObj({
     apiBaseUrl: httpUrlSchema,

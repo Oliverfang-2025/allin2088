@@ -70,3 +70,7 @@ jobs:
             unset CLOUDFLARE_ACCOUNT_ID
           fi
           npx wrangler deploy
+
+      - name: Notify IndexNow (Bing / ChatGPT / Yandex)
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'
+        run: npm run seo:indexnow

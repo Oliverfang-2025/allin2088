@@ -20,6 +20,7 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
   class="board-section"
   id={`ranking-board-${issue.id}`}
   data-ranking-board
+  data-issue-id={issue.id}
   data-unit-label={isEn ? 'builders' : '人'}
   data-empty-tested={isEn ? 'No curated creator field-test entries in this edition yet.' : '当前暂无精选博主实测记录。'}
   data-empty-default={isEn ? 'No matching practitioners found.' : '没有匹配的实践者。'}
@@ -91,6 +92,7 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
           <li
             class:list={['rank-item', { 'is-top-1': entry.rank === 1, 'is-top-3': entry.rank === 2 || entry.rank === 3 }]}
             data-entry-item
+            data-person-id={entry.personId}
             data-rank={entry.rank}
             data-repro={entry.scores.reproducibility}
             data-impact={entry.scores.impact}
@@ -192,6 +194,7 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
 
       const items = Array.from(list.querySelectorAll('[data-entry-item]')).map((el) => ({
         el,
+        personId: el.dataset.personId || '',
         rank: Number(el.dataset.rank),
         repro: Number(el.dataset.repro),
         impact: Number(el.dataset.impact),
@@ -201,11 +204,14 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
         hasRepro: el.dataset.hasRepro === '1',
         search: el.dataset.search || '',
       }));
+      const issueId = board.dataset.issueId || '';
+      const itemByPersonId = new Map(items.map((it) => [it.personId, it]));
 
       let filter = 'all';
       let query = '';
       let sortBy = 'rank';
       let lastSort = 'rank';
+      let locatedTimer = 0;
 
       const keyMap = { reproducibility: 'repro', impact: 'impact', consistency: 'consist' };
       function apply() {
@@ -218,6 +224,7 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
           lastSort = sortBy;
         }
         let visible = 0;
+        const visibleIds = [];
         for (const it of items) {
           const ok =
             (filter !== 'tested' || it.tested) &&
@@ -225,7 +232,10 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
             (filter !== 'has-repro' || it.hasRepro) &&
             (!query || it.search.includes(query));
           it.el.hidden = !ok;
-          if (ok) visible++;
+          if (ok) {
+            visible++;
+            if (it.personId) visibleIds.push(it.personId);
+          }
         }
         if (countEl) countEl.textContent = `${visible} / ${items.length} ${board.dataset.unitLabel || '人'}`;
         if (emptyEl) {
@@ -236,6 +246,23 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
               : (board.dataset.emptyDefault || '没有匹配的实践者。');
           }
         }
+        if (issueId) {
+          document.dispatchEvent(new CustomEvent('allin:board-state', {
+            detail: { issueId, visibleIds, sortBy, filter, query },
+          }));
+        }
+      }
+
+      function resetAllFilters() {
+        filter = 'all'; query = ''; sortBy = 'rank';
+        if (searchInput) searchInput.value = '';
+        if (sortSelect) sortSelect.value = 'rank';
+        filterBtns.forEach((b) => {
+          const act = b.dataset.filter === 'all';
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-pressed', String(act));
+        });
+        apply();
       }
 
       filterBtns.forEach((btn) =>
@@ -251,17 +278,51 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
       );
       searchInput?.addEventListener('input', (e) => { query = (e.target.value || '').trim().toLowerCase(); apply(); });
       sortSelect?.addEventListener('change', (e) => { sortBy = e.target.value || 'rank'; apply(); });
-      resetBtn?.addEventListener('click', () => {
-        filter = 'all'; query = ''; sortBy = 'rank';
-        if (searchInput) searchInput.value = '';
-        if (sortSelect) sortSelect.value = 'rank';
-        filterBtns.forEach((b) => {
-          const act = b.dataset.filter === 'all';
-          b.classList.toggle('is-active', act);
-          b.setAttribute('aria-pressed', String(act));
+      resetBtn?.addEventListener('click', resetAllFilters);
+
+      // Bidirectional hover & focus sync with Score Space
+      if (issueId) {
+        let hoveredPersonId = null;
+        function emitBoardHover(pid) {
+          if (hoveredPersonId === pid) return;
+          hoveredPersonId = pid;
+          document.dispatchEvent(new CustomEvent('allin:board-hover', {
+            detail: { issueId, personId: pid },
+          }));
+        }
+        for (const it of items) {
+          it.el.addEventListener('pointerenter', () => emitBoardHover(it.personId));
+          it.el.addEventListener('focusin', () => emitBoardHover(it.personId));
+        }
+        list.addEventListener('pointerleave', () => emitBoardHover(null));
+        list.addEventListener('focusout', (e) => {
+          if (!list.contains(e.relatedTarget)) emitBoardHover(null);
         });
-        apply();
-      });
+
+        document.addEventListener('allin:space-highlight', (evt) => {
+          const d = evt.detail;
+          if (!d || d.issueId !== issueId) return;
+          for (const it of items) {
+            it.el.classList.toggle('is-space-active', Boolean(d.personId && it.personId === d.personId));
+          }
+        });
+
+        document.addEventListener('allin:space-locate', (evt) => {
+          const d = evt.detail;
+          if (!d || d.issueId !== issueId || !d.personId) return;
+          const target = itemByPersonId.get(d.personId);
+          if (!target) return;
+          if (target.el.hidden) resetAllFilters();
+          const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          target.el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+          for (const it of items) it.el.classList.remove('is-space-located');
+          target.el.classList.add('is-space-located');
+          if (locatedTimer) window.clearTimeout(locatedTimer);
+          locatedTimer = window.setTimeout(() => {
+            target.el.classList.remove('is-space-located');
+          }, 1800);
+        });
+      }
     });
   })();
 </script>
@@ -308,6 +369,9 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
   .rank-item:last-child { border-bottom: none; }
   .rank-item.is-top-1 { box-shadow: inset 3px 0 0 var(--seal-gold); }
   .rank-item.is-top-3 { box-shadow: inset 3px 0 0 var(--navy-authority); }
+  .rank-item.is-space-active { background: var(--navy-tint); box-shadow: inset 3px 0 0 var(--navy-authority); }
+  .rank-item.is-top-1.is-space-active { background: var(--seal-gold-bg); box-shadow: inset 3px 0 0 var(--seal-gold); }
+  .rank-item.is-space-located { background: var(--seal-gold-bg); box-shadow: inset 4px 0 0 var(--seal-gold), 0 0 0 1px rgba(154, 103, 0, 0.35); }
   .c-center { text-align: center; }
   .c-right { text-align: right; }
   .rank-num { font-size: 20px; font-weight: 700; color: var(--ink-primary); letter-spacing: -0.02em; }

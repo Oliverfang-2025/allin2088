@@ -64,6 +64,9 @@ const rssTitle = locale === 'en' ? `${site.siteEnglishName} RSS Feed` : `${site.
     {site.seo?.bingSiteVerification && (
       <meta name="msvalidate.01" content={site.seo.bingSiteVerification} />
     )}
+    {site.seo?.baiduSiteVerification && (
+      <meta name="baidu-site-verification" content={site.seo.baiduSiteVerification} />
+    )}
     <meta property="og:site_name" content={`${pickSiteName(site, locale)} · allin2088.com`} />
     <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'zh_CN'} />
     {alternateUrls && (

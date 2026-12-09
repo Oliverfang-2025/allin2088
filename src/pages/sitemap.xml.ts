@@ -13,12 +13,17 @@ export const GET: APIRoute = ({ site }) => {
   const ds = getDataset();
   const origin = site?.toString() ?? ds.site.domain;
   const pub = ds.latestIssue.publishedAt;
+  const siteLastmod =
+    [pub, ds.digest?.capturedDate, ds.models?.capturedDate]
+      .filter((d): d is string => Boolean(d))
+      .sort()
+      .at(-1) ?? pub;
   const latestEnReady = Boolean(ds.enReadiness.issues.get(ds.latestIssue.id));
   const hasZhTopics = ds.topics.some((t) => t.isIndexable);
   const hasEnTopics = ds.topics.some((t) => t.enIndexable);
 
   const pairs: SitemapPair[] = [
-    { zhPath: '/', lastmod: pub, zhIndexable: true, enIndexable: latestEnReady },
+    { zhPath: '/', lastmod: siteLastmod, zhIndexable: true, enIndexable: latestEnReady },
     { zhPath: '/topics/', lastmod: pub, zhIndexable: hasZhTopics, enIndexable: hasEnTopics },
     { zhPath: '/archive/', lastmod: pub, zhIndexable: true, enIndexable: true },
     { zhPath: '/methodology/', lastmod: pub, zhIndexable: true, enIndexable: true },

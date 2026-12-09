@@ -6,9 +6,10 @@ dist/
 .astro/
 .wrangler/
 
-# Internal planning notes & upstream staging package (not committed to public repo)
+# Internal planning notes, private vault & upstream staging package (not committed to public repo)
 _ranking-data/
 allin2088-建站需求.md
+vault/
 
 # Logs & OS
 npm-debug.log*

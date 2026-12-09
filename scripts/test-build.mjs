@@ -146,6 +146,14 @@ assertFileExists('digest/brief.txt');
 const sitemapAbs = assertFileExists('sitemap.xml');
 const sitemapXml = sitemapAbs ? fs.readFileSync(sitemapAbs, 'utf-8') : '';
 
+if (site.seo?.indexNowKey) {
+  const keyFile = `${site.seo.indexNowKey}.txt`;
+  const keyAbs = assertFileExists(keyFile);
+  if (keyAbs && fs.readFileSync(keyAbs, 'utf-8').trim() !== site.seo.indexNowKey) {
+    errors.push(`dist/${keyFile} 内容与 data/site.json [seo.indexNowKey] 不一致`);
+  }
+}
+
 // 2. Verify OG PNG artifacts (zh + en + topics + models + digest)
 const ogFiles = [
   'og/default.png', 'og/en/default.png',
@@ -330,10 +338,13 @@ for (const f of htmlFiles) {
 
 // 6. Parse sitemap.xml & enforce strict noindex / hreflang consistency
 const sitemapEntries = new Map();
+const sitemapLastmod = new Map();
 for (const block of sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
   const locMatch = block[1].match(/<loc>([^<]+)<\/loc>/);
   if (!locMatch) continue;
   const loc = locMatch[1].trim();
+  const lmMatch = block[1].match(/<lastmod>([^<]+)<\/lastmod>/);
+  if (lmMatch) sitemapLastmod.set(loc, lmMatch[1].trim());
   const xlinks = new Map();
   for (const xm of block[1].matchAll(/<xhtml:link\b[^>]*rel="alternate"[^>]*>/g)) {
     const langM = xm[0].match(/hreflang="([^"]+)"/);
@@ -341,6 +352,12 @@ for (const block of sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
     if (langM && hrefM) xlinks.set(langM[1], hrefM[1]);
   }
   sitemapEntries.set(loc, xlinks);
+}
+
+const homeLastmod = sitemapLastmod.get(`${origin}/`) ?? '';
+const expectedFreshMin = [digest?.capturedDate, models?.capturedDate].filter(Boolean).sort().at(-1) ?? '';
+if (expectedFreshMin && homeLastmod < expectedFreshMin) {
+  errors.push(`dist/sitemap.xml 首页 <lastmod> (${homeLastmod}) 落后于每日最新数据日期 (${expectedFreshMin})`);
 }
 
 for (const info of pageInfoByRel.values()) {
