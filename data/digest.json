@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-09T00:46:41.178Z",
+  "capturedAt": "2026-12-09T11:53:05.476Z",
   "capturedDate": "2026-12-09",
   "aiSummarized": false,
   "sources": [
@@ -182,15 +182,105 @@
   ],
   "items": [
     {
-      "id": "8b2fd3e2c54f93e3",
-      "title": "2026 具身智能路线大复盘：喧嚣退潮后，哪条路径能真正留在牌桌上？｜专访视启未来CEO张磊",
+      "id": "29fce70488a95351",
+      "title": "腾讯混元 / 元宝 开源发布 WePocketModel1.0-2B-MLX-4bit",
+      "originalTitle": "Tencent AI open-weights release: WePocketModel1.0-2B-MLX-4bit",
+      "summary": "腾讯混元 / 元宝 在 Hugging Face 官方仓库开源发布 tencent/WePocketModel1.0-2B-MLX-4bit（任务类型：image-text-to-text，社区 Likes 1），点击直达模型权重与技术卡片。",
+      "category": "models",
+      "sourceId": "cn-hf-models",
+      "sourceName": "国产大模型官方开源发布",
+      "sourceNameEn": "China AI Labs Open-Weights Releases",
+      "url": "https://huggingface.co/tencent/WePocketModel1.0-2B-MLX-4bit",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/Tencent",
+      "cnDirectLabel": "魔搭社区",
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Tencent AI open-weights release: WePocketModel1.0-2B-MLX-4bit",
+          "summary": "Official Hugging Face open-weights release tencent/WePocketModel1.0-2B-MLX-4bit by Tencent AI (image-text-to-text, 1 community likes). Open the model card for weights and specs."
+        }
+      }
+    },
+    {
+      "id": "04a42d07f1cfc0b6",
+      "title": "“Vibe Coding 坑死人”：明星平台突然停服，留给150万用户一堆跑不通的AI代码",
       "originalTitle": null,
       "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "infoq-cn",
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/kupGRTduJe8RMW5qizd9",
+      "url": "https://www.infoq.cn/article/21oodbFCfk9S5Hm8GRxK",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "06541cfec6bc7d05",
+      "title": "当 Agent 轨迹成为核心数据：蚂蚁 Stargazer 数据引擎实践｜AICon北京",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/1aiAhllDfNvmrdI7eAmg",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents"
+      ]
+    },
+    {
+      "id": "0fc82d38e312d9f8",
+      "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+      "originalTitle": null,
+      "summary": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/9/dbshare-town/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "dbshare.town publishes SQLite databases via AT Protocol and Bluesky",
+          "summary": "dbshare.town by Alex Garcia is a neat new platform for sharing SQLite databases on top of Bluesky's AT Protocol distributed social network. AT Protocol is mostly used for social media posts, images, and videos, but the underlying PDS (Personal Data Server) mechanism can host…"
+        }
+      }
+    },
+    {
+      "id": "230821f935deff9d",
+      "title": "从 XCTest 迁到 Swift Testing：1 万个测试，Depop 让 AI 跑流程，脚本做转换",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/Uc6JvkayjRqPqUiCXx2p",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -200,15 +290,255 @@
       "tags": []
     },
     {
-      "id": "f75c7ffed3e18351",
-      "title": "谷歌 Gemini 4 Neon缓存搬上SSD：免费存储12小时，命中直接打0.5折",
+      "id": "2717526ae8b5a0df",
+      "title": "DigitalOcean MicroVM 正式可用：通过隔离、可恢复的虚拟机简化智能体工作流",
       "originalTitle": null,
       "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "infoq-cn",
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM",
+      "url": "https://www.infoq.cn/article/qDA1wQ4PuCjesyjQjSKq",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "2b8355a8775fd124",
+      "title": "基于 Amazon Bedrock AgentCore，SailPoint 如何实现 AI Agent 的身份安全治理",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "engineering",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/4f6lMwhr64pRY1hEo9FZ",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents",
+        "Security"
+      ]
+    },
+    {
+      "id": "3cb14e4ce29903c5",
+      "title": "中国信通院全球大模型测试结果公布 榜单前十中MiniMax M4为“国模独苗”",
+      "originalTitle": null,
+      "summary": "代码能力专项TOP10 国模仅剩MiniMax M4",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/516144.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "4b6d78ced8e3e796",
+      "title": "浙大校友三年2夺NeurIPS最佳论文！英伟达开源模型加冕",
+      "originalTitle": null,
+      "summary": "整个11月都焦头烂额的英伟达，在12月迎来了学术界的最高认可。",
+      "category": "papers",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/516163.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights",
+        "Research"
+      ]
+    },
+    {
+      "id": "601229284d7bff2e",
+      "title": "这，就是2026中国AI的风向标！最值得关注的公司、产品、人物和方案，都在这里了",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/516096.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "6eccba4407ee311e",
+      "title": "昆仑万维Skywork AI推出全球首个全音频一体化模型SkyAudio",
+      "originalTitle": null,
+      "summary": "SkyAudio 将声音理解、生成与编辑连接到具体创作流程中",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/516116.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "8a7d1a62092ecfa4",
+      "title": "datasette 1.0a48",
+      "originalTitle": null,
+      "summary": "Release: datasette 1.0a48 Another substantial feature release for the Datasette alpha series: A new table filter form, which now includes autocomplete search against foreign keys and common values. There's a video demo in the PR . A much improved UI for creating restricted API…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/9/datasette/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "datasette 1.0a48",
+          "summary": "Release: datasette 1.0a48 Another substantial feature release for the Datasette alpha series: A new table filter form, which now includes autocomplete search against foreign keys and common values. There's a video demo in the PR . A much improved UI for creating restricted API…"
+        }
+      }
+    },
+    {
+      "id": "b509d76c6a48e3b6",
+      "title": "千问创作上线HappyWan，首次生成限时免费",
+      "originalTitle": null,
+      "summary": "千问创作首发上线阿里新一代视频生成大模型HappyWan",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/516091.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ]
+    },
+    {
+      "id": "0109883724b96719",
+      "title": "开源模型解决了 65 年的经典数学问题",
+      "originalTitle": null,
+      "summary": "1961 年，Hammer 问了一个看起来很简单的问题：需要多少张 X 射线，才能唯一确定一个凸体？ 这个问题后来成了几何断层学的奠基石。1983 年，Falconer 和 Gardner 各自独立证明，只要两个点源的连线穿过平面凸体，两个定向 X 射线就够了。1986 年，Volčič 证明了任意三个不共线点源的定向 X 射线总能确定一个平面凸体。...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504168/tencent-research-hymath",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ]
+    },
+    {
+      "id": "7e2cddbccd4358f0",
+      "title": "Nano Banana 3 上手实测：出图质感差一口气，AI 修图终于能分图层了",
+      "originalTitle": null,
+      "summary": "先说结论 谷歌这次发布的 Nano Banana 3，如果只拿「一句提示词出一张图」去比，它还追不上 ChatGPT Images 2.6：画面偏脏、材质有塑料感、构图不够讲究。 但如果你经常要改图 —— 换一件衣服、挪一盏灯、把产品名换掉、导出一张透明底素材 —— 那 Nano Banana 3 是目前最值得一试的模型。它的重点不在「画得多漂亮」，...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504153",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "a619b1c118f92d5f",
+      "title": "蚂蚁发布 LingDT-Decision-Fast-1.0，决策与信息抽取模型",
+      "originalTitle": null,
+      "summary": "一个 agent 跑完一次任务，中间要做多少次判断？选哪个工具、走哪个分支、从一堆候选里挑一个、从原文里抠出订单号。这些动作每一次都不难，但次数多，而且每一次都要等模型把答案一个字一个字吐出来。 蚂蚁数科 12 月发布 LingDT-Decision-Fast-1.0，针对的正是这件事。它的做法是不逐 token 生成。 模型基于百灵 Ling...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504162",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents",
+        "Open Weights"
+      ]
+    },
+    {
+      "id": "a7d1ecbcf1db2883",
+      "title": "免费电子书网站「古腾堡」恢复访问，曾被“Claude kiddies”攻击导致下线",
+      "originalTitle": null,
+      "summary": "1971 年成立的古腾堡项目（Project Gutenberg），是历史上最老的数字图书馆，它提供了几万本电子书籍（绝大多数是版权已过期的作品），用户无需注册或付费即可访问。 11 月 15 日，有人用已故 CEO 的凭据黑进了该网站，并在多个热门书籍页面里塞上色情网站的链接。工作人员几小时后发现，确认了系统被入侵，但没有数据被...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504158/project-gutenberg-stuck-offline-by-claude-kiddies",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "db237ecd3f6ea120",
+      "title": "MiniMax 自研新一代稀疏注意力架构 MSA2",
+      "originalTitle": null,
+      "summary": "MiniMax 宣布 MSA2 有一段时间了，翻它的 README 会发现一张性能图。 那张图画的是 MSA2 的 kernel 吞吐，相对 MSA 的倍数。横轴是输入长度 1K 到 16K，四组配置：BF16 训练下的 128 查询头（Query）、192 查询头，FP8 解码下的 128 查询头、192 查询头。 十六个数据点，全部在 1 倍线之上。 最少的一组是 BF16 训练 19...",
+      "category": "engineering",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504160/minimax-msa2",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -321,24 +651,6 @@
       }
     },
     {
-      "id": "01f65fe3ef3dd733",
-      "title": "【技术开放麦】202 种方言、99 种语言，讯飞语音大模型到底有多能听？",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/dAKBfMI3NSLxcRyimKrp",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
       "id": "03c2db5bfcdf675f",
       "title": "Secure your repository in two minutes with gh secure",
       "originalTitle": null,
@@ -363,80 +675,6 @@
           "summary": "Meet gh secure, a free command line extension that turns on the core security settings for a public repository in one pass. The post Secure your repository in two minutes with gh secure appeared first on The GitHub Blog ."
         }
       }
-    },
-    {
-      "id": "06edc1701f38ffa5",
-      "title": "阿里视频合体首作给我看爽了！HappyWan实测准SOTA，LibTV联合首发",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/515917.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "12fd0ce386c8cbac",
-      "title": "坦承 M3 失利、M4 只打 50 分！闫俊杰复盘 MiniMax 五个月的自我重构",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/RfOPUh5jLiSRxa0o5lwU",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "1342b83bc085b4ee",
-      "title": "打工人免费嘴替！我用网易AI输入神器把打字外包，15秒直出排版",
-      "originalTitle": null,
-      "summary": "站到人与AI第一次交换意图的入口",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/516032.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "1c53c2ba1cb3b47c",
-      "title": "Hugging Face 推出 Harness 适配器，用于将开源模型优化为适用于代理运行时的专用模型",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights"
-      ]
     },
     {
       "id": "21baa3a3dd6fd4ff",
@@ -513,24 +751,6 @@
       }
     },
     {
-      "id": "820d20f14017b319",
-      "title": "当算力狂奔，谁来调度数据中心的”算电热冷”？",
-      "originalTitle": null,
-      "summary": "光合智能物理 AI 引擎，重构算力基础设施“确定性”",
-      "category": "engineering",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/515936.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
       "id": "8930167b62139fb9",
       "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
       "originalTitle": null,
@@ -553,24 +773,6 @@
           "summary": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new."
         }
       }
-    },
-    {
-      "id": "9015ad1e7b24fd01",
-      "title": "全球智算网络跑出杭州黑马！95后团队手握超20万卡智算实战，带智算网络全链路硬核亮相迪拜",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/516051.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
     },
     {
       "id": "c876d96cc3a8eb73",
@@ -597,24 +799,30 @@
       }
     },
     {
-      "id": "cf3c09445190847d",
-      "title": "OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座",
+      "id": "cfe0f2ee6e233cf6",
+      "title": "datasette 0.65.7",
       "originalTitle": null,
-      "summary": "OmAI联汇正式发布全新端侧原生多模态模型——VLX-Decide",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/515914.html",
-      "access": "cn-direct",
+      "summary": "Release: datasette 0.65.7 Fixed an exception caused by a POST to a non-write canned query. ( #3172 ) Tags: datasette",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/8/datasette/",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
+      "lang": "en",
+      "region": "global",
       "tags": [
-        "Research"
-      ]
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "datasette 0.65.7",
+          "summary": "Release: datasette 0.65.7 Fixed an exception caused by a POST to a non-write canned query. ( #3172 ) Tags: datasette"
+        }
+      }
     },
     {
       "id": "de77ce4ef05a038f",
@@ -667,66 +875,6 @@
       }
     },
     {
-      "id": "054d3b46861b3f6f",
-      "title": "MiniMax 开源 MFlashKV，全国产 SSD 方案可降低约 99.4% 的成本",
-      "originalTitle": null,
-      "summary": "MiniMax M4 推理时最占显存的不是模型权重，是 KV Cache。上下文越长，这块内存涨得越凶，而且它得一直待在 HBM 里——HBM 是所有内存里最贵的那种。 MiniMax 开源了 MFlashKV，做的事很简单：把 KV Cache 的一部分搬到 NVMe SSD 上，让加速器直接读写。 官方给的数字是：全国产 SSD 方案可以降低约 99.4% 的成本。这个数...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504123/minimax-mflashkv",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights"
-      ]
-    },
-    {
-      "id": "1c18ab3dae91005e",
-      "title": "Skyeye 云企业级 AI + 零代码智能制造系统 - v4.2.1 发布",
-      "originalTitle": null,
-      "summary": "Skyeye 云企业级AI+零代码智能制造，智能制造一体化，采用 SpringBoot+ UNI-APP + Ant Design Vue 的零代码平台开发模式。包含 100 多种电子流程，CRM、PM、ERP、MES、ADM、OA、EHR、AI、项目、商城、财务、多班次考勤、薪资、招聘、云售后、论坛、问卷、报表设计、工作流、Saas 等功能。打造全网首套零代码、AI应用最广...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504121",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "CLI & SDK"
-      ]
-    },
-    {
-      "id": "2dc2c2db2e1bb344",
-      "title": "AI 比我聪明了，然后呢？",
-      "originalTitle": null,
-      "summary": "知名安全黑客 George Hotz 写了篇标题叫《AI is Now Smarter than Me》的文章。里面没有修饰，就一句话：GPT Astra 6.2 是他见过第一个在小规模代码上能超过自己的模型。 他给了三个具体证据，都很有说服力。 一是让所有模型做 10-411 课程第一周的作业，Astra 是唯一一个隐藏测试零失败的，而它的代码长度只有 Kimi、O...",
-      "category": "engineering",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504125/ai-is-smarter-than-me",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Security"
-      ]
-    },
-    {
       "id": "36c77eddb00c1847",
       "title": "A patching playbook built from 500+ merged fixes",
       "originalTitle": null,
@@ -753,24 +901,6 @@
       }
     },
     {
-      "id": "3d97a137500efb20",
-      "title": "AI 写的界面，为什么一眼就能认出来?",
-      "originalTitle": null,
-      "summary": "有人拿电影打了个比方：电影最糟糕的东西是「没有动机的运镜」。你横移镜头穿过一个场景，最好是在跟着某个穿越场景的东西走，而那东西对故事重要。否则就只是「看我，我是个导演」的废话。一个不传达眩晕感的滑动变焦，只是导演在炫技。 同样的病已经感染了 AI 生成的软件。LLM 不停注入数字版的「没有动机的运镜」：为...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504127/llm-ui-smell",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
       "id": "815ae29b5b7cd8dc",
       "title": "Giving new grads tokens to build the future",
       "originalTitle": null,
@@ -793,26 +923,6 @@
           "summary": "The people who will build the future with AI are still in the classroom. News headlines are telling them to be pessimistic about the future because the job market is changing fast and AI is automating all kinds of work. But I’ve never been more optimistic about the opportunity…"
         }
       }
-    },
-    {
-      "id": "8e1489e06d754637",
-      "title": "我们开源了 MDSS：让 AI 连续写几十个界面也不走样",
-      "originalTitle": null,
-      "summary": "现在用 AI 写前端页面，单看效果其实已经挺好了，版面工整、配色现代，搭个新项目原型很快。 可一旦要在已经跑起来的线上产品里加新页面，事情就变了：AI 写好一个独立页面不难，难的是严格对齐已上线的产品。 大多数线上产品没有能让 AI 直接读取的完整设计库，把网址或截图丢进对话框，模型也只能凭印象重画 Logo、顶栏...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504129",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights"
-      ]
     },
     {
       "id": "c4a9eb42b1afa60c",
@@ -870,7 +980,7 @@
       "id": "ee9e1979d341ba26",
       "title": "蚂蚁百灵 InclusionAI 开源发布 Ling-3.2-flash",
       "originalTitle": "InclusionAI (Ant) open-weights release: Ling-3.2-flash",
-      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Ling-3.2-flash（任务类型：open-weights，社区 Likes 109），点击直达模型权重与技术卡片。",
+      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Ling-3.2-flash（任务类型：open-weights，社区 Likes 158），点击直达模型权重与技术卡片。",
       "category": "models",
       "sourceId": "cn-hf-models",
       "sourceName": "国产大模型官方开源发布",
@@ -888,82 +998,7 @@
       "i18n": {
         "en": {
           "title": "InclusionAI (Ant) open-weights release: Ling-3.2-flash",
-          "summary": "Official Hugging Face open-weights release inclusionAI/Ling-3.2-flash by InclusionAI (Ant) (open-weights, 109 community likes). Open the model card for weights and specs."
-        }
-      }
-    },
-    {
-      "id": "3c8e42a7c31f40c7",
-      "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
-      "originalTitle": null,
-      "summary": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7) I've expanded the scope of my advent calendar series to include other projects in the wider Datasette ecosystem, so today's video is about LLM . I demonstrate the two…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/7/llm/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-07",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "CLI & SDK",
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
-          "summary": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7) I've expanded the scope of my advent calendar series to include other projects in the wider Datasette ecosystem, so today's video is about LLM . I demonstrate the two…"
-        }
-      }
-    },
-    {
-      "id": "8968235e411dff2d",
-      "title": "A web app for running live transcription through Cohere Transcribe 2",
-      "originalTitle": null,
-      "summary": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-07",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "A web app for running live transcription through Cohere Transcribe 2",
-          "summary": "Cohere released their new Transcribe 2 family of speech-to-text models this morning - two models, one full-sized and one \"nano\" variant, both under the Apache 2.0 license. I had Claude Opus 5.5 help build a web app for exercising the models which upgrades them to handle live…"
-        }
-      }
-    },
-    {
-      "id": "9c2a900d50a2f11e",
-      "title": "LLM UI Smells & How to Avoid Them",
-      "originalTitle": null,
-      "summary": "LLM UI Smells & How to Avoid Them Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc . The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-07",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "LLM UI Smells & How to Avoid Them",
-          "summary": "LLM UI Smells & How to Avoid Them Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc . The more you lean into tools like Claude to help with UI design the more you start to notice the tells that show up in…"
+          "summary": "Official Hugging Face open-weights release inclusionAI/Ling-3.2-flash by InclusionAI (Ant) (open-weights, 158 community likes). Open the model card for weights and specs."
         }
       }
     },
@@ -1046,41 +1081,111 @@
       }
     },
     {
-      "id": "0da0e1a7e88a0c37",
-      "title": "LoopViM: Looped Visual Memory Transformer",
+      "id": "0a764a089e0962d4",
+      "title": "Finding Changes on Earth: Open-Vocabulary Change Localization in Earth Observation",
       "originalTitle": null,
-      "summary": "Looped transformers reuse parameters for iterative reasoning, but full attention incurs costs linear in recurrent depth and quadratic in input token count. We introduce LoopViM, a looped visual memory transformer that supports recurrent visual reasoning through a compact…",
+      "summary": "Earth observation archives hold decades of imagery, yet finding where and when a described change occurred remains an open problem. We formulate open-vocabulary change localization: given a change query in natural language, find where it happened in an archive of image…",
       "category": "papers",
       "sourceId": "hf-papers",
       "sourceName": "Hugging Face 每日论文",
       "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.11715",
+      "url": "https://huggingface.co/papers/2612.13564",
       "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
-      "publishedAt": "2026-12-06",
+      "publishedAt": "2026-12-07",
       "lang": "en",
       "region": "global",
-      "tags": [
-        "Research"
-      ],
+      "tags": [],
       "i18n": {
         "en": {
-          "title": "LoopViM: Looped Visual Memory Transformer",
-          "summary": "Looped transformers reuse parameters for iterative reasoning, but full attention incurs costs linear in recurrent depth and quadratic in input token count. We introduce LoopViM, a looped visual memory transformer that supports recurrent visual reasoning through a compact…"
+          "title": "Finding Changes on Earth: Open-Vocabulary Change Localization in Earth Observation",
+          "summary": "Earth observation archives hold decades of imagery, yet finding where and when a described change occurred remains an open problem. We formulate open-vocabulary change localization: given a change query in natural language, find where it happened in an archive of image…"
         }
       }
     },
     {
-      "id": "0df949f2bd95973b",
-      "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+      "id": "27aae2f652d94063",
+      "title": "Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3",
       "originalTitle": null,
-      "summary": "World Action Models (WAMs) have emerged as a promising paradigm for embodied intelligence by leveraging video models to capture physical dynamics and guide robot behavior. However, the representation gap between video and robot actions often requires additional inverse dynamics…",
+      "summary": "Modern video generators built on multimodal diffusion transformers (MMDiTs), such as H3, rely on multimodal attention to flexibly handle text-to-video, image-to-video, and video-to-video generation within a single model. In video editing, however, such full bidirectional…",
       "category": "papers",
       "sourceId": "hf-papers",
       "sourceName": "Hugging Face 每日论文",
       "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.11656",
+      "url": "https://huggingface.co/papers/2612.13358",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-07",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Sparsity for Streaming: Towards Real-Time Video Editing on Minimax-H3",
+          "summary": "Modern video generators built on multimodal diffusion transformers (MMDiTs), such as H3, rely on multimodal attention to flexibly handle text-to-video, image-to-video, and video-to-video generation within a single model. In video editing, however, such full bidirectional…"
+        }
+      }
+    },
+    {
+      "id": "4e4d9b6c731f3d52",
+      "title": "DoZero: Tiny Portuguese Embedding Models Trained from Scratch",
+      "originalTitle": null,
+      "summary": "We present DoZero, a family of Brazilian-Portuguese text-embedding models with 1.5M, 7.5M and 37.5M parameters, trained from random initialization. Each model is a single mixture-of-experts encoder with two output views: a mean-pooled single vector for classification…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.13444",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-07",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "DoZero: Tiny Portuguese Embedding Models Trained from Scratch",
+          "summary": "We present DoZero, a family of Brazilian-Portuguese text-embedding models with 1.5M, 7.5M and 37.5M parameters, trained from random initialization. Each model is a single mixture-of-experts encoder with two output views: a mean-pooled single vector for classification…"
+        }
+      }
+    },
+    {
+      "id": "92005db5ae7f7ea2",
+      "title": "Sample&Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions",
+      "originalTitle": null,
+      "summary": "Feed-forward 3D Gaussian Splatting (3DGS) reconstructs a scene from a few input images in a single pass, but its novel-view renders often lack fine details that the nearby input views clearly capture. Many render enhancers rely on generative priors that are prone to…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.13496",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-07",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Sample&Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions",
+          "summary": "Feed-forward 3D Gaussian Splatting (3DGS) reconstructs a scene from a few input images in a single pass, but its novel-view renders often lack fine details that the nearby input views clearly capture. Many render enhancers rely on generative priors that are prone to…"
+        }
+      }
+    },
+    {
+      "id": "3c87565ba7cfe6d4",
+      "title": "Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation",
+      "originalTitle": null,
+      "summary": "On-policy distillation (OPD) offers a compute-efficient method for transferring capabilities from reinforcement learning (RL) teachers. However, it remains unclear whether a student can represent its teacher's output distributions. From a statistical manifold perspective, a…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.11322",
       "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -1090,108 +1195,8 @@
       "tags": [],
       "i18n": {
         "en": {
-          "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
-          "summary": "World Action Models (WAMs) have emerged as a promising paradigm for embodied intelligence by leveraging video models to capture physical dynamics and guide robot behavior. However, the representation gap between video and robot actions often requires additional inverse dynamics…"
-        }
-      }
-    },
-    {
-      "id": "2f33fe8a4201c8c4",
-      "title": "Finance Last Exam: Can Frontier Agents Survive Senior Review on Practitioner-Built Financial Work?",
-      "originalTitle": null,
-      "summary": "As frontier AI agents advance on financial QA and structured workbook tasks, maintaining benchmark headroom while staying grounded in real-world economic work remains a central challenge; we show that forward, first-principles construction -- faithfully reproducing core…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.10511",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-06",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Evals"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Finance Last Exam: Can Frontier Agents Survive Senior Review on Practitioner-Built Financial Work?",
-          "summary": "As frontier AI agents advance on financial QA and structured workbook tasks, maintaining benchmark headroom while staying grounded in real-world economic work remains a central challenge; we show that forward, first-principles construction -- faithfully reproducing core…"
-        }
-      }
-    },
-    {
-      "id": "33560e431f482101",
-      "title": "WorldBind: Explicit Correspondence Makes 4D Composition Easy",
-      "originalTitle": null,
-      "summary": "4D composition places subjects from image and video references in a shared scene and controls their motion and the camera. Existing methods address these tasks with separate models. We observe that a pretrained video model renders reference appearance well but often struggles…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.11686",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-06",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "WorldBind: Explicit Correspondence Makes 4D Composition Easy",
-          "summary": "4D composition places subjects from image and video references in a shared scene and controls their motion and the camera. Existing methods address these tasks with separate models. We observe that a pretrained video model renders reference appearance well but often struggles…"
-        }
-      }
-    },
-    {
-      "id": "67d0dbabf8d95e1d",
-      "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
-      "originalTitle": null,
-      "summary": "Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, compute cost, and visual quality. We study this question by systematically…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.11710",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-06",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
-          "summary": "Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, compute cost, and visual quality. We study this question by systematically…"
-        }
-      }
-    },
-    {
-      "id": "4f74d0be62886077",
-      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-      "originalTitle": null,
-      "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
-      "category": "engineering",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-05",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Security"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-          "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected."
+          "title": "Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation",
+          "summary": "On-policy distillation (OPD) offers a compute-efficient method for transferring capabilities from reinforcement learning (RL) teachers. However, it remains unclear whether a student can represent its teacher's output distributions. From a statistical manifold perspective, a…"
         }
       }
     }
