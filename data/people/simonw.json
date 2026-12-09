@@ -126,7 +126,25 @@
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null,
+  "oliverNote": {
+    "testedAt": "2026-12-03",
+    "testerName": "m_t_ramkrushna",
+    "testerHandle": "dev.to/m_t_ramkrushna",
+    "testerPlatform": "Blog",
+    "sourceUrl": "https://dev.to/m_t_ramkrushna/simon-willisons-llm-cli-run-any-model-from-your-terminal-and-keep-every-prompt-in-sqlite-1b1p",
+    "cnDirectUrl": null,
+    "projectContext": "基于 simonw/llm 0.38 实测终端管道排障、模板复用、Fragments 降重与 SQLite 历史检索工作流",
+    "targetEvidenceId": "EV-04",
+    "verdict": "极适合日志/Diff/脚本管道场景，一条 -m 参数统一切换云端与本地模型，但 Homebrew 版装 PyTorch 插件有坑",
+    "notes": "开发者 m_t_ramkrushna 基于 PyPI 0.38 版完整实测了 simonw/llm 在日常终端中的高频用法：通过 Unix 管道做日志分诊（tail -n 200 app.log | llm -t triage）、用 --save 沉淀复用模板、用 Fragments（-f）复用长上下文而不把 SQLite 日志撑爆，并用 llm logs -q 回查上个月跑通的提示词。文章特别给出一条实用避坑：Homebrew 打包版当前绑定 Python 3.12，安装依赖 PyTorch 的插件（如 llm-sentence-transformers）可能失败，优先建议用 uvx、pipx 或 uv tool 安装。",
+    "i18n": {
+      "en": {
+        "projectContext": "Hands-on walkthrough of simonw/llm 0.38 for Unix log piping, saved templates, fragments, and SQLite prompt search",
+        "verdict": "Ideal for logs, diffs, and shell pipelines with one -m switch across hosted and local models, though the Homebrew build has a PyTorch plugin caveat",
+        "notes": "Developer m_t_ramkrushna tested PyPI release 0.38 of simonw/llm across everyday terminal workflows: piping logs into saved templates (tail -n 200 app.log | llm -t triage), storing reusable prompts with --save, attaching long context via fragments (-f) without bloating the SQLite database, and searching past winning prompts via llm logs -q. A notable practical gotcha flagged in the write-up: the Homebrew build currently uses Python 3.12, which can break PyTorch-dependent plugins such as llm-sentence-transformers, so uvx, pipx, or uv tool install is safer."
+      }
+    }
+  },
   "i18n": {
     "en": {
       "name": "Simon Willison",

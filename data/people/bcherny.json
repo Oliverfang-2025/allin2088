@@ -86,7 +86,25 @@
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null,
+  "oliverNote": {
+    "testedAt": "2026-03-29",
+    "testerName": "Jamie",
+    "testerHandle": "jamie.codes",
+    "testerPlatform": "Blog",
+    "sourceUrl": "https://jamie.codes/posts/how-claude-code-builds-claude-code/",
+    "cnDirectUrl": null,
+    "projectContext": "独立工程师将 Boris Cherny 公开的 Claude Code 工作流逐条迁移到日常开发项目中的实测复盘",
+    "targetEvidenceId": "EV-01",
+    "verdict": "Plan Mode 先对齐 + 3 路独立 git checkout 并行 + 双实例互审可显著减少返工，坏会话超过 2–3 轮应直接重开",
+    "notes": "开发者 Jamie 拆解并亲自照搬了 Boris Cherny 公开的 Claude Code 工作流。他最初怀疑多开实例只是炫技，但亲测在独立 git checkout（而非切换分支）里同时跑 3 个会话（开发、写测试、修旧 bug）后发现单线程干等模型思考浪费了大量时间。同样验证有效的还有：先在 Plan Mode 把方案磨透再切自动执行；用 writer/reviewer 双实例由全新上下文做代码审查；以及一旦某会话纠偏 2–3 次仍跑偏，立刻关掉重开比硬掰更省时间。",
+    "i18n": {
+      "en": {
+        "projectContext": "Independent developer adopting Boris Cherny's public Claude Code habits step-by-step in daily engineering projects",
+        "verdict": "Plan Mode alignment, 3 parallel separate git checkouts, and writer/reviewer isolation cut rework; abort spiraling sessions after 2-3 corrections",
+        "notes": "Engineer Jamie unpacked and personally adopted Boris Cherny's published Claude Code workflow. Initially skeptical of running multiple agents in parallel, he tested 3 concurrent sessions in separate git checkouts (feature work, tests, and backlog bug fixes) and found single-threaded waiting wasted substantial time. Other practices verified in daily use include refining the plan in Plan Mode before auto-accept execution, using a fresh Claude instance as an independent code reviewer to remove authorship bias, and killing any session that still drifts after 2-3 corrections instead of sinking more tokens into it."
+      }
+    }
+  },
   "i18n": {
     "en": {
       "name": "Boris Cherny",

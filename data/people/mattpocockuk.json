@@ -197,7 +197,25 @@
   ],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null,
+  "oliverNote": {
+    "testedAt": "2026-11-20",
+    "testerName": "Yonatan Reznik",
+    "testerHandle": "re-cinq.com",
+    "testerPlatform": "Blog",
+    "sourceUrl": "https://re-cinq.com/blog/matt-pocock-skills",
+    "cnDirectUrl": null,
+    "projectContext": "面向企业工程团队拆解 mattpocock/skills v1.3 全部 27 个技能的真实工单试点路径与治理边界",
+    "targetEvidenceId": "EV-05",
+    "verdict": "推荐按需渐进采用：先在需求未定工单试 /grill-with-docs，切忌小改动硬套全套 27 步流程",
+    "notes": "re:cinq 工程顾问 Yonatan Reznik 结合客户工程试点经验系统评测了 mattpocock/skills v1.3（27 个技能）。实测建议不要把每个改动都变成重型 27 步流程，第一次试用应挑一张仍有未决需求边界的工单跑 /grill-with-docs，把追问结果沉淀成可跨会话复用的决策文档。文章特别提示了落地踩坑点：/code-review 必须喂入团队自己的编码规范，否则模型会退化成空泛建议；/retro 生成的规则改进也需要人工把关，因为某次任务管用的约束可能伤害下一次任务。作者建议用 2–4 周真实 backlog 做试点，同时记录 Token 成本、返工率以及工程师回答质询的耗时。",
+    "i18n": {
+      "en": {
+        "projectContext": "Enterprise engineering field guide evaluating the 27-skill mattpocock/skills v1.3 catalog for real backlog pilots",
+        "verdict": "Best adopted selectively: start with /grill-with-docs on an ambiguous ticket rather than forcing every change through all 27 skills",
+        "notes": "Engineering consultant Yonatan Reznik (re:cinq) reviewed the v1.3 27-skill catalog from client software-factory engagements. His core recommendation is incremental adoption: pick a ticket with unresolved requirements and run /grill-with-docs first so clarified decisions persist across fresh sessions. Key practical caveats noted in the field review: /code-review falls back to generic advice unless fed your team's real coding standards, and /retro suggestions must be vetted by humans because a rule that helped one ticket can hurt the next. He recommends running a 2-4 week backlog pilot tracking end-to-end acceptance time, rework rate, token cost, and engineer interview time."
+      }
+    }
+  },
   "i18n": {
     "en": {
       "name": "Matt Pocock",

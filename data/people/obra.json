@@ -100,7 +100,25 @@
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null,
+  "oliverNote": {
+    "testedAt": "2026-04-02",
+    "testerName": "Evan Schwartz",
+    "testerHandle": "emschwartz.me",
+    "testerPlatform": "Blog",
+    "sourceUrl": "https://emschwartz.me/a-rave-review-of-superpowers-for-claude-code/",
+    "cnDirectUrl": null,
+    "projectContext": "独立开发者在日常 Claude Code 真实功能开发中深度对比原生 Plan Mode 与 obra/superpowers 工作流",
+    "targetEvidenceId": "EV-02",
+    "verdict": "显著提升功能正确率与可控度：分阶段权衡方案比原生 Plan Mode 整篇重写高效得多",
+    "notes": "无利益关联的独立工程师 Evan Schwartz 在博客分享了长期使用 Superpowers 的真实体验（Hacker News 获 50 赞 / 25 评）。他指出原生 Claude Code 容易直接冲进去写代码，即便开启原生 Plan Mode，模型也常一次吐出多页长方案，每次给一点反馈就整篇重写、极难评审。接入 Superpowers 后，流程被拆解为「头脑风暴 → 多方案与权衡对比 → 简略计划要点 → 设计文档 → 子代理分步实现并按计划自动审查」，在写代码前就能清晰拍板取舍，明显减少了做歪返工。",
+    "i18n": {
+      "en": {
+        "projectContext": "Independent developer comparison of stock Claude Code Plan Mode versus obra/superpowers across day-to-day feature builds",
+        "verdict": "Noticeably higher feature correctness and reviewability: staged option tradeoffs beat stock Plan Mode's full-document rewrites",
+        "notes": "Unaffiliated engineer Evan Schwartz published a hands-on review (reaching 50 points and 25 comments on Hacker News) contrasting stock Claude Code against Superpowers. Stock Plan Mode often generates a multi-page plan up front and rewrites the whole document after minor feedback, making iterative design difficult. Superpowers enforces a staged pipeline—brainstorming, explicit options with tradeoffs, a concise plan sketch, a full design doc, and subagent implementation with automatic plan-compliance review—making tradeoffs clear before coding begins and cutting rework."
+      }
+    }
+  },
   "i18n": {
     "en": {
       "name": "Jesse Vincent",

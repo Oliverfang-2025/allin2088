@@ -158,7 +158,25 @@
   ],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null,
+  "oliverNote": {
+    "testedAt": "2026-10-08",
+    "testerName": "Dr. Prahlad G. Menon",
+    "testerHandle": "themenonlab.blog",
+    "testerPlatform": "Blog",
+    "sourceUrl": "https://themenonlab.blog/blog/asd-ste100-simplified-technical-english-prompting",
+    "cnDirectUrl": null,
+    "projectContext": "在专业文献、政策与费率表等高密度语料检索系统中验证 ASD-STE100 受控英语提示约束，并开源 Claude Code 插件 ste-prompt",
+    "targetEvidenceId": "EV-01",
+    "verdict": "有效降噪且可直接工程化：受控句长、主动语态与受限词表能机械挤掉模型套话，但并非新发明，需配合场景取舍",
+    "notes": "The Menon Lab 负责人 Dr. Prahlad G. Menon 先澄清 ASD-STE100 是航空航天领域沿用多年的受控技术英语标准（约 60 条写作规则 + 受控词典），并非 Karpathy 新发明；但结合团队构建高密度专业语料检索系统的实践验证，该观察确实击中要害。把 ASD-STE100 作为输出约束时，短句、单一指令、主动语态和受限词表会机械挤掉模型废话，让检索问答与人工审查误差明显下降。文章读起来会偏平实，这正是减少歧义的代价。作者顺手将精简规则封装成开源插件 github.com/menonpg/ste-prompt（含 Claude Code /ste 命令与 AGENTS.md 片段）。",
+    "i18n": {
+      "en": {
+        "projectContext": "Validating ASD-STE100 controlled-English output constraints in retrieval systems over dense technical and policy corpora, plus packaging ste-prompt",
+        "verdict": "Effective ambiguity reducer that transfers directly to engineering docs: short sentences, active voice, and a bounded vocabulary squeeze out LLM filler",
+        "notes": "Dr. Prahlad G. Menon (The Menon Lab) clarifies that ASD-STE100 is a decades-old aerospace maintenance writing standard (~60 rules plus a controlled dictionary) rather than a new invention, yet confirms Karpathy's core observation holds up in production retrieval assistants over dense literature, policy docs, and fee schedules. Using ASD-STE100 as an output constraint mechanically removes verbose LLM prose and reduces misreading during human review, at the cost of flatter prose. The author packaged the condensed rules and approved-verb substitutions into the open-source Claude Code plugin and AGENTS.md snippet at github.com/menonpg/ste-prompt."
+      }
+    }
+  },
   "i18n": {
     "en": {
       "name": "Andrej Karpathy",

@@ -360,7 +360,25 @@
   ],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null,
+  "oliverNote": {
+    "testedAt": "2026-12-05",
+    "testerName": "Remy",
+    "testerHandle": "redreamality.com",
+    "testerPlatform": "Blog",
+    "sourceUrl": "https://redreamality.com/blog/pstack-0-15-51-no-prose-hands-on/",
+    "cnDirectUrl": null,
+    "projectContext": "在含 11 条规则（4 条未自动化校验）的测试仓库上，用 OpenCode 2.3.2 对 7 个免费模型做开/关 pstack 0.15.51 /no-prose 对照实测",
+    "targetEvidenceId": "EV-01",
+    "verdict": "跑通且收益明确：6 次开技能完整运行全部把 4 条未校验规则转为代码检查，文档从 5,157 字节压至 326–1,777 字节，但单轮未能跑完第 3 步盲测消融",
+    "notes": "独立博主 Remy 在 Hot Skill Tests 系列第 6 篇中对 pstack 0.15.51 的 /no-prose 技能做了脚本自动判分对照实验（不采信模型自述，直接向清理后的仓库逐条注入 4 类违规测试是否被新检查拦截）。开启技能且跑完的 6 次运行 100% 将 4 条未校验规则转为可执行 lint/测试并清除原始冗余文字，文档体积从 5,157 字节缩减到 326–1,777 字节；未开技能的 7 次对照运行仅 2 次写全 4 项检查。文章也客观记录了两个真实限制：没有任何一次运行在单轮 900 秒超时内走完第 3 步三臂消融实验，且在 OpenCode 里直接输入 /no-prose 不会自动加载技能，需要显式提示先用 skill 工具加载。",
+    "i18n": {
+      "en": {
+        "projectContext": "Controlled A/B test of pstack 0.15.51 /no-prose across 7 free models in OpenCode 2.3.2 on a test repo with 11 rules (4 unchecked)",
+        "verdict": "Verified gains with clear limits: all 6 finished skill runs converted all 4 unchecked rules into checks and shrank docs from 5,157B to 326-1,777B, though no single run finished Step 3 ablation",
+        "notes": "Independent blogger Remy ran an automated grading benchmark in Hot Skill Tests Part 6 (planting 4 deliberate violations into the cleaned repo instead of trusting agent claims). All 6 finished runs using pstack /no-prose turned every unchecked rule into executable lints or tests, stripped the original prose, and shrank instruction files from 5,157 bytes down to 326-1,777 bytes; only 2 of 7 control runs without the skill wrote all 4 checks. Remy also documented two real caveats: none of the runs completed the Step 3 three-arm ablation within the 900-second timeout, and typing /no-prose directly in OpenCode does not auto-load the skill without an explicit skill-load instruction."
+      }
+    }
+  },
   "i18n": {
     "en": {
       "name": "lauren",

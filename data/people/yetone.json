@@ -131,7 +131,25 @@
   "reproductions": [],
   "metricsCapturedAt": "2026-12-05",
   "metricsCapturedAtZone": "Pacific/Auckland",
-  "oliverNote": null,
+  "oliverNote": {
+    "testedAt": "2025-09-02",
+    "testerName": "Shaobin Jiang",
+    "testerHandle": "shaobin-jiang.github.io",
+    "testerPlatform": "Blog",
+    "sourceUrl": "https://shaobin-jiang.github.io/blog/posts/enhancing-avante/",
+    "cnDirectUrl": null,
+    "projectContext": "在个人深度定制的 Neovim 日常开发环境中接入 avante.nvim（配合 GPT-4 与 Claude Sonnet 4）并针对交互短板做 Lua 改造",
+    "targetEvidenceId": "EV-04",
+    "verdict": "AI 生成与代码解释体验出色，但默认配置与子窗口焦点切换偏僵硬，深度 Neovim 用户需自行写 Lua 微调",
+    "notes": "博主姜绍彬（Shaobin Jiang）在真实 Neovim 工作流中实测 avante.nvim 配合 GPT-4 和 Claude Sonnet 4 生成页面代码与解释逻辑，认可其整体交互体验（仅指出裸连 GitHub Copilot 速度略慢）。但他也直指深度自定义痛点：插件功能复杂却缺少部分交互自定义项，例如默认只能靠 Tab 在输入、对话和选中文件子窗口间顺序切换，切回左侧代码区后无法直达目标子窗口。最终通过阅读 avante/sidebar.lua 源码中的 switch_window_focus 与 window id，在不改源码的前提下写 Lua 补丁补齐了快捷跳转。",
+    "i18n": {
+      "en": {
+        "projectContext": "Daily Neovim workflow testing avante.nvim with GPT-4 and Claude Sonnet 4, plus non-invasive Lua window-focus customizations",
+        "verdict": "Strong code generation and explanation UX inside Neovim, but default sidebar navigation is rigid and power users need custom Lua tweaks",
+        "notes": "Developer Shaobin Jiang tested avante.nvim in a heavily customized Neovim setup with GPT-4 and Claude Sonnet 4 for generating UI pages and explaining code, reporting a smooth overall coding experience aside from occasional latency on direct GitHub Copilot connections. However, he highlighted a clear ergonomics gap: several complex sidebar behaviors lack built-in configuration hooks, notably having to cycle through input, chat, and selected-file panes via Tab without direct jump bindings from code buffers. He resolved this without forking by inspecting avante/sidebar.lua and writing custom Lua focus helpers over sidebar.containers window IDs."
+      }
+    }
+  },
   "i18n": {
     "en": {
       "name": "yetone",
