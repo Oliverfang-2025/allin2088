@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resolveItemAccess } from '@/lib/access';
 import { getDataset } from '@/lib/data';
 import { formatDateByLocale, localizedPath, type Locale } from '@/lib/i18n';
 import { buildAlternateUrls, buildDigestJsonLd } from '@/lib/seo';
@@ -44,6 +45,8 @@ for (const item of visibleItems) {
 }
 const cnCount = visibleItems.filter((i) => i.region === 'cn').length;
 const globalCount = visibleItems.length - cnCount;
+const cnDirectCount = visibleItems.filter((i) => (i.access ?? resolveItemAccess(i.url, i.cnDirectUrl)) === 'cn-direct').length;
+const globalOnlyCount = visibleItems.length - cnDirectCount;
 
 const title = isEn
   ? 'AI Daily Digest: Primary Lab & Builder Updates'
@@ -121,8 +124,18 @@ const description = digest
     <section
       class="digest-section"
       data-digest-board
+      data-locale={locale}
       data-unit-label={isEn ? 'items' : '条动态'}
     >
+      {!isEn && (
+        <div class="access-mode-notice only-cn-mode" role="status">
+          <span>
+            当前为「仅国内直连」模式：已自动筛选 {cnDirectCount} 条国内稳定可访问动态（已隐藏 {globalOnlyCount} 条需海外网络访问的外链）。
+          </span>
+          <button type="button" class="amn-btn" data-switch-access-all>切换「国内外全部」</button>
+        </div>
+      )}
+
       <div class="board-toolbar">
         <div class="filter-rows">
           {cnCount > 0 && globalCount > 0 && (
@@ -196,6 +209,8 @@ const description = digest
           const showEnBadge = !isEn && !digest.aiSummarized && item.lang === 'en';
           const search = [itemTitle, item.originalTitle ?? '', itemSummary, srcLabel, item.tags.join(' ')].join(' ').toLowerCase();
           const region = item.region ?? 'global';
+          const access = item.access ?? resolveItemAccess(item.url, item.cnDirectUrl);
+          const hasCnMirror = !isEn && Boolean(item.cnDirectUrl);
           return (
             <article
               class="digest-card surface-card"
@@ -203,6 +218,7 @@ const description = digest
               data-item-id={item.id}
               data-cat={item.category}
               data-region={region}
+              data-access={access}
               data-source={item.sourceId}
               data-search={search}
             >
@@ -211,13 +227,30 @@ const description = digest
                 {region === 'cn' && (
                   <span class="region-cn">{isEn ? 'China Lab' : '国内 AI'}</span>
                 )}
+                {!isEn && (
+                  <span
+                    class:list={['access-pill', access === 'cn-direct' ? 'is-cn' : 'is-global']}
+                    title={access === 'cn-direct' ? '国内网络可直接打开' : '需海外网络环境访问'}
+                  >
+                    {access === 'cn-direct' ? '国内直连' : '海外直连'}
+                  </span>
+                )}
                 <span class="dc-source">{srcLabel}</span>
                 {showEnBadge && <span class="lang-pill">EN 原文</span>}
                 <time class="dc-date" datetime={item.publishedAt}>{item.publishedAt}</time>
               </div>
 
               <h2 class="dc-title">
-                <a href={item.url} target="_blank" rel="noopener noreferrer">{itemTitle}</a>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-access-link={hasCnMirror ? '1' : undefined}
+                  data-href-all={hasCnMirror ? item.url : undefined}
+                  data-href-cn={hasCnMirror ? (item.cnDirectUrl ?? undefined) : undefined}
+                >
+                  {itemTitle}
+                </a>
               </h2>
 
               <p class="dc-summary">{itemSummary}</p>
@@ -226,9 +259,22 @@ const description = digest
                 <div class="dc-tags">
                   {item.tags.map((tag) => <span class="tag-chip">{tag}</span>)}
                 </div>
-                <a href={item.url} target="_blank" rel="noopener noreferrer" class="dc-link num">
-                  {isEn ? 'Primary Source ↗' : '阅读一手原文 ↗'}
-                </a>
+                <div class="dc-links">
+                  {hasCnMirror && item.cnDirectUrl ? (
+                    <>
+                      <a href={item.cnDirectUrl} target="_blank" rel="noopener noreferrer" class="dc-link is-cn-link num">
+                        {item.cnDirectLabel ?? '魔搭直达'} ↗
+                      </a>
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" class="dc-sub-link only-global-mode num">
+                        海外原页 ↗
+                      </a>
+                    </>
+                  ) : (
+                    <a href={item.url} target="_blank" rel="noopener noreferrer" class="dc-link num">
+                      {isEn ? 'Primary Source ↗' : '阅读一手原文 ↗'}
+                    </a>
+                  )}
+                </div>
               </div>
             </article>
           );
@@ -249,14 +295,24 @@ const description = digest
         <span class="section-meta num">{okSources.length} / {digest.sources.length} ACTIVE · SYNCED DAILY 08:30 CST</span>
       </div>
       <div class="sources-grid">
-        {digest.sources.map((src) => (
-          <a href={src.url} target="_blank" rel="noopener noreferrer" class="src-item">
-            <span class="src-name">{isEn ? src.nameEn : src.name}</span>
-            <span class:list={['src-status num', src.status === 'ok' ? 'is-ok' : 'is-err']}>
-              {src.status === 'ok' ? `${src.fetchedCount}` : 'ERR'}
-            </span>
-          </a>
-        ))}
+        {digest.sources.map((src) => {
+          const srcAccess = src.access ?? resolveItemAccess(src.url);
+          return (
+            <a href={src.url} target="_blank" rel="noopener noreferrer" class="src-item">
+              <span class="src-name">{isEn ? src.nameEn : src.name}</span>
+              <span class="src-right">
+                {!isEn && (
+                  <span class:list={['access-pill', srcAccess === 'cn-direct' ? 'is-cn' : 'is-global']}>
+                    {srcAccess === 'cn-direct' ? '国内' : '海外'}
+                  </span>
+                )}
+                <span class:list={['src-status num', src.status === 'ok' ? 'is-ok' : 'is-err']}>
+                  {src.status === 'ok' ? `${src.fetchedCount}` : 'ERR'}
+                </span>
+              </span>
+            </a>
+          );
+        })}
       </div>
     </section>
   )}
@@ -272,12 +328,15 @@ const description = digest
       const countEl = board.querySelector('[data-d-count]');
       const emptyEl = board.querySelector('[data-d-empty]');
       const resetBtn = board.querySelector('[data-d-reset]');
+      const isEnBoard = board.dataset.locale === 'en';
       const cards = Array.from(board.querySelectorAll('[data-digest-card]')).map((el) => ({
         el,
         region: el.dataset.region || 'global',
+        access: el.dataset.access || 'global-only',
         cat: el.dataset.cat || '',
         source: el.dataset.source || '',
         search: el.dataset.search || '',
+        accessLinks: Array.from(el.querySelectorAll('[data-access-link]')),
       }));
 
       let activeRegion = 'all';
@@ -286,19 +345,28 @@ const description = digest
       let query = '';
 
       function apply() {
+        const cnOnly = !isEnBoard && document.documentElement.dataset.accessMode === 'cn-direct';
         let visible = 0;
         for (const c of cards) {
           const ok =
+            (!cnOnly || c.access === 'cn-direct') &&
             (activeRegion === 'all' || c.region === activeRegion) &&
             (activeCat === 'all' || c.cat === activeCat) &&
             (activeSource === 'all' || c.source === activeSource) &&
             (!query || c.search.includes(query));
           c.el.hidden = !ok;
+          for (const a of c.accessLinks) {
+            const nextHref = cnOnly ? a.dataset.hrefCn : a.dataset.hrefAll;
+            if (nextHref) a.setAttribute('href', nextHref);
+          }
           if (ok) visible++;
         }
         if (countEl) countEl.textContent = `${visible} / ${cards.length} ${board.dataset.unitLabel || '条动态'}`;
         if (emptyEl) emptyEl.hidden = visible > 0;
       }
+
+      window.addEventListener('allin2088:access-change', apply);
+      apply();
 
       regionBtns.forEach((btn) =>
         btn.addEventListener('click', () => {
@@ -399,7 +467,12 @@ const description = digest
   .dc-summary { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.66; }
   .dc-footer { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--border-hairline); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
   .dc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-  .dc-link { font-size: 12px; font-weight: 600; color: var(--navy-authority); margin-left: auto; }
+  .dc-links { display: inline-flex; align-items: center; gap: 10px; margin-left: auto; flex-wrap: wrap; }
+  .dc-link { font-size: 12px; font-weight: 600; color: var(--navy-authority); white-space: nowrap; }
+  .dc-link.is-cn-link { color: var(--delta-up); }
+  .dc-sub-link { font-size: 11.5px; color: var(--ink-muted); white-space: nowrap; }
+  .dc-sub-link:hover { color: var(--navy-authority); }
+  .src-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .empty-state { padding: 36px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--ink-secondary); }
 
   .sources-box { padding: 20px 24px; }

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resolveItemAccess } from '@/lib/access';
 import { getDataset } from '@/lib/data';
 import { padRank } from '@/lib/format';
 import { formatDateByLocale, localizedPath, type Locale } from '@/lib/i18n';
@@ -127,8 +128,18 @@ const description = models
     <section
       class="board-section"
       data-models-board
+      data-locale={locale}
       data-unit-label={isEn ? 'models' : '个模型'}
     >
+      {!isEn && (
+        <div class="access-mode-notice only-cn-mode" role="status">
+          <span>
+            当前为「仅国内直连」模式：仅展示提供国内官网或魔搭直达入口的国产模型（点击右侧按钮可查看含 Claude / GPT / Gemini 的完整 {entries.length} 个全球模型榜）。
+          </span>
+          <button type="button" class="amn-btn" data-switch-access-all>切换「国内外全部」</button>
+        </div>
+      )}
+
       <div class="board-toolbar">
         <div class="filter-group" role="group" aria-label={isEn ? 'Model filters' : '模型筛选'}>
           <button type="button" class="filter-btn is-active" data-m-filter="all" aria-pressed="true">
@@ -194,6 +205,7 @@ const description = models
         <ol class="models-list" data-m-list>
           {entries.map((m) => {
             const pct = Math.max(8, Math.min(100, Math.round(((m.eciScore - minEci) / eciSpan) * 100)));
+            const access = m.access ?? resolveItemAccess(m.sourceUrl, m.cnDirectUrl);
             const search = [m.name, m.organization, m.country, m.openRouterId ?? '', m.isOpenWeights ? 'open weights 开源' : 'closed 闭源']
               .join(' ')
               .toLowerCase();
@@ -206,6 +218,7 @@ const description = models
                 data-eci={m.eciScore}
                 data-open={m.isOpenWeights ? '1' : '0'}
                 data-china={m.country === 'China' ? '1' : '0'}
+                data-access={access}
                 data-budget={m.inputPricePerM !== null && m.inputPricePerM <= 2 ? '1' : '0'}
                 data-price-in={m.inputPricePerM ?? ''}
                 data-price-out={m.outputPricePerM ?? ''}
@@ -267,9 +280,25 @@ const description = models
                 </div>
 
                 <div class="mr-src c-right num">
-                  <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer" class="src-link">
-                    {m.openRouterId ? 'OpenRouter ↗' : 'Epoch AI ↗'}
-                  </a>
+                  {!isEn && m.cnDirectUrl ? (
+                    <div class="src-stack">
+                      <a href={m.cnDirectUrl} target="_blank" rel="noopener noreferrer" class="src-link is-cn-link">
+                        {m.cnDirectLabel ?? '国内官网'} ↗
+                      </a>
+                      <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer" class="src-sub-link only-global-mode">
+                        {m.openRouterId ? 'OpenRouter ↗' : 'Epoch AI ↗'}
+                      </a>
+                    </div>
+                  ) : (
+                    <div class="src-stack">
+                      <a href={m.sourceUrl} target="_blank" rel="noopener noreferrer" class="src-link">
+                        {m.openRouterId ? 'OpenRouter ↗' : 'Epoch AI ↗'}
+                      </a>
+                      {!isEn && (
+                        <span class="access-pill is-global" title="需海外网络环境访问">海外</span>
+                      )}
+                    </div>
+                  )}
                 </div>
               </li>
             );
@@ -296,32 +325,56 @@ const description = models
           : '追踪近 45 天新上线、OpenRouter 已有实时 API 报价但尚未出 Epoch ECI 评测分的重点国产与海外新模型，第一时间补齐评测时间差。'}
       </p>
       <div class="radar-grid">
-        {recentReleases.map((r) => (
-          <article class="radar-card surface-card" data-radar-card>
-            <div class="rc-top num">
-              <span class="rc-date">{r.releaseDate}</span>
-              {r.isChinaLab && (
-                <span class="rc-cn">{isEn ? 'China Lab' : '国产新模型'}</span>
-              )}
-            </div>
-            <h3 class="rc-name">{r.name}</h3>
-            <p class="rc-org">{r.organization}</p>
-            <div class="rc-specs num">
-              <span>{isEn ? 'Context' : '上下文'}: <strong>{fmtCtx(r.contextLength)}</strong></span>
-              <span>
-                {isEn ? 'Price/1M' : '价格/1M'}:{' '}
-                <strong>
-                  {r.inputPricePerM !== null && r.outputPricePerM !== null
-                    ? `${fmtUsd(r.inputPricePerM)} / ${fmtUsd(r.outputPricePerM)}`
-                    : (isEn ? 'N/A' : '未获取')}
-                </strong>
-              </span>
-            </div>
-            <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" class="src-link rc-link num">
-              OpenRouter ↗
-            </a>
-          </article>
-        ))}
+        {recentReleases.map((r) => {
+          const rAccess = r.access ?? resolveItemAccess(r.sourceUrl, r.cnDirectUrl);
+          return (
+            <article class="radar-card surface-card" data-radar-card data-access={rAccess}>
+              <div class="rc-top num">
+                <span class="rc-date">{r.releaseDate}</span>
+                {r.isChinaLab && (
+                  <span class="rc-cn">{isEn ? 'China Lab' : '国产新模型'}</span>
+                )}
+                {!isEn && (
+                  <span
+                    class:list={['access-pill', rAccess === 'cn-direct' ? 'is-cn' : 'is-global']}
+                    title={rAccess === 'cn-direct' ? '国内官网可直达' : '需海外网络环境访问'}
+                  >
+                    {rAccess === 'cn-direct' ? '国内直连' : '海外直连'}
+                  </span>
+                )}
+              </div>
+              <h3 class="rc-name">{r.name}</h3>
+              <p class="rc-org">{r.organization}</p>
+              <div class="rc-specs num">
+                <span>{isEn ? 'Context' : '上下文'}: <strong>{fmtCtx(r.contextLength)}</strong></span>
+                <span>
+                  {isEn ? 'Price/1M' : '价格/1M'}:{' '}
+                  <strong>
+                    {r.inputPricePerM !== null && r.outputPricePerM !== null
+                      ? `${fmtUsd(r.inputPricePerM)} / ${fmtUsd(r.outputPricePerM)}`
+                      : (isEn ? 'N/A' : '未获取')}
+                  </strong>
+                </span>
+              </div>
+              <div class="rc-links num">
+                {!isEn && r.cnDirectUrl ? (
+                  <>
+                    <a href={r.cnDirectUrl} target="_blank" rel="noopener noreferrer" class="src-link is-cn-link rc-link">
+                      {r.cnDirectLabel ?? '国内官网'} ↗
+                    </a>
+                    <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" class="src-sub-link only-global-mode">
+                      OpenRouter ↗
+                    </a>
+                  </>
+                ) : (
+                  <a href={r.sourceUrl} target="_blank" rel="noopener noreferrer" class="src-link rc-link">
+                    OpenRouter ↗
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
       </div>
     </section>
   )}
@@ -368,12 +421,15 @@ const description = models
       const resetBtn = board.querySelector('[data-m-reset]');
       if (!list) return;
 
+      const isEnBoard = board.dataset.locale === 'en';
+      const radarCards = Array.from(document.querySelectorAll('[data-radar-card]'));
       const rows = Array.from(list.querySelectorAll('[data-model-row]')).map((el) => ({
         el,
         rank: Number(el.dataset.rank),
         eci: Number(el.dataset.eci),
         open: el.dataset.open === '1',
         china: el.dataset.china === '1',
+        access: el.dataset.access || 'global-only',
         budget: el.dataset.budget === '1',
         priceIn: el.dataset.priceIn === '' ? Number.POSITIVE_INFINITY : Number(el.dataset.priceIn),
         priceOut: el.dataset.priceOut === '' ? Number.POSITIVE_INFINITY : Number(el.dataset.priceOut),
@@ -388,6 +444,7 @@ const description = models
       let lastSort = 'eci';
 
       function apply() {
+        const cnOnly = !isEnBoard && document.documentElement.dataset.accessMode === 'cn-direct';
         if (sortBy !== lastSort) {
           rows.sort((a, b) => {
             if (sortBy === 'price-in') return a.priceIn - b.priceIn || a.rank - b.rank;
@@ -404,6 +461,7 @@ const description = models
         let visible = 0;
         for (const r of rows) {
           const ok =
+            (!cnOnly || r.access === 'cn-direct') &&
             (filter === 'all' ||
               (filter === 'open' && r.open) ||
               (filter === 'closed' && !r.open) ||
@@ -413,9 +471,16 @@ const description = models
           r.el.hidden = !ok;
           if (ok) visible++;
         }
+        for (const rc of radarCards) {
+          const rAccess = rc.getAttribute('data-access') || 'global-only';
+          rc.hidden = cnOnly && rAccess !== 'cn-direct';
+        }
         if (countEl) countEl.textContent = `${visible} / ${rows.length} ${board.dataset.unitLabel || '个模型'}`;
         if (emptyEl) emptyEl.hidden = visible > 0;
       }
+
+      window.addEventListener('allin2088:access-change', apply);
+      apply();
 
       filterBtns.forEach((btn) =>
         btn.addEventListener('click', () => {
@@ -523,7 +588,12 @@ const description = models
   .rc-org { font-size: 12.5px; color: var(--ink-secondary); }
   .rc-specs { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--border-hairline); font-size: 12px; color: var(--ink-secondary); }
   .rc-specs strong { color: var(--ink-primary); }
-  .rc-link { margin-top: 4px; align-self: flex-start; }
+  .rc-link { margin-top: 0; align-self: flex-start; }
+  .rc-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 4px; }
+  .src-stack { display: inline-flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+  .src-link.is-cn-link { color: var(--delta-up); }
+  .src-sub-link { font-size: 11px; color: var(--ink-muted); white-space: nowrap; }
+  .src-sub-link:hover { color: var(--navy-authority); }
 
   .method-box { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
   .method-text { font-size: 14px; color: var(--ink-primary); line-height: 1.7; }

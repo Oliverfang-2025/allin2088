@@ -14,9 +14,9 @@ const isEn = locale === 'en';
 {tested ? (
   <span
     class:list={['seal-tested', `seal-${size}`]}
-    title={isEn ? 'Personally reproduced by Oliver on a real project with a public test log' : 'Oliver 亲手在其真实项目上按原帖提示词/代码跑通并附公开实测记录'}
+    title={isEn ? 'Validated by a curated, publicly linked real-world field test from a trusted X or web creator' : '已引用主理人认可的全网博主公开实测（含 X / 开源社区原帖出处与复现结论）'}
   >
-    <span class="seal-inner"><span class="seal-d" aria-hidden="true">◆</span><span>{isEn ? 'Oliver Tested' : 'Oliver 实测'}</span></span>
+    <span class="seal-inner"><span class="seal-d" aria-hidden="true">◆</span><span>{isEn ? 'Creator Tested' : '精选实测'}</span></span>
   </span>
 ) : (
   <span

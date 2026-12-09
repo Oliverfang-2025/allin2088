@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import RankingBoard from '@/components/RankingBoard.astro';
+import { resolveItemAccess } from '@/lib/access';
 import { getDataset } from '@/lib/data';
 import { formatScore } from '@/lib/format';
 import {
@@ -32,6 +33,12 @@ const previewDigestItems = (() => {
   return all.slice(0, 4);
 })();
 const previewModels = (models?.entries ?? []).slice(0, 5);
+const cnDirectModels = (models?.entries ?? [])
+  .filter((m) => (m.access ?? resolveItemAccess(m.sourceUrl, m.cnDirectUrl)) === 'cn-direct')
+  .slice(0, 5);
+const cnDirectDigestItems = (digest?.items ?? [])
+  .filter((i) => (i.access ?? resolveItemAccess(i.url, i.cnDirectUrl)) === 'cn-direct')
+  .slice(0, 4);
 function fmtShortUsd(val: number | null): string {
   if (val === null) return isEn ? 'N/A' : '未获取';
   if (val === 0) return '$0';
@@ -53,8 +60,8 @@ const pageDescription = isEn
   ? `${issueCopy.title}: ${pickSiteTagline(site, 'en')} Tracks ${latestIssue.stats.totalPeople} verified practitioners, ${latestIssue.stats.totalEvidences} public evidence items, and ${latestIssue.stats.totalReproductions} third-party reproductions.`
   : `${issueCopy.title}：${pickSiteTagline(site, 'zh')} 收录 ${latestIssue.stats.totalPeople} 位实践者、公开证据 ${latestIssue.stats.totalEvidences} 条与第三方复现 ${latestIssue.stats.totalReproductions} 条。`;
 const directAnswer = isEn
-  ? `allin2088.com ranks hands-on AI practitioners globally by reproducible prompts and code (40 pts), bookmark or solo repo star impact (30 pts), 90-day consistency (20 pts), and Oliver field-testing (+10 pts). In ${issueCopy.title}, ${top1Name} (${top1?.person.handle}) leads at ${top1 ? formatScore(top1.scores.total) : '--'}/100 across ${latestIssue.stats.totalPeople} verified builders.`
-  : `AI实践榜（allin2088.com）按可复现性 40%、收藏/仓库 Star 受益规模 30%、近 90 天持续性 20% 与 Oliver 实测 +10 分，对全球动手做 AI 的实践者公开排名。${issueCopy.title}共收录 ${latestIssue.stats.totalPeople} 位实践者，由 ${top1Name}（${top1?.person.handle}）以 ${top1 ? formatScore(top1.scores.total) : '--'} 分居首。`;
+  ? `allin2088.com ranks hands-on AI practitioners globally by reproducible prompts and code (40 pts), bookmark or solo repo star impact (30 pts), 90-day consistency (20 pts), and curated creator field-testing (+10 pts). In ${issueCopy.title}, ${top1Name} (${top1?.person.handle}) leads at ${top1 ? formatScore(top1.scores.total) : '--'}/100 across ${latestIssue.stats.totalPeople} verified builders.`
+  : `AI实践榜（allin2088.com）按可复现性 40%、收藏/仓库 Star 受益规模 30%、近 90 天持续性 20% 与精选博主实测 +10 分，对全球动手做 AI 的实践者公开排名。${issueCopy.title}共收录 ${latestIssue.stats.totalPeople} 位实践者，由 ${top1Name}（${top1?.person.handle}）以 ${top1 ? formatScore(top1.scores.total) : '--'} 分居首。`;
 ---
 
 <BaseLayout
@@ -87,7 +94,7 @@ const directAnswer = isEn
         <span class="m-val num">{latestIssue.stats.totalPeople}<small>{isEn ? 'people' : '人'}</small></span>
       </div>
       <div class="m-cell m-seal">
-        <span class="m-lbl">{isEn ? 'Oliver Tested' : 'Oliver 实测'}</span>
+        <span class="m-lbl">{isEn ? 'Field-Tested' : '精选实测'}</span>
         <span class="m-val num">{latestIssue.stats.testedCount}<small>{isEn ? 'people' : '人'}</small></span>
       </div>
       <div class="m-cell">
@@ -144,7 +151,7 @@ const directAnswer = isEn
               {isEn ? `All ${models.stats.totalModels} Models →` : `查看全部 ${models.stats.totalModels} 个 →`}
             </a>
           </div>
-          <ul class="dm-list">
+          <ul class:list={['dm-list', { 'only-global-mode': !isEn }]}>
             {previewModels.map((m) => (
               <li>
                 <span class="dm-rank num">#{String(m.rank).padStart(2, '0')}</span>
@@ -161,6 +168,27 @@ const directAnswer = isEn
               </li>
             ))}
           </ul>
+          {!isEn && cnDirectModels.length > 0 && (
+            <ul class="dm-list only-cn-mode">
+              {cnDirectModels.map((m) => (
+                <li>
+                  <span class="dm-rank num">#{String(m.rank).padStart(2, '0')}</span>
+                  <span class="dm-main">
+                    <a href={m.cnDirectUrl ?? m.sourceUrl} target="_blank" rel="noopener noreferrer" class="dm-name dm-cn-link">
+                      {m.name} ↗
+                    </a>
+                    <span class="dm-org">{m.organization} · {m.cnDirectLabel ?? '国内直连'}</span>
+                  </span>
+                  <span class="dm-price num">
+                    {m.inputPricePerM !== null && m.outputPricePerM !== null
+                      ? `${fmtShortUsd(m.inputPricePerM)} / ${fmtShortUsd(m.outputPricePerM)}`
+                      : '未获取'}
+                  </span>
+                  <span class="dm-score num">{m.eciScore.toFixed(1)}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
 
@@ -175,22 +203,48 @@ const directAnswer = isEn
               {isEn ? `All ${isEn ? enDigestItems.length : digest.items.length} Items →` : `全部 ${digest.items.length} 条精选 →`}
             </a>
           </div>
-          <ul class="dd-list">
-            {previewDigestItems.map((item) => (
-              <li>
-                <div class="dd-meta num">
-                  <span class="dd-src">
-                    {!isEn && item.region === 'cn' && <span class="dd-cn">国内</span>}
-                    {isEn ? item.sourceNameEn : item.sourceName}
-                  </span>
-                  <span>{item.publishedAt}</span>
-                </div>
-                <a href={item.url} target="_blank" rel="noopener noreferrer" class="dd-title">
-                  {isEn ? (item.i18n?.en?.title ?? item.title) : item.title}
-                </a>
-              </li>
-            ))}
+          <ul class:list={['dd-list', { 'only-global-mode': !isEn }]}>
+            {previewDigestItems.map((item) => {
+              const acc = item.access ?? resolveItemAccess(item.url, item.cnDirectUrl);
+              return (
+                <li>
+                  <div class="dd-meta num">
+                    <span class="dd-src">
+                      {!isEn && item.region === 'cn' && <span class="dd-cn">国内</span>}
+                      {!isEn && (
+                        <span class:list={['access-pill', acc === 'cn-direct' ? 'is-cn' : 'is-global']}>
+                          {acc === 'cn-direct' ? '直连' : '海外'}
+                        </span>
+                      )}
+                      {isEn ? item.sourceNameEn : item.sourceName}
+                    </span>
+                    <span>{item.publishedAt}</span>
+                  </div>
+                  <a href={!isEn && item.cnDirectUrl ? item.cnDirectUrl : item.url} target="_blank" rel="noopener noreferrer" class="dd-title">
+                    {isEn ? (item.i18n?.en?.title ?? item.title) : item.title}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
+          {!isEn && cnDirectDigestItems.length > 0 && (
+            <ul class="dd-list only-cn-mode">
+              {cnDirectDigestItems.map((item) => (
+                <li>
+                  <div class="dd-meta num">
+                    <span class="dd-src">
+                      <span class="access-pill is-cn">国内直连</span>
+                      {item.sourceName}
+                    </span>
+                    <span>{item.publishedAt}</span>
+                  </div>
+                  <a href={item.cnDirectUrl ?? item.url} target="_blank" rel="noopener noreferrer" class="dd-title">
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       )}
     </section>
@@ -206,7 +260,7 @@ const directAnswer = isEn
         <span class="w-pill"><i class="wd wd-n"></i>{isEn ? 'Reproducibility 40%' : '可复现 40%'}</span>
         <span class="w-pill"><i class="wd wd-s"></i>{isEn ? 'Impact 30%' : '受益规模 30%'}</span>
         <span class="w-pill"><i class="wd wd-c"></i>{isEn ? '90d Consistency 20%' : '90 天持续 20%'}</span>
-        <span class="w-pill"><i class="wd wd-v"></i>{isEn ? 'Oliver Tested +10' : 'Oliver 实测 +10'}</span>
+        <span class="w-pill"><i class="wd wd-v"></i>{isEn ? 'Creator Tested +10' : '精选实测 +10'}</span>
       </div>
       <div class="btn-row" style="margin-top: auto; padding-top: 4px;">
         <a href={localizedPath('/methodology/', locale)} class="btn-primary">{isEn ? 'Read Methodology →' : '查看完整方法论 →'}</a>
@@ -298,6 +352,8 @@ const directAnswer = isEn
   .dm-rank { font-weight: 700; color: var(--ink-muted); }
   .dm-main { display: flex; flex-direction: column; min-width: 0; }
   .dm-name { font-size: 13.5px; color: var(--ink-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dm-cn-link { font-weight: 700; color: var(--delta-up); }
+  .dm-cn-link:hover { color: var(--navy-authority); }
   .dm-org { font-size: 11.5px; color: var(--ink-muted); }
   .dm-price { font-size: 12px; color: var(--ink-secondary); white-space: nowrap; }
   .dm-score { text-align: right; font-weight: 700; color: var(--navy-authority); font-size: 14px; }

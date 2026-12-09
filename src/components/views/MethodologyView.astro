@@ -22,8 +22,8 @@ const alternateUrls = buildAlternateUrls('/methodology/', site.domain, true, tru
 
 const title = isEn ? 'Scoring Methodology & Eligibility Rules' : '公开评分标准与方法论：100 分制可复现排行规则';
 const description = isEn
-  ? `${site.siteEnglishName} public rubric: ranks hands-on people only on a 100-point scale (Reproducibility 40, Bookmark/Star Impact 30, 90-Day Consistency 20, Oliver Tested +10).`
-  : `${site.siteName} 公开评审规则：只排实践者、100 分制（可复现 40 / 受益规模 30 / 持续性 20 / Oliver 实测 +10）与公开证据规范。`;
+  ? `${site.siteEnglishName} public rubric: ranks hands-on people only on a 100-point scale (Reproducibility 40, Bookmark/Star Impact 30, 90-Day Consistency 20, Curated Field-Test +10).`
+  : `${site.siteName} 公开评审规则：只排实践者、100 分制（可复现 40 / 受益规模 30 / 持续性 20 / 精选博主实测 +10）与公开证据规范。`;
 ---
 
 <BaseLayout
@@ -76,7 +76,7 @@ const description = isEn
               <li><strong>Reproducibility Weighs Most:</strong> Evaluates directly copyable prompts/code, verifiable before-and-after metrics, and independent third-party replications.</li>
               <li><strong>Impact Counts Bookmarks Only:</strong> X bookmarks signal "saved to use"; likes, views, and follower counts never score points.</li>
               <li><strong>90-Day Consistency Window:</strong> Measures authentic hands-on output over the trailing 90 days.</li>
-              <li><strong>Two-Tier Certification:</strong> Complete public evidence qualifies for ranking; workflows Oliver personally reproduces on a real project earn the Field-Tested seal and up to +10 bonus points.</li>
+              <li><strong>Two-Tier Certification:</strong> Complete public evidence qualifies for ranking; workflows validated by a curator-selected, publicly linked real-world field test from a trusted X or web creator earn the Creator Tested seal and up to +10 bonus points.</li>
               <li><strong>GitHub Star Max-Of Rule:</strong> Solo-led practical GitHub repo stars can convert to Impact points, taking the higher of X bookmarks or GitHub stars.</li>
               <li><strong>Own-Product Launch Posts Excluded:</strong> Launch announcements do not count as practice posts; genuine engineering workflows built with one's own product still count.</li>
               <li><strong>Replicators Count Toward the Original Author:</strong> Accounts that only reproduce another person's prompt are not ranked separately; their results strengthen the original author's R3 evidence.</li>
@@ -88,7 +88,7 @@ const description = isEn
             <p class="eyebrow">SECTION 02 · SCORING FORMULA</p>
             <h2>100-Point Capped Scoring Formula</h2>
             <p>Candidates who pass the eligibility gate are scored across four components:</p>
-            <div class="formula num">Total (0–100) = Reproducibility R (0–40) + Impact B (0–30) + Consistency S (0–20) + Oliver Tested T (0–10)</div>
+            <div class="formula num">Total (0–100) = Reproducibility R (0–40) + Impact B (0–30) + Consistency S (0–20) + Curated Field-Test T (0–10)</div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th>Dimension</th><th>Max</th><th>Role</th><th>What It Measures</th></tr></thead>
@@ -96,7 +96,7 @@ const description = isEn
                   <tr><td><strong>Reproducibility R</strong></td><td class="num">40</td><td>Highest Weight</td><td>R1 Copyable artifacts (15) + R2 Screenshots &amp; metrics (10) + R3 Third-party reproductions (15)</td></tr>
                   <tr><td><strong>Impact B</strong></td><td class="num">30</td><td>Reuse Demand</td><td>Higher of top-3 X practice bookmarks (last 90d) or solo-led practical GitHub repo stars</td></tr>
                   <tr><td><strong>Consistency S</strong></td><td class="num">20</td><td>90-Day Cadence</td><td>Count of genuine hands-on posts in the trailing 90 days (excluding reposts, chatter, ads)</td></tr>
-                  <tr><td><strong>Oliver Tested T</strong></td><td class="num">+10</td><td>Field Bonus</td><td>+10 when Oliver reproduces the workflow on a real project; 0 with reason logged otherwise</td></tr>
+                  <tr><td><strong>Curated Field-Test T</strong></td><td class="num">+10</td><td>Field Bonus</td><td>Up to +10 when backed by a curator-selected, verified public field test from a trusted X or web creator; 0 otherwise</td></tr>
                 </tbody>
               </table>
             </div>
@@ -146,8 +146,8 @@ const description = isEn
               </div>
               <div class="cert-c cert-tested">
                 <TestedSeal tested={true} size="md" locale="en" />
-                <h3>Tier 2: Oliver Field-Tested</h3>
-                <p>Oliver reproduces the published prompt or workflow on a real project, publishes the field-test dossier, and awards up to <strong>+10 bonus points</strong> (100 max).</p>
+                <h3>Tier 2: Curated Creator Field-Tested</h3>
+                <p>The curator selects and verifies a public real-world reproduction from a trusted X or web creator (with tester handle, primary link, context, and verdict), awarding the seal and up to <strong>+10 bonus points</strong> (100 max).</p>
               </div>
             </div>
             <p class="note-bar"><strong>Weekly Watchlist:</strong> Hands-on builders with promising early work but incomplete evidence enter the Weekly Watchlist until ready for a monthly edition.</p>
@@ -184,7 +184,7 @@ const description = isEn
               <li><strong>可复现权重最高：</strong>重点核查可直接复制的提示词或代码、真实截图与数据、他人照做成功反馈。</li>
               <li><strong>受益规模只看收藏：</strong>只看代表「存下来要用」的收藏数，不看点赞数、粉丝数与浏览量。</li>
               <li><strong>持续性看近 90 天：</strong>按最近 90 天内真实实践产出计算。</li>
-              <li><strong>两级认证：</strong>证据齐全即可上榜；Oliver 亲手在自己项目上跑通的，加「Oliver 实测」标记并在总分中加分。</li>
+              <li><strong>两级认证：</strong>证据齐全即可上榜；由主理人从 X 或全网甄选并核验可信博主真实跑通的公开实测记录（附博主署名与原帖出处），加「精选实测」标记并在总分中加分。</li>
               <li><strong>GitHub Star 折算取高：</strong>本人主导的实践类仓库 GitHub Star 可折算成受益规模，与 X 实践帖收藏取较高的一项计分。</li>
               <li><strong>自家产品发布帖不算实践帖：</strong>自家产品发布公告不计入实践帖；本人使用自家产品完成的真实工程实践仍予计入。</li>
               <li><strong>纯复现者不算实践者：</strong>仅复现他人提示词的账号不作为独立实践者上榜，其复现结果计入原作者的「第三方复现」证据。</li>
@@ -196,7 +196,7 @@ const description = isEn
             <p class="eyebrow">SECTION 02 · SCORING FORMULA</p>
             <h2>100 分封顶制计分公式</h2>
             <p>未过入榜门槛不予打分，总分由四项构成：</p>
-            <div class="formula num">总分 (0–100) = 可复现 R (0–40) + 受益规模 B (0–30) + 持续性 S (0–20) + Oliver 实测 T (0–10)</div>
+            <div class="formula num">总分 (0–100) = 可复现 R (0–40) + 受益规模 B (0–30) + 持续性 S (0–20) + 精选博主实测 T (0–10)</div>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th>维度</th><th>满分</th><th>定位</th><th>衡量核心</th></tr></thead>
@@ -204,7 +204,7 @@ const description = isEn
                   <tr><td><strong>可复现 R</strong></td><td class="num">40</td><td>权重最高</td><td>R1 可复制内容 (15) + R2 真实截图数据 (10) + R3 第三方复现反馈 (15)</td></tr>
                   <tr><td><strong>受益规模 B</strong></td><td class="num">30</td><td>留存复用</td><td>近 90 天 X 实践帖收藏 Top 3 之和，或主导实践仓库 GitHub Star 折算取高</td></tr>
                   <tr><td><strong>持续性 S</strong></td><td class="num">20</td><td>90 天窗口</td><td>近 90 天内不含转发/闲聊/产品广告的真实实践帖条数</td></tr>
-                  <tr><td><strong>Oliver 实测 T</strong></td><td class="num">+10</td><td>亲测加分</td><td>Oliver 在自身真实项目按步骤跑通 +10 分；未跑通记录原因、不加分</td></tr>
+                  <tr><td><strong>精选博主实测 T</strong></td><td class="num">+10</td><td>实测加分</td><td>引用并核验主理人认可的全网/X 可信博主真实跑通实测（附原帖出处）最高 +10 分；暂缺不加分</td></tr>
                 </tbody>
               </table>
             </div>
@@ -254,8 +254,8 @@ const description = isEn
               </div>
               <div class="cert-c cert-tested">
                 <TestedSeal tested={true} size="md" locale="zh" />
-                <h3>二级：Oliver 亲手实测认证</h3>
-                <p>Oliver 亲手在自己项目上跑通其公开提示词或代码后，加盖朱砂「Oliver 实测」标记、公开实测过程与结论，并在总分中 <strong>+10 分</strong>（满分 100）。</p>
+                <h3>二级：精选博主实测认证</h3>
+                <p>由主理人从 X 及全网挖掘、筛选并核验可信博主在真实场景跑通其公开提示词或工作流的公开实测（附博主署名、实测原帖直链与结论），加盖朱砂「精选实测」标记并在总分中最高 <strong>+10 分</strong>（满分 100）。</p>
               </div>
             </div>
             <p class="note-bar"><strong>观察名单与未过门槛：</strong>过实战门槛但公开证据尚不够充分者进入「新晋观察名单」持续追踪，不进入当期正式候选榜；未过门槛者不展示在公开榜单中。</p>

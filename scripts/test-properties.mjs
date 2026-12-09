@@ -18,6 +18,7 @@ import {
   watchlistSchema,
 } from './lib/validate-core.mjs';
 import { buildDigestDataset, buildModelsDataset } from './lib/sync-core.mjs';
+import { classifyUrlAccess } from './lib/access-core.mjs';
 import {
   computeRankDelta,
   escapeXml,
@@ -558,6 +559,7 @@ test('[Proof P11] buildModelsDataset & buildDigestDataset always satisfy strict 
         assert.equal(ds.entries[i].rank, i + 1);
         if (i > 0) assert.ok(ds.entries[i].eciScore <= ds.entries[i - 1].eciScore);
         if (ds.entries[i].inputPricePerM !== null) assert.ok(ds.entries[i].inputPricePerM >= 0);
+        if (ds.entries[i].cnDirectUrl) assert.equal(classifyUrlAccess(ds.entries[i].cnDirectUrl), 'cn-direct');
       }
       if (ds.recentReleases) {
         const seenR = new Set();
@@ -565,6 +567,7 @@ test('[Proof P11] buildModelsDataset & buildDigestDataset always satisfy strict 
           assert.ok(!seenR.has(ds.recentReleases[i].id));
           seenR.add(ds.recentReleases[i].id);
           if (i > 0) assert.ok(ds.recentReleases[i].releaseDate <= ds.recentReleases[i - 1].releaseDate);
+          if (ds.recentReleases[i].cnDirectUrl) assert.equal(classifyUrlAccess(ds.recentReleases[i].cnDirectUrl), 'cn-direct');
         }
       }
     },
@@ -592,6 +595,7 @@ test('[Proof P11] buildModelsDataset & buildDigestDataset always satisfy strict 
         assert.ok(!urls.has(ds.items[i].url));
         urls.add(ds.items[i].url);
         assert.ok(!ds.items[i].title.includes('[CHECK]'));
+        if (ds.items[i].cnDirectUrl) assert.equal(classifyUrlAccess(ds.items[i].cnDirectUrl), 'cn-direct');
         if (i > 0) assert.ok(ds.items[i].publishedAt <= ds.items[i - 1].publishedAt);
       }
     },

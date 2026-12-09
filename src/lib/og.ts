@@ -305,7 +305,7 @@ function buildIssueSvg(site: SiteConfig, issue: EnrichedIssue, locale: Locale = 
     const pCopy = pickPersonCopy(e.person, locale);
     const y = 344 + i * 62;
     const badge = e.oliverTested
-      ? `<rect x="850" y="${y + 11}" width="138" height="28" fill="#FDF2F2" stroke="#9F1D22" stroke-width="1.5"/>${svgText(isEn ? '◆ Field-Tested' : '◆ Oliver 实测', 919, y + 30, 13, '#9F1D22', 'sansBold', 'middle')}`
+      ? `<rect x="850" y="${y + 11}" width="138" height="28" fill="#FDF2F2" stroke="#9F1D22" stroke-width="1.5"/>${svgText(isEn ? '◆ Field-Tested' : '◆ 精选实测', 919, y + 30, 13, '#9F1D22', 'sansBold', 'middle')}`
       : e.person.isBenchmark
         ? `<rect x="862" y="${y + 11}" width="126" height="28" fill="#FEF9EC" stroke="#9A6700" stroke-width="1.2"/>${svgText(isEn ? '★ Benchmark' : '一号位标杆', 925, y + 30, 13, '#9A6700', 'sansBold', 'middle')}`
         : `<rect x="876" y="${y + 11}" width="112" height="28" fill="#EFF2F6" stroke="#CBD3DE" stroke-width="1"/>${svgText(isEn ? 'Verified' : '证据认证', 932, y + 30, 12.5, '#475569', 'sans', 'middle')}`;
@@ -322,7 +322,7 @@ function buildIssueSvg(site: SiteConfig, issue: EnrichedIssue, locale: Locale = 
     : `${site.siteName} · ${issueCopy.title}${issue.status === 'draft' ? '（草稿）' : ''}`;
   const subHead = isEn
     ? 'Top Ranked Builders (100-Pt Rubric: Reproducibility 40 · Impact 30 · 90d Consistency 20 · Tested +10)'
-    : '本期前列实践者（100 分制：可复现 40 · 受益规模 30 · 持续性 20 · Oliver 实测 +10）';
+    : '本期前列实践者（100 分制：可复现 40 · 受益规模 30 · 持续性 20 · 精选实测 +10）';
   const footer = isEn
     ? `Captured: ${issue.publishedAt} · ${issue.stats.totalPeople} practitioners · ${issue.stats.totalEvidences} verified evidence items`
     : `指标抓取：${issue.publishedAt} · 共 ${issue.stats.totalPeople} 位实践者、${issue.stats.totalEvidences} 条公开证据`;
@@ -339,7 +339,7 @@ function buildPersonSvg(profile: PersonProfile, locale: Locale = 'zh'): string {
   const pCopy = pickPersonCopy(person, locale);
   const s = latestEntry?.scores;
   const seal = latestEntry?.oliverTested
-    ? `<rect x="854" y="136" width="262" height="54" fill="#FDF2F2" stroke="#9F1D22" stroke-width="2"/><rect x="859" y="141" width="252" height="44" fill="none" stroke="#9F1D22" stroke-opacity="0.4" stroke-width="1"/>${svgText(isEn ? '◆ Oliver Field-Tested' : '◆ Oliver 亲手实测认证', 985, 170, 19, '#9F1D22', 'sansBold', 'middle')}`
+    ? `<rect x="854" y="136" width="262" height="54" fill="#FDF2F2" stroke="#9F1D22" stroke-width="2"/><rect x="859" y="141" width="252" height="44" fill="none" stroke="#9F1D22" stroke-opacity="0.4" stroke-width="1"/>${svgText(isEn ? '◆ Creator Field-Tested' : '◆ 精选博主实测认证', 985, 170, 19, '#9F1D22', 'sansBold', 'middle')}`
     : person.isBenchmark
       ? `<rect x="886" y="136" width="230" height="50" fill="#FEF9EC" stroke="#9A6700" stroke-width="1.8"/>${svgText(isEn ? '★ #1 Benchmark' : '★ 一号位标杆 · 证据认证', 1001, 168, 18, '#9A6700', 'sansBold', 'middle')}`
       : `<rect x="910" y="138" width="206" height="48" fill="#EFF2F6" stroke="#94A3B8" stroke-width="1.5"/>${svgText(isEn ? 'Evidence Verified' : '公开证据核验认证', 1013, 168, 17, '#475569', 'sansBold', 'middle')}`;

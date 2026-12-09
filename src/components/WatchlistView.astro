@@ -43,8 +43,8 @@ const watchlistBase = localizedPath('/watchlist/', locale);
   <div class="wl-note">
     <span>
       {isEn
-        ? 'Updated weekly to track rising practitioners publishing reproducible AI workflows; estimated scores use the 90-point base scale before Oliver field testing.'
-        : '观察名单每周更新一期，追踪近期产出高复现 AI 实战内容的新晋候选人；预估分为 90 分制基础分（不含 Oliver 实测加成），持续观察达标后进入下月正式榜单。'}
+        ? 'Updated weekly to track rising practitioners publishing reproducible AI workflows; estimated scores use the 90-point base scale before curated creator field-test bonuses.'
+        : '观察名单每周更新一期，追踪近期产出高复现 AI 实战内容的新晋候选人；预估分为 90 分制基础分（不含精选博主实测加成），持续观察达标后进入下月正式榜单。'}
     </span>
     {!isLatest && <a href={watchlistBase} class="num">{isEn ? 'Back to Latest Week →' : '返回最新一周 →'}</a>}
   </div>
@@ -74,7 +74,7 @@ const watchlistBase = localizedPath('/watchlist/', locale);
             <div class="wlc-meta">
               <span class="num muted">{c.handle}</span>
               <span class="plat num">{c.platform}</span>
-              {c.oliverPending && <span class="pending">{isEn ? 'Field-Test Queued' : '已入实测队列'}</span>}
+              {c.oliverPending && <span class="pending">{isEn ? 'Field-Test Queued' : '待征集博主实测'}</span>}
             </div>
           </div>
           <div class="wlc-score">

@@ -31,15 +31,15 @@ export const HOME_FAQS: Record<Locale, FaqItem[]> = {
   zh: [
     {
       question: 'AI实践榜是怎么给 AI 实践者排名的？',
-      answer: '采用 100 分封顶公开评分制：可复现性最高 40 分（含可直接复制提示词/代码 15、真实截图数据 10、第三方公开复现反馈 15）、受益规模 30 分（X 实践帖收藏 Top 3 或个人主导仓库 Star 取高）、近 90 天持续性 20 分，以及站长 Oliver 在真实项目跑通后的实测加成 +10 分。',
+      answer: '采用 100 分封顶公开评分制：可复现性最高 40 分（含可直接复制提示词/代码 15、真实截图数据 10、第三方公开复现反馈 15）、受益规模 30 分（X 实践帖收藏 Top 3 或个人主导仓库 Star 取高）、近 90 天持续性 20 分，以及引用主理人认可的全网/X 可信博主公开实测加成 +10 分。',
     },
     {
       question: '为什么受益规模只看收藏数和开源 Star，不看粉丝数或点赞数？',
       answer: '粉丝数和点赞容易被热点情绪与流量放大，而收藏代表读者「存下来打算照做」，个人主导的实践仓库 Star 代表真实复用价值。本榜单拒绝搬运、纯观点与引流卖课账号，只按可核验实践成果排名。',
     },
     {
-      question: '什么是「Oliver 实测」认证标记？',
-      answer: 'AI实践榜采用两级认证：公开证据齐全且过基础分门槛即可获「证据认证」上榜；由站长 Oliver 亲手在真实项目上按公开提示词或代码跑通并公开实测记录的实践者，将获得「Oliver 实测」标记与最高 +10 分加成。',
+      question: '什么是「精选实测」认证标记？',
+      answer: 'AI实践榜采用两级认证：公开证据齐全且过基础分门槛即可获「证据认证」上榜；当主理人从 X 或全网筛选并核验了可信博主在真实场景跑通其提示词或工作流的公开实测记录（附博主署名与原帖链接），实践者将获得「精选实测」标记与最高 +10 分加成。',
     },
     {
       question: 'AI实践榜多久更新一次？如何提交线索或纠错？',
@@ -49,15 +49,15 @@ export const HOME_FAQS: Record<Locale, FaqItem[]> = {
   en: [
     {
       question: 'How does the AI Practitioners Index rank hands-on AI builders?',
-      answer: 'Every ranked practitioner is scored out of 100 points: Reproducibility up to 40 pts (copyable prompts/code 15, real screenshots/metrics 10, independent third-party reproductions 15), Bookmark or solo-led GitHub Star impact up to 30 pts, 90-day consistency up to 20 pts, and up to +10 pts for Oliver field-test verification.',
+      answer: 'Every ranked practitioner is scored out of 100 points: Reproducibility up to 40 pts (copyable prompts/code 15, real screenshots/metrics 10, independent third-party reproductions 15), Bookmark or solo-led GitHub Star impact up to 30 pts, 90-day consistency up to 20 pts, and up to +10 pts for a curated, publicly linked real-world field test from a trusted X or web creator.',
     },
     {
       question: 'Why do you measure bookmarks and solo GitHub stars instead of followers or likes?',
       answer: 'Follower counts and likes reward hype and commentary, whereas X bookmarks signal "saved to reuse" and solo-led repo stars reflect durable engineering adoption. Aggregators, pure opinion threads, and course-promo accounts are excluded.',
     },
     {
-      question: 'What is the "Oliver Field-Tested" certification seal?',
-      answer: 'The index uses two tiers: practitioners with verified public evidence earn Evidence Verified status, while those whose prompts or workflows Oliver personally reproduces on a real project earn the Field-Tested seal, a public test log, and up to +10 bonus points.',
+      question: 'What is the "Creator Tested" certification seal?',
+      answer: 'The index uses two tiers: practitioners with verified public evidence earn Evidence Verified status, while those backed by a curator-selected, publicly linked real-world field test from a trusted creator on X or across the web earn the Creator Tested seal, attributed test notes, and up to +10 bonus points.',
     },
     {
       question: 'How often is the index updated and how can I submit corrections?',

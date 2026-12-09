@@ -70,19 +70,29 @@ function subtractDays(isoDate, days) {
 function resolveOliverNote(upstream, existing, fallbackDate, firstEvId) {
   if (upstream && typeof upstream === 'object') {
     const existingI18n = upstream.i18n ?? existing?.i18n;
+    const testerName = upstream.testerName ?? existing?.testerName;
+    const testerHandle = upstream.testerHandle ?? existing?.testerHandle;
+    const testerPlatform = upstream.testerPlatform ?? existing?.testerPlatform;
+    const sourceUrl = upstream.sourceUrl ?? existing?.sourceUrl;
+    const cnDirectUrl = upstream.cnDirectUrl !== undefined ? upstream.cnDirectUrl : existing?.cnDirectUrl;
     return {
       testedAt: upstream.testedAt || fallbackDate,
-      projectContext: upstream.projectContext || 'Oliver 真实项目复现实测',
+      ...(testerName ? { testerName } : {}),
+      ...(testerHandle ? { testerHandle } : {}),
+      ...(testerPlatform ? { testerPlatform } : {}),
+      ...(sourceUrl ? { sourceUrl } : {}),
+      ...(cnDirectUrl !== undefined ? { cnDirectUrl } : {}),
+      projectContext: upstream.projectContext || '精选博主真实场景复现实测',
       ...(upstream.targetEvidenceId ? { targetEvidenceId: upstream.targetEvidenceId } : {}),
-      verdict: upstream.verdict || '亲手实测跑通。',
-      notes: upstream.notes || String(upstream.verdict || '亲手实测跑通。'),
+      verdict: upstream.verdict || '博主实测跑通。',
+      notes: upstream.notes || String(upstream.verdict || '博主实测跑通。'),
       ...(existingI18n ? { i18n: existingI18n } : {}),
     };
   }
   if (typeof upstream === 'string' && upstream.trim().length >= 10) {
     const text = upstream.trim();
     return {
-      testedAt: fallbackDate, projectContext: 'Oliver 真实项目复现实测',
+      testedAt: fallbackDate, projectContext: '精选博主真实场景复现实测',
       ...(firstEvId ? { targetEvidenceId: firstEvId } : {}), verdict: text.slice(0, 180), notes: text,
       ...(existing?.i18n ? { i18n: existing.i18n } : {}),
     };

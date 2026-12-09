@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import TestedSeal from '@/components/TestedSeal.astro';
 import ScoreBar from '@/components/ScoreBar.astro';
 import RankTrendChart from '@/components/RankTrendChart.astro';
+import { classifyUrlAccess, resolveItemAccess } from '@/lib/access';
 import { getDataset, type PersonProfile } from '@/lib/data';
 import { formatNullableNumber, formatNumber, formatScore, padRank } from '@/lib/format';
 import {
@@ -73,8 +74,8 @@ const scoreRows = score
       },
       {
         key: 'bonus',
-        label: isEn ? 'Oliver Field-Test Bonus (T)' : 'Oliver 实测加成（T）',
-        desc: isEn ? 'Bonus for personally reproducing workflow on a real project' : '站长亲手跑通公开步骤加分',
+        label: isEn ? 'Curated Creator Field-Test (T)' : '精选博主实测（T）',
+        desc: isEn ? 'Curated real-world reproduction published by an endorsed X or web creator' : '主理人甄选全网可信博主（含 X）公开实测验证加分',
         value: score.oliverBonus,
         max: 10,
         color: 'var(--seal-vermilion)',
@@ -166,11 +167,20 @@ const directLead = isEn
       </div>
 
       <div class="btn-row" style="margin-top: 6px;">
-        {person.links.map((link) => (
-          <a href={link.url} target="_blank" rel="noopener noreferrer" class="btn-outline">
-            <span>{link.label}</span><span aria-hidden="true">↗</span>
-          </a>
-        ))}
+        {person.links.map((link) => {
+          const linkAcc = classifyUrlAccess(link.url);
+          return (
+            <a href={link.url} target="_blank" rel="noopener noreferrer" class="btn-outline">
+              <span>{link.label}</span>
+              {!isEn && (
+                <span class:list={['access-pill', linkAcc === 'cn-direct' ? 'is-cn' : 'is-global']}>
+                  {linkAcc === 'cn-direct' ? '国内直连' : '海外直连'}
+                </span>
+              )}
+              <span aria-hidden="true">↗</span>
+            </a>
+          );
+        })}
       </div>
     </div>
 
@@ -224,6 +234,15 @@ const directLead = isEn
         ))}
       </div>
     </section>
+  )}
+
+  {!isEn && (
+    <div class="access-mode-notice only-cn-mode" role="status">
+      <span>
+        当前为「仅国内直连」模式：下方「可直接复制的提示词/代码」与中文拆解均可直接在站内使用；标注「海外直连」的 X / GitHub 原始证据链接需海外网络环境方可跳转查验。
+      </span>
+      <button type="button" class="amn-btn" data-switch-access-all>切换「国内外全部」</button>
+    </div>
   )}
 
   {(person.copyablePrompt || promptSnippets.length > 0) && (
@@ -287,12 +306,21 @@ const directLead = isEn
     <div class="ev-list">
       {person.evidences.map((ev) => {
         const evCopy = pickEvidenceCopy(ev, locale);
+        const evAcc = resolveItemAccess(ev.url, ev.cnDirectUrl);
         return (
           <article class="ev-card surface-card">
             <div class="ev-top">
               <div class="meta-row num">
                 <span class="navy-badge">{ev.id}</span>
                 <span class="tag-chip">{ev.platform}</span>
+                {!isEn && (
+                  <span
+                    class:list={['access-pill', evAcc === 'cn-direct' ? 'is-cn' : 'is-global']}
+                    title={evAcc === 'cn-direct' ? '国内网络可直接访问' : '需海外网络环境访问'}
+                  >
+                    {evAcc === 'cn-direct' ? '国内直连' : '海外直连'}
+                  </span>
+                )}
                 <span>{isEn ? `Published: ${ev.publishedAt}` : `发布：${ev.publishedAt}`}{ev.publishedAtZone ? ` (${ev.publishedAtZone})` : ''}</span>
                 {ev.metricsCapturedAt && <span>{isEn ? `Captured: ${ev.metricsCapturedAt}` : `抓取：${ev.metricsCapturedAt}`}</span>}
               </div>
@@ -314,7 +342,16 @@ const directLead = isEn
             {evCopy.communitySuccessNote && <div class="ev-comm"><strong>{isEn ? 'Community Feedback:' : '社区反馈：'}</strong> <span>{evCopy.communitySuccessNote}</span></div>}
             <div class="ev-foot">
               <div class="chip-row">{evCopy.reproArtifacts?.map((art) => <span class="art-chip">✓ {art}</span>)}</div>
-              <a href={ev.url} target="_blank" rel="noopener noreferrer" class="ev-open num">{isEn ? 'Verify Source ↗' : '查验原帖 / 仓库 ↗'}</a>
+              <div class="chip-row" style="margin-left: auto;">
+                {!isEn && ev.cnDirectUrl && (
+                  <a href={ev.cnDirectUrl} target="_blank" rel="noopener noreferrer" class="ev-open num" style="color: var(--delta-up);">
+                    国内镜像 ↗
+                  </a>
+                )}
+                <a href={ev.url} target="_blank" rel="noopener noreferrer" class="ev-open num">
+                  {isEn ? 'Verify Source ↗' : '查验原帖 / 仓库 ↗'}
+                </a>
+              </div>
             </div>
           </article>
         );
@@ -339,14 +376,24 @@ const directLead = isEn
             </tr>
           </thead>
           <tbody>
-            {reproductions.map((rep) => (
-              <tr>
-                <td><a href={rep.url} target="_blank" rel="noopener noreferrer" class="rep-a">{pickReproductionCopy(rep, locale).title}</a></td>
-                <td class="num muted">{rep.publishedAt}</td>
-                <td class="num bold"><span class:list={[{ 'na-txt': rep.bookmarks === null }]}>{formatNullableNumber(rep.bookmarks, locale)}</span></td>
-                <td class="num" style="text-align: right;"><a href={rep.url} target="_blank" rel="noopener noreferrer">{isEn ? 'Post ↗' : '原帖 ↗'}</a></td>
-              </tr>
-            ))}
+            {reproductions.map((rep) => {
+              const repAcc = classifyUrlAccess(rep.url);
+              return (
+                <tr>
+                  <td><a href={rep.url} target="_blank" rel="noopener noreferrer" class="rep-a">{pickReproductionCopy(rep, locale).title}</a></td>
+                  <td class="num muted">{rep.publishedAt}</td>
+                  <td class="num bold"><span class:list={[{ 'na-txt': rep.bookmarks === null }]}>{formatNullableNumber(rep.bookmarks, locale)}</span></td>
+                  <td class="num" style="text-align: right;">
+                    <a href={rep.url} target="_blank" rel="noopener noreferrer">{isEn ? 'Post ↗' : '原帖 ↗'}</a>
+                    {!isEn && (
+                      <span class:list={['access-pill', repAcc === 'cn-direct' ? 'is-cn' : 'is-global']} style="margin-left: 4px;">
+                        {repAcc === 'cn-direct' ? '国内' : '海外'}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
@@ -365,13 +412,22 @@ const directLead = isEn
 
   <section class="sec">
     <div class="section-header">
-      <h2>{isEn ? 'Oliver Field-Test Notes' : 'Oliver 实测笔记'}</h2>
-      <span class="section-meta">FIELD-TEST VERIFICATION DOSSIER</span>
+      <h2>{isEn ? 'Curated Creator Field-Test Notes' : '精选博主实测记录'}</h2>
+      <span class="section-meta">CURATED FIELD-TEST DOSSIER · X &amp; WEB SOURCES</span>
     </div>
     {person.oliverNote && oliverCopy ? (
       <article class="on-card surface-card">
         <div class="ev-top">
-          <TestedSeal tested={Boolean(latestEntry?.oliverTested)} size="md" locale={locale} />
+          <div class="chip-row">
+            <TestedSeal tested={Boolean(latestEntry?.oliverTested)} size="md" locale={locale} />
+            {(person.oliverNote.testerName || person.oliverNote.testerHandle) && (
+              <span class="tag-chip num">
+                {person.oliverNote.testerName ?? ''}
+                {person.oliverNote.testerHandle ? ` (${person.oliverNote.testerHandle})` : ''}
+                {person.oliverNote.testerPlatform ? ` · ${person.oliverNote.testerPlatform}` : ''}
+              </span>
+            )}
+          </div>
           <div class="meta-row num">
             <span>{isEn ? `Tested: ${formatDateByLocale(person.oliverNote.testedAt, locale)}` : `实测日期：${formatDateByLocale(person.oliverNote.testedAt, locale)}`}</span>
             {person.oliverNote.targetEvidenceId && <span>{isEn ? `Evidence: ${person.oliverNote.targetEvidenceId}` : `对应证据：${person.oliverNote.targetEvidenceId}`}</span>}
@@ -380,11 +436,39 @@ const directLead = isEn
         <div class="on-line"><strong>{isEn ? 'Project Context:' : '实测项目场景：'}</strong> {oliverCopy.projectContext}</div>
         <div class="on-line"><strong>{isEn ? 'Verdict:' : '跑通结论：'}</strong> <strong class="on-v">{oliverCopy.verdict}</strong></div>
         <p class="on-body">{oliverCopy.notes}</p>
+        {(person.oliverNote.sourceUrl || person.oliverNote.cnDirectUrl) && (
+          <div class="chip-row num" style="padding-top: 4px;">
+            {!isEn && person.oliverNote.cnDirectUrl && (
+              <a href={person.oliverNote.cnDirectUrl} target="_blank" rel="noopener noreferrer" class="ev-open" style="color: var(--delta-up); margin-left: 0;">
+                国内直连实测原文 ↗
+              </a>
+            )}
+            {person.oliverNote.sourceUrl && (
+              <>
+                <a href={person.oliverNote.sourceUrl} target="_blank" rel="noopener noreferrer" class="ev-open" style="margin-left: 0;">
+                  {isEn ? 'Read Original Field-Test Post ↗' : '查验博主实测原帖 ↗'}
+                </a>
+                {!isEn && (() => {
+                  const srcAcc = classifyUrlAccess(person.oliverNote!.sourceUrl!);
+                  return (
+                    <span class:list={['access-pill', srcAcc === 'cn-direct' ? 'is-cn' : 'is-global']}>
+                      {srcAcc === 'cn-direct' ? '国内直连' : '海外直连'}
+                    </span>
+                  );
+                })()}
+              </>
+            )}
+          </div>
+        )}
       </article>
     ) : (
       <div class="on-pend surface-card">
         <TestedSeal tested={false} size="sm" locale={locale} />
-        <p>{isEn ? 'Field test pending. Once reproduced on a real project, full notes and up to +10 bonus points will be published here.' : '待实测，跑通后将公开实测笔记并计入 +10 分加成。'}</p>
+        <p>
+          {isEn
+            ? 'Curated creator field-test pending. Once an endorsed public reproduction from X or the web is verified and linked here, full test notes and up to +10 bonus points will be published.'
+            : '正在全网（X / GitHub / 技术专栏）挖掘并核验可信博主的公开实测记录，收录并附原帖出处后将公开实测结论并计入最高 +10 分加成。'}
+        </p>
       </div>
     )}
   </section>

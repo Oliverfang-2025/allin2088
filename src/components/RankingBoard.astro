@@ -21,7 +21,7 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
   id={`ranking-board-${issue.id}`}
   data-ranking-board
   data-unit-label={isEn ? 'builders' : '人'}
-  data-empty-tested={isEn ? 'No Oliver field-tested entries in this edition yet.' : '当前暂无 Oliver 实测记录。'}
+  data-empty-tested={isEn ? 'No curated creator field-test entries in this edition yet.' : '当前暂无精选博主实测记录。'}
   data-empty-default={isEn ? 'No matching practitioners found.' : '没有匹配的实践者。'}
 >
   <div class="board-toolbar">
@@ -30,7 +30,7 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
         <span>{isEn ? 'All' : '全部'}</span><span class="f-cnt num">{issue.stats.totalPeople}</span>
       </button>
       <button type="button" class="filter-btn" data-filter="tested" aria-pressed="false">
-        <span class="t-dot" aria-hidden="true">◆</span><span>{isEn ? 'Oliver Tested Only' : '仅看 Oliver 实测'}</span><span class="f-cnt num">{issue.stats.testedCount}</span>
+        <span class="t-dot" aria-hidden="true">◆</span><span>{isEn ? 'Field-Tested Only' : '仅看精选实测'}</span><span class="f-cnt num">{issue.stats.testedCount}</span>
       </button>
       {hasPrev ? (
         <button type="button" class="filter-btn" data-filter="new" aria-pressed="false">
@@ -154,7 +154,7 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
               <span class="bd" title={isEn ? 'Reproducibility (/40)' : '可复现（满分 40）'}><span class="bd-k">{isEn ? 'R' : '复'}</span><span class="bd-v bd-r">{formatScore(entry.scores.reproducibility)}</span></span>
               <span class="bd" title={isEn ? 'Impact (/30)' : '受益规模（满分 30）'}><span class="bd-k">{isEn ? 'B' : '规'}</span><span class="bd-v">{formatScore(entry.scores.impact)}</span></span>
               <span class="bd" title={isEn ? '90-Day Consistency (/20)' : '持续性（满分 20）'}><span class="bd-k">{isEn ? 'S' : '续'}</span><span class="bd-v">{formatScore(entry.scores.consistency)}</span></span>
-              <span class="bd" title={isEn ? 'Oliver Field-Tested (+10)' : 'Oliver 实测加成（满分 +10）'}>
+              <span class="bd" title={isEn ? 'Curated Creator Field-Test (+10)' : '精选博主实测加成（满分 +10）'}>
                 <span class="bd-k">{isEn ? 'T' : '测'}</span>
                 <span class:list={['bd-v', { 'bd-b': entry.scores.oliverBonus > 0 }]}>
                   {entry.scores.oliverBonus > 0 ? `+${formatScore(entry.scores.oliverBonus)}` : '0'}
@@ -232,7 +232,7 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
           emptyEl.hidden = visible > 0;
           if (visible === 0 && emptyMsg) {
             emptyMsg.textContent = filter === 'tested' && !query
-              ? (board.dataset.emptyTested || '当前暂无 Oliver 实测记录。')
+              ? (board.dataset.emptyTested || '当前暂无精选博主实测记录。')
               : (board.dataset.emptyDefault || '没有匹配的实践者。');
           }
         }

@@ -1,5 +1,6 @@
 import type { z } from 'zod';
 import {
+  accessTierSchema,
   topicDefSchema,
   siteSchema,
   personSchema,
@@ -28,6 +29,7 @@ import {
 } from '../../scripts/lib/validate-core.mjs';
 
 export {
+  accessTierSchema,
   topicDefSchema,
   siteSchema,
   personSchema,
@@ -55,6 +57,7 @@ export {
   resolvePersonTopicSlugs,
 };
 
+export type AccessTier = z.infer<typeof accessTierSchema>;
 export type TopicDef = z.infer<typeof topicDefSchema>;
 export type SiteConfig = z.infer<typeof siteSchema>;
 export type Evidence = z.infer<typeof evidenceSchema>;

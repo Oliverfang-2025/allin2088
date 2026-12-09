@@ -22,6 +22,11 @@ import {
   parseRssOrAtom,
 } from './lib/sync-core.mjs';
 import { digestSchema, modelsLeaderboardSchema } from './lib/validate-core.mjs';
+import {
+  classifyUrlAccess,
+  resolveChinaModelDirectLink,
+  resolveCnHfModelMirror,
+} from './lib/access-core.mjs';
 
 function makeTempDir(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -123,7 +128,17 @@ test('importRankingData incremental mode preserves history, oliverNote, snippets
   try {
     makeUpstreamFixture(src1, '2026-12', {
       oliverTested: true,
-      oliverTestNote: '在真实仓库上完整跑通并验证指标提升明显。',
+      oliverTestNote: {
+        testedAt: '2026-12-05',
+        testerName: 'Simon Willison',
+        testerHandle: '@simonw',
+        testerPlatform: 'X',
+        sourceUrl: 'https://x.com/simonw/status/999001',
+        cnDirectUrl: 'https://www.infoq.cn/article/test-repro',
+        projectContext: '真实生产仓库复现验证',
+        verdict: '博主实测跑通并验证指标提升明显。',
+        notes: '在真实仓库上完整跑通并验证指标提升明显。',
+      },
     });
     const res1 = importRankingData({ sourceDir: src1, dataDir, cleanMode: false });
     assert.equal(res1.issueNumber, 1);
@@ -141,7 +156,11 @@ test('importRankingData incremental mode preserves history, oliverNote, snippets
     const validation = validateAllData(dataDir);
     assert.equal(validation.ok, true, `unexpected errors: ${validation.errors.join('; ')}`);
     assert.equal(validation.data.issues.length, 2, 'historical issue 2026-12 must be preserved');
-    assert.ok(validation.data.peopleMap.get('alicedev').oliverNote, 'existing oliverNote must be preserved');
+    const savedNote = validation.data.peopleMap.get('alicedev').oliverNote;
+    assert.ok(savedNote, 'existing oliverNote must be preserved');
+    assert.equal(savedNote.testerHandle, '@simonw');
+    assert.equal(savedNote.sourceUrl, 'https://x.com/simonw/status/999001');
+    assert.equal(savedNote.cnDirectUrl, 'https://www.infoq.cn/article/test-repro');
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
@@ -391,4 +410,33 @@ test('sync-core parseCnHfModels, Chinese anti-promo filtering, and OpenRouter re
   assert.equal(modelsDs.recentReleases?.length, 1);
   assert.equal(modelsDs.recentReleases[0].openRouterId, 'minimax/minimax-m4');
   assert.equal(modelsDs.recentReleases[0].isChinaLab, true);
+  assert.equal(modelsDs.recentReleases[0].access, 'cn-direct');
+  assert.equal(modelsDs.recentReleases[0].cnDirectUrl, 'https://www.minimaxi.com/');
+});
+
+test('access-core classifies domestic vs global URLs and resolves verified China lab direct links', () => {
+  assert.equal(classifyUrlAccess('https://www.qbitai.com/2026/12/test'), 'cn-direct');
+  assert.equal(classifyUrlAccess('https://modelscope.cn/organization/Qwen'), 'cn-direct');
+  assert.equal(classifyUrlAccess('https://platform.moonshot.cn/docs'), 'cn-direct');
+  assert.equal(classifyUrlAccess('https://huggingface.co/Qwen/Qwen4'), 'global-only');
+  assert.equal(classifyUrlAccess('https://x.com/karpathy/status/1'), 'global-only');
+  assert.equal(classifyUrlAccess('https://openrouter.ai/qwen/qwen4-max'), 'global-only');
+  assert.equal(classifyUrlAccess('https://evil-qbitai.com/fake'), 'global-only');
+  assert.equal(classifyUrlAccess('not-a-url'), 'global-only');
+
+  const qwenOpen = resolveChinaModelDirectLink({ organization: 'Alibaba', openRouterId: 'qwen/qwen4-35b', isOpenWeights: true });
+  assert.equal(qwenOpen?.url, 'https://modelscope.cn/organization/Qwen');
+  assert.equal(classifyUrlAccess(qwenOpen?.url), 'cn-direct');
+
+  const qwenApi = resolveChinaModelDirectLink({ organization: 'Alibaba', openRouterId: 'qwen/qwen4-max', isOpenWeights: false });
+  assert.equal(qwenApi?.url, 'https://tongyi.aliyun.com/');
+  assert.equal(classifyUrlAccess(qwenApi?.url), 'cn-direct');
+
+  const claude = resolveChinaModelDirectLink({ organization: 'Anthropic', openRouterId: 'anthropic/claude-fable-5.2', isOpenWeights: false });
+  assert.equal(claude, null);
+
+  for (const author of ['Qwen', 'deepseek-ai', 'moonshotai', 'zai-org', 'MiniMaxAI', 'inclusionAI', 'ByteDance-Seed', 'tencent']) {
+    const mirror = resolveCnHfModelMirror(author);
+    assert.ok(mirror && classifyUrlAccess(mirror) === 'cn-direct', `missing cn-direct ModelScope mirror for ${author}`);
+  }
 });

@@ -41,10 +41,6 @@ const fullTitle = buildPageTitle(title, locale, site);
 const cleanDescription = trimMetaDescription(description, locale === 'en' ? 185 : 160);
 const rssUrl = new URL(locale === 'en' ? '/en/rss.xml' : '/rss.xml', siteOrigin).toString();
 const rssTitle = locale === 'en' ? `${site.siteEnglishName} RSS Feed` : `${site.siteName} RSS 订阅`;
-const fontsHref =
-  locale === 'en'
-    ? 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&display=swap'
-    : 'https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap';
 ---
 
 <!doctype html>
@@ -86,9 +82,21 @@ const fontsHref =
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={cleanDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href={fontsHref} rel="stylesheet" />
+    {locale !== 'en' && (
+      <script is:inline>
+        (() => {
+          try {
+            const qp = new URLSearchParams(location.search).get('access');
+            const stored = localStorage.getItem('allin2088_access_mode');
+            const mode = qp === 'cn-direct' || qp === 'all' ? qp : stored === 'cn-direct' ? 'cn-direct' : 'all';
+            document.documentElement.dataset.accessMode = mode;
+            if (qp === 'cn-direct' || qp === 'all') localStorage.setItem('allin2088_access_mode', mode);
+          } catch {
+            document.documentElement.dataset.accessMode = 'all';
+          }
+        })();
+      </script>
+    )}
     {jsonLd && <script type="application/ld+json" set:html={safeJsonLd(jsonLd)} />}
   </head>
   <body>

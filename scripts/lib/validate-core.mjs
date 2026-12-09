@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import { classifyUrlAccess } from './access-core.mjs';
 
 const DATE_RE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 const ISO_TS_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
@@ -90,9 +91,11 @@ export const siteSchema = strictObj({
   }),
 });
 
+export const accessTierSchema = z.enum(['cn-direct', 'global-only']);
+
 export const evidenceSchema = strictObj({
   id: z.string().regex(/^EV-\d{2,}$/, '证据编号格式必须为 EV-01、EV-02 等'),
-  title: str(2, 200), url: httpUrlSchema, kind: evidenceKindSchema.optional(), platform: platformSchema,
+  title: str(2, 200), url: httpUrlSchema, cnDirectUrl: httpUrlSchema.nullable().optional(), kind: evidenceKindSchema.optional(), platform: platformSchema,
   publishedAt: dateStringSchema, publishedAtZone: zoneSchema,
   bookmarks: nonNegInt('收藏数').nullable(), stars: nonNegInt('Star 数').nullable().optional(),
   metricLabel: str(1, 30).optional(), metricsNote: str(1, 240).nullable().optional(),
@@ -123,7 +126,13 @@ export const promptSnippetSchema = strictObj({
 });
 
 export const oliverNoteSchema = strictObj({
-  testedAt: dateStringSchema, projectContext: str(4, 160),
+  testedAt: dateStringSchema,
+  testerName: str(1, 80).optional(),
+  testerHandle: str(2, 80).optional(),
+  testerPlatform: platformSchema.optional(),
+  sourceUrl: httpUrlSchema.optional(),
+  cnDirectUrl: httpUrlSchema.nullable().optional(),
+  projectContext: str(4, 160),
   targetEvidenceId: z.string().regex(/^EV-\d{2,}$/).optional(), verdict: str(4, 200), notes: str(10, 1500),
   i18n: strictObj({
     en: strictObj({
@@ -170,7 +179,7 @@ export const issueEntrySchema = strictObj({
     reproducibility: scoreDecimalSchema(0, 40, '可复现得分'),
     impact: scoreDecimalSchema(0, 30, '受益规模得分'),
     consistency: scoreDecimalSchema(0, 20, '持续性得分'),
-    oliverBonus: scoreDecimalSchema(0, 10, 'Oliver 实测加成'),
+    oliverBonus: scoreDecimalSchema(0, 10, '精选实测加成'),
     total: scoreDecimalSchema(0, 100, '总分'),
   }),
   scoreNotes: strictObj({ benefitNote: str(1, 300).optional(), consistencyNote: str(1, 300).optional() }).optional(),
@@ -255,6 +264,9 @@ export const modelEntrySchema = strictObj({
   outputPricePerM: boundedDecimalSchema(0, null, 4, '输出价格').nullable(),
   contextLength: nonNegInt('上下文长度').nullable(),
   sourceUrl: httpUrlSchema,
+  access: accessTierSchema.optional(),
+  cnDirectUrl: httpUrlSchema.nullable().optional(),
+  cnDirectLabel: str(1, 40).nullable().optional(),
 });
 
 export const recentModelReleaseSchema = strictObj({
@@ -268,6 +280,9 @@ export const recentModelReleaseSchema = strictObj({
   outputPricePerM: boundedDecimalSchema(0, null, 4, '输出价格').nullable(),
   contextLength: nonNegInt('上下文长度').nullable(),
   sourceUrl: httpUrlSchema,
+  access: accessTierSchema.optional(),
+  cnDirectUrl: httpUrlSchema.nullable().optional(),
+  cnDirectLabel: str(1, 40).nullable().optional(),
 });
 
 export const modelsLeaderboardSchema = strictObj({
@@ -304,6 +319,7 @@ export const digestSourceSchema = strictObj({
   url: httpUrlSchema,
   feedUrl: httpUrlSchema,
   region: z.enum(['cn', 'global']).optional(),
+  access: accessTierSchema.optional(),
   fetchedCount: nonNegInt('抓取条数'),
   status: z.enum(['ok', 'error']),
 });
@@ -318,6 +334,9 @@ export const digestItemSchema = strictObj({
   sourceName: str(1, 80),
   sourceNameEn: str(1, 80),
   url: httpUrlSchema,
+  access: accessTierSchema.optional(),
+  cnDirectUrl: httpUrlSchema.nullable().optional(),
+  cnDirectLabel: str(1, 40).nullable().optional(),
   publishedAt: dateStringSchema,
   lang: z.enum(['zh', 'en']),
   region: z.enum(['cn', 'global']).optional(),
@@ -422,6 +441,9 @@ export function validateDataset(raw) {
     if (p.oliverNote?.targetEvidenceId && !evIds.has(p.oliverNote.targetEvidenceId)) {
       errors.push(`${label} [oliverNote.targetEvidenceId]: 引用的证据 ${p.oliverNote.targetEvidenceId} 不在该实践者 evidences 列表中`);
     }
+    if (p.oliverNote?.cnDirectUrl && classifyUrlAccess(p.oliverNote.cnDirectUrl) !== 'cn-direct') {
+      errors.push(`${label} [oliverNote.cnDirectUrl]: 国内直连链接 (${p.oliverNote.cnDirectUrl}) 不在允许的国内直连域名白名单内`);
+    }
     peopleMap.set(p.id, p);
   }
 
@@ -517,6 +539,12 @@ export function validateDataset(raw) {
         if (m.eciCiLow !== null && m.eciCiHigh !== null && m.eciCiLow > m.eciCiHigh) {
           errors.push(`${px}: eciCiLow (${m.eciCiLow}) 不得大于 eciCiHigh (${m.eciCiHigh})`);
         }
+        if (m.cnDirectUrl && classifyUrlAccess(m.cnDirectUrl) !== 'cn-direct') {
+          errors.push(`${px} [cnDirectUrl]: 国内直连链接 (${m.cnDirectUrl}) 不在允许的国内直连域名白名单内`);
+        }
+        if (m.access === 'cn-direct' && classifyUrlAccess(m.sourceUrl) !== 'cn-direct' && !m.cnDirectUrl) {
+          errors.push(`${px} [access]: 标记为 cn-direct 但 sourceUrl 与 cnDirectUrl 均非国内直连链接`);
+        }
       });
       const expectedOpen = models.entries.filter((e) => e.isOpenWeights).length;
       const expectedPriced = models.entries.filter((e) => e.inputPricePerM !== null && e.outputPricePerM !== null).length;
@@ -545,6 +573,12 @@ export function validateDataset(raw) {
           if (i > 0 && rel.releaseDate > models.recentReleases[i - 1].releaseDate) {
             errors.push(`${px}: 上线日期 (${rel.releaseDate}) 晚于上一条 (${models.recentReleases[i - 1].releaseDate})，必须按日期倒序排列`);
           }
+          if (rel.cnDirectUrl && classifyUrlAccess(rel.cnDirectUrl) !== 'cn-direct') {
+            errors.push(`${px} [cnDirectUrl]: 国内直连链接 (${rel.cnDirectUrl}) 不在允许的国内直连域名白名单内`);
+          }
+          if (rel.access === 'cn-direct' && classifyUrlAccess(rel.sourceUrl) !== 'cn-direct' && !rel.cnDirectUrl) {
+            errors.push(`${px} [access]: 标记为 cn-direct 但 sourceUrl 与 cnDirectUrl 均非国内直连链接`);
+          }
         });
       }
     }
@@ -572,6 +606,12 @@ export function validateDataset(raw) {
         if (!sourceIds.has(item.sourceId)) errors.push(`${px} [sourceId]: 引用的信源 "${item.sourceId}" 未在 sources 中定义`);
         if (i > 0 && item.publishedAt > digest.items[i - 1].publishedAt) {
           errors.push(`${px} [publishedAt]: 发布日期 (${item.publishedAt}) 晚于上一条 (${digest.items[i - 1].publishedAt})，必须按日期倒序排列`);
+        }
+        if (item.cnDirectUrl && classifyUrlAccess(item.cnDirectUrl) !== 'cn-direct') {
+          errors.push(`${px} [cnDirectUrl]: 国内直连链接 (${item.cnDirectUrl}) 不在允许的国内直连域名白名单内`);
+        }
+        if (item.access === 'cn-direct' && classifyUrlAccess(item.url) !== 'cn-direct' && !item.cnDirectUrl) {
+          errors.push(`${px} [access]: 标记为 cn-direct 但 url 与 cnDirectUrl 均非国内直连链接`);
         }
       });
     }

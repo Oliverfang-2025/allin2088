@@ -25,10 +25,10 @@ export const GET: APIRoute = ({ site }) => {
   ];
 
   if (cnItems.length > 0) {
-    lines.push('▎国内 AI 动态');
+    lines.push('▎国内 AI 动态（国内直达）');
     cnItems.forEach((it, idx) => {
       lines.push(`${idx + 1}. ${it.title}（${it.sourceName}）`);
-      lines.push(`   ${it.url}`);
+      lines.push(`   ${it.cnDirectUrl ?? it.url}`);
     });
     lines.push('');
   }

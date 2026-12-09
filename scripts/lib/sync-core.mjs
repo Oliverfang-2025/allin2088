@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { isValidCalendarDate } from './validate-core.mjs';
+import { classifyUrlAccess, resolveChinaModelDirectLink, resolveCnHfModelMirror } from './access-core.mjs';
 
 export const EPOCH_ECI_CSV_URL = 'https://epoch.ai/data/eci_scores.csv';
 export const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models';
@@ -487,6 +488,13 @@ export function buildModelsDataset(eciCsvText, openRouterPayload, nowIso = new D
       if (Number.isInteger(rawCtx) && rawCtx > 0) contextLength = rawCtx;
     }
 
+    const directLink = resolveChinaModelDirectLink({
+      organization: item.organization,
+      openRouterId,
+      isOpenWeights: item.isOpenWeights,
+    });
+    const sourceUrl = openRouterId ? `https://openrouter.ai/${openRouterId}` : 'https://epoch.ai/benchmarks/eci';
+
     return {
       rank: idx + 1,
       id,
@@ -503,7 +511,10 @@ export function buildModelsDataset(eciCsvText, openRouterPayload, nowIso = new D
       inputPricePerM,
       outputPricePerM,
       contextLength,
-      sourceUrl: openRouterId ? `https://openrouter.ai/${openRouterId}` : 'https://epoch.ai/benchmarks/eci',
+      sourceUrl,
+      access: directLink ? 'cn-direct' : classifyUrlAccess(sourceUrl),
+      cnDirectUrl: directLink?.url ?? null,
+      cnDirectLabel: directLink?.labelZh ?? null,
     };
   });
 
@@ -549,6 +560,13 @@ export function buildModelsDataset(eciCsvText, openRouterPayload, nowIso = new D
     if (recentUsedIds.has(rid)) continue;
     recentUsedIds.add(rid);
 
+    const directLink = resolveChinaModelDirectLink({
+      organization: lab.org,
+      openRouterId: m.id,
+      isOpenWeights: false,
+    });
+    const sourceUrl = `https://openrouter.ai/${m.id}`;
+
     recentRaw.push({
       id: rid,
       name: cleanName,
@@ -559,7 +577,10 @@ export function buildModelsDataset(eciCsvText, openRouterPayload, nowIso = new D
       inputPricePerM,
       outputPricePerM,
       contextLength,
-      sourceUrl: `https://openrouter.ai/${m.id}`,
+      sourceUrl,
+      access: directLink ? 'cn-direct' : classifyUrlAccess(sourceUrl),
+      cnDirectUrl: directLink?.url ?? null,
+      cnDirectLabel: directLink?.labelZh ?? null,
     });
   }
 
@@ -756,10 +777,14 @@ export function parseCnHfModels(orgPayloads, sourceMeta, nowIso = new Date().toI
       const titleEn = `${lab.orgEn} open-weights release: ${modelShort}`;
       const summaryEn = `Official Hugging Face open-weights release ${repoId} by ${lab.orgEn} (${pipeline}${likes > 0 ? `, ${likes} community likes` : ''}). Open the model card for weights and specs.`;
 
+      const cnDirectUrl = resolveCnHfModelMirror(lab.author);
+
       picked.push({
         title: titleZh,
         originalTitle: titleEn,
         url,
+        cnDirectUrl,
+        cnDirectLabel: cnDirectUrl ? '魔搭社区' : null,
         publishedAt,
         summary: summaryZh,
         likes,
@@ -879,6 +904,11 @@ export function buildDigestDataset(
           ? { en: { title, summary } }
           : undefined;
 
+      const rawCnUrl = raw.cnDirectUrl ? canonicalizeUrl(raw.cnDirectUrl) : null;
+      const cnDirectUrl = rawCnUrl && classifyUrlAccess(rawCnUrl) === 'cn-direct' ? rawCnUrl : null;
+      const cnDirectLabel = cnDirectUrl && raw.cnDirectLabel ? String(raw.cnDirectLabel).slice(0, 40) : null;
+      const access = cnDirectUrl ? 'cn-direct' : classifyUrlAccess(url);
+
       acceptedForSource.push({
         id,
         title,
@@ -889,6 +919,9 @@ export function buildDigestDataset(
         sourceName: meta.name,
         sourceNameEn: meta.nameEn,
         url,
+        access,
+        cnDirectUrl,
+        cnDirectLabel,
         publishedAt,
         lang: meta.lang || 'en',
         region,
@@ -914,6 +947,7 @@ export function buildDigestDataset(
       url: meta.url,
       feedUrl: meta.feedUrl,
       region,
+      access: meta.id === 'cn-hf-models' ? 'cn-direct' : classifyUrlAccess(meta.url),
       fetchedCount: perSourceSorted.length,
       status: res.status === 'ok' ? 'ok' : 'error',
     });

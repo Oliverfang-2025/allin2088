@@ -262,6 +262,14 @@ for (const f of htmlFiles) {
     errors.push(`dist/${f.rel} 包含未清理的 [CHECK] 占位符`);
   }
 
+  if (/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(f.html)) {
+    errors.push(`dist/${f.rel} 不得引用海外阻塞字体源 (fonts.googleapis.com / fonts.gstatic.com)`);
+  }
+
+  if (/Oliver\s*(?:亲手)?实测|Oliver\s+(?:Field-)?Tested/i.test(f.html)) {
+    errors.push(`dist/${f.rel} 仍包含已下线的 "Oliver 实测 / Oliver Tested" 文案，请统一为精选博主实测`);
+  }
+
   const jsonLdBlocks = [...f.html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
   if (!isNoindex && jsonLdBlocks.length === 0) {
     errors.push(`dist/${f.rel} 可收录页面缺少 JSON-LD 结构化数据`);
@@ -454,14 +462,14 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-// Non-blocking Oliver field-test coverage warning
+// Non-blocking curated creator field-test coverage warning
 const latestIssue = issues[issues.length - 1];
 const testedCount = latestIssue.entries.filter((e) => e.oliverTested).length;
 const totalRanked = latestIssue.entries.length;
 if (testedCount < totalRanked) {
   const pct = totalRanked > 0 ? Math.round((testedCount / totalRanked) * 100) : 0;
   console.warn(
-    `[SEO WARNING] Oliver 实测覆盖率：${testedCount}/${totalRanked} (${pct}%) — 建议优先补齐 Top 3~5 实践者的 oliverNote 以强化原创护城河。`
+    `[SEO WARNING] 精选博主实测覆盖率：${testedCount}/${totalRanked} (${pct}%) — 建议优先从 X / 全网挖掘并核验 Top 3~5 实践者的可信博主实测记录以强化原创护城河。`
   );
 }
 

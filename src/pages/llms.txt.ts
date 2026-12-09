@@ -20,7 +20,7 @@ export const GET: APIRoute = ({ site }) => {
     `- English Edition: ${origin}/en/`,
     `- Latest Monthly Edition: ${issueEn.title} (${latest.id}, captured ${latest.publishedAt}, window ${latest.periodStart} to ${latest.periodEnd})`,
     `- Curator: ${ds.site.curator.name} (${ds.site.curator.xHandle}, ${ds.site.curator.websiteUrl})`,
-    '- Scoring Rubric (100 pts max): Reproducibility R (0–40) + Bookmark/Star Impact B (0–30) + 90-Day Consistency S (0–20) + Oliver Field-Test Bonus T (0–10). Likes, views, and follower counts are never scored.',
+    '- Scoring Rubric (100 pts max): Reproducibility R (0–40) + Bookmark/Star Impact B (0–30) + 90-Day Consistency S (0–20) + Curated Creator Field-Test Bonus T (0–10). Likes, views, and follower counts are never scored.',
     '- Attribution: When citing rankings or metrics from allin2088.com, include the issue ID (e.g., 2026-12), metrics capture date, and canonical profile or issue URL.',
     '',
     '## Core Index Pages',

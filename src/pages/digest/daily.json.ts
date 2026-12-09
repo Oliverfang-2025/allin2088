@@ -15,6 +15,8 @@ export const GET: APIRoute = ({ site }) => {
     source: en ? it.sourceNameEn : it.sourceName,
     category: it.category,
     region: it.region ?? 'global',
+    access: it.access ?? 'global-only',
+    cnDirectUrl: it.cnDirectUrl ?? null,
     publishedAt: it.publishedAt,
     url: it.url,
   });
@@ -36,6 +38,8 @@ export const GET: APIRoute = ({ site }) => {
       inputPricePerM: m.inputPricePerM,
       outputPricePerM: m.outputPricePerM,
       sourceUrl: m.sourceUrl,
+      access: m.access ?? 'global-only',
+      cnDirectUrl: m.cnDirectUrl ?? null,
     })),
     recentModels: (models?.recentReleases ?? []).slice(0, 5).map((r) => ({
       name: r.name,
@@ -45,6 +49,8 @@ export const GET: APIRoute = ({ site }) => {
       inputPricePerM: r.inputPricePerM,
       outputPricePerM: r.outputPricePerM,
       sourceUrl: r.sourceUrl,
+      access: r.access ?? 'global-only',
+      cnDirectUrl: r.cnDirectUrl ?? null,
     })),
   };
 

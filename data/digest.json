@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-08T12:58:46.825Z",
-  "capturedDate": "2026-12-08",
+  "capturedAt": "2026-12-09T00:46:41.178Z",
+  "capturedDate": "2026-12-09",
   "aiSummarized": false,
   "sources": [
     {
@@ -10,6 +10,7 @@
       "url": "https://huggingface.co/models",
       "feedUrl": "https://huggingface.co/api/models",
       "region": "cn",
+      "access": "cn-direct",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -20,6 +21,7 @@
       "url": "https://www.qbitai.com/",
       "feedUrl": "https://www.qbitai.com/feed",
       "region": "cn",
+      "access": "cn-direct",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -30,6 +32,7 @@
       "url": "https://www.infoq.cn/",
       "feedUrl": "https://www.infoq.cn/feed",
       "region": "cn",
+      "access": "cn-direct",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -40,6 +43,7 @@
       "url": "https://www.oschina.net/",
       "feedUrl": "https://www.oschina.net/news/rss",
       "region": "cn",
+      "access": "cn-direct",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -50,6 +54,7 @@
       "url": "https://www.ruanyifeng.com/blog/",
       "feedUrl": "https://www.ruanyifeng.com/blog/atom.xml",
       "region": "cn",
+      "access": "cn-direct",
       "fetchedCount": 2,
       "status": "ok"
     },
@@ -60,6 +65,7 @@
       "url": "https://openai.com/news/",
       "feedUrl": "https://openai.com/news/rss.xml",
       "region": "global",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -70,6 +76,7 @@
       "url": "https://deepmind.google/blog/",
       "feedUrl": "https://deepmind.google/blog/rss.xml",
       "region": "global",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -80,6 +87,7 @@
       "url": "https://blog.google/technology/ai/",
       "feedUrl": "https://blog.google/technology/ai/rss/",
       "region": "global",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -90,6 +98,7 @@
       "url": "https://qwenlm.github.io/blog/",
       "feedUrl": "https://qwenlm.github.io/blog/index.xml",
       "region": "cn",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -100,6 +109,7 @@
       "url": "https://huggingface.co/blog",
       "feedUrl": "https://huggingface.co/blog/feed.xml",
       "region": "global",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -110,6 +120,7 @@
       "url": "https://huggingface.co/papers",
       "feedUrl": "https://huggingface.co/api/daily_papers?limit=12",
       "region": "global",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -120,6 +131,7 @@
       "url": "https://github.blog/ai-and-ml/",
       "feedUrl": "https://github.blog/ai-and-ml/feed/",
       "region": "global",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -130,6 +142,7 @@
       "url": "https://simonwillison.net/",
       "feedUrl": "https://simonwillison.net/atom/everything/",
       "region": "global",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -140,6 +153,7 @@
       "url": "https://blog.cloudflare.com/",
       "feedUrl": "https://blog.cloudflare.com/rss/",
       "region": "global",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -150,6 +164,7 @@
       "url": "https://vercel.com/changelog",
       "feedUrl": "https://vercel.com/atom",
       "region": "global",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     },
@@ -160,11 +175,151 @@
       "url": "https://blog.trailofbits.com/",
       "feedUrl": "https://blog.trailofbits.com/index.xml",
       "region": "global",
+      "access": "global-only",
       "fetchedCount": 5,
       "status": "ok"
     }
   ],
   "items": [
+    {
+      "id": "8b2fd3e2c54f93e3",
+      "title": "2026 具身智能路线大复盘：喧嚣退潮后，哪条路径能真正留在牌桌上？｜专访视启未来CEO张磊",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/kupGRTduJe8RMW5qizd9",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "f75c7ffed3e18351",
+      "title": "谷歌 Gemini 4 Neon缓存搬上SSD：免费存储12小时，命中直接打0.5折",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/II7PNvZrUrONEogUFpfM",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-09",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "6e720a665ec56d08",
+      "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+      "originalTitle": null,
+      "summary": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Perplexity builds and secures AI search with Codex and Daybreak",
+          "summary": "See how Perplexity users complete complex tasks with GPT-6 Astra and GPT-6 Sol, while its engineers build software with Codex and Daybreak."
+        }
+      }
+    },
+    {
+      "id": "9d9823e93f22dcd6",
+      "title": "Millennium expands access to OpenAI models and expertise",
+      "originalTitle": null,
+      "summary": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Millennium expands access to OpenAI models and expertise",
+          "summary": "Millennium is expanding access to ChatGPT and Codex under a multiyear agreement. OpenAI engineers will continue working with the investment firm’s teams."
+        }
+      }
+    },
+    {
+      "id": "bc6025967d0f52e6",
+      "title": "Nano Banana 3 brings precise creative control to your images",
+      "originalTitle": null,
+      "summary": "Official update published by Google DeepMind Blog. Open the primary source link to read the full technical details.",
+      "category": "models",
+      "sourceId": "deepmind",
+      "sourceName": "Google DeepMind 博客",
+      "sourceNameEn": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Nano Banana 3 brings precise creative control to your images",
+          "summary": "Official update published by Google DeepMind Blog. Open the primary source link to read the full technical details."
+        }
+      }
+    },
+    {
+      "id": "ed1489c8631c87b3",
+      "title": "Scaling a coordinated response to critical vulnerabilities",
+      "originalTitle": null,
+      "summary": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available.",
+      "category": "engineering",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents",
+        "Security"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Scaling a coordinated response to critical vulnerabilities",
+          "summary": "Learn how OpenAI uses Codex to coordinate vulnerability response, assess risks across software products, and test defenses before patches are available."
+        }
+      }
+    },
     {
       "id": "01f65fe3ef3dd733",
       "title": "【技术开放麦】202 种方言、99 种语言，讯飞语音大模型到底有多能听？",
@@ -175,10 +330,39 @@
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
       "url": "https://www.infoq.cn/article/dAKBfMI3NSLxcRyimKrp",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
       "tags": []
+    },
+    {
+      "id": "03c2db5bfcdf675f",
+      "title": "Secure your repository in two minutes with gh secure",
+      "originalTitle": null,
+      "summary": "Meet gh secure, a free command line extension that turns on the core security settings for a public repository in one pass. The post Secure your repository in two minutes with gh secure appeared first on The GitHub Blog .",
+      "category": "engineering",
+      "sourceId": "github-ai",
+      "sourceName": "GitHub AI & ML 博客",
+      "sourceNameEn": "GitHub AI & ML Blog",
+      "url": "https://blog.github.com/security/secure-your-repository-in-two-minutes-gh-secure/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Security"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Secure your repository in two minutes with gh secure",
+          "summary": "Meet gh secure, a free command line extension that turns on the core security settings for a public repository in one pass. The post Secure your repository in two minutes with gh secure appeared first on The GitHub Blog ."
+        }
+      }
     },
     {
       "id": "06edc1701f38ffa5",
@@ -190,21 +374,9 @@
       "sourceName": "量子位",
       "sourceNameEn": "QbitAI",
       "url": "https://www.qbitai.com/2026/12/515917.html",
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "0e91d1143001b61a",
-      "title": "KV Cache成本狂降99.4%！MiniMax源神启动",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/515883.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
@@ -220,6 +392,27 @@
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
       "url": "https://www.infoq.cn/article/RfOPUh5jLiSRxa0o5lwU",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "1342b83bc085b4ee",
+      "title": "打工人免费嘴替！我用网易AI输入神器把打字外包，15秒直出排版",
+      "originalTitle": null,
+      "summary": "站到人与AI第一次交换意图的入口",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/516032.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
@@ -235,29 +428,14 @@
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
       "url": "https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
       "tags": [
         "Open Weights"
-      ]
-    },
-    {
-      "id": "1e2e409093bfb698",
-      "title": "AgentLoop 实践：用观测、评估与实验驱动 Agent 持续优化｜AICon北京",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "engineering",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/eKxYqr30hqcMN2NLGf2g",
-      "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents",
-        "Evals"
       ]
     },
     {
@@ -270,6 +448,9 @@
       "sourceName": "Hugging Face 博客",
       "sourceNameEn": "Hugging Face Blog",
       "url": "https://huggingface.co/blog/ssh-post-quantum",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "en",
       "region": "global",
@@ -282,38 +463,54 @@
       }
     },
     {
-      "id": "2e61808673d4395b",
-      "title": "Java 近期资讯：Quarkus 4.0、Hibernate Reactive 5、Apache Juneau 10、Vector API、Lottie4J",
+      "id": "4816f202c85eefc0",
+      "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
       "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/s1lvII4XjtJpcZC0X1eL",
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "tools",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/allenai/specter3",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "CLI & SDK"
-      ]
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "SPECTER3: Embeddings for scientific search and patent retrieval",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+        }
+      }
     },
     {
-      "id": "6dffcde38540171e",
-      "title": "1万例未公开病例盲测第一！讯飞医疗影像大模型登顶哈佛ReXrank",
+      "id": "64ff7288212de32d",
+      "title": "Quoting Anthropic",
       "originalTitle": null,
-      "summary": "做出“影像云平台+大模型”长期运营新模式",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/515891.html",
+      "summary": "Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on. — Anthropic , Updates to our Usage Policy and cyber safeguards for…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/8/anthropic/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
-      "lang": "zh",
-      "region": "cn",
+      "lang": "en",
+      "region": "global",
       "tags": [
-        "CLI & SDK"
-      ]
+        "Security"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Quoting Anthropic",
+          "summary": "Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on. — Anthropic , Updates to our Usage Policy and cyber safeguards for…"
+        }
+      }
     },
     {
       "id": "820d20f14017b319",
@@ -325,10 +522,79 @@
       "sourceName": "量子位",
       "sourceNameEn": "QbitAI",
       "url": "https://www.qbitai.com/2026/12/515936.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
       "tags": []
+    },
+    {
+      "id": "8930167b62139fb9",
+      "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+      "originalTitle": null,
+      "summary": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new.",
+      "category": "models",
+      "sourceId": "google-ai",
+      "sourceName": "Google AI 官方博客",
+      "sourceNameEn": "Google AI Blog",
+      "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+          "summary": "Create and edit images in Google Search with Nano Banana 3. Enjoy precise step-by-step editing and transparent backgrounds. See what's new."
+        }
+      }
+    },
+    {
+      "id": "9015ad1e7b24fd01",
+      "title": "全球智算网络跑出杭州黑马！95后团队手握超20万卡智算实战，带智算网络全链路硬核亮相迪拜",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/516051.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "c876d96cc3a8eb73",
+      "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+      "originalTitle": null,
+      "summary": "Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details.",
+      "category": "models",
+      "sourceId": "google-ai",
+      "sourceName": "Google AI 官方博客",
+      "sourceNameEn": "Google AI Blog",
+      "url": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+          "summary": "Review your 2026 results with Ask Advisor in Google Analytics. Use conversational Gemini insights to diagnose performance. Get the details."
+        }
+      }
     },
     {
       "id": "cf3c09445190847d",
@@ -340,12 +606,65 @@
       "sourceName": "量子位",
       "sourceNameEn": "QbitAI",
       "url": "https://www.qbitai.com/2026/12/515914.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
       "tags": [
         "Research"
       ]
+    },
+    {
+      "id": "de77ce4ef05a038f",
+      "title": "Earshot: speech to text that stays on your device",
+      "originalTitle": null,
+      "summary": "Earshot: speech to text that stays on your device I wrote about Cohere Transcript 2 Nano yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, so too big to comfortably run in WebAssembly in a browser... ... or…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/8/earshot/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Earshot: speech to text that stays on your device",
+          "summary": "Earshot: speech to text that stays on your device I wrote about Cohere Transcript 2 Nano yesterday, and how I was able to get it working for real time transcription on my Mac. That model is still 933MB though, so too big to comfortably run in WebAssembly in a browser... ... or…"
+        }
+      }
+    },
+    {
+      "id": "006ca70de252d14d",
+      "title": "Gemini Nano Banana 3 now available on AI Gateway",
+      "originalTitle": null,
+      "summary": "Gemini Nano Banana 3 from Google is now available on AI Gateway. It generates images from text prompts and edits existing images from an instruction, with output up to 4K, and upscales existing images to 2K or 4K. Use generateText or streamText in AI SDK to receive the…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/gemini-nano-banana-3-now-available-on-ai-gateway",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Gemini Nano Banana 3 now available on AI Gateway",
+          "summary": "Gemini Nano Banana 3 from Google is now available on AI Gateway. It generates images from text prompts and edits existing images from an instruction, with output up to 4K, and upscales existing images to 2K or 4K. Use generateText or streamText in AI SDK to receive the…"
+        }
+      }
     },
     {
       "id": "054d3b46861b3f6f",
@@ -357,6 +676,9 @@
       "sourceName": "开源中国 OSChina",
       "sourceNameEn": "OSChina",
       "url": "https://www.oschina.net/news/504123/minimax-mflashkv",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
@@ -374,6 +696,9 @@
       "sourceName": "开源中国 OSChina",
       "sourceNameEn": "OSChina",
       "url": "https://www.oschina.net/news/504121",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
@@ -391,6 +716,9 @@
       "sourceName": "开源中国 OSChina",
       "sourceNameEn": "OSChina",
       "url": "https://www.oschina.net/news/504125/ai-is-smarter-than-me",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
@@ -408,6 +736,9 @@
       "sourceName": "Trail of Bits 安全研究",
       "sourceNameEn": "Trail of Bits Blog",
       "url": "https://blog.trailofbits.com/2026/12/08/a-patching-playbook-built-from-500-merged-fixes/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "en",
       "region": "global",
@@ -431,10 +762,37 @@
       "sourceName": "开源中国 OSChina",
       "sourceNameEn": "OSChina",
       "url": "https://www.oschina.net/news/504127/llm-ui-smell",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
       "tags": []
+    },
+    {
+      "id": "815ae29b5b7cd8dc",
+      "title": "Giving new grads tokens to build the future",
+      "originalTitle": null,
+      "summary": "The people who will build the future with AI are still in the classroom. News headlines are telling them to be pessimistic about the future because the job market is changing fast and AI is automating all kinds of work. But I’ve never been more optimistic about the opportunity…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/blog/giving-new-grads-tokens-to-build-the-future",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Giving new grads tokens to build the future",
+          "summary": "The people who will build the future with AI are still in the classroom. News headlines are telling them to be pessimistic about the future because the job market is changing fast and AI is automating all kinds of work. But I’ve never been more optimistic about the opportunity…"
+        }
+      }
     },
     {
       "id": "8e1489e06d754637",
@@ -446,6 +804,9 @@
       "sourceName": "开源中国 OSChina",
       "sourceNameEn": "OSChina",
       "url": "https://www.oschina.net/news/504129",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "zh",
       "region": "cn",
@@ -463,6 +824,9 @@
       "sourceName": "Vercel AI & 更新日志",
       "sourceNameEn": "Vercel Changelog",
       "url": "https://vercel.com/changelog/workflow-sdk-adds-durable-rate-limits",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-08",
       "lang": "en",
       "region": "global",
@@ -477,15 +841,44 @@
       }
     },
     {
+      "id": "d96207c4104ab1e4",
+      "title": "Muse Ember 1.1 now available on AI Gateway for free",
+      "originalTitle": null,
+      "summary": "Muse Ember 1.1 from Meta , previously available in stealth as stealth/tinsel-alpha , is now available on AI Gateway , free to use through Tuesday, December 15. It is the next release of Meta's small execution model for high-volume coding and agent workflows, built for the…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/muse-ember-1-1-now-available-on-ai-gateway-for-free",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-08",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Muse Ember 1.1 now available on AI Gateway for free",
+          "summary": "Muse Ember 1.1 from Meta , previously available in stealth as stealth/tinsel-alpha , is now available on AI Gateway , free to use through Tuesday, December 15. It is the next release of Meta's small execution model for high-volume coding and agent workflows, built for the…"
+        }
+      }
+    },
+    {
       "id": "ee9e1979d341ba26",
       "title": "蚂蚁百灵 InclusionAI 开源发布 Ling-3.2-flash",
       "originalTitle": "InclusionAI (Ant) open-weights release: Ling-3.2-flash",
-      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Ling-3.2-flash（任务类型：open-weights，社区 Likes 60），点击直达模型权重与技术卡片。",
+      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Ling-3.2-flash（任务类型：open-weights，社区 Likes 109），点击直达模型权重与技术卡片。",
       "category": "models",
       "sourceId": "cn-hf-models",
       "sourceName": "国产大模型官方开源发布",
       "sourceNameEn": "China AI Labs Open-Weights Releases",
       "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
+      "cnDirectLabel": "魔搭社区",
       "publishedAt": "2026-12-07",
       "lang": "zh",
       "region": "cn",
@@ -495,7 +888,7 @@
       "i18n": {
         "en": {
           "title": "InclusionAI (Ant) open-weights release: Ling-3.2-flash",
-          "summary": "Official Hugging Face open-weights release inclusionAI/Ling-3.2-flash by InclusionAI (Ant) (open-weights, 60 community likes). Open the model card for weights and specs."
+          "summary": "Official Hugging Face open-weights release inclusionAI/Ling-3.2-flash by InclusionAI (Ant) (open-weights, 109 community likes). Open the model card for weights and specs."
         }
       }
     },
@@ -509,6 +902,9 @@
       "sourceName": "Simon Willison 实战笔记",
       "sourceNameEn": "Simon Willison's Weblog",
       "url": "https://simonwillison.net/2026/Dec/7/llm/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-07",
       "lang": "en",
       "region": "global",
@@ -533,6 +929,9 @@
       "sourceName": "Simon Willison 实战笔记",
       "sourceNameEn": "Simon Willison's Weblog",
       "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-07",
       "lang": "en",
       "region": "global",
@@ -554,6 +953,9 @@
       "sourceName": "Simon Willison 实战笔记",
       "sourceNameEn": "Simon Willison's Weblog",
       "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-07",
       "lang": "en",
       "region": "global",
@@ -575,6 +977,9 @@
       "sourceName": "GitHub AI & ML 博客",
       "sourceNameEn": "GitHub AI & ML Blog",
       "url": "https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-07",
       "lang": "en",
       "region": "global",
@@ -591,29 +996,6 @@
       }
     },
     {
-      "id": "c1172191f043c57f",
-      "title": "datasette-llm 0.3a0",
-      "originalTitle": null,
-      "summary": "Release: datasette-llm 0.3a0 Users with the new manage-llm-models permission can choose the default model for each purpose, and which models are allowed or blocked, at /-/llm . Settings in datasette.yaml take priority. Changes are stored in Datasette's internal database, and…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
-      "publishedAt": "2026-12-07",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "CLI & SDK"
-      ],
-      "i18n": {
-        "en": {
-          "title": "datasette-llm 0.3a0",
-          "summary": "Release: datasette-llm 0.3a0 Users with the new manage-llm-models permission can choose the default model for each purpose, and which models are allowed or blocked, at /-/llm . Settings in datasette.yaml take priority. Changes are stored in Datasette's internal database, and…"
-        }
-      }
-    },
-    {
       "id": "d46886757902f8d6",
       "title": "Harness Adapters for All, Now!",
       "originalTitle": null,
@@ -623,6 +1005,9 @@
       "sourceName": "Hugging Face 博客",
       "sourceNameEn": "Hugging Face Blog",
       "url": "https://huggingface.co/blog/harness-adapters-for-all",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-07",
       "lang": "en",
       "region": "global",
@@ -644,6 +1029,9 @@
       "sourceName": "Google AI 官方博客",
       "sourceNameEn": "Google AI Blog",
       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-ai-evaluation-intensive-course-january-2027/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-07",
       "lang": "en",
       "region": "global",
@@ -658,132 +1046,126 @@
       }
     },
     {
-      "id": "3159b97282b2cc36",
-      "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
+      "id": "0da0e1a7e88a0c37",
+      "title": "LoopViM: Looped Visual Memory Transformer",
       "originalTitle": null,
-      "summary": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6) Datasette Apps are HTML+JavaScript applications that live inside Datasette, running in a sandbox that allows them controlled access to run queries against attached databases. In…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/6/datasette-apps/",
+      "summary": "Looped transformers reuse parameters for iterative reasoning, but full attention incurs costs linear in recurrent depth and quadratic in input token count. We introduce LoopViM, a looped visual memory transformer that supports recurrent visual reasoning through a compact…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.11715",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-06",
       "lang": "en",
       "region": "global",
       "tags": [
-        "CLI & SDK"
+        "Research"
       ],
       "i18n": {
         "en": {
-          "title": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6)",
-          "summary": "Datasette Apps - build custom HTML+JS apps against your data in Datasette (Datasette Advent Day 6) Datasette Apps are HTML+JavaScript applications that live inside Datasette, running in a sandbox that allows them controlled access to run queries against attached databases. In…"
+          "title": "LoopViM: Looped Visual Memory Transformer",
+          "summary": "Looped transformers reuse parameters for iterative reasoning, but full attention incurs costs linear in recurrent depth and quadratic in input token count. We introduce LoopViM, a looped visual memory transformer that supports recurrent visual reasoning through a compact…"
         }
       }
     },
     {
-      "id": "10bcbc8af7d6184a",
-      "title": "WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild",
+      "id": "0df949f2bd95973b",
+      "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
       "originalTitle": null,
-      "summary": "Driven by large-scale, multi-domain 3D data, recent monocular 3D detectors generalize across novel categories, scenes, and cameras. However, most only support simple, direct prompts (e.g., category names, points, boxes) to identify targets. Natural requests, by contrast, often…",
+      "summary": "World Action Models (WAMs) have emerged as a promising paradigm for embodied intelligence by leveraging video models to capture physical dynamics and guide robot behavior. However, the representation gap between video and robot actions often requires additional inverse dynamics…",
       "category": "papers",
       "sourceId": "hf-papers",
       "sourceName": "Hugging Face 每日论文",
       "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.11709",
+      "url": "https://huggingface.co/papers/2612.11656",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-06",
       "lang": "en",
       "region": "global",
       "tags": [],
       "i18n": {
         "en": {
-          "title": "WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild",
-          "summary": "Driven by large-scale, multi-domain 3D data, recent monocular 3D detectors generalize across novel categories, scenes, and cameras. However, most only support simple, direct prompts (e.g., category names, points, boxes) to identify targets. Natural requests, by contrast, often…"
+          "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
+          "summary": "World Action Models (WAMs) have emerged as a promising paradigm for embodied intelligence by leveraging video models to capture physical dynamics and guide robot behavior. However, the representation gap between video and robot actions often requires additional inverse dynamics…"
         }
       }
     },
     {
-      "id": "3814af49b3882b4f",
-      "title": "LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction",
+      "id": "2f33fe8a4201c8c4",
+      "title": "Finance Last Exam: Can Frontier Agents Survive Senior Review on Practitioner-Built Financial Work?",
       "originalTitle": null,
-      "summary": "Long-form audiovisual video production requires both narrative planning and fine-grained visual-acoustic synthesis, which neither standalone language models nor diffusion transformers achieve alone. We introduce LynnReal-Omni 2.0, an agentic multimodal video framework for…",
+      "summary": "As frontier AI agents advance on financial QA and structured workbook tasks, maintaining benchmark headroom while staying grounded in real-world economic work remains a central challenge; we show that forward, first-principles construction -- faithfully reproducing core…",
       "category": "papers",
       "sourceId": "hf-papers",
       "sourceName": "Hugging Face 每日论文",
       "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.11071",
+      "url": "https://huggingface.co/papers/2612.10511",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-06",
       "lang": "en",
       "region": "global",
       "tags": [
-        "Coding Agents"
+        "Evals"
       ],
       "i18n": {
         "en": {
-          "title": "LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction",
-          "summary": "Long-form audiovisual video production requires both narrative planning and fine-grained visual-acoustic synthesis, which neither standalone language models nor diffusion transformers achieve alone. We introduce LynnReal-Omni 2.0, an agentic multimodal video framework for…"
+          "title": "Finance Last Exam: Can Frontier Agents Survive Senior Review on Practitioner-Built Financial Work?",
+          "summary": "As frontier AI agents advance on financial QA and structured workbook tasks, maintaining benchmark headroom while staying grounded in real-world economic work remains a central challenge; we show that forward, first-principles construction -- faithfully reproducing core…"
         }
       }
     },
     {
-      "id": "cd274b9a67aa12a9",
-      "title": "PaperAvocado: Text-to-SVG Generation for Academic Illustrations",
+      "id": "33560e431f482101",
+      "title": "WorldBind: Explicit Correspondence Makes 4D Composition Easy",
       "originalTitle": null,
-      "summary": "Academic methodology diagrams are widely used to illustrate model architectures and algorithmic workflows. However, existing generation methods often rely on raster images and iterative visual refinement, limiting editability and increasing inference costs. Although…",
+      "summary": "4D composition places subjects from image and video references in a shared scene and controls their motion and the camera. Existing methods address these tasks with separate models. We observe that a pretrained video model renders reference appearance well but often struggles…",
       "category": "papers",
       "sourceId": "hf-papers",
       "sourceName": "Hugging Face 每日论文",
       "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.11037",
+      "url": "https://huggingface.co/papers/2612.11686",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-06",
       "lang": "en",
       "region": "global",
       "tags": [],
       "i18n": {
         "en": {
-          "title": "PaperAvocado: Text-to-SVG Generation for Academic Illustrations",
-          "summary": "Academic methodology diagrams are widely used to illustrate model architectures and algorithmic workflows. However, existing generation methods often rely on raster images and iterative visual refinement, limiting editability and increasing inference costs. Although…"
+          "title": "WorldBind: Explicit Correspondence Makes 4D Composition Easy",
+          "summary": "4D composition places subjects from image and video references in a shared scene and controls their motion and the camera. Existing methods address these tasks with separate models. We observe that a pretrained video model renders reference appearance well but often struggles…"
         }
       }
     },
     {
-      "id": "d1dee24b29fe27e0",
-      "title": "MIRAGE: Unlocking Proactive Video Understanding from Image Streams",
+      "id": "67d0dbabf8d95e1d",
+      "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
       "originalTitle": null,
-      "summary": "A streaming video assistant must decide when to speak proactively, and remember what it has seen in the past in a memory-efficient manner. Learning when to speak or remain silent requires dense and fine-grained temporal annotation. To this end, we propose two complementary…",
+      "summary": "Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, compute cost, and visual quality. We study this question by systematically…",
       "category": "papers",
       "sourceId": "hf-papers",
       "sourceName": "Hugging Face 每日论文",
       "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.11602",
+      "url": "https://huggingface.co/papers/2612.11710",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-06",
       "lang": "en",
       "region": "global",
       "tags": [],
       "i18n": {
         "en": {
-          "title": "MIRAGE: Unlocking Proactive Video Understanding from Image Streams",
-          "summary": "A streaming video assistant must decide when to speak proactively, and remember what it has seen in the past in a memory-efficient manner. Learning when to speak or remain silent requires dense and fine-grained temporal annotation. To this end, we propose two complementary…"
-        }
-      }
-    },
-    {
-      "id": "df4dd8485d6ea669",
-      "title": "VSurf: Feed-forward Visual Surface Learning with Structured Scene States",
-      "originalTitle": null,
-      "summary": "Recovering coherent 3D surfaces from multi-view images is a fundamental task in computer vision. Existing visual geometry transformers produce redundant and potentially inconsistent per-view pointmaps, while methods based on spatially unstructured global states struggle to…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.10398",
-      "publishedAt": "2026-12-06",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "VSurf: Feed-forward Visual Surface Learning with Structured Scene States",
-          "summary": "Recovering coherent 3D surfaces from multi-view images is a fundamental task in computer vision. Existing visual geometry transformers produce redundant and potentially inconsistent per-view pointmaps, while methods based on spatially unstructured global states struggle to…"
+          "title": "How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies",
+          "summary": "Test-time scaling is increasingly used to improve visual generation, yet it remains unclear how best to select and combine scaling strategies given their tradeoffs in accuracy, latency, throughput, compute cost, and visual quality. We study this question by systematically…"
         }
       }
     },
@@ -797,6 +1179,9 @@
       "sourceName": "OpenAI 官方新闻",
       "sourceNameEn": "OpenAI News",
       "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
       "publishedAt": "2026-12-05",
       "lang": "en",
       "region": "global",
@@ -807,244 +1192,6 @@
         "en": {
           "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
           "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected."
-        }
-      }
-    },
-    {
-      "id": "7dd96501f27b5a89",
-      "title": "Expanding AI access for California’s public servants",
-      "originalTitle": null,
-      "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
-      "category": "models",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/index/expanding-ai-access-california-government",
-      "publishedAt": "2026-12-04",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Expanding AI access for California’s public servants",
-          "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote."
-        }
-      }
-    },
-    {
-      "id": "d5586bff1aad9fb6",
-      "title": "Sierra completes 3 months of work in 2 days with Codex",
-      "originalTitle": null,
-      "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
-      "category": "models",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
-      "publishedAt": "2026-12-04",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Sierra completes 3 months of work in 2 days with Codex",
-          "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more."
-        }
-      }
-    },
-    {
-      "id": "4d233fcb8e8623e4",
-      "title": "Ash: a leading Physical AI model built for the edge",
-      "originalTitle": null,
-      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
-      "category": "tools",
-      "sourceId": "hf-blog",
-      "sourceName": "Hugging Face 博客",
-      "sourceNameEn": "Hugging Face Blog",
-      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model",
-      "publishedAt": "2026-12-04",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Ash: a leading Physical AI model built for the edge",
-          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
-        }
-      }
-    },
-    {
-      "id": "4fe9628a6f751ed0",
-      "title": "科技爱好者周刊（第 422 期）：Anthropic 员工如何看待 AI",
-      "originalTitle": null,
-      "summary": "这里记录每周值得分享的科技内容，周五发布。...",
-      "category": "practitioners",
-      "sourceId": "ruanyifeng",
-      "sourceName": "阮一峰科技爱好者周刊",
-      "sourceNameEn": "Ruan Yifeng Tech Weekly",
-      "url": "http://www.ruanyifeng.com/blog/2026/12/weekly-issue-422.html",
-      "publishedAt": "2026-12-04",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "5eca8860eaebf67e",
-      "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-      "originalTitle": null,
-      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
-      "category": "tools",
-      "sourceId": "hf-blog",
-      "sourceName": "Hugging Face 博客",
-      "sourceNameEn": "Hugging Face Blog",
-      "url": "https://huggingface.co/blog/qwen4",
-      "publishedAt": "2026-12-04",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Open Weights"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
-        }
-      }
-    },
-    {
-      "id": "57a96c67cacdc887",
-      "title": "Amazon Ergo 1.0 is now available in Token Pass",
-      "originalTitle": null,
-      "summary": "Amazon Ergo 1.0 is a featured model in Vercel Token Pass . Use Amazon’s open-weight model for agentic coding with a 1M-token context window and tool calling, with Zero Data Retention. Token Pass is an Early Access subscription for Pro teams. For $30 per team per month, you get…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/amazon-ergo-1-0-is-now-available-in-token-pass",
-      "publishedAt": "2026-12-04",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents",
-        "Open Weights"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Amazon Ergo 1.0 is now available in Token Pass",
-          "summary": "Amazon Ergo 1.0 is a featured model in Vercel Token Pass . Use Amazon’s open-weight model for agentic coding with a 1M-token context window and tool calling, with Zero Data Retention. Token Pass is an Early Access subscription for Pro teams. For $30 per team per month, you get…"
-        }
-      }
-    },
-    {
-      "id": "80ed4d323871d01d",
-      "title": "Vercel Drains can now deliver logs, traces, and analytics to Amazon S3",
-      "originalTitle": null,
-      "summary": "Vercel Drains can now deliver all seven of its data types directly to Amazon S3 without an additional forwarder. Previously, only Audit Logs supported S3 as a destination. The seven data types are: Logs and Traces Web Analytics events and Speed Insights datapoints AI Gateway…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/vercel-drains-can-now-deliver-logs-traces-and-analytics-to-amazon-s3",
-      "publishedAt": "2026-12-04",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Vercel Drains can now deliver logs, traces, and analytics to Amazon S3",
-          "summary": "Vercel Drains can now deliver all seven of its data types directly to Amazon S3 without an additional forwarder. Previously, only Audit Logs supported S3 as a destination. The seven data types are: Logs and Traces Web Analytics events and Speed Insights datapoints AI Gateway…"
-        }
-      }
-    },
-    {
-      "id": "b9ff5bbf9b400b0a",
-      "title": "Tinsel Alpha is now available in stealth for free on AI Gateway",
-      "originalTitle": null,
-      "summary": "Tinsel Alpha is now available on AI Gateway as a stealth preview, free to use during the stealth period. It is a small and capable model built for scalable coding and agent workflows, focused on repeated coding subtasks and tool calling. For multi-model workflows, use a larger…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/tinsel-alpha-is-now-available-in-stealth-for-free-on-ai-gateway",
-      "publishedAt": "2026-12-04",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Tinsel Alpha is now available in stealth for free on AI Gateway",
-          "summary": "Tinsel Alpha is now available on AI Gateway as a stealth preview, free to use during the stealth period. It is a small and capable model built for scalable coding and agent workflows, focused on repeated coding subtasks and tool calling. For multi-model workflows, use a larger…"
-        }
-      }
-    },
-    {
-      "id": "ffb2cf49aadd70c9",
-      "title": "Vercel CLI supports OIDC token exchange",
-      "originalTitle": null,
-      "summary": "You can now exchange OIDC tokens from trusted workloads, including GitHub workflows , for short-lived Vercel CLI access tokens. This is known as Workload Identity Federation (WIF), and it's a more secure alternative to long-lived Personal Access Tokens (PATs). Your team's OIDC…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/vercel-cli-supports-oidc-token-exchange",
-      "publishedAt": "2026-12-04",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "CLI & SDK"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Vercel CLI supports OIDC token exchange",
-          "summary": "You can now exchange OIDC tokens from trusted workloads, including GitHub workflows , for short-lived Vercel CLI access tokens. This is known as Workload Identity Federation (WIF), and it's a more secure alternative to long-lived Personal Access Tokens (PATs). Your team's OIDC…"
-        }
-      }
-    },
-    {
-      "id": "3e66faa090f5761e",
-      "title": "Pillsbury is rethinking access to its collective legal knowledge",
-      "originalTitle": null,
-      "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
-      "category": "models",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/business/customer-stories/pillsbury",
-      "publishedAt": "2026-12-03",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Pillsbury is rethinking access to its collective legal knowledge",
-          "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands."
-        }
-      }
-    },
-    {
-      "id": "479aad624a0c9377",
-      "title": "通义千问 Qwen 开源发布 Qwen4-35B-A3B",
-      "originalTitle": "Qwen (Alibaba) open-weights release: Qwen4-35B-A3B",
-      "summary": "通义千问 Qwen 在 Hugging Face 官方仓库开源发布 Qwen/Qwen4-35B-A3B（任务类型：image-text-to-text，社区 Likes 6692），点击直达模型权重与技术卡片。",
-      "category": "models",
-      "sourceId": "cn-hf-models",
-      "sourceName": "国产大模型官方开源发布",
-      "sourceNameEn": "China AI Labs Open-Weights Releases",
-      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "publishedAt": "2026-12-03",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Qwen (Alibaba) open-weights release: Qwen4-35B-A3B",
-          "summary": "Official Hugging Face open-weights release Qwen/Qwen4-35B-A3B by Qwen (Alibaba) (image-text-to-text, 6692 community likes). Open the model card for weights and specs."
         }
       }
     }

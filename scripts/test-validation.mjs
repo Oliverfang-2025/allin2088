@@ -163,6 +163,29 @@ const cases = [
       }
     });
   }, '必须按日期倒序排列'],
+  ['29. data/models.json cnDirectUrl 指向非国内直连域名被拦截', ({ editModels }) => {
+    editModels((m) => {
+      m.entries[0].cnDirectUrl = 'https://openrouter.ai/openai/gpt-6-astra';
+    });
+  }, '不在允许的国内直连域名白名单内'],
+  ['30. data/digest.json 条目标记 cn-direct 但无国内直连链接被拦截', ({ editDigest }) => {
+    editDigest((d) => {
+      d.items[0].url = 'https://huggingface.co/some/model';
+      d.items[0].cnDirectUrl = null;
+      d.items[0].access = 'cn-direct';
+    });
+  }, '标记为 cn-direct 但 url 与 cnDirectUrl 均非国内直连链接'],
+  ['31. oliverNote.cnDirectUrl 指向非国内直连域名被拦截', ({ editPerson }) => {
+    editPerson(firstPersonId, (p) => {
+      p.oliverNote = sampleNote({
+        testerName: 'Trusted Creator',
+        testerHandle: '@creator',
+        testerPlatform: 'X',
+        sourceUrl: 'https://x.com/creator/status/123456',
+        cnDirectUrl: 'https://x.com/creator/status/123456',
+      });
+    });
+  }, '不在允许的国内直连域名白名单内'],
 ];
 
 let failedCount = 0;

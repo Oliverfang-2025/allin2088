@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-08T12:58:44.218Z",
-  "capturedDate": "2026-12-08",
+  "capturedAt": "2026-12-09T00:46:38.549Z",
+  "capturedDate": "2026-12-09",
   "methodology": {
     "name": "Epoch AI 综合能力指数（ECI）+ OpenRouter 实时 API 定价",
     "nameEn": "Epoch Capabilities Index (ECI) + OpenRouter Live API Pricing",
@@ -43,7 +43,10 @@
       "inputPricePerM": 8,
       "outputPricePerM": 40,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-fable-5.2"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-fable-5.2",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 2,
@@ -61,7 +64,10 @@
       "inputPricePerM": 3,
       "outputPricePerM": 15,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/google/gemini-4-neon"
+      "sourceUrl": "https://openrouter.ai/google/gemini-4-neon",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 3,
@@ -79,7 +85,10 @@
       "inputPricePerM": 8,
       "outputPricePerM": 40,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-6.2-astra"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-6.2-astra",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 4,
@@ -97,7 +106,10 @@
       "inputPricePerM": 4,
       "outputPricePerM": 20,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/google/gemini-4-carbon"
+      "sourceUrl": "https://openrouter.ai/google/gemini-4-carbon",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 5,
@@ -115,7 +127,10 @@
       "inputPricePerM": 10,
       "outputPricePerM": 50,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-6-astra"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-6-astra",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 6,
@@ -133,7 +148,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 10,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-6.1-sol"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-6.1-sol",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 7,
@@ -151,7 +169,10 @@
       "inputPricePerM": 4,
       "outputPricePerM": 20,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-opus-5.5"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-opus-5.5",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 8,
@@ -169,7 +190,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 10,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-6.2-sol"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-6.2-sol",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 9,
@@ -187,7 +211,10 @@
       "inputPricePerM": 1,
       "outputPricePerM": 5,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-6.1-terra"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-6.1-terra",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 10,
@@ -205,7 +232,10 @@
       "inputPricePerM": 10,
       "outputPricePerM": 50,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-fable-5.1"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-fable-5.1",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 11,
@@ -223,7 +253,10 @@
       "inputPricePerM": 1.5,
       "outputPricePerM": 7.5,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/google/gemini-4-hydrogen"
+      "sourceUrl": "https://openrouter.ai/google/gemini-4-hydrogen",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 12,
@@ -241,7 +274,10 @@
       "inputPricePerM": 4,
       "outputPricePerM": 20,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/google/gemini-4-argon"
+      "sourceUrl": "https://openrouter.ai/google/gemini-4-argon",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 13,
@@ -259,7 +295,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 10,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-sonnet-5.5"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-sonnet-5.5",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 14,
@@ -277,7 +316,10 @@
       "inputPricePerM": 5,
       "outputPricePerM": 25,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-opus-5"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-opus-5",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 15,
@@ -295,7 +337,10 @@
       "inputPricePerM": 10,
       "outputPricePerM": 50,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-fable-5"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-fable-5",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 16,
@@ -313,7 +358,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 10,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-6-sol"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-6-sol",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 17,
@@ -331,7 +379,10 @@
       "inputPricePerM": 5.5,
       "outputPricePerM": 33,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-5.6-sol"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-5.6-sol",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 18,
@@ -349,7 +400,10 @@
       "inputPricePerM": 30,
       "outputPricePerM": 180,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-5.5-pro"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-5.5-pro",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 19,
@@ -367,7 +421,10 @@
       "inputPricePerM": 4,
       "outputPricePerM": 20,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/meta/muse-wonder"
+      "sourceUrl": "https://openrouter.ai/meta/muse-wonder",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 20,
@@ -385,7 +442,10 @@
       "inputPricePerM": 0.253,
       "outputPricePerM": 8.1,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/moonshotai/kimi-k3.1-pro"
+      "sourceUrl": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/moonshotai",
+      "cnDirectLabel": "魔搭开源"
     },
     {
       "rank": 21,
@@ -403,7 +463,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 12,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-5.6-terra"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-5.6-terra",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 22,
@@ -421,7 +484,10 @@
       "inputPricePerM": 30,
       "outputPricePerM": 180,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-5.4-pro"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-5.4-pro",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 23,
@@ -439,7 +505,10 @@
       "inputPricePerM": 0.1,
       "outputPricePerM": 0.5,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-haiku-5.5"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-haiku-5.5",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 24,
@@ -457,7 +526,10 @@
       "inputPricePerM": 5,
       "outputPricePerM": 30,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-5.5"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-5.5",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 25,
@@ -475,7 +547,10 @@
       "inputPricePerM": 1.425,
       "outputPricePerM": 4.275,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/qwen/qwen4-max"
+      "sourceUrl": "https://openrouter.ai/qwen/qwen4-max",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://tongyi.aliyun.com/",
+      "cnDirectLabel": "通义官网"
     },
     {
       "rank": 26,
@@ -493,7 +568,10 @@
       "inputPricePerM": 5,
       "outputPricePerM": 25,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-opus-4.8"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-opus-4.8",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 27,
@@ -511,7 +589,10 @@
       "inputPricePerM": 0.02,
       "outputPricePerM": 0.2,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017"
+      "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/deepseek-ai",
+      "cnDirectLabel": "魔搭开源"
     },
     {
       "rank": 28,
@@ -529,7 +610,10 @@
       "inputPricePerM": 0.825,
       "outputPricePerM": 4.125,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/google/gemini-3.8-flash"
+      "sourceUrl": "https://openrouter.ai/google/gemini-3.8-flash",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 29,
@@ -547,7 +631,10 @@
       "inputPricePerM": 0.192,
       "outputPricePerM": 15.9,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/moonshotai/kimi-k3"
+      "sourceUrl": "https://openrouter.ai/moonshotai/kimi-k3",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/moonshotai",
+      "cnDirectLabel": "魔搭开源"
     },
     {
       "rank": 30,
@@ -565,7 +652,10 @@
       "inputPricePerM": 0.75,
       "outputPricePerM": 3.75,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/google/gemini-3.7-flash"
+      "sourceUrl": "https://openrouter.ai/google/gemini-3.7-flash",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 31,
@@ -583,7 +673,10 @@
       "inputPricePerM": 0.1,
       "outputPricePerM": 0.5,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/meta/muse-ember"
+      "sourceUrl": "https://openrouter.ai/meta/muse-ember",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 32,
@@ -601,7 +694,10 @@
       "inputPricePerM": 1.25,
       "outputPricePerM": 4.25,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/meta/muse-spark-1.3"
+      "sourceUrl": "https://openrouter.ai/meta/muse-spark-1.3",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 33,
@@ -619,7 +715,10 @@
       "inputPricePerM": 2.5,
       "outputPricePerM": 15,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-5.4"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-5.4",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 34,
@@ -637,7 +736,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 6,
       "contextLength": 500000,
-      "sourceUrl": "https://openrouter.ai/x-ai/grok-4.6"
+      "sourceUrl": "https://openrouter.ai/x-ai/grok-4.6",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 35,
@@ -655,7 +757,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 6,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/qwen/qwen3.8-max-0902"
+      "sourceUrl": "https://openrouter.ai/qwen/qwen3.8-max-0902",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://tongyi.aliyun.com/",
+      "cnDirectLabel": "通义官网"
     },
     {
       "rank": 36,
@@ -673,7 +778,10 @@
       "inputPricePerM": 5,
       "outputPricePerM": 25,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-opus-4.7"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-opus-4.7",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 37,
@@ -691,7 +799,10 @@
       "inputPricePerM": 21,
       "outputPricePerM": 168,
       "contextLength": 400000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-5.2-pro"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-5.2-pro",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 38,
@@ -709,7 +820,10 @@
       "inputPricePerM": 0.0697,
       "outputPricePerM": 1.4,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/z-ai/glm-5.3"
+      "sourceUrl": "https://openrouter.ai/z-ai/glm-5.3",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/ZhipuAI",
+      "cnDirectLabel": "魔搭开源"
     },
     {
       "rank": 39,
@@ -724,10 +838,13 @@
       "isOpenWeights": true,
       "accessibility": "Open weights (unrestricted)",
       "openRouterId": "deepseek/deepseek-v4.1-flash",
-      "inputPricePerM": 0.0503,
+      "inputPricePerM": 0.12,
       "outputPricePerM": 0.48,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash"
+      "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/deepseek-ai",
+      "cnDirectLabel": "魔搭开源"
     },
     {
       "rank": 40,
@@ -745,7 +862,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 10,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-sonnet-5"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-sonnet-5",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 41,
@@ -763,7 +883,10 @@
       "inputPricePerM": 0.2,
       "outputPricePerM": 1.2,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-5.6-luna"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-5.6-luna",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 42,
@@ -781,7 +904,10 @@
       "inputPricePerM": 0.1,
       "outputPricePerM": 0.5,
       "contextLength": 1050000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-6-luna"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-6-luna",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 43,
@@ -799,7 +925,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 6,
       "contextLength": 500000,
-      "sourceUrl": "https://openrouter.ai/x-ai/grok-4.7"
+      "sourceUrl": "https://openrouter.ai/x-ai/grok-4.7",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 44,
@@ -817,7 +946,10 @@
       "inputPricePerM": 5,
       "outputPricePerM": 25,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-opus-4.6"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-opus-4.6",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 45,
@@ -835,7 +967,10 @@
       "inputPricePerM": null,
       "outputPricePerM": null,
       "contextLength": null,
-      "sourceUrl": "https://epoch.ai/benchmarks/eci"
+      "sourceUrl": "https://epoch.ai/benchmarks/eci",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 46,
@@ -853,7 +988,10 @@
       "inputPricePerM": 0.3,
       "outputPricePerM": 4.4,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813"
+      "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4-pro-0813",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/deepseek-ai",
+      "cnDirectLabel": "魔搭开源"
     },
     {
       "rank": 47,
@@ -871,7 +1009,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 6,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/qwen/qwen3.8-max-0902"
+      "sourceUrl": "https://openrouter.ai/qwen/qwen3.8-max-0902",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://tongyi.aliyun.com/",
+      "cnDirectLabel": "通义官网"
     },
     {
       "rank": 48,
@@ -889,7 +1030,10 @@
       "inputPricePerM": 1.25,
       "outputPricePerM": 4.25,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/meta/muse-spark-open"
+      "sourceUrl": "https://openrouter.ai/meta/muse-spark-open",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 49,
@@ -907,7 +1051,10 @@
       "inputPricePerM": 1.5,
       "outputPricePerM": 9,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/google/gemini-3.5-flash"
+      "sourceUrl": "https://openrouter.ai/google/gemini-3.5-flash",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 50,
@@ -925,7 +1072,10 @@
       "inputPricePerM": 0.75,
       "outputPricePerM": 3.75,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/google/gemini-3.6-flash"
+      "sourceUrl": "https://openrouter.ai/google/gemini-3.6-flash",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 51,
@@ -943,7 +1093,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 6,
       "contextLength": 500000,
-      "sourceUrl": "https://openrouter.ai/x-ai/grok-4.5"
+      "sourceUrl": "https://openrouter.ai/x-ai/grok-4.5",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 52,
@@ -961,7 +1114,10 @@
       "inputPricePerM": 1.25,
       "outputPricePerM": 4.25,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/meta/muse-spark-1.2"
+      "sourceUrl": "https://openrouter.ai/meta/muse-spark-1.2",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 53,
@@ -979,7 +1135,10 @@
       "inputPricePerM": 1.25,
       "outputPricePerM": 4.25,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/meta/muse-spark-1.1"
+      "sourceUrl": "https://openrouter.ai/meta/muse-spark-1.1",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 54,
@@ -997,7 +1156,10 @@
       "inputPricePerM": 0.7,
       "outputPricePerM": 2.1,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/mistralai/mistral-large-4-0"
+      "sourceUrl": "https://openrouter.ai/mistralai/mistral-large-4-0",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 55,
@@ -1015,7 +1177,10 @@
       "inputPricePerM": 1.75,
       "outputPricePerM": 14,
       "contextLength": 400000,
-      "sourceUrl": "https://openrouter.ai/openai/gpt-5.2"
+      "sourceUrl": "https://openrouter.ai/openai/gpt-5.2",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 56,
@@ -1033,7 +1198,10 @@
       "inputPricePerM": 1.475,
       "outputPricePerM": 4.425,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/qwen/qwen3.7-max"
+      "sourceUrl": "https://openrouter.ai/qwen/qwen3.7-max",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://tongyi.aliyun.com/",
+      "cnDirectLabel": "通义官网"
     },
     {
       "rank": 57,
@@ -1051,7 +1219,10 @@
       "inputPricePerM": 0.0458,
       "outputPricePerM": 0.27,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731"
+      "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4-flash-0731",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/deepseek-ai",
+      "cnDirectLabel": "魔搭开源"
     },
     {
       "rank": 58,
@@ -1066,10 +1237,13 @@
       "isOpenWeights": true,
       "accessibility": "Open weights (unrestricted)",
       "openRouterId": "z-ai/glm-5.3-flash",
-      "inputPricePerM": 0.0399,
-      "outputPricePerM": 0.0784,
+      "inputPricePerM": 0.105,
+      "outputPricePerM": 0.34,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/z-ai/glm-5.3-flash"
+      "sourceUrl": "https://openrouter.ai/z-ai/glm-5.3-flash",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/ZhipuAI",
+      "cnDirectLabel": "魔搭开源"
     },
     {
       "rank": 59,
@@ -1087,7 +1261,10 @@
       "inputPricePerM": null,
       "outputPricePerM": null,
       "contextLength": null,
-      "sourceUrl": "https://epoch.ai/benchmarks/eci"
+      "sourceUrl": "https://epoch.ai/benchmarks/eci",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "rank": 60,
@@ -1105,10 +1282,28 @@
       "inputPricePerM": 0.007,
       "outputPricePerM": 5.8,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/z-ai/glm-5.2"
+      "sourceUrl": "https://openrouter.ai/z-ai/glm-5.2",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/ZhipuAI",
+      "cnDirectLabel": "魔搭开源"
     }
   ],
   "recentReleases": [
+    {
+      "id": "google-gemini-nano-banana-3",
+      "name": "Nano Banana 3",
+      "organization": "Google DeepMind",
+      "isChinaLab": false,
+      "releaseDate": "2026-12-08",
+      "openRouterId": "google/gemini-nano-banana-3",
+      "inputPricePerM": 1.5,
+      "outputPricePerM": 7.5,
+      "contextLength": 131072,
+      "sourceUrl": "https://openrouter.ai/google/gemini-nano-banana-3",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
+    },
     {
       "id": "qwen-qwen4-35b-a3b",
       "name": "Qwen4 35B A3B",
@@ -1119,7 +1314,10 @@
       "inputPricePerM": 0.06,
       "outputPricePerM": 0.36,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/qwen/qwen4-35b-a3b"
+      "sourceUrl": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://tongyi.aliyun.com/",
+      "cnDirectLabel": "通义官网"
     },
     {
       "id": "minimax-minimax-m4",
@@ -1131,7 +1329,10 @@
       "inputPricePerM": 0.8,
       "outputPricePerM": 3.1,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/minimax/minimax-m4"
+      "sourceUrl": "https://openrouter.ai/minimax/minimax-m4",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://www.minimaxi.com/",
+      "cnDirectLabel": "MiniMax 官网"
     },
     {
       "id": "z-ai-glm-5.4",
@@ -1143,7 +1344,10 @@
       "inputPricePerM": 1.4,
       "outputPricePerM": 4.4,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/z-ai/glm-5.4"
+      "sourceUrl": "https://openrouter.ai/z-ai/glm-5.4",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://open.bigmodel.cn/",
+      "cnDirectLabel": "智谱开放平台"
     },
     {
       "id": "amazon-ergo-1.0",
@@ -1155,7 +1359,10 @@
       "inputPricePerM": 1,
       "outputPricePerM": 3,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/amazon/ergo-1.0"
+      "sourceUrl": "https://openrouter.ai/amazon/ergo-1.0",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "id": "mistralai-pixtral-large-2502",
@@ -1167,7 +1374,10 @@
       "inputPricePerM": 2,
       "outputPricePerM": 6,
       "contextLength": 128000,
-      "sourceUrl": "https://openrouter.ai/mistralai/pixtral-large-2502"
+      "sourceUrl": "https://openrouter.ai/mistralai/pixtral-large-2502",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "id": "tencent-hy4-flash",
@@ -1179,7 +1389,10 @@
       "inputPricePerM": 0.07,
       "outputPricePerM": 0.281,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/tencent/hy4-flash"
+      "sourceUrl": "https://openrouter.ai/tencent/hy4-flash",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://hunyuan.tencent.com/",
+      "cnDirectLabel": "腾讯混元官网"
     },
     {
       "id": "baidu-ernie-5.5-flash-preview",
@@ -1191,7 +1404,10 @@
       "inputPricePerM": 0.28,
       "outputPricePerM": 1.13,
       "contextLength": 1024000,
-      "sourceUrl": "https://openrouter.ai/baidu/ernie-5.5-flash-preview"
+      "sourceUrl": "https://openrouter.ai/baidu/ernie-5.5-flash-preview",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://cloud.baidu.com/product/wenxinworkshop",
+      "cnDirectLabel": "百度千帆官网"
     },
     {
       "id": "baidu-ernie-light-dt-1.0-intl",
@@ -1203,7 +1419,10 @@
       "inputPricePerM": 1.13,
       "outputPricePerM": 3.94,
       "contextLength": 1024000,
-      "sourceUrl": "https://openrouter.ai/baidu/ernie-light-dt-1.0-intl"
+      "sourceUrl": "https://openrouter.ai/baidu/ernie-light-dt-1.0-intl",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://cloud.baidu.com/product/wenxinworkshop",
+      "cnDirectLabel": "百度千帆官网"
     },
     {
       "id": "anthropic-claude-mythos-5.2",
@@ -1215,7 +1434,10 @@
       "inputPricePerM": 8,
       "outputPricePerM": 40,
       "contextLength": 1000000,
-      "sourceUrl": "https://openrouter.ai/anthropic/claude-mythos-5.2"
+      "sourceUrl": "https://openrouter.ai/anthropic/claude-mythos-5.2",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "id": "google-gemini-omni-1.2-flash",
@@ -1227,7 +1449,10 @@
       "inputPricePerM": 1.5,
       "outputPricePerM": 9,
       "contextLength": 131072,
-      "sourceUrl": "https://openrouter.ai/google/gemini-omni-1.2-flash"
+      "sourceUrl": "https://openrouter.ai/google/gemini-omni-1.2-flash",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
     },
     {
       "id": "tencent-hy4",
@@ -1239,19 +1464,10 @@
       "inputPricePerM": 0.834,
       "outputPricePerM": 2.501,
       "contextLength": 1048576,
-      "sourceUrl": "https://openrouter.ai/tencent/hy4"
-    },
-    {
-      "id": "google-gemini-omni-1.1-flash",
-      "name": "Gemini Omni 1.1 Flash",
-      "organization": "Google DeepMind",
-      "isChinaLab": false,
-      "releaseDate": "2026-11-04",
-      "openRouterId": "google/gemini-omni-1.1-flash",
-      "inputPricePerM": 1.5,
-      "outputPricePerM": 9,
-      "contextLength": 131072,
-      "sourceUrl": "https://openrouter.ai/google/gemini-omni-1.1-flash"
+      "sourceUrl": "https://openrouter.ai/tencent/hy4",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://hunyuan.tencent.com/",
+      "cnDirectLabel": "腾讯混元官网"
     }
   ]
 }
