@@ -1,0 +1,98 @@
+name: Monthly Issue Kickoff Reminder (T-6)
+
+on:
+  schedule:
+    # 01:00 UTC = 09:00 Asia/Shanghai on the 25th of every month (T-6 freeze day)
+    - cron: '0 1 25 * *'
+  workflow_dispatch:
+    inputs:
+      target_issue:
+        description: 'Target monthly issue ID (YYYY-MM, defaults to next calendar month in Asia/Shanghai)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  open-monthly-checklist:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create or skip monthly release tracking issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const inputIssue = '${{ inputs.target_issue }}'.trim();
+            let targetIssue = inputIssue;
+            if (!targetIssue) {
+              const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Shanghai',
+                year: 'numeric',
+                month: '2-digit',
+              }).formatToParts(new Date());
+              const y = Number(parts.find((p) => p.type === 'year').value);
+              const m = Number(parts.find((p) => p.type === 'month').value);
+              const nextY = m === 12 ? y + 1 : y;
+              const nextM = m === 12 ? 1 : m + 1;
+              targetIssue = `${nextY}-${String(nextM).padStart(2, '0')}`;
+            }
+
+            if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(targetIssue)) {
+              core.setFailed(`Invalid target_issue "${targetIssue}". Expected YYYY-MM.`);
+              return;
+            }
+
+            const title = `Monthly Release: ${targetIssue} AI实践榜发布清单`;
+            const { data: existing } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'all',
+              per_page: 50,
+            });
+
+            if (existing.some((iss) => iss.title === title)) {
+              core.info(`Tracking issue "${title}" already exists; skipping duplicate creation.`);
+              return;
+            }
+
+            const body = [
+              `## ${targetIssue} AI实践榜 · 月度发布列车清单（Rubric v1.0）`,
+              '',
+              '依据 `docs/governance/monthly-release-sop.md` 与 `docs/governance/scoring-rubric.md`，本月 T-6 冻结窗口已开启。**未经主理人最终人工确认，不得将草稿切为 `published` 或推送发布。**',
+              '',
+              '### T-6（25 日）：冻结窗口与建档',
+              `- [ ] 生成本期草稿：\`npm run issue:scaffold -- ${targetIssue}\``,
+              '- [ ] 刷新全量开源仓库 GitHub Star：`npm run issue:refresh-github`',
+              '- [ ] 如使用外部 X 抓取包，执行增量导入：`npm run import:ranking`（默认保持 `draft`）',
+              '',
+              '### T-5 ~ T-3（26–28 日）：滚动复核、实测与双语',
+              '- [ ] 按新 90 天窗口全员重算 `S` 与近 90 天 `B`；淘汰跌破硬门槛（`R < 12` 或 `R+B+S < 35`）者（保留其 `data/people/<id>.json` 不删页）',
+              '- [ ] 审核最新 `data/watchlist/`，将达标候选人建档转正',
+              '- [ ] 核验短窗口样本外推条目（`< 14 天` 外推 `S` 封顶 15；满分 20 须跨 ≥ 30 天或 2 个自然月）',
+              '- [ ] 核验/补齐 Top 3–5 精选博主公开实测（`oliverNote` 5 要件齐全 + 无利益冲突 + `+5/+10` 阶梯）',
+              '- [ ] 补全当期月榜与新增实践者的 `i18n.en` 双语字段',
+              `- [ ] 生成审计报告与外链巡检：\`npm run issue:audit -- ${targetIssue} --check-links --strict-en\``,
+              '',
+              '### T-2 ~ T-1（29–30 日）：主理人终审签字（Human Sign-Off）',
+              '- [ ] 复核审计报告中的新晋/落榜、单月分值异动 `>= ±10` 与同分 Tie-Breaker 排序',
+              '- [ ] 本地预览中/英文首页（含 3D Score Space）、新增人物页与移动端零横向溢出',
+              '- [ ] 主理人明确确认签字，将 `status` 切换为 `published`（确保 `rubricVersion: "1.0"`）',
+              '',
+              '### T-0（每月 1 日 09:00 UTC+8）：门禁验收与上线',
+              '- [ ] 全量门禁通过：`npm test && npm run build && npm run test:build`',
+              '- [ ] 按 `.agents/skills/seo-check/SKILL.md` 完成 8 项核验',
+              '- [ ] 合并/推送至 `main`，确认 GitHub Actions 自动部署至 `allin2088.com` 并完成 IndexNow 推送',
+              '- [ ] 若不可抗力延期（最晚不超过 3 日），已在 `statusBanner` 或 `editorialNote` 透明公告',
+            ].join('\n');
+
+            const created = await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+            });
+            core.info(`Created monthly release tracking issue #${created.data.number}: ${created.data.html_url}`);

@@ -97,7 +97,7 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
             data-repro={entry.scores.reproducibility}
             data-impact={entry.scores.impact}
             data-consist={entry.scores.consistency}
-            data-tested={entry.oliverTested ? '1' : '0'}
+            data-tested={entry.hasFieldTest ? '1' : '0'}
             data-is-new={entry.delta.kind === 'new' ? '1' : '0'}
             data-has-repro={entry.reproductionCount > 0 ? '1' : '0'}
             data-search={search}
@@ -156,7 +156,16 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
               <span class="bd" title={isEn ? 'Reproducibility (/40)' : '可复现（满分 40）'}><span class="bd-k">{isEn ? 'R' : '复'}</span><span class="bd-v bd-r">{formatScore(entry.scores.reproducibility)}</span></span>
               <span class="bd" title={isEn ? 'Impact (/30)' : '受益规模（满分 30）'}><span class="bd-k">{isEn ? 'B' : '规'}</span><span class="bd-v">{formatScore(entry.scores.impact)}</span></span>
               <span class="bd" title={isEn ? '90-Day Consistency (/20)' : '持续性（满分 20）'}><span class="bd-k">{isEn ? 'S' : '续'}</span><span class="bd-v">{formatScore(entry.scores.consistency)}</span></span>
-              <span class="bd" title={isEn ? 'Curated Creator Field-Test (+10)' : '精选博主实测加成（满分 +10）'}>
+              <span
+                class="bd"
+                title={
+                  entry.hasFieldTest && entry.scores.oliverBonus === 0
+                    ? (isEn
+                        ? 'Curated creator field-test dossier published; frozen edition score unchanged, bonus applies next edition'
+                        : '已收录精选博主实测档案；本期月榜分数已冻结，实测加分自下期起计入')
+                    : (isEn ? 'Curated Creator Field-Test (+10)' : '精选博主实测加成（满分 +10）')
+                }
+              >
                 <span class="bd-k">{isEn ? 'T' : '测'}</span>
                 <span class:list={['bd-v', { 'bd-b': entry.scores.oliverBonus > 0 }]}>
                   {entry.scores.oliverBonus > 0 ? `+${formatScore(entry.scores.oliverBonus)}` : '0'}
@@ -165,7 +174,7 @@ const reproEntryCount = issue.entries.filter((e) => e.reproductionCount > 0).len
             </div>
 
             <div class="ri-seal c-right">
-              <TestedSeal tested={entry.oliverTested} size="sm" locale={locale} />
+              <TestedSeal tested={entry.hasFieldTest} size="sm" locale={locale} />
             </div>
           </li>
         );

@@ -8,8 +8,11 @@ import {
   reproductionSchema,
   promptSnippetSchema,
   oliverNoteSchema,
+  issueCorrectionSchema,
   issueSchema,
   issueEntrySchema,
+  RUBRIC_V1_THRESHOLDS,
+  compareIssueEntries,
   watchlistSchema,
   watchlistCandidateSchema,
   modelEntrySchema,
@@ -37,8 +40,11 @@ export {
   reproductionSchema,
   promptSnippetSchema,
   oliverNoteSchema,
+  issueCorrectionSchema,
   issueSchema,
   issueEntrySchema,
+  RUBRIC_V1_THRESHOLDS,
+  compareIssueEntries,
   watchlistSchema,
   watchlistCandidateSchema,
   modelEntrySchema,
@@ -65,6 +71,7 @@ export type Reproduction = z.infer<typeof reproductionSchema>;
 export type PromptSnippet = z.infer<typeof promptSnippetSchema>;
 export type OliverNote = z.infer<typeof oliverNoteSchema>;
 export type Person = z.infer<typeof personSchema>;
+export type IssueCorrection = z.infer<typeof issueCorrectionSchema>;
 export type IssueEntry = z.infer<typeof issueEntrySchema>;
 export type MonthlyIssue = z.infer<typeof issueSchema>;
 export type WatchlistCandidate = z.infer<typeof watchlistCandidateSchema>;

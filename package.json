@@ -7,6 +7,9 @@
   "scripts": {
     "dev": "astro dev",
     "import:ranking": "node scripts/import-ranking-data.mjs",
+    "issue:scaffold": "node scripts/scaffold-monthly-issue.mjs",
+    "issue:refresh-github": "node scripts/refresh-github-stars.mjs",
+    "issue:audit": "node scripts/audit-monthly-issue.mjs",
     "sync:daily": "node scripts/sync-daily.mjs",
     "seo:indexnow": "node scripts/notify-indexnow.mjs",
     "schema": "node scripts/print-schema.mjs",

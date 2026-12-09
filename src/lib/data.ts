@@ -25,6 +25,7 @@ export interface EnrichedIssueEntry extends IssueEntry {
   evidenceCount: number;
   reproductionCount: number;
   promptSnippetCount: number;
+  hasFieldTest: boolean;
 }
 
 export interface EnrichedIssue extends Omit<MonthlyIssue, 'entries'> {
@@ -145,7 +146,8 @@ export function getDataset(): SiteDataset {
         : { kind: 'first', label: '首期', value: null };
       const evidenceCount = person.evidences.length;
       const reproductionCount = person.reproductions?.length ?? 0;
-      if (entry.oliverTested) testedCount++;
+      const hasFieldTest = Boolean(entry.oliverTested || (person.oliverNote?.testerName && person.oliverNote?.sourceUrl));
+      if (hasFieldTest) testedCount++;
       if (delta.kind === 'new') newEntriesCount++;
       totalEvidences += evidenceCount;
       totalReproductions += reproductionCount;
@@ -157,6 +159,7 @@ export function getDataset(): SiteDataset {
         evidenceCount,
         reproductionCount,
         promptSnippetCount: person.promptSnippets?.length ?? 0,
+        hasFieldTest,
       };
     });
 

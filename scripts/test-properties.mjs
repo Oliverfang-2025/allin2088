@@ -225,7 +225,16 @@ test('[Bug 093dda1] score arithmetic, oliverBonus bounds, unfetched-zero guard, 
       const snap = cloneSnap();
       const issue = snap.issueFiles[0].data;
       const person = snap.peopleFiles.find((p) => p.data.id === issue.entries[0].personId).data;
-      person.oliverNote = { testedAt: '2026-12-05', projectContext: '真实项目复现验证场景', verdict: '跑通核心流程。', notes: '按原帖步骤在真实仓库完成验证并记录结果。' };
+      person.oliverNote = {
+        testedAt: '2026-12-05',
+        testerName: 'Simon Willison',
+        testerHandle: '@simonw',
+        testerPlatform: 'X',
+        sourceUrl: 'https://x.com/simonw/status/999001',
+        projectContext: '真实项目复现验证场景',
+        verdict: '跑通核心流程。',
+        notes: '按原帖步骤在真实仓库完成验证并记录结果。',
+      };
       issue.entries = [{
         ...issue.entries[0],
         rank: 1,
@@ -237,12 +246,15 @@ test('[Bug 093dda1] score arithmetic, oliverBonus bounds, unfetched-zero guard, 
         },
       }];
       const res = validateDataset(snap);
+      const baseTotal = round1(c.repro + c.impact + c.consistency);
       const valid =
         !Object.is(c.oliverBonus, -0) &&
+        c.repro >= 12 &&
         c.repro <= 40 &&
+        baseTotal >= 35 &&
         c.total <= 100 &&
         Math.abs(c.repro - round1(c.r1 + c.r2 + c.r3)) <= 1e-4 &&
-        Math.abs(c.total - round1(c.repro + c.impact + c.consistency + c.oliverBonus)) <= 1e-4 &&
+        Math.abs(c.total - round1(baseTotal + c.oliverBonus)) <= 1e-4 &&
         (!c.oliverTested ? c.oliverBonus === 0 : c.oliverBonus >= 1);
       assert.equal(res.ok, valid, `expected ok=${valid}, got errors=${JSON.stringify(res.errors)}`);
     },
@@ -290,17 +302,31 @@ test('[Bugs 72d06c4 & 8c4966c] incremental importRankingData preserves snippets/
           writeUpstream(src, issueId, {
             title: s.rawTitle,
             oliverTested: true,
-            oliverTestNote: m === 1 ? '在真实仓库中完整复现并验证指标提升显著。' : undefined,
+            oliverTestNote:
+              m === 1
+                ? {
+                    testedAt: `${issueId}-15`,
+                    testerName: 'Trusted Tester',
+                    testerHandle: '@tester',
+                    testerPlatform: 'X',
+                    sourceUrl: 'https://x.com/tester/status/555',
+                    projectContext: '真实项目复现验证',
+                    verdict: '在真实仓库中完整复现并验证指标提升显著。',
+                    notes: '在真实仓库中完整复现并验证指标提升显著。',
+                  }
+                : undefined,
             snippetCode: m === 1 ? 'initial-prompt-v1' : s.hasM2Snippet ? `prompt-v${m}` : undefined,
           });
           const res = importRankingData({ sourceDir: src, dataDir, cleanMode: false });
           assert.equal(res.issueNumber, m);
+          assert.equal(res.status, 'draft');
         }
         const v = validateAllData(dataDir);
         assert.equal(v.ok, true, v.errors.join('; '));
         assert.equal(v.data.issues.length, s.months);
         for (const iss of v.data.issues) {
-          assert.equal(iss.status, 'published');
+          assert.equal(iss.status, 'draft');
+          assert.equal(iss.rubricVersion, '1.0');
           assert.equal(iss.isDemo, false);
           assert.ok(!iss.title.includes('（草稿）'));
           assert.ok(!iss.title.endsWith('榜榜'), `double 榜 in ${iss.title}`);

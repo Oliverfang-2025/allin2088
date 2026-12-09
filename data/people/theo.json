@@ -16,12 +16,29 @@
       "label": "X (@theo)",
       "platform": "X",
       "url": "https://x.com/theo"
+    },
+    {
+      "label": "GitHub (T3 Code)",
+      "platform": "GitHub",
+      "url": "https://github.com/pingdotgg/t3code"
     }
   ],
   "copyablePrompt": {
     "title": "同一任务对比 Opus / Fable / Neon 的完成率",
     "url": "https://x.com/theo/status/2128344768203927826"
   },
+  "promptSnippets": [
+    {
+      "title": "免安装试用与安装 T3 Code（多 Agent 控制台）",
+      "sourceUrl": "https://github.com/pingdotgg/t3code",
+      "code": "# Try once without installing (starts local server & web UI)\nnpx t3@latest\n\n# Install t3 CLI (macOS / Linux), then run `t3`\ncurl -fsSL https://t3.codes/install.sh | sh\n\n# Windows (PowerShell)\nirm https://t3.codes/install.ps1 | iex",
+      "i18n": {
+        "en": {
+          "title": "Try or Install T3 Code (Multi-Agent Control Plane)"
+        }
+      }
+    }
+  ],
   "evidences": [
     {
       "id": "EV-01",

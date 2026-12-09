@@ -78,6 +78,10 @@ const makeWatchlist = (overrides = {}) => ({
 
 const sampleNote = (extra = {}) => ({
   testedAt: '2026-12-05',
+  testerName: 'Trusted Creator',
+  testerHandle: '@creator',
+  testerPlatform: 'X',
+  sourceUrl: 'https://x.com/creator/status/123456',
   projectContext: '本地测试项目复现验证',
   verdict: '跑通核心流程。',
   notes: '按原帖步骤在真实仓库里复现并完成验证。',
@@ -186,6 +190,68 @@ const cases = [
       });
     });
   }, '不在允许的国内直连域名白名单内'],
+  ['32. 可复现分低于 Rubric v1.0 硬门槛 (R < 12) 被拦截', ({ editIssue }) => {
+    editIssue(latestIssueId, (iss) => {
+      const last = iss.entries[iss.entries.length - 1];
+      last.scores = { r1Copyable: 5, r2Data: 5, r3ThirdParty: 0, reproducibility: 10, impact: 15, consistency: 10, oliverBonus: 0, total: 35 };
+    });
+  }, '未达到 Rubric v1.0 硬门槛 (R >= 12)'],
+  ['33. 基础总分低于 Rubric v1.0 硬门槛 (R+B+S < 35) 被拦截', ({ editIssue }) => {
+    editIssue(latestIssueId, (iss) => {
+      const last = iss.entries[iss.entries.length - 1];
+      last.scores = { r1Copyable: 10, r2Data: 2, r3ThirdParty: 0, reproducibility: 12, impact: 10, consistency: 10, oliverBonus: 0, total: 32 };
+    });
+  }, '未达到 Rubric v1.0 入榜硬门槛 (>= 35)'],
+  ['34. 同分条目违反 Rubric v1.0 Tie-Breaker (R -> T -> B -> S) 被拦截', ({ editIssue }) => {
+    editIssue(latestIssueId, (iss) => {
+      // Swap #4 obra (R21/B30/S10, total 61) and #5 simonw (R21/B20/S20, total 61)
+      const i4 = iss.entries[3];
+      const i5 = iss.entries[4];
+      iss.entries[3] = { ...i5, rank: 4 };
+      iss.entries[4] = { ...i4, rank: 5 };
+    });
+  }, '违反 Rubric v1.0 同分排序规则'],
+  ['35. oliverTested=true 但 oliverNote 缺少 5 要件溯源字段被拦截', ({ editPerson, editIssue }) => {
+    editPerson(firstPersonId, (p) => {
+      p.oliverNote = {
+        testedAt: '2026-12-05',
+        projectContext: '无署名实测场景说明',
+        verdict: '跑通核心流程。',
+        notes: '缺少实测博主署名、账号和出处原帖链接的记录。',
+      };
+    });
+    editIssue(latestIssueId, (iss) => {
+      const s = iss.entries[0].scores;
+      iss.entries[0].oliverTested = true;
+      s.oliverBonus = 10;
+      s.total = round1(s.reproducibility + s.impact + s.consistency + 10);
+    });
+  }, '缺少精选实测必填溯源字段'],
+  ['36. 第 2 期月榜缺少 rubricVersion 版本号被拦截', ({ snap }) => {
+    const src = snap.issueFiles.find((x) => x.file === `${latestIssueId}.json`).data;
+    const next = structuredClone(src);
+    next.id = dynamicNextIssueId;
+    next.issueNumber = latestIssueNumber + 1;
+    next.title = `${dynamicNextIssueId} 月榜`;
+    delete next.rubricVersion;
+    snap.issueFiles.push({ file: `${dynamicNextIssueId}.json`, data: next });
+  }, '必须显式声明评分标准版本号 rubricVersion'],
+  ['37. 最新正式月榜包含近 90 天窗口外过期证据的实践者被拦截', ({ editPerson }) => {
+    editPerson(firstPersonId, (p) => {
+      for (const ev of p.evidences) ev.publishedAt = '2025-01-01';
+    });
+  }, '在当期 90 天窗口'],
+  ['38. 月榜 corrections[].affectedPersonIds 引用不存在的实践者被拦截', ({ editIssue }) => {
+    editIssue(latestIssueId, (iss) => {
+      iss.corrections = [
+        {
+          date: '2026-12-09',
+          summary: '核实修正某条历史指标归属说明。',
+          affectedPersonIds: ['ghost-404'],
+        },
+      ];
+    });
+  }, 'corrections[0].affectedPersonIds'],
 ];
 
 let failedCount = 0;

@@ -26,7 +26,7 @@ const payload: ScoreSpacePayload = {
       handle: entry.person.handle,
       href: localizedPath(`/people/${entry.personId}/`, locale),
       oneLineReason: eCopy.oneLineReason,
-      oliverTested: entry.oliverTested,
+      oliverTested: entry.hasFieldTest,
       isBenchmark: Boolean(entry.person.isBenchmark),
       scores: {
         reproducibility: entry.scores.reproducibility,

@@ -36,6 +36,14 @@ import {
   projectPoint,
   shortestAngleDelta,
 } from './lib/score-space-core.mjs';
+import {
+  auditMonthlyIssue,
+  buildScaffoldIssue,
+  defaultFreezeDateForIssue,
+  detectSilentHistoricalEdits,
+  formatAuditMarkdown,
+  parseGitHubRepoUrl,
+} from './lib/monthly-core.mjs';
 
 function makeTempDir(prefix) {
   return fs.mkdtempSync(path.join(os.tmpdir(), prefix));
@@ -594,4 +602,133 @@ test('Score Space hitTestProjectedNodes prioritizes matched nodes over dimmed gh
   const hit = hitTestProjectedNodes([ghost, active], 101, 101, 20);
   assert.equal(hit?.node.id, 'active');
   assert.equal(hitTestProjectedNodes([ghost, active], 240, 240, 20), null);
+});
+
+test('monthly-core buildScaffoldIssue enforces freeze window, rubricVersion, no overwrite, and watchlist promotions', () => {
+  assert.equal(defaultFreezeDateForIssue('2027-01'), '2026-12-25');
+  assert.equal(defaultFreezeDateForIssue('2027-03'), '2027-02-25');
+
+  const live = validateAllData(path.resolve(process.cwd(), 'data'));
+  assert.equal(live.ok, true);
+  const wl = [
+    {
+      id: '2026-w51',
+      candidates: [
+        {
+          id: 'rising-star',
+          name: 'Rising Star',
+          handle: '@rising',
+          estimatedScore: { reproducibility: 24, impact: 15, consistency: 10, total: 49 },
+        },
+        {
+          id: 'early-seed',
+          name: 'Early Seed',
+          handle: '@seed',
+          estimatedScore: { reproducibility: 10, impact: 10, consistency: 10, total: 30 },
+        },
+      ],
+    },
+  ];
+
+  const { issue, watchlistCandidates } = buildScaffoldIssue({
+    issueId: '2027-01',
+    existingIssues: live.data.issues,
+    watchlists: wl,
+  });
+  assert.equal(issue.id, '2027-01');
+  assert.equal(issue.issueNumber, 2);
+  assert.equal(issue.status, 'draft');
+  assert.equal(issue.rubricVersion, '1.0');
+  assert.equal(issue.periodEnd, '2026-12-25');
+  assert.equal(issue.publishedAt, '2027-01-01');
+  assert.equal(issue.entries.length, live.data.issues[0].entries.length);
+  assert.equal(watchlistCandidates.find((c) => c.id === 'rising-star')?.meetsCutoff, true);
+  assert.equal(watchlistCandidates.find((c) => c.id === 'early-seed')?.meetsCutoff, false);
+
+  // Must refuse overwriting existing issue or backfilling older month
+  assert.throws(() => buildScaffoldIssue({ issueId: '2026-12', existingIssues: live.data.issues }));
+  assert.throws(() => buildScaffoldIssue({ issueId: '2026-11', existingIssues: live.data.issues }));
+});
+
+test('monthly-core parseGitHubRepoUrl parses repo roots and rejects non-repo paths', () => {
+  assert.deepEqual(parseGitHubRepoUrl('https://github.com/obra/superpowers'), {
+    owner: 'obra',
+    repo: 'superpowers',
+    fullName: 'obra/superpowers',
+  });
+  assert.deepEqual(parseGitHubRepoUrl('https://github.com/yetone/avante.nvim.git'), {
+    owner: 'yetone',
+    repo: 'avante.nvim',
+    fullName: 'yetone/avante.nvim',
+  });
+  assert.equal(parseGitHubRepoUrl('https://github.com/obra/superpowers/issues/12'), null);
+  assert.equal(parseGitHubRepoUrl('https://x.com/poteto/status/1'), null);
+});
+
+test('monthly-core auditMonthlyIssue flags score swings, extrapolation caps, strictEn, and silent historical rewrites', () => {
+  const live = validateAllData(path.resolve(process.cwd(), 'data'));
+  assert.equal(live.ok, true);
+  const prev = live.data.issues[0];
+  const next = structuredClone(prev);
+  next.id = '2027-01';
+  next.issueNumber = 2;
+  next.rubricVersion = '1.0';
+  next.periodStart = '2026-09-26';
+  next.periodEnd = '2026-12-25';
+  // Simulate a +12 point swing on #3 karpathy and drop #11 theo
+  next.entries[2].scores.consistency = 20;
+  next.entries[2].scores.total = 78;
+  next.entries = next.entries.slice(0, 10);
+
+  const report = auditMonthlyIssue({
+    issue: next,
+    previousIssue: prev,
+    peopleMap: live.data.peopleMap,
+    watchlists: [],
+    strictEn: true,
+  });
+  assert.equal(report.droppedEntries.length, 1);
+  assert.equal(report.droppedEntries[0].personId, 'theo');
+  assert.equal(report.largeScoreSwings.some((x) => x.personId === 'karpathy' && x.deltaTotal === 10), true);
+  assert.ok(report.extrapolationFlags.length >= 1, 'should flag S=20 entries with 样本外推 for Rubric v1.0 review');
+  const md = formatAuditMarkdown(report);
+  assert.ok(md.includes('2027-01') && md.includes('karpathy'));
+
+  // Historical immutability detector: silent edit fails, edit with new correction passes
+  const silentAfter = structuredClone(prev);
+  silentAfter.entries[0].scores.total = 90;
+  const silentViolations = detectSilentHistoricalEdits([
+    { issueId: '2026-12', latestIssueId: '2027-01', before: prev, after: silentAfter },
+  ]);
+  assert.equal(silentViolations.length, 1);
+
+  const correctedAfter = structuredClone(silentAfter);
+  correctedAfter.corrections = [{ date: '2027-01-10', summary: '公开勘误说明示例文字。' }];
+  const correctedViolations = detectSilentHistoricalEdits([
+    { issueId: '2026-12', latestIssueId: '2027-01', before: prev, after: correctedAfter },
+  ]);
+  assert.equal(correctedViolations.length, 0);
+});
+
+test('importRankingData preserves draft status by default and blocks overwriting frozen published issues', () => {
+  const tmp = makeTempDir('allin2088-import-freeze-');
+  const src1 = path.join(tmp, 'src1');
+  const dataDir = path.join(tmp, 'data');
+  try {
+    makeUpstreamFixture(src1, '2026-12');
+    const draftRes = importRankingData({ sourceDir: src1, dataDir, cleanMode: false });
+    assert.equal(draftRes.status, 'draft');
+
+    // Explicit publish promotes to published
+    const pubRes = importRankingData({ sourceDir: src1, dataDir, cleanMode: false, publish: true });
+    assert.equal(pubRes.status, 'published');
+
+    // Subsequent re-import of already-published month is blocked unless allowOverwritePublished is true
+    assert.throws(
+      () => importRankingData({ sourceDir: src1, dataDir, cleanMode: false }),
+      /冻结的正式发布状态/
+    );
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });

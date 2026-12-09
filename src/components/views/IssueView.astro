@@ -65,6 +65,7 @@ const description = isEn
     <div class="ih-top">
       <div class="meta-row num">
         <span class="code-badge">ISSUE {String(issue.issueNumber).padStart(2, '0')} · {formatIssueCode(issue.id)}</span>
+        {issue.rubricVersion && <span class="rubric-tag">RUBRIC v{issue.rubricVersion}</span>}
         <span>{isEn ? `Captured: ${formatDateByLocale(issue.publishedAt, locale)}` : `抓取日期：${formatDateByLocale(issue.publishedAt, locale)}`}</span>
         <span>{isEn ? `Window: ${issue.periodStart} ~ ${issue.periodEnd}` : `窗口：${issue.periodStart} ~ ${issue.periodEnd}`}</span>
         {issue.status === 'draft' && <span class="draft-inline-tag">DRAFT</span>}
@@ -96,12 +97,38 @@ const description = isEn
   </section>
 
   <RankingBoard issue={issue} locale={locale} />
+
+  {issue.corrections && issue.corrections.length > 0 && (
+    <section class="corrections-box surface-card" id="corrections">
+      <div class="corr-head">
+        <p class="eyebrow">PUBLIC CORRECTIONS LOG</p>
+        <h2>{isEn ? 'Post-Publication Corrections' : '公开勘误记录'}</h2>
+      </div>
+      <ul class="corr-list">
+        {issue.corrections.map((c) => (
+          <li>
+            <span class="corr-date num">{formatDateByLocale(c.date, locale)}</span>
+            <p class="corr-body">{isEn ? (c.summaryEn ?? c.summary) : c.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
   .archive-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; margin-bottom: 16px; background: var(--navy-tint); border: 1px solid rgba(11, 45, 82, 0.24); font-size: 13.5px; }
   .archive-notice a { font-weight: 600; }
   .ih-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .rubric-tag { padding: 2px 7px; background: var(--paper-subtle); border: 1px solid var(--border-medium); font-size: 10.5px; font-weight: 600; color: var(--ink-secondary); border-radius: var(--radius-sharp); }
   .ih-stats { display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 12px; border-top: 1px solid var(--border-hairline); font-size: 13px; color: var(--ink-secondary); }
   .ih-stats strong { color: var(--ink-primary); }
+  .corrections-box { margin-top: 24px; padding: 20px 22px; border-left: 3px solid var(--seal-vermilion); display: flex; flex-direction: column; gap: 12px; }
+  .corr-head h2 { font-size: 18px; margin-top: 2px; }
+  .corr-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border-hairline); }
+  .corr-list li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-hairline); font-size: 13.5px; }
+  .corr-list li:last-child { border-bottom: none; }
+  .corr-date { font-size: 12px; font-weight: 600; color: var(--seal-vermilion); }
+  .corr-body { color: var(--ink-secondary); line-height: 1.62; }
+  @media (max-width: 640px) { .corr-list li { grid-template-columns: 1fr; gap: 4px; } }
 </style>

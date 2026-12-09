@@ -104,6 +104,8 @@ export function importRankingData({
   sourceDir = path.join(rootDir, '_ranking-data'),
   dataDir = path.join(rootDir, 'data'),
   cleanMode = false,
+  publish = false,
+  allowOverwritePublished = false,
 } = {}) {
   const resolvedSource = path.resolve(sourceDir);
   const rankingPath = path.join(resolvedSource, 'ranking.json');
@@ -120,6 +122,9 @@ export function importRankingData({
   const defaultZone = rawRanking.generatedAtZone || 'Pacific/Auckland';
 
   const existingTarget = issuesMap.get(`${issueId}.json`);
+  if (!cleanMode && existingTarget?.status === 'published' && !allowOverwritePublished) {
+    throw new Error(`月榜 ${issueId} 已为冻结的正式发布状态 (published)，默认禁止覆盖历史快照；如确需勘误请手动追加 corrections[] 或显式传入 --force-published`);
+  }
   let issueNumber = 1;
   if (typeof existingTarget?.issueNumber === 'number') {
     issueNumber = existingTarget.issueNumber;
@@ -216,13 +221,17 @@ export function importRankingData({
   }
 
   const cleanTitle = (rawRanking.issue.title || `${issueId} AI实践榜`).replace(/AI实践榜|（草稿）/g, '').trim();
+  const resolvedStatus = publish || rawRanking.status === 'published' ? 'published' : 'draft';
   const issueObj = {
     id: issueId, issueNumber,
+    rubricVersion: existingTarget?.rubricVersion || rawRanking.rubricVersion || '1.0',
     title: cleanTitle ? (cleanTitle.endsWith('榜') ? cleanTitle : `${cleanTitle}榜`) : `${issueId} 月榜`,
-    status: 'published', generatedAt: rawRanking.generatedAt, publishedAt: generatedDate,
+    status: resolvedStatus, generatedAt: rawRanking.generatedAt, publishedAt: generatedDate,
     periodStart: subtractDays(generatedDate, 90), periodEnd: generatedDate,
     editorialNote: '收录近 90 天内公开可复现、具真实成果的 AI 实践者，所有指标均附原始链接与抓取日期。',
-    isDemo: false, entries: issueEntries,
+    isDemo: false,
+    ...(existingTarget?.corrections ? { corrections: existingTarget.corrections } : {}),
+    entries: issueEntries,
     ...(existingTarget?.i18n ? { i18n: existingTarget.i18n } : {}),
   };
   issuesMap.set(`${issueId}.json`, issueObj);
@@ -266,10 +275,18 @@ export function importRankingData({
 if (process.argv[1]?.endsWith('import-ranking-data.mjs')) {
   const args = process.argv.slice(2);
   const cleanMode = args.includes('--clean');
+  const publish = args.includes('--publish');
+  const allowOverwritePublished = args.includes('--force-published');
   const positional = args.filter((a) => !a.startsWith('--'));
   const sourceDir = positional[0] ? path.resolve(positional[0]) : path.join(rootDir, '_ranking-data');
   try {
-    const res = importRankingData({ sourceDir, dataDir: path.join(rootDir, 'data'), cleanMode });
+    const res = importRankingData({
+      sourceDir,
+      dataDir: path.join(rootDir, 'data'),
+      cleanMode,
+      publish,
+      allowOverwritePublished,
+    });
     console.log(`[IMPORT SUCCEEDED] 模式=${res.cleanMode ? 'clean' : 'incremental'} | 合并导入 ${res.importedPeople} 位实践者、月榜 ${res.issueId} (第 ${res.issueNumber} 期 · ${res.status})、提取 ${res.totalSnippets} 段可复制提示词，全量校验通过。`);
   } catch (err) {
     console.error(err instanceof Error ? err.message : String(err));

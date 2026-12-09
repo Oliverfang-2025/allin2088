@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -55,6 +57,9 @@ jobs:
 
       - name: Verify built pages, SEO metadata & OG PNG artifacts
         run: npm run test:build
+
+      - name: Audit latest monthly issue & guard frozen historical snapshots
+        run: npm run issue:audit -- --check-history --base-ref HEAD~1
 
       - name: Deploy to Cloudflare Workers (allin2088.com)
         if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch'

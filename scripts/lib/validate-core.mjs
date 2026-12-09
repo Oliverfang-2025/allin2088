@@ -194,12 +194,51 @@ export const issueEntrySchema = strictObj({
   }).optional(),
 });
 
+export const RUBRIC_V1_THRESHOLDS = Object.freeze({
+  version: '1.0',
+  minReproducibility: 12,
+  minBaseTotal: 35,
+});
+
+/**
+ * Deterministic Rubric v1.0 tie-breaker comparator.
+ * Returns > 0 if entry a must rank ahead of entry b, < 0 if b must rank ahead of a, 0 if identical.
+ * Priority: total -> reproducibility (R) -> oliverBonus (T) -> impact (B) -> consistency (S) -> reproductions count.
+ */
+export function compareIssueEntries(a, b, peopleMap = null) {
+  const pairs = [
+    [a.scores.total, b.scores.total],
+    [a.scores.reproducibility, b.scores.reproducibility],
+    [a.scores.oliverBonus, b.scores.oliverBonus],
+    [a.scores.impact, b.scores.impact],
+    [a.scores.consistency, b.scores.consistency],
+    [
+      peopleMap?.get(a.personId)?.reproductions?.length ?? 0,
+      peopleMap?.get(b.personId)?.reproductions?.length ?? 0,
+    ],
+  ];
+  for (const [av, bv] of pairs) {
+    if (Math.abs(av - bv) > 1e-4) return av - bv;
+  }
+  return 0;
+}
+
+export const issueCorrectionSchema = strictObj({
+  date: dateStringSchema,
+  summary: str(6, 500),
+  summaryEn: str(6, 600).optional(),
+  affectedPersonIds: z.array(z.string().regex(PERSON_ID_RE)).min(1).optional(),
+});
+
 export const issueSchema = strictObj({
   id: z.string().regex(ISSUE_ID_RE, '月榜期号格式必须为 YYYY-MM'),
-  issueNumber: z.number().int().min(1), title: str(4, 80), status: z.enum(['draft', 'published']),
+  issueNumber: z.number().int().min(1),
+  rubricVersion: z.string().regex(/^\d+\.\d+(?:\.\d+)?$/, 'rubricVersion 格式必须为 X.Y（如 1.0）').optional(),
+  title: str(4, 80), status: z.enum(['draft', 'published']),
   statusNote: str(4, 240).optional(), listNote: str(4, 240).optional(), generatedAt: str(8, 40).optional(),
   publishedAt: dateStringSchema, periodStart: dateStringSchema, periodEnd: dateStringSchema,
   editorialNote: str(10, 600), limitations: z.array(str(4, 240)).optional(), isDemo: z.boolean(),
+  corrections: z.array(issueCorrectionSchema).optional(),
   entries: z.array(issueEntrySchema).min(1, '每期月榜至少包含 1 条上榜记录'),
   i18n: strictObj({
     en: strictObj({
@@ -456,6 +495,18 @@ export function validateDataset(raw) {
     if (!parsed.success) { collectZodErrors(label, parsed.error, errors); continue; }
     const iss = parsed.data;
     checkIdAndRange(label, file, iss.id, iss.periodStart, iss.periodEnd, 'periodStart..periodEnd', errors);
+    if (!iss.isDemo && iss.issueNumber >= 2 && !iss.rubricVersion) {
+      errors.push(`${label} [rubricVersion]: 第 ${iss.issueNumber} 期月榜必须显式声明评分标准版本号 rubricVersion（如 "${RUBRIC_V1_THRESHOLDS.version}"）`);
+    }
+    if (iss.corrections) {
+      iss.corrections.forEach((corr, cIdx) => {
+        for (const pid of corr.affectedPersonIds ?? []) {
+          if (!peopleMap.has(pid)) {
+            errors.push(`${label} [corrections[${cIdx}].affectedPersonIds]: 引用的实践者 "${pid}" 在 data/people/ 中不存在`);
+          }
+        }
+      });
+    }
     const seen = new Set();
     iss.entries.forEach((e, i) => {
       const px = `${label} [entries[${i}] (${e.personId})]`;
@@ -473,13 +524,41 @@ export function validateDataset(raw) {
           if (Math.abs(reproducibility - expR) > 1e-4) errors.push(`${px} [scores.reproducibility]: 可复现分 (${reproducibility}) 与 R1+R2+R3 (${r1Copyable}+${r2Data}+${r3ThirdParty}=${expR}) 不一致`);
         }
       }
-      const expT = round1(reproducibility + impact + consistency + oliverBonus);
+      const expBase = round1(reproducibility + impact + consistency);
+      const expT = round1(expBase + oliverBonus);
       if (Math.abs(total - expT) > 1e-4) errors.push(`${px} [scores.total]: 总分 (${total}) 与分项之和 (${reproducibility}+${impact}+${consistency}+${oliverBonus}=${expT}) 不一致`);
       if (!e.oliverTested && oliverBonus !== 0) errors.push(`${px} [scores.oliverBonus]: oliverTested 为 false 时，oliverBonus 必须为 0（当前为 ${oliverBonus}）`);
       if (e.oliverTested && oliverBonus < 1) errors.push(`${px} [scores.oliverBonus]: oliverTested 为 true 时，oliverBonus 必须介于 1–10（当前为 ${oliverBonus}）`);
+      if (!iss.isDemo) {
+        if (reproducibility < RUBRIC_V1_THRESHOLDS.minReproducibility) {
+          errors.push(`${px} [scores.reproducibility]: 可复现得分 (${reproducibility}) 未达到 Rubric v1.0 硬门槛 (R >= ${RUBRIC_V1_THRESHOLDS.minReproducibility})，请移入 Watchlist`);
+        }
+        if (expBase < RUBRIC_V1_THRESHOLDS.minBaseTotal) {
+          errors.push(`${px} [scores]: 基础总分 R+B+S (${expBase}) 未达到 Rubric v1.0 入榜硬门槛 (>= ${RUBRIC_V1_THRESHOLDS.minBaseTotal})，请移入 Watchlist`);
+        }
+      }
       if (!iss.isDemo && person?.isDemo) errors.push(`${px}: 非示例月榜 (${iss.id}) 不得引用示例人物 "${person.id}" (isDemo=true)`);
-      if (e.oliverTested && person && !person.oliverNote) errors.push(`${px}: 标记了 oliverTested=true，但 data/people/${person.id}.json 中缺少 oliverNote 实测记录`);
-      if (i > 0 && e.scores.total > iss.entries[i - 1].scores.total) errors.push(`${px}: 第 ${e.rank} 名总分 (${e.scores.total}) 高于第 ${iss.entries[i - 1].rank} 名总分 (${iss.entries[i - 1].scores.total})，排名与总分顺序冲突`);
+      if (e.oliverTested && person) {
+        if (!person.oliverNote) {
+          errors.push(`${px}: 标记了 oliverTested=true，但 data/people/${person.id}.json 中缺少 oliverNote 实测记录`);
+        } else if (!iss.isDemo) {
+          const missingProof = [];
+          if (!person.oliverNote.testerName) missingProof.push('testerName');
+          if (!person.oliverNote.testerHandle) missingProof.push('testerHandle');
+          if (!person.oliverNote.sourceUrl) missingProof.push('sourceUrl');
+          if (missingProof.length > 0) {
+            errors.push(`${px}: 标记了 oliverTested=true，但 data/people/${person.id}.json 的 oliverNote 缺少精选实测必填溯源字段 (${missingProof.join(', ')})`);
+          }
+        }
+      }
+      if (i > 0) {
+        const prev = iss.entries[i - 1];
+        if (e.scores.total > prev.scores.total) {
+          errors.push(`${px}: 第 ${e.rank} 名总分 (${e.scores.total}) 高于第 ${prev.rank} 名总分 (${prev.scores.total})，排名与总分顺序冲突`);
+        } else if (Math.abs(e.scores.total - prev.scores.total) <= 1e-4 && compareIssueEntries(prev, e, peopleMap) < 0) {
+          errors.push(`${px}: 与第 ${prev.rank} 名 (${prev.personId}) 同分 (${e.scores.total})，但违反 Rubric v1.0 同分排序规则 (R → T → B → S → 第三方复现条数)`);
+        }
+      }
     });
     issues.push(iss);
   }
@@ -498,6 +577,18 @@ export function validateDataset(raw) {
     const latest = issues[issues.length - 1];
     if (latest.status === 'published' && !latest.isDemo && site.statusBanner.enabled && ['draft', 'demo'].includes(site.statusBanner.tone)) {
       errors.push(`data/site.json [statusBanner]: 最新月榜 (${latest.id}) 已为正式发布状态 (published)，不得继续开启 tone="${site.statusBanner.tone}" 的顶部横幅`);
+    }
+    if (latest.status === 'published' && !latest.isDemo) {
+      for (const e of latest.entries) {
+        const person = peopleMap.get(e.personId);
+        if (!person) continue;
+        const hasFreshEvidence = person.evidences.some(
+          (ev) => ev.publishedAt >= latest.periodStart && ev.publishedAt <= latest.periodEnd
+        );
+        if (!hasFreshEvidence) {
+          errors.push(`data/issues/${latest.id}.json [entries (${e.personId})]: 在当期 90 天窗口 (${latest.periodStart} ~ ${latest.periodEnd}) 内没有任何公开证据，请补充近期证据或移出当期主榜`);
+        }
+      }
     }
   }
 
@@ -649,6 +740,9 @@ export function hasCompleteIssueEn(issue) {
   if (!issue?.i18n?.en?.title || !issue.i18n.en.editorialNote) return false;
   for (const entry of issue.entries ?? []) {
     if (!entry.i18n?.en?.oneLineReason) return false;
+  }
+  for (const corr of issue.corrections ?? []) {
+    if (!corr.summaryEn) return false;
   }
   return true;
 }

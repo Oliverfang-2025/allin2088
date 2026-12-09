@@ -42,6 +42,7 @@ const isNoindex = isEn && !enReady;
 const alternateUrls = buildAlternateUrls(`/people/${person.id}/`, site.domain, true, enReady);
 
 const issueDisplayTitle = isEn ? (latestIssueTitleEn ?? latestIssueTitle ?? 'Latest Edition') : (latestIssueTitle ?? '最新月榜');
+const hasFieldTest = Boolean(latestEntry?.hasFieldTest || (person.oliverNote?.testerName && person.oliverNote?.sourceUrl));
 
 const scoreRows = score
   ? [
@@ -79,7 +80,11 @@ const scoreRows = score
         value: score.oliverBonus,
         max: 10,
         color: 'var(--seal-vermilion)',
-        note: null,
+        note: hasFieldTest && score.oliverBonus === 0
+          ? (isEn
+              ? 'Curated creator field-test dossier is live below; published edition scores remain frozen per snapshot policy, so bonus points apply starting next edition.'
+              : '下方已收录可查证的精选博主实测档案；因已发布月榜快照遵循不可回溯改分原则，实测加分将自下期月榜起计入。')
+          : null,
       },
     ]
   : [];
@@ -138,7 +143,7 @@ const directLead = isEn
           </a>
         )}
         {person.isBenchmark && <span class="benchmark-tag">{isEn ? '#1 Benchmark' : '一号位标杆'}</span>}
-        <TestedSeal tested={Boolean(latestEntry?.oliverTested)} size="md" locale={locale} />
+        <TestedSeal tested={hasFieldTest} size="md" locale={locale} />
         {latestIssueStatus === 'draft' && <span class="draft-inline-tag">DRAFT</span>}
         {person.isDemo && <span class="demo-inline-tag">{isEn ? 'Demo Profile' : '示例档案'}</span>}
       </div>
@@ -419,7 +424,7 @@ const directLead = isEn
       <article class="on-card surface-card">
         <div class="ev-top">
           <div class="chip-row">
-            <TestedSeal tested={Boolean(latestEntry?.oliverTested)} size="md" locale={locale} />
+            <TestedSeal tested={hasFieldTest} size="md" locale={locale} />
             {(person.oliverNote.testerName || person.oliverNote.testerHandle) && (
               <span class="tag-chip num">
                 {person.oliverNote.testerName ?? ''}

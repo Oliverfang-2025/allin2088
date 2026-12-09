@@ -85,10 +85,11 @@ const description = isEn
           </section>
 
           <section id="formula" class="m-sec surface-card">
-            <p class="eyebrow">SECTION 02 · SCORING FORMULA</p>
-            <h2>100-Point Capped Scoring Formula</h2>
-            <p>Candidates who pass the eligibility gate are scored across four components:</p>
+            <p class="eyebrow">SECTION 02 · SCORING FORMULA · RUBRIC v1.0</p>
+            <h2>100-Point Capped Scoring Formula (Rubric v1.0)</h2>
+            <p>Candidates who pass the eligibility gate (<strong>R ≥ 12</strong>, <strong>R + B + S ≥ 35</strong>, and at least one evidence item in the trailing 90-day window) are scored across four components:</p>
             <div class="formula num">Total (0–100) = Reproducibility R (0–40) + Impact B (0–30) + Consistency S (0–20) + Curated Field-Test T (0–10)</div>
+            <p class="note-bar"><strong>Deterministic Tie-Breaker:</strong> When two practitioners share the same total score, rank order follows strictly: <strong>Reproducibility R</strong> → <strong>Curated Field-Test T</strong> → <strong>Impact B</strong> → <strong>Consistency S</strong> → <strong>Third-Party Reproduction Count</strong>.</p>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th>Dimension</th><th>Max</th><th>Role</th><th>What It Measures</th></tr></thead>
@@ -123,14 +124,14 @@ const description = isEn
               <ul class="callout tier-list">
                 <li><strong>Primary (sum of top-3 X practice post bookmarks):</strong> ≥50,000 = 30; ≥20,000 = 25; ≥10,000 = 20; ≥5,000 = 15; ≥1,000 = 10; ≥300 = 5; &lt;300 = 2.</li>
                 <li><strong>Alternate (solo-led practical GitHub repo stars, max-of):</strong> ≥100k = 30; ≥30k = 25; ≥10k = 20; ≥3k = 15; ≥1k = 10.</li>
-                <li>Likes, followers, and impressions never count. Multi-maintainer org repos are listed for reference only.</li>
+                <li><strong>Solo-Led Criterion:</strong> Repo must be owned or visibly created and led by the individual practitioner. Multi-maintainer company or org repos are listed for reference only and never score personal Impact points. Likes, followers, and impressions never count.</li>
               </ul>
             </div>
             <div class="dim">
               <h3>Consistency S (0–20 pts)</h3>
               <ul class="callout tier-list">
                 <li><strong>Hands-on practice posts in last 90 days:</strong> ≥12 = 20; 8–11 = 15; 4–7 = 10; 2–3 = 5; 1 = 2; 0 = 0.</li>
-                <li><strong>Sample Extrapolation:</strong> High-frequency builders may be extrapolated from recent original-post samples, always disclosed in their profile score notes.</li>
+                <li><strong>Sample Extrapolation Cap (Rubric v1.0):</strong> Extrapolating from a short window (&lt; 14 days) is capped at <strong>15 pts</strong>. Earning a full <strong>20 pts</strong> requires linkable hands-on output spanning at least <strong>30 days</strong> (or 2 calendar months) within the 90-day window, always disclosed in score notes.</li>
               </ul>
             </div>
           </section>
@@ -147,7 +148,7 @@ const description = isEn
               <div class="cert-c cert-tested">
                 <TestedSeal tested={true} size="md" locale="en" />
                 <h3>Tier 2: Curated Creator Field-Tested</h3>
-                <p>The curator selects and verifies a public real-world reproduction from a trusted X or web creator (with tester handle, primary link, context, and verdict), awarding the seal and up to <strong>+10 bonus points</strong> (100 max).</p>
+                <p>Requires a verifiable public reproduction from an independent, trusted X or web creator (5 mandatory fields: tester name, handle, source URL, test date, and concrete context/verdict; zero self-tests or teammate endorsements). Graded <strong>+10</strong> (quantified before/after or verifiable output), <strong>+5</strong> (complete steps &amp; screenshots without quantitative comparison), or <strong>0</strong> (failed reproduction, recorded transparently without base penalty).</p>
               </div>
             </div>
             <p class="note-bar"><strong>Weekly Watchlist:</strong> Hands-on builders with promising early work but incomplete evidence enter the Weekly Watchlist until ready for a monthly edition.</p>
@@ -163,13 +164,13 @@ const description = isEn
           </section>
 
           <section id="limitations" class="m-sec surface-card">
-            <p class="eyebrow">SECTION 06 · DATA HYGIENE</p>
-            <h2>Data Hygiene &amp; Publishing Cadence</h2>
+            <p class="eyebrow">SECTION 06 · DATA HYGIENE &amp; MONTHLY CADENCE</p>
+            <h2>Data Hygiene, Release Train &amp; Corrections Policy</h2>
             <ul class="m-list">
-              <li><strong>Source Traceability:</strong> Every work and third-party reproduction links to its original post or repo with an explicit capture date.</li>
-              <li><strong>No Fabricated Zeros:</strong> Unfetched metrics are stored as null and rendered as N/A—never 0 or guessed values.</li>
-              <li><strong>Open Corrections:</strong> Missing replications or metric updates can be reported anytime via the <a href="/en/about/">About page</a>.</li>
-              <li><strong>Schedule:</strong> Monthly editions publish on the 1st of each month; weekly watchlists track rising builders.</li>
+              <li><strong>Fixed Monthly Release Train (UTC+8):</strong> 90-day evidence window freezes on the <strong>25th</strong>; audit, field-test review, and bilingual verification run on the <strong>26th–28th</strong>; mandatory human editorial sign-off completes by the <strong>29th–30th</strong>; publication ships at <strong>09:00 UTC+8 on the 1st</strong> (force-majeure delay capped at the 3rd with transparent notice; we never lower standards to hit a deadline).</li>
+              <li><strong>Rolling 90-Day Re-Evaluation:</strong> Every ranked builder is re-scored each month under the updated 90-day window. Inactive builders naturally rotate off the current issue while keeping their permanent dossier and history pages intact.</li>
+              <li><strong>Frozen Snapshots &amp; Public Corrections:</strong> Published monthly snapshots are immutable. New metrics enter the next edition; serious factual errors are amended only via an explicit, dated public corrections log displayed on the edition archive page.</li>
+              <li><strong>No Fabricated Zeros:</strong> Unfetched metrics are stored as null and rendered as N/A—never 0 or guessed values. Report corrections anytime via the <a href="/en/about/">About page</a>.</li>
             </ul>
           </section>
         </>
@@ -193,10 +194,11 @@ const description = isEn
           </section>
 
           <section id="formula" class="m-sec surface-card">
-            <p class="eyebrow">SECTION 02 · SCORING FORMULA</p>
-            <h2>100 分封顶制计分公式</h2>
-            <p>未过入榜门槛不予打分，总分由四项构成：</p>
+            <p class="eyebrow">SECTION 02 · SCORING FORMULA · RUBRIC v1.0</p>
+            <h2>100 分封顶制计分公式（Rubric v1.0）</h2>
+            <p>正式月榜硬门槛为 <strong>R ≥ 12</strong>、基础总分 <strong>R + B + S ≥ 35</strong> 且近 90 天窗口内至少有 1 条公开证据；未达线者进入观察名单。总分由四项构成：</p>
             <div class="formula num">总分 (0–100) = 可复现 R (0–40) + 受益规模 B (0–30) + 持续性 S (0–20) + 精选博主实测 T (0–10)</div>
+            <p class="note-bar"><strong>确定性同分排序（Tie-Breaker）：</strong>总分相同时严禁主观调序，依次按 <strong>可复现 R</strong> → <strong>精选实测 T</strong> → <strong>受益规模 B</strong> → <strong>持续性 S</strong> → <strong>第三方复现条数</strong> 高者优先。</p>
             <div class="table-wrap">
               <table class="data-table">
                 <thead><tr><th>维度</th><th>满分</th><th>定位</th><th>衡量核心</th></tr></thead>
@@ -230,15 +232,15 @@ const description = isEn
               <h3>受益规模 B（0–30 分）</h3>
               <ul class="callout tier-list">
                 <li><strong>主口径（X 实践帖收藏 Top 3 之和）：</strong>≥50,000 = 30；≥20,000 = 25；≥10,000 = 20；≥5,000 = 15；≥1,000 = 10；≥300 = 5；不足 300 = 2。</li>
-                <li><strong>辅口径（本人主导的实践类仓库 GitHub Star，与主口径取高）：</strong>≥100k = 30；≥30k = 25；≥10k = 20；≥3k = 15；≥1k = 10。</li>
-                <li>点赞数、粉丝数与浏览量一律不计分。非个人主导的公共仓库 Star 仅作参考，不参与取高。</li>
+                <li><strong>辅口径（个人主导的实践类仓库 GitHub Star，与主口径取高）：</strong>≥100k = 30；≥30k = 25；≥10k = 20；≥3k = 15；≥1k = 10。</li>
+                <li><strong>个人主导仓库判定：</strong>须为本人账号所有或公开 README / commit 明确由本人核心主导创建的工具与技能框架；多维护者公司官仓即使本人是员工或核心贡献者，也仅作参考不折算个人 B 分。点赞、粉丝与浏览量一律不计分。</li>
               </ul>
             </div>
             <div class="dim">
               <h3>持续性 S（0–20 分）</h3>
               <ul class="callout tier-list">
                 <li><strong>近 90 天实践帖条数（剔除转发、闲聊、自家产品公告）：</strong>≥12 条 = 20；8–11 条 = 15；4–7 条 = 10；2–3 条 = 5；1 条 = 2；0 条 = 0。</li>
-                <li><strong>样本外推：</strong>高频作者按近期原创样本内实践帖密度外推，并在个人页评分依据中标注。</li>
+                <li><strong>短样本外推封顶（Rubric v1.0）：</strong>仅凭 &lt; 14 天短窗口做样本外推时，S 最高封顶 <strong>15 分</strong>；获得满分 <strong>20 分</strong> 须在近 90 天内至少跨越 <strong>≥ 30 天</strong>（或 2 个不同自然月）均有可链接实战产出，且所有外推均在评分说明中显式披露。</li>
               </ul>
             </div>
           </section>
@@ -255,7 +257,7 @@ const description = isEn
               <div class="cert-c cert-tested">
                 <TestedSeal tested={true} size="md" locale="zh" />
                 <h3>二级：精选博主实测认证</h3>
-                <p>由主理人从 X 及全网挖掘、筛选并核验可信博主在真实场景跑通其公开提示词或工作流的公开实测（附博主署名、实测原帖直链与结论），加盖朱砂「精选实测」标记并在总分中最高 <strong>+10 分</strong>（满分 100）。</p>
+                <p>须具备独立可信博主的 5 项必填溯源要件（实测者署名、公开账号、实测原帖直链、实测日期、真实场景与结论），严禁原作者自测或同团队互吹。两档给分：<strong>+10 分</strong>（独立项目跑通并给出前后量化对比或可核验产物）、<strong>+5 分</strong>（完整步骤与真实截图无量化对比）、<strong>0 分</strong>（未跑通如实记录失败条件，不倒扣基础分）。</p>
               </div>
             </div>
             <p class="note-bar"><strong>观察名单与未过门槛：</strong>过实战门槛但公开证据尚不够充分者进入「新晋观察名单」持续追踪，不进入当期正式候选榜；未过门槛者不展示在公开榜单中。</p>
@@ -271,13 +273,13 @@ const description = isEn
           </section>
 
           <section id="limitations" class="m-sec surface-card">
-            <p class="eyebrow">SECTION 06 · DATA HYGIENE</p>
-            <h2>数据规范与更新节奏</h2>
+            <p class="eyebrow">SECTION 06 · DATA HYGIENE &amp; MONTHLY CADENCE</p>
+            <h2>数据规范、月度发布列车与公开勘误</h2>
             <ul class="m-list">
-              <li><strong>证据可溯源：</strong>代表作品与第三方复现均附原帖或仓库直链，并标注抓取日期。</li>
-              <li><strong>据实记录：</strong>接口未返回的指标显示「未获取」，绝不用 0 或估计值替代。</li>
-              <li><strong>开放纠错：</strong>评论区与引用帖可能存在遗漏，欢迎通过 <a href="/about/">关于页</a> 补充复现线索或提交纠错。</li>
-              <li><strong>更新节奏：</strong>每月 1 日更新月榜，每周更新新晋观察名单。</li>
+              <li><strong>固定月度发布列车（北京时间 UTC+8）：</strong>每月 <strong>25 日</strong>冻结近 90 天窗口并启动建档审计；<strong>26–28 日</strong>核验异动、精选实测与英文双语；<strong>29–30 日</strong>主理人人工终审签字；<strong>每月 1 日 09:00</strong> 正式发榜（遇不可抗力最晚顺延至 3 日并公开公告，绝不为赶点降标准）。</li>
+              <li><strong>全员 90 天滚动重算：</strong>上榜非终身制，每月按新窗口重算分数；自然落榜者仅退出当期主榜，其个人证据档案页与历史期排名永久保留。</li>
+              <li><strong>历史快照冻结与公开勘误：</strong>已发布的往期月榜快照冻结，禁止静默篡改；新数据计入下期，若发现严重事实错误仅通过显式公开勘误日志修订并展示于存档页。</li>
+              <li><strong>据实记录与开放纠错：</strong>接口未返回的指标显示「未获取」，绝不用 0 替代；欢迎通过 <a href="/about/">关于页</a> 补充复现线索或提交纠错。</li>
             </ul>
           </section>
         </>
@@ -305,7 +307,7 @@ const description = isEn
   .toc-t { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border-hairline); }
   .toc-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
   .toc-list a { color: var(--ink-secondary); display: block; }
-  .m-body, .m-sec, .dim { display: flex; flex-direction: column; gap: 14px; }
+  .m-body, .m-sec, .dim { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
   .m-body { gap: 20px; }
   .m-sec { padding: 24px 28px; scroll-margin-top: 20px; }
   .m-sec h2 { font-size: 22px; }
@@ -325,6 +327,6 @@ const description = isEn
   .m-faq-item { padding-top: 12px; border-top: 1px solid var(--border-hairline); }
   .m-faq-item:first-child { padding-top: 0; border-top: none; }
   .m-faq-item h3 { font: 700 15px/1.4 var(--font-sans); color: var(--ink-primary); margin-bottom: 4px; }
-  @media (max-width: 900px) { .m-layout, .cert-grid { grid-template-columns: 1fr; } .m-toc { position: static; } }
+  @media (max-width: 900px) { .m-layout, .cert-grid { grid-template-columns: minmax(0, 1fr); } .m-toc { position: static; } }
   @media (max-width: 640px) { .m-sec { padding: 18px; } }
 </style>

@@ -304,7 +304,7 @@ function buildIssueSvg(site: SiteConfig, issue: EnrichedIssue, locale: Locale = 
   const rows = issue.entries.slice(0, 3).map((e, i) => {
     const pCopy = pickPersonCopy(e.person, locale);
     const y = 344 + i * 62;
-    const badge = e.oliverTested
+    const badge = e.hasFieldTest
       ? `<rect x="850" y="${y + 11}" width="138" height="28" fill="#FDF2F2" stroke="#9F1D22" stroke-width="1.5"/>${svgText(isEn ? '◆ Field-Tested' : '◆ 精选实测', 919, y + 30, 13, '#9F1D22', 'sansBold', 'middle')}`
       : e.person.isBenchmark
         ? `<rect x="862" y="${y + 11}" width="126" height="28" fill="#FEF9EC" stroke="#9A6700" stroke-width="1.2"/>${svgText(isEn ? '★ Benchmark' : '一号位标杆', 925, y + 30, 13, '#9A6700', 'sansBold', 'middle')}`
@@ -338,19 +338,24 @@ function buildPersonSvg(profile: PersonProfile, locale: Locale = 'zh'): string {
   const { person, latestEntry, latestIssueTitle, latestIssueTitleEn, latestIssueStatus, reproductionCount } = profile;
   const pCopy = pickPersonCopy(person, locale);
   const s = latestEntry?.scores;
-  const seal = latestEntry?.oliverTested
+  const hasFieldTest = Boolean(latestEntry?.hasFieldTest || (person.oliverNote?.testerName && person.oliverNote?.sourceUrl));
+  const seal = hasFieldTest
     ? `<rect x="854" y="136" width="262" height="54" fill="#FDF2F2" stroke="#9F1D22" stroke-width="2"/><rect x="859" y="141" width="252" height="44" fill="none" stroke="#9F1D22" stroke-opacity="0.4" stroke-width="1"/>${svgText(isEn ? '◆ Creator Field-Tested' : '◆ 精选博主实测认证', 985, 170, 19, '#9F1D22', 'sansBold', 'middle')}`
     : person.isBenchmark
       ? `<rect x="886" y="136" width="230" height="50" fill="#FEF9EC" stroke="#9A6700" stroke-width="1.8"/>${svgText(isEn ? '★ #1 Benchmark' : '★ 一号位标杆 · 证据认证', 1001, 168, 18, '#9A6700', 'sansBold', 'middle')}`
       : `<rect x="910" y="138" width="206" height="48" fill="#EFF2F6" stroke="#94A3B8" stroke-width="1.5"/>${svgText(isEn ? 'Evidence Verified' : '公开证据核验认证', 1013, 168, 17, '#475569', 'sansBold', 'middle')}`;
+  const testedBoxVal = s
+    ? (s.oliverBonus > 0 ? `+${formatScore(s.oliverBonus)}` : hasFieldTest ? (isEn ? 'Logged' : '已收录') : (isEn ? 'Pending' : '待测'))
+    : '';
+  const testedBoxActive = Boolean(s && (s.oliverBonus > 0 || hasFieldTest));
   const boxes = s
     ? `<rect x="76" y="388" width="220" height="126" fill="#0B2D52"/>${svgText(isEn ? 'Total Score / 100' : '综合总分 / 100', 98, 422, 15, '#CBD5E1', 'sans')}${svgText(formatScore(s.total), 98, 486, 54, '#FFF', 'mono')}` +
       [
         [316, isEn ? 'Repro (/40)' : '可复现（/40）', formatScore(s.reproducibility), '#0B2D52', '#F7F8FA', '#DCE1E8', '#475569'],
         [520, isEn ? 'Impact (/30)' : '受益规模（/30）', formatScore(s.impact), '#2F6690', '#F7F8FA', '#DCE1E8', '#475569'],
         [724, isEn ? '90d Consist (/20)' : '持续性（/20）', formatScore(s.consistency), '#475569', '#F7F8FA', '#DCE1E8', '#475569'],
-        [928, isEn ? 'Tested (/+10)' : '实测加成（/+10）', s.oliverBonus > 0 ? `+${formatScore(s.oliverBonus)}` : (isEn ? 'Pending' : '待测'), s.oliverBonus > 0 ? '#9F1D22' : '#64748B', s.oliverBonus > 0 ? '#FDF2F2' : '#F7F8FA', s.oliverBonus > 0 ? '#D99B9E' : '#DCE1E8', s.oliverBonus > 0 ? '#9F1D22' : '#475569'],
-      ].map(([x, lbl, val, col, bg, bd, lc]) => `<rect x="${x}" y="388" width="188" height="126" fill="${bg}" stroke="${bd}" stroke-width="1.2"/>${svgText(String(lbl), Number(x) + 20, 424, 15, String(lc), 'sans')}${svgText(String(val), Number(x) + 20, 480, isEn && val === 'Pending' ? 28 : 38, String(col), 'mono')}`).join('')
+        [928, isEn ? 'Tested (/+10)' : '实测加成（/+10）', testedBoxVal, testedBoxActive ? '#9F1D22' : '#64748B', testedBoxActive ? '#FDF2F2' : '#F7F8FA', testedBoxActive ? '#D99B9E' : '#DCE1E8', testedBoxActive ? '#9F1D22' : '#475569'],
+      ].map(([x, lbl, val, col, bg, bd, lc]) => `<rect x="${x}" y="388" width="188" height="126" fill="${bg}" stroke="${bd}" stroke-width="1.2"/>${svgText(String(lbl), Number(x) + 20, 424, 15, String(lc), 'sans')}${svgText(String(val), Number(x) + 20, 480, isEn && (val === 'Pending' || val === 'Logged') ? 28 : val === '已收录' ? 30 : 38, String(col), 'mono')}`).join('')
     : '';
   const issueLabel = isEn ? (latestIssueTitleEn ?? latestIssueTitle ?? 'Latest Edition') : (latestIssueTitle ?? '最新月榜');
   const rankLabel = latestEntry

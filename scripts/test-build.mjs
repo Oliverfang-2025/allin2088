@@ -481,7 +481,11 @@ if (errors.length > 0) {
 
 // Non-blocking curated creator field-test coverage warning
 const latestIssue = issues[issues.length - 1];
-const testedCount = latestIssue.entries.filter((e) => e.oliverTested).length;
+const peopleById = new Map(people.map((p) => [p.id, p]));
+const testedCount = latestIssue.entries.filter((e) => {
+  const p = peopleById.get(e.personId);
+  return Boolean(e.oliverTested || (p?.oliverNote?.testerName && p?.oliverNote?.sourceUrl));
+}).length;
 const totalRanked = latestIssue.entries.length;
 if (testedCount < totalRanked) {
   const pct = totalRanked > 0 ? Math.round((testedCount / totalRanked) * 100) : 0;
