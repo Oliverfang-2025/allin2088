@@ -20,13 +20,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Create or skip monthly release tracking issue
-        uses: actions/github-script@v7
+        uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+        env:
+          TARGET_ISSUE: ${{ inputs.target_issue }}
         with:
           script: |
-            const inputIssue = '${{ inputs.target_issue }}'.trim();
+            const inputIssue = (process.env.TARGET_ISSUE || '').trim();
             let targetIssue = inputIssue;
             if (!targetIssue) {
               const parts = new Intl.DateTimeFormat('en-CA', {
