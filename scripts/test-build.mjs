@@ -247,6 +247,9 @@ for (const f of htmlFiles) {
     if (titleText.length === 0 || titleText.length > maxTitle) {
       errors.push(`dist/${f.rel} <title> 长度 (${titleText.length}) 超出预算 (<= ${maxTitle}): "${titleText}"`);
     }
+    if (titleText.includes('&…')) {
+      errors.push(`dist/${f.rel} <title> 存在异常半截截断 ("&…"): "${titleText}"`);
+    }
   }
 
   const desc = extractMetaContent(f.html, 'name', 'description');
@@ -441,9 +444,18 @@ if (models) {
   for (const rel of ['models/index.html', 'en/models/index.html']) {
     const abs = path.join(distDir, rel);
     if (fs.existsSync(abs)) {
-      const count = (fs.readFileSync(abs, 'utf-8').match(/<li\b[^>]*\bdata-model-row\b/g) ?? []).length;
+      const html = fs.readFileSync(abs, 'utf-8');
+      const count = (html.match(/<li\b[^>]*\bdata-model-row\b/g) ?? []).length;
       if (count !== models.entries.length) {
         errors.push(`dist/${rel} 渲染模型行数 (${count}) 与 data/models.json (${models.entries.length}) 不一致`);
+      }
+      if (models.entries.length >= 3) {
+        if (!html.includes('"@type":"Dataset"')) {
+          errors.push(`dist/${rel} 缺少 Dataset JSON-LD 结构化数据`);
+        }
+        if (!html.includes('"@type":"FAQPage"')) {
+          errors.push(`dist/${rel} 缺少 FAQPage JSON-LD 结构化数据`);
+        }
       }
     }
   }

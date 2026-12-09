@@ -72,7 +72,7 @@ const description = isEn
               {entry && <span class="navy-badge num">#{padRank(entry.rank)}</span>}
               <h2 class="m-name"><a href={href}>{pCopy.name}</a></h2>
               <span class="num muted">{profile.person.handle}</span>
-              <TestedSeal tested={Boolean(entry?.oliverTested)} size="sm" locale={locale} />
+              <TestedSeal tested={Boolean(entry?.hasFieldTest || (profile.person.oliverNote?.testerName && profile.person.oliverNote?.sourceUrl))} size="sm" locale={locale} />
             </div>
             <p class="m-reason">{eCopy ? eCopy.oneLineReason : pCopy.bio}</p>
             <div class="m-links num">

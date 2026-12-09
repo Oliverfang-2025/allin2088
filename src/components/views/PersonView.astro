@@ -100,14 +100,23 @@ const breadcrumbs = [
 ];
 const jsonLd = buildPersonJsonLd(site, profile, breadcrumbs, locale);
 
+const rawHandle = person.handle.replace(/^@/, '');
+const escHandle = rawHandle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const titleBaseName = pCopy.name.replace(new RegExp(`\\s*\\(@?${escHandle}\\)$`, 'i'), '').trim() || pCopy.name;
+const titleIdent = `${titleBaseName} (${person.handle})`;
+
 const rawTitle = isEn
-  ? trimTitleCore(
-      latestEntry
-        ? `${pCopy.name} (${person.handle}) #${latestEntry.rank}: AI Prompts & Evidence`
-        : `${pCopy.name} (${person.handle}) — AI Practitioner Dossier`,
-      54
-    )
-  : trimTitleCore(`${pCopy.name} (${person.handle}) 提示词与公开证据`, 36);
+  ? (() => {
+      const full = latestEntry
+        ? `${titleIdent} #${latestEntry.rank}: AI Prompts & Evidence`
+        : `${titleIdent} — AI Practitioner Dossier`;
+      if (full.length <= 56) return full;
+      const compact = latestEntry
+        ? `${titleIdent} #${latestEntry.rank}: AI Prompts`
+        : `${titleIdent} — AI Dossier`;
+      return trimTitleCore(compact, 56);
+    })()
+  : trimTitleCore(`${titleIdent} 提示词与公开证据`, 36);
 
 const description = isEn
   ? `${pCopy.name} (${person.handle}) AI Practitioners Index profile: ${latestEntry ? `Rank #${latestEntry.rank} in ${issueDisplayTitle} (${formatScore(latestEntry.scores.total)}/100). ` : ''}${eCopy ? eCopy.oneLineReason : pCopy.bio}`

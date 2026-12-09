@@ -10,7 +10,7 @@ interface Props {
 
 const { currentPath, locale = 'zh' } = Astro.props;
 const isEn = locale === 'en';
-const { site, latestIssue } = getDataset();
+const { site, latestIssue, watchlists } = getDataset();
 const homeHref = localizedPath('/', locale);
 const switchHref = switchLocalePath(currentPath, isEn ? 'zh' : 'en');
 const switchLabel = isEn ? '中文' : 'EN';
@@ -21,7 +21,9 @@ const navItems = [
   { href: localizedPath('/digest/', locale), label: isEn ? 'AI Digest' : '精选动态', match: (p: string) => p.startsWith(localizedPath('/digest/', locale)) },
   { href: localizedPath('/models/', locale), label: isEn ? 'Model Index' : '模型榜', match: (p: string) => p.startsWith(localizedPath('/models/', locale)) },
   { href: localizedPath('/topics/', locale), label: isEn ? 'Topics' : '主题', match: (p: string) => p.startsWith(localizedPath('/topics/', locale)) },
-  { href: localizedPath('/watchlist/', locale), label: isEn ? 'Watchlist' : '新晋观察', match: (p: string) => p.startsWith(localizedPath('/watchlist/', locale)) },
+  ...(watchlists.length > 0
+    ? [{ href: localizedPath('/watchlist/', locale), label: isEn ? 'Watchlist' : '新晋观察', match: (p: string) => p.startsWith(localizedPath('/watchlist/', locale)) }]
+    : []),
   {
     href: localizedPath('/archive/', locale),
     label: isEn ? 'Archive' : '往期存档',

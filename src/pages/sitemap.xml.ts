@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getDataset } from '@/lib/data';
 import { localizedPath } from '@/lib/i18n';
+import { resolvePersonLastmod } from '@/lib/seo';
 
 interface SitemapPair {
   zhPath: string;
@@ -13,8 +14,24 @@ export const GET: APIRoute = ({ site }) => {
   const ds = getDataset();
   const origin = site?.toString() ?? ds.site.domain;
   const pub = ds.latestIssue.publishedAt;
+  const personLastmodMap = new Map(ds.people.map((p) => [p.id, resolvePersonLastmod(p, pub)]));
+  const issueLastmod = (issue: (typeof ds.issues)[number]) =>
+    [issue.publishedAt, ...(issue.corrections ?? []).map((c) => c.date)]
+      .filter((d): d is string => Boolean(d))
+      .sort()
+      .at(-1) ?? issue.publishedAt;
+  const topicLastmod = (topic: (typeof ds.topics)[number]) =>
+    [pub, ...topic.members.map((m) => personLastmodMap.get(m.person.id) ?? pub)]
+      .filter((d): d is string => Boolean(d))
+      .sort()
+      .at(-1) ?? pub;
+  const topicsIndexLastmod =
+    [pub, ...ds.topics.filter((t) => t.isIndexable).map(topicLastmod)]
+      .filter((d): d is string => Boolean(d))
+      .sort()
+      .at(-1) ?? pub;
   const siteLastmod =
-    [pub, ds.digest?.capturedDate, ds.models?.capturedDate]
+    [pub, ds.digest?.capturedDate, ds.models?.capturedDate, ...personLastmodMap.values()]
       .filter((d): d is string => Boolean(d))
       .sort()
       .at(-1) ?? pub;
@@ -24,7 +41,7 @@ export const GET: APIRoute = ({ site }) => {
 
   const pairs: SitemapPair[] = [
     { zhPath: '/', lastmod: siteLastmod, zhIndexable: true, enIndexable: latestEnReady },
-    { zhPath: '/topics/', lastmod: pub, zhIndexable: hasZhTopics, enIndexable: hasEnTopics },
+    { zhPath: '/topics/', lastmod: topicsIndexLastmod, zhIndexable: hasZhTopics, enIndexable: hasEnTopics },
     { zhPath: '/archive/', lastmod: pub, zhIndexable: true, enIndexable: true },
     { zhPath: '/methodology/', lastmod: pub, zhIndexable: true, enIndexable: true },
     { zhPath: '/about/', lastmod: pub, zhIndexable: true, enIndexable: true },
@@ -60,7 +77,7 @@ export const GET: APIRoute = ({ site }) => {
   for (const topic of ds.topics) {
     pairs.push({
       zhPath: `/topics/${topic.slug}/`,
-      lastmod: pub,
+      lastmod: topicLastmod(topic),
       zhIndexable: topic.isIndexable,
       enIndexable: topic.enIndexable,
     });
@@ -69,7 +86,7 @@ export const GET: APIRoute = ({ site }) => {
   for (const issue of ds.issues) {
     pairs.push({
       zhPath: `/issues/${issue.id}/`,
-      lastmod: issue.publishedAt,
+      lastmod: issueLastmod(issue),
       zhIndexable: true,
       enIndexable: Boolean(ds.enReadiness.issues.get(issue.id)),
     });
@@ -87,7 +104,7 @@ export const GET: APIRoute = ({ site }) => {
   for (const person of ds.people) {
     pairs.push({
       zhPath: `/people/${person.id}/`,
-      lastmod: person.metricsCapturedAt ?? pub,
+      lastmod: personLastmodMap.get(person.id) ?? pub,
       zhIndexable: true,
       enIndexable: Boolean(ds.enReadiness.people.get(person.id)),
     });

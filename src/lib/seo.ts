@@ -231,6 +231,71 @@ export function buildHomeJsonLd(site: SiteConfig, issue: EnrichedIssue, faqs: Fa
   };
 }
 
+export function resolvePersonLastmod(
+  person: {
+    metricsCapturedAt?: string | null;
+    evidences?: Array<{ metricsCapturedAt?: string | null }>;
+    reproductions?: Array<{ metricsCapturedAt?: string | null }>;
+    oliverNote?: { testedAt?: string | null } | null;
+  },
+  fallback: string
+): string {
+  const dates = [
+    person.metricsCapturedAt,
+    ...(person.evidences ?? []).map((e) => e.metricsCapturedAt),
+    ...(person.reproductions ?? []).map((r) => r.metricsCapturedAt),
+    person.oliverNote?.testedAt,
+  ].filter((d): d is string => Boolean(d));
+  return dates.sort().at(-1) ?? fallback;
+}
+
+export function buildModelsFaqs(models: ModelsLeaderboard, locale: Locale): FaqItem[] {
+  const chinaOrgs = [...new Set(models.entries.filter((e) => e.country === 'China').map((e) => e.organization))];
+  const budgetCount = models.entries.filter((e) => e.inputPricePerM !== null && e.inputPricePerM <= 2).length;
+  const chinaLabsTextZh = chinaOrgs.length > 0 ? `（涵盖 ${chinaOrgs.join('、')} 等厂商）` : '';
+  const chinaLabsTextEn = chinaOrgs.length > 0 ? ` (including ${chinaOrgs.join(', ')})` : '';
+
+  if (locale === 'en') {
+    return [
+      {
+        question: 'Where do the ECI scores and API pricing on the AI Model Leaderboard come from?',
+        answer: `Capability scores come from Epoch AI's CC BY 4.0 Epoch Capabilities Index (ECI) with 95% confidence intervals, joined with live per-million-token pricing and context specs from the OpenRouter Models API. The dataset syncs daily at 08:30 CST (latest sync: ${models.capturedDate}, tracking ${models.stats.totalModels} models with ${models.stats.pricedCount} live API price feeds).`,
+      },
+      {
+        question: 'How should overlapping ECI confidence intervals be interpreted when comparing models?',
+        answer: 'ECI is a statistical composite across multiple public benchmarks rather than a single test score. When two models have overlapping 95% confidence intervals, their general capability is statistically close, so teams should weigh context length, latency, open-weights availability, and per-1M token cost alongside rank.',
+      },
+      {
+        question: 'Does the leaderboard track open-weights and China-lab LLMs?',
+        answer: `Yes. The current table tracks ${models.stats.openWeightsCount} open-weights models, ${models.stats.chineseLabCount} China-lab models${chinaLabsTextEn}, and ${budgetCount} budget-tier models priced at or below $2 per 1M input tokens. Use the filter bar above to isolate open weights, China labs, or low-cost models in one click.`,
+      },
+      {
+        question: 'Why do some newly released models appear in the Recent Releases Radar instead of the main ECI table?',
+        answer: 'Epoch AI only publishes an ECI score after running standardized multi-benchmark evaluations. Newly launched models listed on OpenRouter appear in the 30-day Recent Releases Radar with live API pricing and context specs until their official ECI evaluation is published.',
+      },
+    ];
+  }
+
+  return [
+    {
+      question: '大模型实测榜的 Epoch ECI 分数和 API 价格从哪里来？多久更新一次？',
+      answer: `综合能力分数来自 Epoch AI 开源许可（CC BY 4.0）的 Epoch Capabilities Index（ECI）及 95% 置信区间，价格与上下文参数直连 OpenRouter 公开 Models API。榜单每日北京时间 08:30 自动同步（最新同步：${models.capturedDate}，收录 ${models.stats.totalModels} 款模型，其中 ${models.stats.pricedCount} 款含实时报价）。`,
+    },
+    {
+      question: '两个模型的 ECI 分数只差 1–2 分，说明一定更强吗？',
+      answer: '不一定。ECI 是跨多项公开基准的统计综合指数，当两款模型的 95% 置信区间明显重叠时，综合实力非常接近；工程选型时建议结合上下文窗口、输出速度、是否开源权重以及每百万 Token 成本综合判断。',
+    },
+    {
+      question: '榜单里有哪些开源权重模型和国产大模型？支持国内直连筛选吗？',
+      answer: `当前主榜收录 ${models.stats.openWeightsCount} 款开源权重模型、${models.stats.chineseLabCount} 款国产模型${chinaLabsTextZh}以及 ${budgetCount} 款输入价格 ≤ $2/1M Token 的高性价比模型。支持顶部一键筛选「开源权重」「国产模型」「高性价比」，也可开启页顶「仅国内直连」只看国内可直访官方入口的模型。`,
+    },
+    {
+      question: '为什么部分刚发布的新模型在「近期新发雷达」而不在主榜 ECI 排名里？',
+      answer: 'Epoch AI 需在完成多项公开基准评测后才会发布正式 ECI 分数。近 30 天内已在 OpenRouter 上线但尚未出 ECI 评分的新模型，会先收录在「近期新发雷达」中展示实时 API 定价与上下文规格，待正式得分公布后进入主榜。',
+    },
+  ];
+}
+
 export function buildPersonJsonLd(
   site: SiteConfig,
   profile: PersonProfile,
@@ -240,6 +305,8 @@ export function buildPersonJsonLd(
   const { person } = profile;
   const copy = pickPersonCopy(person, locale);
   const personUrl = new URL(localizedPath(`/people/${person.id}/`, locale), site.domain).toString();
+  const fallbackDate = profile.history[profile.history.length - 1]?.publishedAt ?? '';
+  const dateModified = resolvePersonLastmod(person, fallbackDate) || undefined;
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -249,7 +316,7 @@ export function buildPersonJsonLd(
         '@type': 'ProfilePage',
         url: personUrl,
         inLanguage: locale === 'en' ? 'en' : 'zh-CN',
-        dateModified: person.metricsCapturedAt ?? profile.history[profile.history.length - 1]?.publishedAt,
+        dateModified,
         isPartOf: { '@id': `${site.domain}/#website-${locale}` },
         mainEntity: {
           '@type': 'Person',
@@ -494,7 +561,8 @@ export function buildModelsJsonLd(
   site: SiteConfig,
   models: ModelsLeaderboard,
   breadcrumbs: BreadcrumbItem[],
-  locale: Locale
+  locale: Locale,
+  faqs?: FaqItem[]
 ) {
   const url = new URL(localizedPath('/models/', locale), site.domain).toString();
   return {
@@ -521,6 +589,34 @@ export function buildModelsJsonLd(
           })),
         },
       },
+      {
+        '@type': 'Dataset',
+        name:
+          locale === 'en'
+            ? 'AI Model Leaderboard — Epoch ECI & Live OpenRouter API Pricing'
+            : 'AI实践榜大模型实测与实时 API 定价数据集',
+        description: locale === 'en' ? models.methodology.summaryEn : models.methodology.summary,
+        url,
+        inLanguage: locale === 'en' ? 'en' : 'zh-CN',
+        dateModified: models.capturedDate,
+        license: 'https://creativecommons.org/licenses/by/4.0/',
+        isAccessibleForFree: true,
+        creator: { '@id': `${site.domain}/#organization` },
+        distribution: [
+          {
+            '@type': 'DataDownload',
+            encodingFormat: 'text/plain',
+            contentUrl: `${site.domain}/llms.txt`,
+          },
+        ],
+        variableMeasured: [
+          'Epoch Capabilities Index (ECI)',
+          'Input API Price per 1M tokens (USD)',
+          'Output API Price per 1M tokens (USD)',
+          'Context Window Length (tokens)',
+        ],
+      },
+      ...(faqs && faqs.length > 0 ? [faqNode(faqs)] : []),
     ],
   };
 }

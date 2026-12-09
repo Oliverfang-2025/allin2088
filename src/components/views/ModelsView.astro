@@ -4,7 +4,7 @@ import { resolveItemAccess } from '@/lib/access';
 import { getDataset } from '@/lib/data';
 import { padRank } from '@/lib/format';
 import { formatDateByLocale, localizedPath, type Locale } from '@/lib/i18n';
-import { buildAlternateUrls, buildModelsJsonLd } from '@/lib/seo';
+import { buildAlternateUrls, buildModelsFaqs, buildModelsJsonLd } from '@/lib/seo';
 
 interface Props {
   locale: Locale;
@@ -23,7 +23,8 @@ const breadcrumbs = [
   { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
   { name: isEn ? 'Model Index' : '大模型实测榜', path: localizedPath('/models/', locale) },
 ];
-const jsonLd = models ? buildModelsJsonLd(site, models, breadcrumbs, locale) : undefined;
+const modelFaqs = models ? buildModelsFaqs(models, locale) : [];
+const jsonLd = models ? buildModelsJsonLd(site, models, breadcrumbs, locale, modelFaqs) : undefined;
 
 const entries = models?.entries ?? [];
 const recentReleases = models?.recentReleases ?? [];
@@ -407,6 +408,23 @@ const description = models
       </div>
     </section>
   )}
+
+  {modelFaqs.length > 0 && (
+    <section class="faq-section">
+      <div class="section-header">
+        <h2>{isEn ? 'Frequently Asked Questions' : '大模型实测榜常见问题'}</h2>
+        <span class="section-meta num">MODEL INDEX FAQ · CC BY 4.0</span>
+      </div>
+      <div class="faq-grid">
+        {modelFaqs.map((item) => (
+          <article class="faq-card surface-card">
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <script is:inline>
@@ -602,8 +620,14 @@ const description = models
   .source-chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); font-size: 13px; }
   .source-name { font-weight: 600; }
 
+  .faq-section { margin-top: 28px; margin-bottom: 12px; }
+  .faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .faq-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .faq-card h3 { font: 700 15.5px/1.4 var(--font-sans); color: var(--ink-primary); }
+  .faq-card p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.68; }
+
   @media (max-width: 960px) {
-    .masthead, .radar-grid { grid-template-columns: 1fr; }
+    .masthead, .radar-grid, .faq-grid { grid-template-columns: 1fr; }
     .models-head { display: none; }
     .models-shell { background: transparent; border: none; }
     .models-list { display: flex; flex-direction: column; gap: 10px; }
@@ -627,7 +651,7 @@ const description = models
     .m-cell-lbl { display: block; }
   }
   @media (max-width: 640px) {
-    .masthead, .method-box { padding: 18px; }
+    .masthead, .method-box, .faq-card { padding: 18px; }
     .m-left h1 { font-size: 22px; }
     .toolbar-right, .search-field, .search-input, .sort-field { width: 100%; }
     .sort-field { justify-content: space-between; }
