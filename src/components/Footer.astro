@@ -67,10 +67,58 @@ const { site, latestIssue, watchlists } = getDataset();
           ? `© ${new Date().getFullYear()} ${site.siteEnglishName} (allin2088.com) · Curated by ${site.curator.name}`
           : `© ${new Date().getFullYear()} ${site.siteName} (${site.siteEnglishName}) · Curated by ${site.curator.name}`}
       </span>
-      <span class="num">DATA-DRIVEN STATIC PUBLICATION</span>
+      <div class="f-bottom-meta num">
+        <span
+          class="f-visits"
+          data-visit-counter
+          data-locale={locale}
+          data-label-today={isEn ? 'Today' : '今日访问'}
+          data-label-total={isEn ? 'Total' : '累计访问'}
+          hidden
+          aria-live="polite"
+        ></span>
+        <span class="f-pub">DATA-DRIVEN STATIC PUBLICATION</span>
+      </div>
     </div>
   </div>
 </footer>
+
+<script is:inline>
+  (() => {
+    const el = document.querySelector('[data-visit-counter]');
+    if (!(el instanceof HTMLElement)) return;
+    const dayKey = 'allin2088_visit_day';
+    const tsKey = 'allin2088_visit_ts';
+    const shanghaiDay = new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+    let alreadyCounted = false;
+    try {
+      const savedDay = sessionStorage.getItem(dayKey);
+      const savedTs = Number(sessionStorage.getItem(tsKey) || '0');
+      if (savedDay === shanghaiDay && Number.isFinite(savedTs) && Date.now() - savedTs < 1800000) {
+        alreadyCounted = true;
+      }
+    } catch {}
+
+    const method = alreadyCounted ? 'GET' : 'POST';
+    fetch('/api/visits', { method, credentials: 'same-origin', cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !Number.isInteger(data.today) || data.today < 0 || !Number.isInteger(data.total) || data.total < 0) {
+          return;
+        }
+        const fmt = new Intl.NumberFormat(el.dataset.locale === 'en' ? 'en-US' : 'zh-CN');
+        el.textContent = `${el.dataset.labelToday || 'Today'} ${fmt.format(data.today)} · ${el.dataset.labelTotal || 'Total'} ${fmt.format(data.total)}`;
+        el.hidden = false;
+        if (method === 'POST') {
+          try {
+            sessionStorage.setItem(dayKey, typeof data.day === 'string' ? data.day : shanghaiDay);
+            sessionStorage.setItem(tsKey, String(Date.now()));
+          } catch {}
+        }
+      })
+      .catch(() => {});
+  })();
+</script>
 
 <style>
   .site-footer { background: var(--paper-surface); border-top: 2px solid var(--ink-primary); color: var(--ink-secondary); font-size: 13.5px; }
@@ -85,6 +133,8 @@ const { site, latestIssue, watchlists } = getDataset();
   .f-links a { color: var(--ink-secondary); }
   .f-links a:hover { color: var(--navy-authority); }
   .f-bottom { border-top: 1px solid var(--border-hairline); background: var(--paper-canvas); padding-block: 14px; font-size: 12px; color: var(--ink-muted); }
-  .f-bottom-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  .f-bottom-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+  .f-bottom-meta { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+  .f-visits { color: var(--ink-secondary); font-weight: 600; white-space: nowrap; }
   @media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr; gap: 24px; padding-block: 28px 22px; } }
 </style>

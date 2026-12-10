@@ -1,14 +1,30 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "allin2088",
-  "compatibility_date": "2026-12-05",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-10",
   "workers_dev": false,
   "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.05 }
+  },
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "VISITS_DB",
+      "database_name": "allin2088-visits-db",
+      "database_id": "bb86a0da-9901-42c1-9197-d69d72f05df4",
+      "migrations_dir": "migrations"
+    }
+  ],
   "routes": [
     { "pattern": "allin2088.com", "custom_domain": true },
     { "pattern": "www.allin2088.com", "custom_domain": true }

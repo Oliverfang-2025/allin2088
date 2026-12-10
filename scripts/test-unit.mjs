@@ -29,6 +29,12 @@ import {
 } from './lib/access-core.mjs';
 import { buildIndexNowPayload, extractSitemapUrls } from './notify-indexnow.mjs';
 import {
+  getShanghaiDate,
+  isAllowedVisitOrigin,
+  isLikelyBot,
+  normalizeCount,
+} from './lib/visits-core.mjs';
+import {
   CAMERA_PRESETS,
   hitTestProjectedNodes,
   layoutScoreNodes,
@@ -731,4 +737,31 @@ test('importRankingData preserves draft status by default and blocks overwriting
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('visits-core computes Asia/Shanghai date rollover, filters bots, guards cross-origin POST, and normalizes counts', () => {
+  assert.equal(getShanghaiDate(new Date('2026-12-09T15:59:59Z')), '2026-12-09');
+  assert.equal(getShanghaiDate(new Date('2026-12-09T16:00:00Z')), '2026-12-10');
+
+  assert.equal(isLikelyBot(''), true);
+  assert.equal(isLikelyBot(null), true);
+  assert.equal(isLikelyBot('Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'), true);
+  assert.equal(isLikelyBot('curl/8.7.1'), true);
+  assert.equal(isLikelyBot('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/130.0.0.0 Safari/537.36'), true);
+  assert.equal(isLikelyBot('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'), false);
+  assert.equal(isLikelyBot('Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1'), false);
+
+  assert.equal(isAllowedVisitOrigin('https://allin2088.com', 'same-origin', 'https://allin2088.com'), true);
+  assert.equal(isAllowedVisitOrigin(null, null, 'https://allin2088.com'), true);
+  assert.equal(isAllowedVisitOrigin(null, 'none', 'https://allin2088.com'), true);
+  assert.equal(isAllowedVisitOrigin('https://evil.example', 'cross-site', 'https://allin2088.com'), false);
+  assert.equal(isAllowedVisitOrigin('https://evil.example', null, 'https://allin2088.com'), false);
+  assert.equal(isAllowedVisitOrigin('https://allin2088.com', 'cross-site', 'https://allin2088.com'), false);
+
+  assert.equal(normalizeCount(42), 42);
+  assert.equal(normalizeCount(42.9), 42);
+  assert.equal(normalizeCount('18'), 18);
+  assert.equal(normalizeCount(-5), 0);
+  assert.equal(normalizeCount(null), 0);
+  assert.equal(normalizeCount(Number.NaN), 0);
 });
