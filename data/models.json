@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-12T15:00:49.776Z",
-  "capturedDate": "2026-12-12",
+  "capturedAt": "2026-12-13T13:45:57.889Z",
+  "capturedDate": "2026-12-13",
   "methodology": {
     "name": "Epoch AI 综合能力指数（ECI）+ OpenRouter 实时 API 定价",
     "nameEn": "Epoch Capabilities Index (ECI) + OpenRouter Live API Pricing",
@@ -901,8 +901,8 @@
       "isOpenWeights": true,
       "accessibility": "Open weights (unrestricted)",
       "openRouterId": "deepseek/deepseek-v4.1-flash",
-      "inputPricePerM": 0.14,
-      "outputPricePerM": 0.42,
+      "inputPricePerM": 0.0498,
+      "outputPricePerM": 0.1992,
       "contextLength": 1048576,
       "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
       "access": "cn-direct",
