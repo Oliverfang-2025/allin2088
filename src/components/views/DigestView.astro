@@ -104,6 +104,30 @@ const description = digest
             ? 'Daily primary-source AI digest is currently initializing.'
             : '每日一手 AI 精选动态正在首次同步中。'}
       </p>
+      {digest && (
+        <div class="btn-row" style="margin-top: 6px;">
+          <button
+            type="button"
+            class="btn-primary"
+            data-digest-copy-brief
+            data-track-event="copy_brief"
+            data-track-target="digest-top-brief"
+          >
+            {isEn ? 'Copy Today\'s Group Brief' : '一键复制今日社群日报'}
+          </button>
+          <a
+            href={isEn ? '/en/digest/rss.xml' : '/digest/rss.xml'}
+            class="btn-outline"
+            data-track-event="rss_click"
+            data-track-target="digest-page-rss"
+          >
+            {isEn ? 'RSS Feed' : 'RSS 订阅'}
+          </a>
+          <a href={localizedPath('/submit/', locale) + '#follow'} class="btn-outline">
+            {isEn ? 'Follow & Alerts →' : '发榜提醒与订阅中心 →'}
+          </a>
+        </div>
+      )}
     </div>
 
     {digest && (
@@ -320,6 +344,46 @@ const description = digest
 
 <script is:inline>
   (() => {
+    const copyBriefBtn = document.querySelector('[data-digest-copy-brief]');
+    if (copyBriefBtn instanceof HTMLButtonElement) {
+      copyBriefBtn.addEventListener('click', async () => {
+        const isEn = document.documentElement.lang === 'en';
+        const orig = copyBriefBtn.textContent || '';
+        try {
+          let text = '';
+          if (isEn) {
+            const res = await fetch('/digest/daily.json');
+            const data = await res.json();
+            const lines = [`[AI Practitioners Index · Daily Brief] ${data.capturedDate || ''}`, ''];
+            if (Array.isArray(data.enItems) && data.enItems.length > 0) {
+              lines.push('Top Primary AI Updates');
+              data.enItems.slice(0, 6).forEach((it, idx) => {
+                lines.push(`${idx + 1}. ${it.title} (${it.source})\n   ${it.url}`);
+              });
+              lines.push('');
+            }
+            if (Array.isArray(data.topModels) && data.topModels.length > 0) {
+              lines.push('Top 3 Models (Epoch ECI)');
+              data.topModels.slice(0, 3).forEach((m) => {
+                lines.push(`#${m.rank} ${m.name} (${m.organization}) ECI ${Number(m.eciScore).toFixed(1)}`);
+              });
+              lines.push('');
+            }
+            lines.push(`Full Digest: ${data.siteUrl}/en/digest/  |  Compare: ${data.siteUrl}/en/models/compare/`);
+            text = lines.join('\n');
+          } else {
+            const res = await fetch('/digest/brief.txt');
+            text = await res.text();
+          }
+          await navigator.clipboard.writeText(text.trim());
+          copyBriefBtn.textContent = isEn ? 'Brief Copied ✓' : '今日日报已复制 ✓';
+        } catch {
+          copyBriefBtn.textContent = isEn ? 'Copy failed' : '复制失败，请稍后重试';
+        }
+        setTimeout(() => { copyBriefBtn.textContent = orig; }, 1800);
+      });
+    }
+
     document.querySelectorAll('[data-digest-board]').forEach((board) => {
       const regionBtns = Array.from(board.querySelectorAll('[data-d-region]'));
       const catBtns = Array.from(board.querySelectorAll('[data-d-cat]'));

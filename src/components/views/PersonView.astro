@@ -125,6 +125,17 @@ const description = isEn
 const directLead = isEn
   ? `${pCopy.name} (${person.handle}) ${latestEntry ? `ranks #${latestEntry.rank} in ${issueDisplayTitle} with ${formatScore(latestEntry.scores.total)}/100` : 'is indexed in the AI Practitioners Index'} based on ${person.evidences.length} verified public evidence ${person.evidences.length === 1 ? 'item' : 'items'}${reproductionCount > 0 ? ` and ${reproductionCount} third-party ${reproductionCount === 1 ? 'reproduction' : 'reproductions'}` : ''}. ${eCopy ? eCopy.oneLineReason : pCopy.bio}`
   : `${pCopy.name}（${person.handle}）${latestEntry ? `在 ${issueDisplayTitle}位列第 ${latestEntry.rank} 名（总分 ${formatScore(latestEntry.scores.total)}/100）` : '入选 AI实践榜公开档案'}，收录公开证据 ${person.evidences.length} 条${reproductionCount > 0 ? `、第三方复现 ${reproductionCount} 条` : ''}。${eCopy ? eCopy.oneLineReason : pCopy.bio}`;
+const origin = site.domain.replace(/\/$/, '');
+const profileCanonicalUrl = `${origin}${localizedPath(`/people/${person.id}/`, locale)}`;
+const badgeRelPath = isEn ? `/badge/en/people/${person.id}.svg` : `/badge/people/${person.id}.svg`;
+const badgeAbsUrl = `${origin}${badgeRelPath}`;
+const badgeAlt = isEn
+  ? `${pCopy.name} — Ranked #${latestEntry?.rank ?? ''} on AI Practitioners Index`
+  : `${pCopy.name} — AI实践榜第 ${latestEntry?.rank ?? ''} 名`;
+const badgeMarkdown = `[![${badgeAlt}](${badgeAbsUrl})](${profileCanonicalUrl})`;
+const badgeHtml = `<a href="${profileCanonicalUrl}"><img src="${badgeAbsUrl}" alt="${badgeAlt}" /></a>`;
+const reproIssueTitle = encodeURIComponent(`[Reproduction] ${pCopy.name} (${person.handle})`);
+const reproIssueUrl = `https://github.com/Oliverfang-2025/allin2088/issues/new?template=submit-reproduction.yml&title=${reproIssueTitle}`;
 ---
 
 <BaseLayout
@@ -497,6 +508,71 @@ const directLead = isEn
     <RankTrendChart history={history} locale={locale} />
   </section>
 
+  <section class="sec badge-grid" id="embed-badge">
+    <div class="badge-card surface-card rule-top-navy">
+      <div class="badge-head">
+        <div>
+          <p class="eyebrow">GITHUB README &amp; PROFILE BADGE</p>
+          <h2>{isEn ? 'Embed Ranking Badge' : '嵌入 GitHub 荣誉徽章'}</h2>
+        </div>
+        <img src={badgeRelPath} alt={badgeAlt} height="22" class="badge-preview" />
+      </div>
+      <p class="badge-desc">
+        {isEn
+          ? 'Auto-updated SVG badge for GitHub READMEs, docs, or personal sites—links back to this verifiable public evidence dossier.'
+          : '适用于 GitHub README、个人主页或技术专栏的自动更新 SVG 徽章，点击直达本页公开证据档案。'}
+      </p>
+      <code class="badge-code num">{badgeMarkdown}</code>
+      <div class="btn-row">
+        <button
+          type="button"
+          class="btn-primary badge-btn"
+          data-copy-text={badgeMarkdown}
+          data-track-event="copy_badge"
+          data-track-target={`person-md:${person.id}`}
+        >
+          {isEn ? 'Copy Markdown Badge' : '复制 Markdown 徽章'}
+        </button>
+        <button
+          type="button"
+          class="btn-outline badge-btn"
+          data-copy-text={badgeHtml}
+          data-track-event="copy_badge"
+          data-track-target={`person-html:${person.id}`}
+        >
+          {isEn ? 'Copy HTML' : '复制 HTML'}
+        </button>
+      </div>
+    </div>
+
+    <div class="badge-card surface-card">
+      <div>
+        <p class="eyebrow">COMMUNITY VERIFICATION · R3 EVIDENCE</p>
+        <h2>{isEn ? 'Reproduced This Workflow?' : '你也照做跑通了 TA 的方法？'}</h2>
+      </div>
+      <p class="badge-desc">
+        {isEn
+          ? `Have you reproduced ${pCopy.name}'s prompt or open-source skill on a real project? Submit your public link to strengthen this dossier's third-party reproduction ledger (R3).`
+          : `如果你在真实项目里复现了 ${pCopy.name} 的提示词或开源工作流，欢迎提交公开复现帖或仓库链接，核实后将计入本页「第三方复现（R3）」公开账本。`}
+      </p>
+      <div class="btn-row" style="margin-top: auto;">
+        <a
+          href={reproIssueUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary badge-btn"
+          data-track-event="submit_nomination"
+          data-track-target={`repro:${person.id}`}
+        >
+          {isEn ? 'Submit Reproduction Link ↗' : '提交我的复现链接 ↗'}
+        </a>
+        <a href={localizedPath('/submit/', locale)} class="btn-outline badge-btn">
+          {isEn ? 'Nomination Rules & Feeds' : '提名规则与订阅中心'}
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" aria-label={isEn ? 'Neighboring and related practitioners' : '相邻排名与相关实践者'}>
     <div class="section-header">
       <h2>{isEn ? 'Neighboring & Related Practitioners' : '相邻排名与相关实践者'}</h2>
@@ -557,6 +633,21 @@ const directLead = isEn
         } catch {
           btn.textContent = btn.getAttribute('data-failed-label') || '请手动选中复制';
         }
+      });
+    });
+
+    document.querySelectorAll('[data-copy-text]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const txt = btn.getAttribute('data-copy-text') || '';
+        if (!txt) return;
+        const orig = btn.textContent || '';
+        try {
+          await navigator.clipboard.writeText(txt);
+          btn.textContent = document.documentElement.lang === 'en' ? 'Copied ✓' : '已复制 ✓';
+        } catch {
+          btn.textContent = document.documentElement.lang === 'en' ? 'Copy failed' : '复制失败';
+        }
+        setTimeout(() => { btn.textContent = orig; }, 1800);
       });
     });
   })();
@@ -642,6 +733,14 @@ const directLead = isEn
   .rel-name { font-size: 17px; }
   .rel-handle { font-size: 12px; color: var(--ink-muted); }
   .rel-reason { font-size: 13px; color: var(--ink-secondary); line-height: 1.55; }
-  @media (max-width: 900px) { .dossier, .bd-panel, .neighbor-bar, .rel-grid { grid-template-columns: 1fr; } .nb-right { text-align: left; } }
+  .badge-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+  .badge-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .badge-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .badge-card h2 { font-size: 18px; margin-top: 2px; }
+  .badge-preview { height: 22px; width: auto; flex-shrink: 0; }
+  .badge-desc { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.65; }
+  .badge-code { display: block; padding: 9px 11px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); font-size: 11.5px; color: var(--ink-secondary); overflow-x: auto; white-space: nowrap; }
+  .badge-btn { min-height: 36px; padding: 6px 13px; font-size: 13px; }
+  @media (max-width: 900px) { .dossier, .bd-panel, .neighbor-bar, .rel-grid, .badge-grid { grid-template-columns: 1fr; } .nb-right { text-align: left; } }
   @media (max-width: 640px) { .dossier, .ev-card, .on-card, .p-panel { padding: 16px; } .d-name { font-size: 25px; } }
 </style>

@@ -1,0 +1,48 @@
+name: Nominate an AI Practitioner (提名 AI 实践者)
+description: Nominate a hands-on AI builder with copyable prompts/code, real metrics, and 90-day activity for the monthly index.
+title: "[Nomination] "
+labels: ["nomination"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep **allin2088.com (AI实践榜)** rigorous and global.
+        Eligibility thresholds (Rubric v1.0): Reproducibility `R >= 12`, base score `R + B + S >= 35`, zero pay-to-rank, no aggregators or course promos.
+  - type: input
+    id: name
+    attributes:
+      label: Practitioner Name & Primary Handle (实践者姓名与主账号)
+      placeholder: "e.g. Jane Doe (@janedoe)"
+    validations:
+      required: true
+  - type: input
+    id: profile_url
+    attributes:
+      label: Primary Profile URL (X / GitHub / Personal Site)
+      placeholder: "https://x.com/... or https://github.com/..."
+    validations:
+      required: true
+  - type: textarea
+    id: artifact_urls
+    attributes:
+      label: Reproducible Evidence URLs (公开可复现作品链接，近 90 天内优先)
+      description: Paste 1–3 direct links to copyable prompts, open-source skills/repos, or benchmark threads with screenshots/data.
+      placeholder: |
+        1. https://...
+        2. https://...
+    validations:
+      required: true
+  - type: input
+    id: metrics
+    attributes:
+      label: Observed Bookmarks or Solo-Led GitHub Stars (可核验收藏数或个人仓库 Star)
+      placeholder: "e.g. 4,200 X bookmarks or 3,500 GitHub stars (optional)"
+    validations:
+      required: false
+  - type: textarea
+    id: why
+    attributes:
+      label: Why Others Can Reproduce Their Work (推荐理由 / 可照做点)
+      placeholder: Briefly describe what prompt, tool, or engineering workflow readers can run immediately.
+    validations:
+      required: true

@@ -160,6 +160,7 @@ const ogFiles = [
   'og/models.png', 'og/en/models.png',
   'og/models-compare.png', 'og/en/models-compare.png',
   'og/prompts.png', 'og/en/prompts.png',
+  'og/submit.png', 'og/en/submit.png',
   'og/digest.png', 'og/en/digest.png',
 ];
 for (const p of people) {
@@ -179,6 +180,19 @@ for (const t of topics) {
 }
 for (const og of ogFiles) assertValidPng(og);
 
+const svgBadges = [
+  ...people.flatMap((p) => [`badge/people/${p.id}.svg`, `badge/en/people/${p.id}.svg`]),
+  ...(models?.entries ?? []).map((m) => `badge/models/${m.id}.svg`),
+];
+for (const rel of svgBadges) {
+  const abs = assertFileExists(rel);
+  if (!abs) continue;
+  const svg = fs.readFileSync(abs, 'utf-8');
+  if (!svg.includes('<svg') || !svg.includes('</svg>') || XML_CTRL_RE.test(svg)) {
+    errors.push(`dist/${rel} 不是合法 SVG 荣誉徽章`);
+  }
+}
+
 // 3. Ensure all expected HTML routes exist
 const expectedPages = [
   'index.html', 'en/index.html',
@@ -188,6 +202,7 @@ const expectedPages = [
   'digest/index.html', 'en/digest/index.html',
   'topics/index.html', 'en/topics/index.html',
   'methodology/index.html', 'en/methodology/index.html',
+  'submit/index.html', 'en/submit/index.html',
   'watchlist/index.html', 'en/watchlist/index.html',
   'archive/index.html', 'en/archive/index.html',
   'about/index.html', 'en/about/index.html',

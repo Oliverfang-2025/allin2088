@@ -937,3 +937,65 @@ export function buildPromptsJsonLd(
     ],
   };
 }
+
+export function buildSubmitFaqs(locale: Locale): FaqItem[] {
+  if (locale === 'en') {
+    return [
+      {
+        question: 'Does nominating a practitioner or submitting a reproduction cost anything?',
+        answer: 'No. allin2088.com enforces a strict zero pay-to-rank policy. Every nomination is audited transparently against public Rubric v1.0 thresholds (R >= 12, R + B + S >= 35, 90-day evidence freshness).',
+      },
+      {
+        question: 'How do I get notified on the 1st of each month without giving my email to a newsletter SaaS?',
+        answer: 'You can follow @ofang2088 on X, watch GitHub releases on Oliverfang-2025/allin2088, or subscribe to our zero-signup RSS feeds (/en/rss.xml for monthly issues and /en/digest/rss.xml for daily primary-source updates).',
+      },
+      {
+        question: 'Can ranked practitioners embed their live score badge in GitHub READMEs?',
+        answer: 'Yes. Every practitioner profile and every model dossier includes a live SVG badge (/badge/en/people/<id>.svg and /badge/models/<id>.svg) with one-click Markdown and HTML copy.',
+      },
+    ];
+  }
+
+  return [
+    {
+      question: '提名实践者或提交第三方复现记录收费吗？可以自荐吗？',
+      answer: '完全免费，且允许符合标准的开发者自荐。allin2088.com 坚持零付费上榜红线，所有提名统一按公开 Rubric v1.0 硬门槛（可复现分 R >= 12、基础总分 R+B+S >= 35、近 90 天内有效公开证据）透明审核。',
+    },
+    {
+      question: '不想填邮箱也能第一时间收到每月 1 日发榜和每日动态提醒吗？',
+      answer: '可以。你可以直接订阅免注册 RSS（月榜 /rss.xml、每日精选 /digest/rss.xml），或在 GitHub 仓库开启 Watch Releases，或关注主理人 X（@ofang2088）获取每月 1 日发榜长推。',
+    },
+    {
+      question: '上榜实践者或开源作者可以把排名徽章挂进 GitHub README 吗？',
+      answer: '可以。每位实践者档案页与 60 款模型档案页底部均提供自动同步的 SVG 荣誉徽章（/badge/people/<id>.svg 与 /badge/models/<id>.svg），支持一键复制 Markdown 代码直接嵌入 README。',
+    },
+  ];
+}
+
+export function buildSubmitJsonLd(
+  site: SiteConfig,
+  breadcrumbs: BreadcrumbItem[],
+  faqs: FaqItem[],
+  locale: Locale
+) {
+  const isEn = locale === 'en';
+  const url = new URL(localizedPath('/submit/', locale), site.domain).toString();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(site),
+      breadcrumbNode(breadcrumbs, site.domain),
+      {
+        '@type': 'WebPage',
+        name: isEn ? 'Nominate AI Practitioners, Submit Reproductions & Follow Updates' : '提名 AI 实践者、提交复现证据与订阅更新',
+        description: isEn
+          ? 'Nominate hands-on AI builders, submit verifiable third-party reproductions, embed live GitHub badges, and follow monthly releases via RSS, GitHub, or X.'
+          : '提名符合标准的 AI 实战者、提交第三方复现证据、获取免注册 RSS / 社群每日播报与发榜提醒。',
+        url,
+        inLanguage: isEn ? 'en' : 'zh-CN',
+        isPartOf: { '@id': `${site.domain}/#website-${locale}` },
+      },
+      faqNode(faqs),
+    ],
+  };
+}

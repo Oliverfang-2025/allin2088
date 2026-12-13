@@ -1,0 +1,376 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDataset } from '@/lib/data';
+import { localizedPath, pickPersonCopy, type Locale } from '@/lib/i18n';
+import { buildAlternateUrls, buildSubmitFaqs, buildSubmitJsonLd } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, latestIssue, digest, models } = getDataset();
+
+const origin = site.domain.replace(/\/$/, '');
+const repoUrl = 'https://github.com/Oliverfang-2025/allin2088';
+const nominateIssueUrl = `${repoUrl}/issues/new?template=nominate-practitioner.yml`;
+const reproIssueUrl = `${repoUrl}/issues/new?template=submit-reproduction.yml`;
+
+const alternateUrls = buildAlternateUrls('/submit/', site.domain, true, true);
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Submit & Follow' : '提名与订阅', path: localizedPath('/submit/', locale) },
+];
+const faqs = buildSubmitFaqs(locale);
+const jsonLd = buildSubmitJsonLd(site, breadcrumbs, faqs, locale);
+
+const dateStr = digest?.capturedDate ?? models?.capturedDate ?? latestIssue.publishedAt;
+const cnPreview = (digest?.items ?? []).filter((i) => i.region === 'cn').slice(0, 4);
+const glPreview = (digest?.items ?? []).filter((i) => i.region !== 'cn').slice(0, 4);
+const enDigestPreview = (digest?.items ?? [])
+  .filter((i) => Boolean(i.i18n?.en?.title?.trim() && i.i18n?.en?.summary?.trim()))
+  .slice(0, 6);
+const top3Models = (models?.entries ?? []).slice(0, 3);
+
+const briefPreviewText = isEn
+  ? [
+      `[AI Practitioners Index · Daily Brief] ${dateStr}`,
+      '',
+      ...(enDigestPreview.length > 0
+        ? [
+            'Top Primary AI Updates',
+            ...enDigestPreview.map((it, i) => `${i + 1}. ${it.i18n!.en!.title} (${it.sourceNameEn})\n   ${it.url}`),
+            '',
+          ]
+        : []),
+      ...(top3Models.length > 0
+        ? [
+            'Top 3 Models (Epoch ECI)',
+            ...top3Models.map((m) => `#${m.rank} ${m.name} (${m.organization}) ECI ${m.eciScore.toFixed(1)}`),
+            '',
+          ]
+        : []),
+      `Digest: ${origin}/en/digest/  |  Compare: ${origin}/en/models/compare/`,
+    ].join('\n')
+  : [
+      `【AI实践榜 · 每日精选】${dateStr}`,
+      '',
+      ...(cnPreview.length > 0
+        ? ['▎国内 AI 动态（国内直达）', ...cnPreview.map((it, i) => `${i + 1}. ${it.title}（${it.sourceName}）\n   ${it.cnDirectUrl ?? it.url}`), '']
+        : []),
+      ...(glPreview.length > 0
+        ? ['▎海外一手发布', ...glPreview.map((it, i) => `${i + 1}. ${it.title}（${it.sourceName}）\n   ${it.url}`), '']
+        : []),
+      ...(top3Models.length > 0
+        ? [
+            '▎大模型实测榜 Top 3（Epoch ECI）',
+            ...top3Models.map((m) => `#${m.rank} ${m.name}（${m.organization}）ECI ${m.eciScore.toFixed(1)}`),
+            '',
+          ]
+        : []),
+      `完整动态：${origin}/digest/  |  模型对比：${origin}/models/compare/`,
+    ].join('\n');
+
+const title = isEn
+  ? 'Nominate Builders, Submit Repros & Follow Alerts'
+  : '提名实战者、提交复现与订阅发榜';
+const description = isEn
+  ? 'Nominate hands-on AI practitioners, submit third-party reproductions (R3), copy live GitHub README badges, and follow allin2088 monthly releases via RSS, GitHub, or X.'
+  : '向 AI实践榜（allin2088.com）提名亲手实战的 AI 开发者、提交第三方复现记录（R3），或通过免注册 RSS、GitHub 与一键群日报跟踪每月 1 日发榜与每日精选。';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? '/og/en/submit.png' : '/og/submit.png'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{isEn ? 'Submit & Follow' : '提名与订阅'}</span>
+  </nav>
+
+  <header class="hero-card surface-card rule-top-navy">
+    <p class="eyebrow">COMMUNITY CO-BUILDING · ZERO PAY-TO-RANK · ZERO-SIGNUP FEEDS</p>
+    <h1>{isEn ? 'Nominate Practitioners, Submit Repros & Follow Releases' : '提名实战者、提交复现与免注册订阅更新'}</h1>
+    <p class="hero-lead">
+      {isEn
+        ? 'allin2088.com stays independent and evidence-first by auditing public work from the global builder community. Nominate a practitioner, log a real-world reproduction, or follow monthly 1st-of-month releases via RSS, GitHub, and X.'
+        : 'AI实践榜坚持零付费上榜与全公开溯源：欢迎推荐亲手产出可复现提示词/工具的实践者，或提交你的实测复现链接；也可以零门槛订阅每月 1 日发榜与每日社群日报。'}
+    </p>
+  </header>
+
+  <section class="action-grid" id="nominate">
+    <article class="act-card surface-card rule-top-navy">
+      <div class="act-head">
+        <span class="navy-badge num">STEP 01 · NOMINATION</span>
+        <span class="pill-green">{isEn ? 'Rubric v1.0 · Free Audit' : 'Rubric v1.0 · 免费透明审核'}</span>
+      </div>
+      <h2>{isEn ? 'Nominate an AI Practitioner' : '提名新晋 AI 实践者'}</h2>
+      <p class="act-desc">
+        {isEn
+          ? 'Know a hands-on builder (including yourself) who published copyable prompts, agent skills, or reproducible workflows in the last 90 days? Submit a structured GitHub nomination for our next monthly edition or weekly watchlist.'
+          : '发现（或自荐）近 90 天内持续输出可复制提示词、开源 Agent 技能或工程工作流的实战者？点击下方填写结构化提名单，通过核验即可进入下期月榜或周观察名单。'}
+      </p>
+      <ul class="rule-list">
+        <li>{isEn ? 'Reproducibility R >= 12 (copyable artifacts + real outcomes)' : '可复现性 R >= 12（有直接可照做的提示词/仓库与真实效果）'}</li>
+        <li>{isEn ? 'Base score R + B + S >= 35 with verifiable public links' : '基础总分 R + B + S >= 35，附可查证的原始链接与指标'}</li>
+        <li>{isEn ? 'No reposters, pure opinion threads, or paid course promos' : '不收录二次搬运、纯观点转述或引流卖课账号'}</li>
+      </ul>
+      <div class="btn-row" style="margin-top: auto;">
+        <a
+          href={nominateIssueUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+          data-track-event="submit_nomination"
+          data-track-target="nominate-practitioner"
+        >
+          {isEn ? 'Open Nomination Form (GitHub) ↗' : '填写实践者提名单（GitHub）↗'}
+        </a>
+        <a href={localizedPath('/methodology/', locale)} class="btn-outline">
+          {isEn ? 'Read Full Rubric' : '查看完整评分细则'}
+        </a>
+      </div>
+    </article>
+
+    <article class="act-card surface-card">
+      <div class="act-head">
+        <span class="code-badge num">STEP 02 · R3 REPRODUCTION</span>
+        <span class="pill-muted">{isEn ? 'Strengthens Evidence Ledger' : '计入第三方复现账本'}</span>
+      </div>
+      <h2>{isEn ? 'Submit a Third-Party Reproduction' : '提交第三方复现或实测证据'}</h2>
+      <p class="act-desc">
+        {isEn
+          ? 'Tried a prompt or skill from a ranked builder on your own project? Public reproduction posts, benchmark repos, or field-test write-ups directly strengthen the author\'s R3 evidence and help readers avoid hype.'
+          : '如果你照着某位上榜实践者的提示词或工具在真实项目里跑通了（或测出边界），欢迎提交公开复现帖或仓库链接，核验后将公开挂入原作者档案的第三方复现（R3）证据栏。'}
+      </p>
+      <div class="quick-repro">
+        <span class="qr-lbl">{isEn ? 'Quick pre-filled links for current top builders:' : '快捷提交（自动预填当前前列实践者）：'}</span>
+        <div class="qr-chips">
+          {latestIssue.entries.slice(0, 6).map((entry) => {
+            const pCopy = pickPersonCopy(entry.person, locale);
+            const preUrl = `${reproIssueUrl}&title=${encodeURIComponent(`[Reproduction] ${pCopy.name} (${entry.person.handle})`)}`;
+            return (
+              <a
+                href={preUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="qr-chip num"
+                data-track-event="submit_nomination"
+                data-track-target={`repro-quick:${entry.personId}`}
+              >
+                #{entry.rank} {pCopy.name} ↗
+              </a>
+            );
+          })}
+        </div>
+      </div>
+      <div class="btn-row" style="margin-top: auto;">
+        <a
+          href={reproIssueUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+          data-track-event="submit_nomination"
+          data-track-target="submit-reproduction"
+        >
+          {isEn ? 'Submit Reproduction Proof ↗' : '提交我的复现链接 ↗'}
+        </a>
+        <a href={localizedPath('/prompts/', locale)} class="btn-outline">
+          {isEn ? 'Browse Prompts to Try' : '先去提示词库找一条试试'}
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <section class="follow-sec surface-card" id="follow">
+    <div class="section-header">
+      <h2>{isEn ? 'Follow Monthly Releases & Zero-Signup Feeds' : '关注发榜提醒、免注册 RSS 与一键社群日报'}</h2>
+      <span class="section-meta num">NO SPAM · NO PAYWALL · 100% OPEN FEEDS</span>
+    </div>
+
+    <div class="follow-grid">
+      <div class="channel-col">
+        <div class="ch-card">
+          <div>
+            <strong>{isEn ? '1. Follow Curator on X (Fastest Release Threads)' : '1. 关注主理人 X（每月 1 日发榜长推 + 实时实测）'}</strong>
+            <p>{isEn ? `Follow ${site.curator.xHandle} for monthly 1st-of-month leaderboard threads, rank movers, and curated creator field-tests.` : `关注 ${site.curator.xHandle}，第一时间查看每月 1 日发榜解读、新晋实践者拆解与全网高信噪比实测线索。`}</p>
+          </div>
+          <a href={site.curator.xUrl} target="_blank" rel="noopener noreferrer" class="btn-primary ch-btn">
+            {isEn ? `Follow ${site.curator.xHandle} on X ↗` : `关注 X (${site.curator.xHandle}) ↗`}
+          </a>
+        </div>
+
+        <div class="ch-card">
+          <div>
+            <strong>{isEn ? '2. GitHub Repository Watch (Developer Email Alerts)' : '2. GitHub 仓库 Watch（开发者零打扰发版通知）'}</strong>
+            <p>{isEn ? 'Star or Watch Oliverfang-2025/allin2088 to inspect open JSON datasets, scoring diffs, and release history directly on GitHub.' : 'Star 或 Watch 公开仓库 Oliverfang-2025/allin2088，直接查看开放 JSON 数据集、月榜变更记录与提交提名。'}</p>
+          </div>
+          <a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn-outline ch-btn">
+            {isEn ? 'Star / Watch on GitHub ↗' : '访问 GitHub 公开仓库 ↗'}
+          </a>
+        </div>
+
+        <div class="ch-card">
+          <strong style="margin-bottom: 6px; display: block;">{isEn ? '3. Zero-Signup RSS & Machine Feeds' : '3. 免注册 RSS 与机器可读索引'}</strong>
+          <div class="rss-rows">
+            <div class="rss-row">
+              <div>
+                <span class="rss-lbl">{isEn ? 'Monthly Leaderboard RSS' : '月度总榜 RSS'}</span>
+                <code class="rss-url num">{origin}{isEn ? '/en/rss.xml' : '/rss.xml'}</code>
+              </div>
+              <button
+                type="button"
+                class="btn-outline rss-btn"
+                data-copy-submit={`${origin}${isEn ? '/en/rss.xml' : '/rss.xml'}`}
+                data-track-event="rss_click"
+                data-track-target="submit-leaderboard-rss"
+              >
+                {isEn ? 'Copy' : '复制'}
+              </button>
+            </div>
+            <div class="rss-row">
+              <div>
+                <span class="rss-lbl">{isEn ? 'Daily AI Digest RSS' : '每日 AI 精选动态 RSS'}</span>
+                <code class="rss-url num">{origin}{isEn ? '/en/digest/rss.xml' : '/digest/rss.xml'}</code>
+              </div>
+              <button
+                type="button"
+                class="btn-outline rss-btn"
+                data-copy-submit={`${origin}${isEn ? '/en/digest/rss.xml' : '/digest/rss.xml'}`}
+                data-track-event="rss_click"
+                data-track-target="submit-digest-rss"
+              >
+                {isEn ? 'Copy' : '复制'}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brief-col">
+        <div class="brief-head">
+          <div>
+            <strong>{isEn ? "Today's Copy-Ready Group / Team Brief" : '今日一键复制群日报（适合微信群 / 飞书 / 钉钉）'}</strong>
+            <span class="num muted" style="font-size: 11.5px;">{dateStr} · /digest/brief.txt</span>
+          </div>
+          <button
+            type="button"
+            class="btn-primary rss-btn"
+            data-copy-brief-btn
+            data-track-event="copy_brief"
+            data-track-target="submit-page-brief"
+          >
+            {isEn ? 'Copy Daily Brief' : '一键复制今日日报'}
+          </button>
+        </div>
+        <pre class="brief-pre num" data-brief-source>{briefPreviewText}</pre>
+        <p class="brief-note">
+          {isEn
+            ? 'Updated automatically every morning at 08:35 CST. Share freely in engineering chats with attribution to allin2088.com.'
+            : '每日北京时间 08:35 自动更新。欢迎直接复制到研发群、AI 学习群或团队飞书/企微频道分享。'}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="section-header">
+      <h2>{isEn ? 'Submissions & Alerts FAQ' : '提名与订阅常见问题'}</h2>
+      <span class="section-meta">TRANSPARENT GOVERNANCE</span>
+    </div>
+    <div class="faq-grid">
+      {faqs.map((item) => (
+        <article class="faq-card surface-card">
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const isEn = document.documentElement.lang === 'en';
+    async function copyVal(text, btn) {
+      if (!text) return;
+      const orig = btn.textContent || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = isEn ? 'Copied ✓' : '已复制 ✓';
+      } catch {
+        btn.textContent = isEn ? 'Copy failed' : '复制失败';
+      }
+      setTimeout(() => { btn.textContent = orig; }, 1800);
+    }
+
+    document.querySelectorAll('[data-copy-submit]').forEach((btn) => {
+      btn.addEventListener('click', () => copyVal(btn.getAttribute('data-copy-submit') || '', btn));
+    });
+    const briefBtn = document.querySelector('[data-copy-brief-btn]');
+    const briefSrc = document.querySelector('[data-brief-source]');
+    briefBtn?.addEventListener('click', () => copyVal(briefSrc?.textContent || '', briefBtn));
+  })();
+</script>
+
+<style>
+  .action-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
+  .act-card { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .act-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .pill-green { font-size: 11.5px; font-weight: 600; color: var(--delta-up); background: var(--delta-up-bg); padding: 2px 8px; border-radius: 2px; }
+  .pill-muted { font-size: 11.5px; font-weight: 600; color: var(--ink-secondary); background: var(--paper-subtle); padding: 2px 8px; border-radius: 2px; }
+  .act-card h2 { font-size: 20px; }
+  .act-desc { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.68; }
+  .rule-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--ink-secondary); line-height: 1.6; }
+  .quick-repro { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); }
+  .qr-lbl { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
+  .qr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qr-chip {
+    padding: 3px 9px; background: var(--paper-surface); border: 1px solid var(--border-medium);
+    border-radius: var(--radius-sharp); font-size: 12px; font-weight: 600; color: var(--navy-authority);
+  }
+  .qr-chip:hover { background: var(--navy-authority); border-color: var(--navy-authority); color: #fff; text-decoration: none; }
+
+  .follow-sec { padding: 22px 24px; margin-bottom: 28px; }
+  .follow-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .channel-col { display: flex; flex-direction: column; gap: 12px; }
+  .ch-card { padding: 14px 16px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); display: flex; flex-direction: column; gap: 10px; }
+  .ch-card strong { font-size: 14.5px; color: var(--ink-primary); }
+  .ch-card p { font-size: 13px; color: var(--ink-secondary); line-height: 1.6; margin-top: 3px; }
+  .ch-btn { align-self: flex-start; min-height: 36px; padding: 6px 14px; font-size: 13px; }
+  .rss-rows { display: flex; flex-direction: column; gap: 8px; }
+  .rss-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px; background: var(--paper-surface); border: 1px solid var(--border-hairline); }
+  .rss-lbl { display: block; font-size: 12px; font-weight: 600; color: var(--ink-primary); }
+  .rss-url { display: block; font-size: 11.5px; color: var(--ink-muted); word-break: break-all; }
+  .rss-btn { min-height: 32px; padding: 4px 12px; font-size: 12px; flex-shrink: 0; }
+
+  .brief-col { padding: 16px 18px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); display: flex; flex-direction: column; gap: 10px; }
+  .brief-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brief-head strong { display: block; font-size: 14.5px; color: var(--ink-primary); }
+  .brief-pre {
+    margin: 0; padding: 12px; background: var(--paper-surface); border: 1px solid var(--border-hairline);
+    font-size: 12px; line-height: 1.62; color: var(--ink-primary); white-space: pre-wrap; word-break: break-word;
+    max-height: 300px; overflow-y: auto;
+  }
+  .brief-note { font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+  .muted { color: var(--ink-muted); }
+
+  .sec { margin-bottom: 12px; }
+  .faq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .faq-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .faq-card h3 { font: 700 15px/1.4 var(--font-sans); }
+  .faq-card p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.65; }
+
+  @media (max-width: 960px) {
+    .action-grid, .follow-grid, .faq-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .act-card, .follow-sec { padding: 16px; }
+  }
+</style>

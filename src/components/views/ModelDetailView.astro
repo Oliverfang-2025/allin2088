@@ -103,6 +103,8 @@ const directAnswer = isEn
 const origin = site.domain.replace(/\/$/, '');
 const canonicalUrl = `${origin}${localizedPath(`/models/${model.id}/`, locale)}`;
 const markdownCitation = `[${model.name} — Rank #${model.rank}, ECI ${model.eciScore.toFixed(2)}, ${pricePairText}/1M (${models.capturedDate})](${canonicalUrl})`;
+const modelBadgeRel = `/badge/models/${model.id}.svg`;
+const modelBadgeMarkdown = `[![${model.name} ECI ${model.eciScore.toFixed(1)} on allin2088.com](${origin}${modelBadgeRel})](${canonicalUrl})`;
 
 const workloadRows = WORKLOAD_PRESETS.map((preset) => {
   const cost = estimateMonthlyCost(model, preset.inputM, preset.outputM, 0);
@@ -432,31 +434,41 @@ function formatPeerDelta(peer: ModelEntry): {
   <section class="sec cite-card surface-card">
     <div class="cite-head">
       <div>
-        <p class="eyebrow">CITE OR SHARE THIS MODEL DOSSIER</p>
-        <h2>{isEn ? 'Shareable Citation & Link' : '分享链接与引用格式'}</h2>
+        <p class="eyebrow">CITE, SHARE OR EMBED LIVE BADGE</p>
+        <h2>{isEn ? 'Shareable Citation & GitHub Badge' : '分享引用与实时 SVG 徽章'}</h2>
       </div>
-      <div class="btn-row">
-        <button
-          type="button"
-          class="btn-outline"
-          data-copy-inline={canonicalUrl}
-          data-track-event="copy_share_link"
-          data-track-target={`model-url:${model.id}`}
-        >
-          {isEn ? 'Copy Page URL' : '复制本页链接'}
-        </button>
-        <button
-          type="button"
-          class="btn-outline"
-          data-copy-inline={markdownCitation}
-          data-track-event="copy_share_link"
-          data-track-target={`model-md:${model.id}`}
-        >
-          {isEn ? 'Copy Markdown Citation' : '复制 Markdown 引用'}
-        </button>
-      </div>
+      <img src={modelBadgeRel} alt={`${model.name} ECI badge`} height="22" class="cite-badge-img" />
     </div>
-    <code class="cite-code num">{markdownCitation}</code>
+    <div class="btn-row">
+      <button
+        type="button"
+        class="btn-outline"
+        data-copy-inline={canonicalUrl}
+        data-track-event="copy_share_link"
+        data-track-target={`model-url:${model.id}`}
+      >
+        {isEn ? 'Copy Page URL' : '复制本页链接'}
+      </button>
+      <button
+        type="button"
+        class="btn-outline"
+        data-copy-inline={markdownCitation}
+        data-track-event="copy_share_link"
+        data-track-target={`model-md:${model.id}`}
+      >
+        {isEn ? 'Copy Markdown Citation' : '复制 Markdown 引用'}
+      </button>
+      <button
+        type="button"
+        class="btn-primary"
+        data-copy-inline={modelBadgeMarkdown}
+        data-track-event="copy_badge"
+        data-track-target={`model-badge:${model.id}`}
+      >
+        {isEn ? 'Copy Live SVG Badge' : '复制实时 SVG 徽章'}
+      </button>
+    </div>
+    <code class="cite-code num">{modelBadgeMarkdown}</code>
   </section>
 
   <nav class="rank-nav" aria-label={isEn ? 'Adjacent Ranked Models' : '相邻排名模型'}>
@@ -575,6 +587,7 @@ function formatPeerDelta(peer: ModelEntry): {
   .cite-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
   .cite-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
   .cite-head h2 { font-size: 18px; margin-top: 2px; }
+  .cite-badge-img { height: 22px; width: auto; flex-shrink: 0; }
   .cite-code { display: block; padding: 10px 12px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); font-size: 12px; color: var(--ink-secondary); overflow-x: auto; white-space: nowrap; }
 
   .rank-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }

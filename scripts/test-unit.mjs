@@ -47,6 +47,12 @@ import {
   estimateMonthlyCost,
 } from './lib/models-core.mjs';
 import {
+  buildModelBadgeSvg,
+  buildPersonBadgeSvg,
+  estimateBadgeTextWidth,
+} from './lib/badge-core.mjs';
+import { buildMonthlyLaunchKit } from './lib/launch-kit-core.mjs';
+import {
   CAMERA_PRESETS,
   hitTestProjectedNodes,
   layoutScoreNodes,
@@ -835,4 +841,50 @@ test('models-core computes blended price, monthly cost, Pareto frontier, CI over
   assert.ok(presets.some((p) => p.id === 'flagship-top3'));
   assert.ok(presets.some((p) => p.id === 'flagship-vs-open'));
   assert.ok(presets.some((p) => p.id === 'flagship-vs-china'));
+});
+
+test('badge-core renders valid XML-escaped SVG badges and launch-kit builds multi-platform copy', () => {
+  assert.ok(estimateBadgeTextWidth('AI实践榜') > estimateBadgeTextWidth('AI'));
+  const personSvg = buildPersonBadgeSvg({
+    name: 'Alice <Dev> & Co',
+    rank: 1,
+    total: 86,
+    hasFieldTest: true,
+    locale: 'en',
+  });
+  assert.ok(personSvg.startsWith('<svg '));
+  assert.ok(personSvg.includes('#01 · 86/100 · ◆ Field-Tested'));
+  assert.ok(personSvg.includes('Alice &lt;Dev&gt; &amp; Co'));
+  assert.ok(personSvg.includes('#9F1D22'));
+
+  const modelSvg = buildModelBadgeSvg({
+    name: 'TestModel',
+    rank: 2,
+    eciScore: 171.58,
+    inputPricePerM: 3,
+    outputPricePerM: 15,
+    isPareto: true,
+  });
+  assert.ok(modelSvg.includes('allin2088 ECI'));
+  assert.ok(modelSvg.includes('#02 · 171.6 · $3/$15 · Pareto'));
+  assert.ok(modelSvg.includes('#146C43'));
+
+  assert.equal(normalizeAnalyticsPath('/submit'), '/submit/');
+  assert.deepEqual(normalizeEventPayload({ event: 'copy_badge', target: 'person-md:poteto' }), {
+    event: 'copy_badge',
+    target: 'person-md:poteto',
+  });
+
+  const live = validateAllData(path.resolve(process.cwd(), 'data'));
+  assert.equal(live.ok, true);
+  const kit = buildMonthlyLaunchKit({
+    site: live.data.site,
+    issue: live.data.issues[live.data.issues.length - 1],
+    peopleMap: live.data.peopleMap,
+    models: live.data.models,
+  });
+  assert.ok(kit.includes('English X Launch Thread'));
+  assert.ok(kit.includes('badge/en/people/poteto.svg'));
+  assert.ok(kit.includes('Show HN'));
+  assert.ok(kit.includes('中文多平台发榜主稿'));
 });

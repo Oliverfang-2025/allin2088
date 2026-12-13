@@ -637,6 +637,34 @@ function buildPromptsSvg(site: SiteConfig, totalPrompts: number, totalAuthors: n
   return baseFrame(inner, `${totalPrompts} PROMPTS`, footer, locale);
 }
 
+function buildSubmitSvg(site: SiteConfig, locale: Locale = 'zh'): string {
+  const isEn = locale === 'en';
+  const heading = isEn ? 'Nominate, Submit Repros & Follow Alerts' : '提名实战者、提交复现与订阅更新';
+  const lead = isEn
+    ? 'Help expand the global AI Practitioners Index: nominate hands-on builders, log third-party reproductions, or follow monthly releases via RSS, GitHub & X.'
+    : '共建全球 AI 实践者权威索引：提交符合 Rubric v1.0 的新实战者与第三方复现链接，或免注册订阅月榜 RSS 与每日社群播报。';
+  const cards = [
+    [76, isEn ? 'Nominate Builders' : '提名新实践者', isEn ? 'Rubric v1.0 · Zero pay-to-rank' : 'R >= 12 · 零付费上榜透明审核'],
+    [438, isEn ? 'Submit Repro (R3)' : '提交复现证据', isEn ? 'Public proof boosts author R3 score' : '真实跑通记录计入第三方复现账本'],
+    [800, isEn ? 'Follow & RSS' : '免注册订阅与日报', isEn ? 'RSS · GitHub Watch · Copy Brief' : 'RSS · GitHub 提醒 · 一键复制日报'],
+  ]
+    .map(
+      ([x, title, sub]) =>
+        `<rect x="${x}" y="352" width="324" height="148" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2"/>
+        <rect x="${x}" y="352" width="324" height="4" fill="#0B2D52"/>
+        ${svgText(String(title), Number(x) + 20, 404, 21, '#0D1626', 'sansBold')}
+        ${wrapText(String(sub), 28, 2).map((l, idx) => svgText(l, Number(x) + 20, 444 + idx * 24, 15, '#475569', 'sans')).join('')}`
+    )
+    .join('');
+  const footer = isEn
+    ? `${site.siteEnglishName} · Community Submissions & Feeds · allin2088.com/en/submit/`
+    : `${site.siteName} · 社区提名与免注册订阅中心 · allin2088.com/submit/`;
+  const inner = `${svgText('COMMUNITY · NOMINATIONS & ZERO-SIGNUP FEEDS', 76, 152, 14, '#0B2D52', 'mono', 'start', 1.2)}
+    ${svgText(heading, 76, 212, isEn ? 36 : 40, '#0D1626', 'sansBold')}
+    ${wrapText(lead, isEn ? 88 : 80, 2).map((l, i) => svgText(l, 76, 256 + i * 28, 18, '#475569', 'sans')).join('')}${cards}`;
+  return baseFrame(inner, 'SUBMIT & FOLLOW', footer, locale);
+}
+
 const CACHE_DIR = path.resolve(process.cwd(), '.astro/og-cache');
 const hashSvg = (svg: string) => crypto.createHash('sha256').update(getFontKit().fingerprint).update('\0').update(svg).digest('hex').slice(0, 24);
 
@@ -683,6 +711,7 @@ function prewarmAllOg(): Promise<void> {
         svgs.add(buildPromptsSvg(ds.site, ds.promptLibrary.length, authors, loc));
       }
       svgs.add(buildSubscribeSvg(ds.site, loc));
+      svgs.add(buildSubmitSvg(ds.site, loc));
     }
     await Promise.all([...svgs].map(rasterizeSvg));
   })());
@@ -719,5 +748,7 @@ export const renderDigestOg = async (site: SiteConfig, digest: DailyDigest, loca
   (await prewarmAllOg(), rasterizeSvg(buildDigestSvg(site, digest, locale)));
 export const renderSubscribeOg = async (site: SiteConfig, locale: Locale = 'zh') =>
   (await prewarmAllOg(), rasterizeSvg(buildSubscribeSvg(site, locale)));
+export const renderSubmitOg = async (site: SiteConfig, locale: Locale = 'zh') =>
+  (await prewarmAllOg(), rasterizeSvg(buildSubmitSvg(site, locale)));
 export const pngResponse = (png: Uint8Array) =>
   new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' } });

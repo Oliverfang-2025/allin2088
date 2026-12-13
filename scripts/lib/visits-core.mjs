@@ -2,18 +2,20 @@ const BOT_UA_RE =
   /bot|crawler|spider|slurp|bingpreview|facebookexternalhit|twitterbot|linkedinbot|whatsapp|telegrambot|slackbot|discordbot|headlesschrome|lighthouse|pagespeed|curl|wget|python-requests|go-http-client|axios|node-fetch|uptimerobot|pingdom|ahrefs|semrush|mj12bot|dotbot|bytespider|gptbot|claudebot|perplexitybot|oai-searchbot|googleother|yandex|baiduspider|sogou|360spider|yisouspider/i;
 
 const VALID_ROUTE_RE =
-  /^\/(?:en\/)?(?:(?:models|prompts|people|topics|issues|watchlist|digest|archive|methodology|about)(?:\/[a-z0-9._-]{1,80})?\/)?$/;
+  /^\/(?:en\/)?(?:(?:models|prompts|submit|people|topics|issues|watchlist|digest|archive|methodology|about)(?:\/[a-z0-9._-]{1,80})?\/)?$/;
 
 const VALID_HOST_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$/;
 
 export const ALLOWED_EVENT_NAMES = new Set([
   'copy_prompt',
+  'copy_badge',
   'copy_share_link',
   'copy_brief',
   'model_compare',
   'outbound_click',
   'rss_click',
   'access_mode_switch',
+  'submit_nomination',
 ]);
 
 export const SQL_UPSERT_DAILY =

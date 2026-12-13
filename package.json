@@ -10,6 +10,7 @@
     "issue:scaffold": "node scripts/scaffold-monthly-issue.mjs",
     "issue:refresh-github": "node scripts/refresh-github-stars.mjs",
     "issue:audit": "node scripts/audit-monthly-issue.mjs",
+    "issue:launch-kit": "node scripts/generate-launch-kit.mjs",
     "sync:daily": "node scripts/sync-daily.mjs",
     "seo:indexnow": "node scripts/notify-indexnow.mjs",
     "schema": "node scripts/print-schema.mjs",

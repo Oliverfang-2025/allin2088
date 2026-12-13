@@ -33,6 +33,7 @@ export const GET: APIRoute = ({ site }) => {
     `- [AI Model Compare & API Cost Calculator (EN)](${origin}/en/models/compare/) · [大模型对比与成本计算器 (ZH)](${origin}/models/compare/): Side-by-side ECI, 95% CI overlap, Pareto value frontier, and monthly API spend calculator across ${ds.models?.stats.totalModels ?? 0} models.`,
     `- [Verified AI Prompts Library (EN)](${origin}/en/prompts/) · [可复现提示词库 (ZH)](${origin}/prompts/): ${ds.promptLibrary.length} copyable prompts & agent commands backed by ranked practitioner dossiers.`,
     `- [AI Daily Digest (EN)](${origin}/en/digest/) · [AI 精选动态 (ZH)](${origin}/digest/): Daily primary-source releases from frontier labs, engineering blogs, papers, and ranked builders.`,
+    `- [Nominate, Submit Reproductions & Follow Feeds (EN)](${origin}/en/submit/) · [提名实践者与订阅中心 (ZH)](${origin}/submit/): GitHub nomination/reproduction forms, live embeddable SVG badges (/badge/en/people/<id>.svg & /badge/models/<id>.svg), RSS feeds, and daily group brief.`,
     `- [About (EN)](${origin}/en/about/) · [关于 (ZH)](${origin}/about/): Editorial independence and contact details.`,
     `- [RSS Feeds]: Leaderboard [EN](${origin}/en/rss.xml) · [ZH](${origin}/rss.xml) | Daily Digest [EN](${origin}/en/digest/rss.xml) · [ZH](${origin}/digest/rss.xml)`,
     '',

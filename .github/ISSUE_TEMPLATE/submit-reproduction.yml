@@ -1,0 +1,37 @@
+name: Submit a Third-Party Reproduction (提交第三方复现或实测证据)
+description: Submit a public link where you or a trusted builder reproduced a ranked practitioner's prompt, skill, or workflow.
+title: "[Reproduction] "
+labels: ["reproduction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Verified third-party reproductions count toward **Reproducibility (R3)** and **Curated Creator Field-Tests (T)** on **allin2088.com**.
+  - type: input
+    id: practitioner
+    attributes:
+      label: Ranked Practitioner Name / ID / Handle (原作者姓名或账号)
+      placeholder: "e.g. lauren (@poteto) or poteto"
+    validations:
+      required: true
+  - type: input
+    id: original_url
+    attributes:
+      label: Original Prompt or Repo URL (原帖或原仓库链接)
+      placeholder: "https://..."
+    validations:
+      required: true
+  - type: input
+    id: repro_url
+    attributes:
+      label: Public Reproduction / Field-Test URL (公开复现帖 / 博文 / PR / 仓库链接)
+      placeholder: "https://x.com/... or https://github.com/..."
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Real Project Context & Measurable Outcome (真实项目场景与实测效果)
+      placeholder: What worked, what failed, and any before/after metrics (token savings, pass rate, speed, etc.).
+    validations:
+      required: true

@@ -44,6 +44,7 @@ export const GET: APIRoute = ({ site }) => {
     { zhPath: '/topics/', lastmod: topicsIndexLastmod, zhIndexable: hasZhTopics, enIndexable: hasEnTopics },
     { zhPath: '/archive/', lastmod: pub, zhIndexable: true, enIndexable: true },
     { zhPath: '/methodology/', lastmod: pub, zhIndexable: true, enIndexable: true },
+    { zhPath: '/submit/', lastmod: siteLastmod, zhIndexable: true, enIndexable: true },
     { zhPath: '/about/', lastmod: pub, zhIndexable: true, enIndexable: true },
   ];
 
