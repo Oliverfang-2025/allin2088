@@ -30,6 +30,8 @@ export const GET: APIRoute = ({ site }) => {
     `- [Methodology (EN)](${origin}/en/methodology/) · [方法论 (ZH)](${origin}/methodology/): Public 100-point rubric and disqualification red lines.`,
     `- [Archive (EN)](${origin}/en/archive/) · [往期存档 (ZH)](${origin}/archive/): Permanent monthly edition snapshots.`,
     `- [AI Model Leaderboard (EN)](${origin}/en/models/) · [大模型实测榜 (ZH)](${origin}/models/): Daily Epoch AI ECI (CC BY 4.0) capability scores & OpenRouter live API pricing.`,
+    `- [AI Model Compare & API Cost Calculator (EN)](${origin}/en/models/compare/) · [大模型对比与成本计算器 (ZH)](${origin}/models/compare/): Side-by-side ECI, 95% CI overlap, Pareto value frontier, and monthly API spend calculator across ${ds.models?.stats.totalModels ?? 0} models.`,
+    `- [Verified AI Prompts Library (EN)](${origin}/en/prompts/) · [可复现提示词库 (ZH)](${origin}/prompts/): ${ds.promptLibrary.length} copyable prompts & agent commands backed by ranked practitioner dossiers.`,
     `- [AI Daily Digest (EN)](${origin}/en/digest/) · [AI 精选动态 (ZH)](${origin}/digest/): Daily primary-source releases from frontier labs, engineering blogs, papers, and ranked builders.`,
     `- [About (EN)](${origin}/en/about/) · [关于 (ZH)](${origin}/about/): Editorial independence and contact details.`,
     `- [RSS Feeds]: Leaderboard [EN](${origin}/en/rss.xml) · [ZH](${origin}/rss.xml) | Daily Digest [EN](${origin}/en/digest/rss.xml) · [ZH](${origin}/digest/rss.xml)`,
@@ -56,7 +58,7 @@ export const GET: APIRoute = ({ site }) => {
           '- Attribution: Epoch AI ECI (CC BY 4.0, https://epoch.ai/benchmarks/eci) + OpenRouter Models API (https://openrouter.ai/models).',
           ...ds.models.entries.slice(0, 10).map((m) => {
             const price = m.inputPricePerM !== null && m.outputPricePerM !== null ? `$${m.inputPricePerM}/$${m.outputPricePerM} per 1M` : 'price N/A';
-            return `- #${m.rank} ${m.name} (${m.organization}) — ECI ${m.eciScore} (${m.isOpenWeights ? 'Open Weights' : 'Closed API'}, ${price}): ${m.sourceUrl}`;
+            return `- #${m.rank} [${m.name} (${m.organization})](${origin}/en/models/${m.id}/) ([中文档案](${origin}/models/${m.id}/)) — ECI ${m.eciScore} (${m.isOpenWeights ? 'Open Weights' : 'Closed API'}, ${price}): ${m.sourceUrl}`;
           }),
           '',
         ]

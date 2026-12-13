@@ -1,0 +1,601 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resolveItemAccess } from '@/lib/access';
+import { getDataset } from '@/lib/data';
+import { padRank } from '@/lib/format';
+import { formatDateByLocale, localizedPath, type Locale } from '@/lib/i18n';
+import {
+  WORKLOAD_PRESETS,
+  compareEciConfidence,
+  computeBlendedPrice,
+  estimateMonthlyCost,
+  fmtModelContext,
+  fmtModelUsd,
+  fmtMonthlyUsd,
+  getModelPricePercentile,
+} from '@/lib/models';
+import type { ModelEntry } from '@/lib/schema';
+import {
+  buildAlternateUrls,
+  buildModelDetailFaqs,
+  buildModelDetailJsonLd,
+  trimTitleCore,
+} from '@/lib/seo';
+
+interface Props {
+  model: ModelEntry;
+  locale: Locale;
+}
+
+const { model, locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, models, modelRelationsMap, paretoModelIds, enReadiness } = getDataset();
+if (!models) {
+  throw new Error('data/models.json is required to render model detail pages.');
+}
+
+const entries = models.entries;
+const minEci = Math.min(...entries.map((e) => e.eciScore));
+const maxEci = Math.max(...entries.map((e) => e.eciScore));
+const eciSpan = Math.max(1, maxEci - minEci);
+const eciPct = Math.max(8, Math.min(100, Math.round(((model.eciScore - minEci) / eciSpan) * 100)));
+
+const isPareto = paretoModelIds.has(model.id);
+const relations = modelRelationsMap.get(model.id) ?? {
+  prevRank: null,
+  nextRank: null,
+  sameLab: [],
+  similarEci: [],
+  cheaperPeers: [],
+  blendedPrice: computeBlendedPrice(model.inputPricePerM, model.outputPricePerM),
+};
+const myBlended = relations.blendedPrice;
+const pricePercentile = getModelPricePercentile(entries, model);
+const access = model.access ?? resolveItemAccess(model.sourceUrl, model.cnDirectUrl);
+const top1 = entries[0];
+const topOpen = entries.find((e) => e.isOpenWeights && e.id !== model.id) ?? null;
+const defaultComparePeer =
+  model.id !== top1.id
+    ? top1
+    : (relations.nextRank ?? entries[1]);
+
+const zhIndexable = entries.length >= 3;
+const enIndexable = enReadiness.models;
+const isNoindex = isEn ? !enIndexable : !zhIndexable;
+const alternateUrls = buildAlternateUrls(`/models/${model.id}/`, site.domain, zhIndexable, enIndexable);
+
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Model Index' : '大模型实测榜', path: localizedPath('/models/', locale) },
+  { name: model.name, path: localizedPath(`/models/${model.id}/`, locale) },
+];
+const faqs = buildModelDetailFaqs(model, models, isPareto, locale);
+const jsonLd = buildModelDetailJsonLd(site, model, models, breadcrumbs, faqs, locale);
+
+const rawTitle = isEn
+  ? trimTitleCore(`${model.name}: ECI Score & API Pricing`, 55)
+  : model.name.length <= 21
+    ? `${model.name} ECI 评分与 API 价格`
+    : trimTitleCore(`${model.name} ECI 与 API 价格`, 37);
+
+const pricePairText =
+  model.inputPricePerM !== null && model.outputPricePerM !== null
+    ? `${fmtModelUsd(model.inputPricePerM, locale)} / ${fmtModelUsd(model.outputPricePerM, locale)}`
+    : isEn
+      ? 'N/A'
+      : '未获取';
+
+const ciText =
+  model.eciCiLow !== null && model.eciCiHigh !== null
+    ? `${model.eciCiLow.toFixed(1)}–${model.eciCiHigh.toFixed(1)}`
+    : isEn
+      ? 'N/A'
+      : '未获取';
+
+const description = isEn
+  ? `${model.name} (${model.organization}) ranks #${model.rank}/${models.stats.totalModels} with Epoch ECI ${model.eciScore.toFixed(2)} (95% CI ${ciText}), ${fmtModelContext(model.contextLength, 'en')} context, and ${pricePairText}/1M live API pricing. Synced ${models.capturedDate}.`
+  : `${model.name}（${model.organization}）在 Epoch ECI 大模型榜排第 #${model.rank}/${models.stats.totalModels} 位，评分 ${model.eciScore.toFixed(2)}（95% CI ${ciText}），上下文 ${fmtModelContext(model.contextLength, 'zh')}，API 价格 ${pricePairText}/1M Token。`;
+
+const directAnswer = isEn
+  ? `${model.name} by ${model.organization} ranks #${model.rank} out of ${models.stats.totalModels} LLMs with an Epoch ECI score of ${model.eciScore.toFixed(2)} (95% CI ${ciText}) and ${fmtModelContext(model.contextLength, 'en')} context window. Live OpenRouter API pricing is ${pricePairText} per 1M input/output tokens (${model.isOpenWeights ? 'open weights' : 'closed API'}${isPareto ? ', on the Pareto value frontier' : ''}).`
+  : `${model.name}（${model.organization}）在最新 Epoch ECI 实测榜 ${models.stats.totalModels} 款模型中排名第 #${model.rank} 位，综合能力分 ${model.eciScore.toFixed(2)}（95% 置信区间 ${ciText}），上下文窗口 ${fmtModelContext(model.contextLength, 'zh')}。OpenRouter 实时报价为 ${pricePairText} / 百万输入输出 Token（${model.isOpenWeights ? '开源权重' : '闭源 API'}${isPareto ? '，位于数学 Pareto 性价比前沿' : ''}）。`;
+
+const origin = site.domain.replace(/\/$/, '');
+const canonicalUrl = `${origin}${localizedPath(`/models/${model.id}/`, locale)}`;
+const markdownCitation = `[${model.name} — Rank #${model.rank}, ECI ${model.eciScore.toFixed(2)}, ${pricePairText}/1M (${models.capturedDate})](${canonicalUrl})`;
+
+const workloadRows = WORKLOAD_PRESETS.map((preset) => {
+  const cost = estimateMonthlyCost(model, preset.inputM, preset.outputM, 0);
+  const cachedCost = estimateMonthlyCost(model, preset.inputM, preset.outputM, 50);
+  const top1Cost = estimateMonthlyCost(top1, preset.inputM, preset.outputM, 0);
+  const deltaVsTop1 =
+    cost !== null && top1Cost !== null && top1Cost > 0 && model.id !== top1.id
+      ? Math.round(((cost - top1Cost) / top1Cost) * 100)
+      : null;
+  return { preset, cost, cachedCost, deltaVsTop1 };
+});
+
+function formatPeerDelta(peer: ModelEntry): {
+  eciDiffStr: string;
+  ciLabel: string;
+  priceRatioLabel: string | null;
+} {
+  const diff = peer.eciScore - model.eciScore;
+  const eciDiffStr = `${diff >= 0 ? '+' : ''}${diff.toFixed(2)}`;
+  const ci = compareEciConfidence(peer, model);
+  const ciLabel =
+    ci === 'overlap'
+      ? isEn
+        ? 'CI overlaps'
+        : '95% CI 重叠'
+      : ci === 'a-higher'
+        ? isEn
+          ? 'Statistically higher'
+          : '显著更高'
+        : ci === 'b-higher'
+          ? isEn
+            ? 'Statistically lower'
+            : '显著偏低'
+          : isEn
+            ? 'CI N/A'
+            : 'CI 未获取';
+  const peerBlended = computeBlendedPrice(peer.inputPricePerM, peer.outputPricePerM);
+  let priceRatioLabel: string | null = null;
+  if (myBlended !== null && myBlended > 0 && peerBlended !== null && peerBlended > 0) {
+    if (peerBlended < myBlended) {
+      const x = (myBlended / peerBlended).toFixed(1).replace(/\.0$/, '');
+      priceRatioLabel = isEn ? `${x}× cheaper` : `便宜 ${x}×`;
+    } else if (peerBlended > myBlended) {
+      const x = (peerBlended / myBlended).toFixed(1).replace(/\.0$/, '');
+      priceRatioLabel = isEn ? `${x}× costlier` : `贵 ${x}×`;
+    } else {
+      priceRatioLabel = isEn ? 'Same price' : '同价位';
+    }
+  }
+  return { eciDiffStr, ciLabel, priceRatioLabel };
+}
+---
+
+<BaseLayout
+  title={rawTitle}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? `/og/en/models/${model.id}.png` : `/og/models/${model.id}.png`}
+  robots={isNoindex ? 'noindex, follow' : 'index, follow'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a>
+    <span class="breadcrumb-sep">/</span>
+    <a href={localizedPath('/models/', locale)}>{isEn ? 'Model Index' : '大模型实测榜'}</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{model.name}</span>
+  </nav>
+
+  <section class="dossier surface-card rule-top-navy">
+    <div class="d-main">
+      <div class="meta-row num">
+        <a href={localizedPath('/models/', locale)} class="navy-badge">
+          {isEn ? `RANK #${padRank(model.rank)} / ${models.stats.totalModels}` : `实测榜第 #${padRank(model.rank)} / ${models.stats.totalModels}`}
+        </a>
+        <span class:list={['weight-pill', model.isOpenWeights ? 'is-open' : 'is-closed']}>
+          {model.isOpenWeights ? (isEn ? 'Open Weights' : '开源权重') : (isEn ? 'Closed API' : '闭源 API')}
+        </span>
+        {isPareto && (
+          <span class="pareto-pill">
+            {isEn ? '◆ Pareto Value Frontier' : '◆ Pareto 性价比前沿'}
+          </span>
+        )}
+        {!isEn && (
+          <span class:list={['access-pill', access === 'cn-direct' ? 'is-cn' : 'is-global']}>
+            {access === 'cn-direct' ? '国内直连' : '海外直连'}
+          </span>
+        )}
+        <span>{isEn ? `Synced ${formatDateByLocale(models.capturedDate, locale)}` : `同步于 ${formatDateByLocale(models.capturedDate, locale)}`}</span>
+      </div>
+
+      <h1 class="d-title">{model.name}</h1>
+
+      <div class="meta-row d-sub num">
+        <span>{model.organization}</span>
+        <span>· {model.country}</span>
+        {model.releaseDate && <span>· {isEn ? `Released ${model.releaseDate}` : `发布于 ${model.releaseDate}`}</span>}
+        {model.openRouterId && <span>· {model.openRouterId}</span>}
+      </div>
+
+      <p class="hero-lead">{directAnswer}</p>
+
+      <div class="btn-row action-row">
+        <a
+          href={`${localizedPath('/models/compare/', locale)}?m=${encodeURIComponent(`${model.id},${defaultComparePeer.id}`)}`}
+          class="btn-primary"
+          data-track-event="model_compare"
+          data-track-target={`${model.id}-vs-${defaultComparePeer.id}`}
+        >
+          {isEn ? `Compare vs ${defaultComparePeer.name} →` : `与 ${defaultComparePeer.name} 横向对比 →`}
+        </a>
+        {topOpen && topOpen.id !== defaultComparePeer.id && (
+          <a
+            href={`${localizedPath('/models/compare/', locale)}?m=${encodeURIComponent(`${model.id},${topOpen.id}`)}`}
+            class="btn-outline"
+            data-track-event="model_compare"
+            data-track-target={`${model.id}-vs-${topOpen.id}`}
+          >
+            {isEn ? `vs Top Open (${topOpen.name})` : `对比最强开源 (${topOpen.name})`}
+          </a>
+        )}
+        {!isEn && model.cnDirectUrl ? (
+          <a href={model.cnDirectUrl} target="_blank" rel="noopener noreferrer" class="btn-outline is-cn-btn">
+            {model.cnDirectLabel ?? '国内官方直达'} ↗
+          </a>
+        ) : null}
+        <a href={model.sourceUrl} target="_blank" rel="noopener noreferrer" class="btn-outline">
+          {model.openRouterId ? 'OpenRouter ↗' : 'Epoch AI ↗'}
+        </a>
+      </div>
+    </div>
+
+    <aside class="d-metrics">
+      <div class="kpi-box is-navy">
+        <span class="kpi-lbl">{isEn ? 'Epoch ECI Score' : 'Epoch ECI 综合分'}</span>
+        <strong class="kpi-val num">{model.eciScore.toFixed(2)}</strong>
+        <span class="kpi-sub num">95% CI: {ciText}</span>
+        <div class="eci-bar" aria-hidden="true"><span style={`width: ${eciPct}%`}></span></div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <span class="kpi-lbl">{isEn ? 'Input / Output (1M)' : '输入 / 输出（每百万）'}</span>
+          <strong class="kpi-val-sm num">{pricePairText}</strong>
+          <span class="kpi-sub num">
+            {myBlended !== null
+              ? isEn
+                ? `3:1 Blend: ${fmtModelUsd(myBlended, 'en')}`
+                : `3:1 均价：${fmtModelUsd(myBlended, 'zh')}`
+              : isEn
+                ? 'Pricing N/A'
+                : '暂无公开报价'}
+          </span>
+        </div>
+
+        <div class="kpi-box">
+          <span class="kpi-lbl">{isEn ? 'Context Window' : '上下文窗口'}</span>
+          <strong class="kpi-val-sm num">{fmtModelContext(model.contextLength, locale)}</strong>
+          <span class="kpi-sub num">
+            {pricePercentile !== null
+              ? isEn
+                ? `Cheaper than ${pricePercentile}% of priced LLMs`
+                : `低于 ${pricePercentile}% 已报价模型价格`
+              : model.accessibility}
+          </span>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="sec" id="cost-estimates">
+    <div class="section-header">
+      <h2>{isEn ? 'Monthly API Cost Estimates by Workload' : '典型用量月度 API 成本测算'}</h2>
+      <a
+        href={`${localizedPath('/models/compare/', locale)}?m=${encodeURIComponent(`${model.id},${defaultComparePeer.id}`)}`}
+        class="section-meta"
+      >
+        {isEn ? 'Open Interactive Cost Calculator →' : '打开自定义 Token 成本计算器 →'}
+      </a>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>{isEn ? 'Workload Tier' : '典型场景档位'}</th>
+            <th>{isEn ? 'Monthly Volume' : '月度 Token 量'}</th>
+            <th class="c-right">{isEn ? 'List API Cost / Mo' : '目录原价 / 月'}</th>
+            <th class="c-right">{isEn ? 'Est. w/ 50% Prompt Cache' : '50% 缓存命中估算 / 月'}</th>
+            <th class="c-right">{isEn ? `vs #1 (${top1.name})` : `较榜首 (${top1.name})`}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {workloadRows.map(({ preset, cost, cachedCost, deltaVsTop1 }) => (
+            <tr>
+              <td><strong>{isEn ? preset.labelEn : preset.labelZh}</strong></td>
+              <td class="num muted">{isEn ? preset.descEn : preset.descZh}</td>
+              <td class="c-right num"><strong>{fmtMonthlyUsd(cost, locale)}</strong></td>
+              <td class="c-right num muted">{fmtMonthlyUsd(cachedCost, locale)}</td>
+              <td class="c-right num">
+                {model.id === top1.id ? (
+                  <span class="muted">{isEn ? 'Baseline (#1)' : '榜首基准'}</span>
+                ) : deltaVsTop1 === null ? (
+                  <span class="muted">{isEn ? 'N/A' : '未获取'}</span>
+                ) : (
+                  <span class:list={['delta-pill', deltaVsTop1 <= 0 ? 'delta-up' : 'delta-down']}>
+                    {deltaVsTop1 > 0 ? `+${deltaVsTop1}%` : `${deltaVsTop1}%`}
+                  </span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="table-foot">
+      {isEn
+        ? `Calculated strictly from OpenRouter live list pricing captured ${models.capturedDate}. The 50% prompt-cache column applies an indicative 90% discount to cached input tokens only.`
+        : `基于 ${models.capturedDate} 同步的 OpenRouter 公开目录价严格计算；50% 缓存列仅按行业常见 90% 输入缓存折扣作参考估算，默认请以目录原价为准。`}
+    </p>
+  </section>
+
+  {(relations.cheaperPeers.length > 0 || relations.similarEci.length > 0) && (
+    <section class="sec" id="alternatives">
+      <div class="section-header">
+        <h2>{isEn ? 'Closest Benchmarks & Value Alternatives' : '相近实力与高性价比替代参考'}</h2>
+        <span class="section-meta">BASED ON LIVE EPOCH ECI & OPENROUTER PRICING</span>
+      </div>
+
+      <div class="peer-grid">
+        {relations.similarEci.map((peer) => {
+          const info = formatPeerDelta(peer);
+          return (
+            <article class="peer-card surface-card">
+              <div class="peer-top num">
+                <span class="code-badge">#{padRank(peer.rank)} · ECI {peer.eciScore.toFixed(1)}</span>
+                <span class="peer-ci">{info.ciLabel}</span>
+              </div>
+              <h3 class="peer-name">
+                <a href={localizedPath(`/models/${peer.id}/`, locale)}>{peer.name}</a>
+              </h3>
+              <p class="peer-org">{peer.organization} · {peer.isOpenWeights ? (isEn ? 'Open Weights' : '开源权重') : (isEn ? 'Closed API' : '闭源 API')}</p>
+              <div class="peer-stats num">
+                <span>ECI {info.eciDiffStr}</span>
+                <span>
+                  {peer.inputPricePerM !== null && peer.outputPricePerM !== null
+                    ? `${fmtModelUsd(peer.inputPricePerM, locale)}/${fmtModelUsd(peer.outputPricePerM, locale)}`
+                    : (isEn ? 'Price N/A' : '价格未获取')}
+                </span>
+                {info.priceRatioLabel && <span class="peer-ratio">{info.priceRatioLabel}</span>}
+              </div>
+              <div class="peer-links">
+                <a href={localizedPath(`/models/${peer.id}/`, locale)} class="text-link">
+                  {isEn ? 'Dossier →' : '查看档案 →'}
+                </a>
+                <a
+                  href={`${localizedPath('/models/compare/', locale)}?m=${encodeURIComponent(`${model.id},${peer.id}`)}`}
+                  class="text-link"
+                >
+                  {isEn ? 'Compare Side by Side' : '一键横向对比'}
+                </a>
+              </div>
+            </article>
+          );
+        })}
+
+        {relations.cheaperPeers
+          .filter((cp) => !relations.similarEci.some((sp) => sp.id === cp.id))
+          .map((peer) => {
+            const info = formatPeerDelta(peer);
+            return (
+              <article class="peer-card surface-card is-value">
+                <div class="peer-top num">
+                  <span class="pareto-pill">{isEn ? 'Lower Cost Peer' : '低价替代'}</span>
+                  <span class="peer-ci">#{padRank(peer.rank)} · ECI {peer.eciScore.toFixed(1)}</span>
+                </div>
+                <h3 class="peer-name">
+                  <a href={localizedPath(`/models/${peer.id}/`, locale)}>{peer.name}</a>
+                </h3>
+                <p class="peer-org">{peer.organization} · {peer.isOpenWeights ? (isEn ? 'Open Weights' : '开源权重') : (isEn ? 'Closed API' : '闭源 API')}</p>
+                <div class="peer-stats num">
+                  <span>ECI {info.eciDiffStr}</span>
+                  <span>
+                    {peer.inputPricePerM !== null && peer.outputPricePerM !== null
+                      ? `${fmtModelUsd(peer.inputPricePerM, locale)}/${fmtModelUsd(peer.outputPricePerM, locale)}`
+                      : (isEn ? 'Price N/A' : '价格未获取')}
+                  </span>
+                  {info.priceRatioLabel && <span class="peer-ratio">{info.priceRatioLabel}</span>}
+                </div>
+                <div class="peer-links">
+                  <a href={localizedPath(`/models/${peer.id}/`, locale)} class="text-link">
+                    {isEn ? 'Dossier →' : '查看档案 →'}
+                  </a>
+                  <a
+                    href={`${localizedPath('/models/compare/', locale)}?m=${encodeURIComponent(`${model.id},${peer.id}`)}`}
+                    class="text-link"
+                  >
+                    {isEn ? 'Compare Side by Side' : '一键横向对比'}
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+      </div>
+    </section>
+  )}
+
+  {relations.sameLab.length > 0 && (
+    <section class="sec" id="same-lab">
+      <div class="section-header">
+        <h2>{isEn ? `More Models from ${model.organization}` : `${model.organization} 同厂商其他入榜模型`}</h2>
+        <span class="section-meta num">{relations.sameLab.length} {isEn ? 'PEERS' : '款同系模型'}</span>
+      </div>
+      <div class="lab-strip">
+        {relations.sameLab.map((sib) => (
+          <a href={localizedPath(`/models/${sib.id}/`, locale)} class="lab-chip surface-card">
+            <span class="num muted">#{padRank(sib.rank)}</span>
+            <strong>{sib.name}</strong>
+            <span class="num chip-score">ECI {sib.eciScore.toFixed(1)}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="sec cite-card surface-card">
+    <div class="cite-head">
+      <div>
+        <p class="eyebrow">CITE OR SHARE THIS MODEL DOSSIER</p>
+        <h2>{isEn ? 'Shareable Citation & Link' : '分享链接与引用格式'}</h2>
+      </div>
+      <div class="btn-row">
+        <button
+          type="button"
+          class="btn-outline"
+          data-copy-inline={canonicalUrl}
+          data-track-event="copy_share_link"
+          data-track-target={`model-url:${model.id}`}
+        >
+          {isEn ? 'Copy Page URL' : '复制本页链接'}
+        </button>
+        <button
+          type="button"
+          class="btn-outline"
+          data-copy-inline={markdownCitation}
+          data-track-event="copy_share_link"
+          data-track-target={`model-md:${model.id}`}
+        >
+          {isEn ? 'Copy Markdown Citation' : '复制 Markdown 引用'}
+        </button>
+      </div>
+    </div>
+    <code class="cite-code num">{markdownCitation}</code>
+  </section>
+
+  <nav class="rank-nav" aria-label={isEn ? 'Adjacent Ranked Models' : '相邻排名模型'}>
+    {relations.prevRank ? (
+      <a href={localizedPath(`/models/${relations.prevRank.id}/`, locale)} class="rn-card surface-card">
+        <span class="eyebrow">← {isEn ? `HIGHER RANK #${padRank(relations.prevRank.rank)}` : `上一名 #${padRank(relations.prevRank.rank)}`}</span>
+        <strong>{relations.prevRank.name}</strong>
+        <span class="num muted">ECI {relations.prevRank.eciScore.toFixed(2)}</span>
+      </a>
+    ) : (
+      <a href={localizedPath('/models/', locale)} class="rn-card surface-card">
+        <span class="eyebrow">← {isEn ? 'FULL LEADERBOARD' : '返回完整模型榜'}</span>
+        <strong>{isEn ? `All ${models.stats.totalModels} Models` : `查看全部 ${models.stats.totalModels} 款模型`}</strong>
+      </a>
+    )}
+
+    {relations.nextRank ? (
+      <a href={localizedPath(`/models/${relations.nextRank.id}/`, locale)} class="rn-card surface-card rn-right">
+        <span class="eyebrow">{isEn ? `NEXT RANK #${padRank(relations.nextRank.rank)}` : `下一名 #${padRank(relations.nextRank.rank)}`} →</span>
+        <strong>{relations.nextRank.name}</strong>
+        <span class="num muted">ECI {relations.nextRank.eciScore.toFixed(2)}</span>
+      </a>
+    ) : (
+      <a href={localizedPath('/models/compare/', locale)} class="rn-card surface-card rn-right">
+        <span class="eyebrow">{isEn ? 'COMPARE TOOL' : '横向对比计算器'} →</span>
+        <strong>{isEn ? 'Open Model Compare & Cost Calculator' : '进入模型对比与成本计算器'}</strong>
+      </a>
+    )}
+  </nav>
+
+  <section class="sec">
+    <div class="section-header">
+      <h2>{isEn ? `Frequently Asked Questions: ${model.name}` : `关于 ${model.name} 的常见问题`}</h2>
+      <span class="section-meta">VERIFIABLE METRICS FAQ</span>
+    </div>
+    <div class="faq-grid">
+      {faqs.map((item) => (
+        <article class="faq-card surface-card">
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-copy-inline]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const text = btn.getAttribute('data-copy-inline') || '';
+        if (!text) return;
+        const orig = btn.textContent || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          btn.textContent = document.documentElement.lang === 'en' ? 'Copied ✓' : '已复制 ✓';
+        } catch {
+          btn.textContent = document.documentElement.lang === 'en' ? 'Copy failed' : '复制失败';
+        }
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    });
+  })();
+</script>
+
+<style>
+  .dossier { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr); gap: 22px; padding: 24px 26px; margin-bottom: 26px; align-items: stretch; }
+  .d-main { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .d-title { font-size: 30px; line-height: 1.18; }
+  .d-sub { font-size: 13px; color: var(--ink-muted); }
+  .action-row { margin-top: auto; padding-top: 8px; }
+  .is-cn-btn { border-color: rgba(20, 108, 67, 0.35); color: var(--delta-up); }
+  .is-cn-btn:hover { background: var(--delta-up-bg); border-color: var(--delta-up); color: var(--delta-up); }
+  .weight-pill { display: inline-flex; padding: 2px 7px; border-radius: 2px; font: 600 11px/1.35 var(--font-sans); white-space: nowrap; }
+  .weight-pill.is-open { background: var(--delta-up-bg); color: var(--delta-up); border: 1px solid rgba(20, 108, 67, 0.25); }
+  .weight-pill.is-closed { background: var(--paper-subtle); color: var(--ink-secondary); border: 1px solid var(--border-hairline); }
+  .pareto-pill { display: inline-flex; padding: 2px 8px; border-radius: 2px; font: 700 11px/1.35 var(--font-sans); background: var(--delta-up-bg); color: var(--delta-up); border: 1px solid rgba(20, 108, 67, 0.32); white-space: nowrap; }
+
+  .d-metrics { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .kpi-box { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); min-width: 0; }
+  .kpi-box.is-navy { background: var(--navy-authority); border-color: var(--navy-authority); color: #fff; }
+  .kpi-lbl { font-size: 11.5px; color: var(--ink-muted); }
+  .kpi-box.is-navy .kpi-lbl { color: rgba(255, 255, 255, 0.78); }
+  .kpi-val { font-size: 36px; line-height: 1.1; font-weight: 700; }
+  .kpi-val-sm { font-size: 20px; line-height: 1.2; font-weight: 700; color: var(--ink-primary); word-break: break-word; }
+  .kpi-sub { font-size: 11.5px; color: var(--ink-muted); }
+  .kpi-box.is-navy .kpi-sub { color: rgba(255, 255, 255, 0.72); }
+  .eci-bar { height: 5px; background: rgba(255, 255, 255, 0.2); margin-top: 6px; overflow: hidden; }
+  .eci-bar span { display: block; height: 100%; background: #fff; }
+
+  .sec { margin-bottom: 28px; }
+  .c-right { text-align: right; }
+  .muted { color: var(--ink-muted); }
+  .table-foot { margin-top: 10px; font-size: 12.5px; color: var(--ink-muted); line-height: 1.6; }
+
+  .peer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .peer-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .peer-card.is-value { border-top: 2px solid var(--delta-up); }
+  .peer-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11.5px; }
+  .peer-ci { color: var(--ink-muted); }
+  .peer-name { font-size: 17px; }
+  .peer-name a { color: var(--ink-primary); }
+  .peer-name a:hover { color: var(--navy-authority); }
+  .peer-org { font-size: 12.5px; color: var(--ink-secondary); }
+  .peer-stats { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12.5px; color: var(--ink-secondary); padding-top: 4px; border-top: 1px solid var(--border-hairline); }
+  .peer-ratio { color: var(--delta-up); font-weight: 700; }
+  .peer-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 600; margin-top: auto; padding-top: 4px; }
+  .text-link { color: var(--navy-authority); }
+
+  .lab-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .lab-chip { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; color: var(--ink-primary); transition: border-color 0.14s ease; }
+  .lab-chip:hover { border-color: var(--navy-authority); text-decoration: none; }
+  .chip-score { font-size: 12.5px; color: var(--navy-authority); font-weight: 600; }
+
+  .cite-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .cite-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .cite-head h2 { font-size: 18px; margin-top: 2px; }
+  .cite-code { display: block; padding: 10px 12px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); font-size: 12px; color: var(--ink-secondary); overflow-x: auto; white-space: nowrap; }
+
+  .rank-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .rn-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; color: var(--ink-primary); transition: border-color 0.14s ease; }
+  .rn-card:hover { border-color: var(--navy-authority); text-decoration: none; }
+  .rn-right { text-align: right; }
+
+  .faq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .faq-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .faq-card h3 { font: 700 15px/1.4 var(--font-sans); }
+  .faq-card p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.65; }
+
+  @media (max-width: 980px) {
+    .dossier { grid-template-columns: 1fr; }
+    .lab-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .faq-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .dossier { padding: 18px; }
+    .d-title { font-size: 24px; }
+    .kpi-grid, .peer-grid, .rank-nav, .lab-strip { grid-template-columns: 1fr; }
+    .rn-right { text-align: left; }
+  }
+</style>

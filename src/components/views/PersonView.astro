@@ -263,7 +263,9 @@ const directLead = isEn
     <section class="sec" id="prompts">
       <div class="section-header">
         <h2>{isEn ? 'Copyable Prompts & Setup Commands' : '可直接复制的提示词或代码'}</h2>
-        <span class="section-meta">COPYABLE ARTIFACTS · {isEn ? 'READY TO RUN' : '直接照做入口'}</span>
+        <a href={localizedPath('/prompts/', locale)} class="section-meta">
+          {isEn ? 'Browse Full Verified Prompts Library →' : '查看全站可复现提示词库 →'}
+        </a>
       </div>
       <div class="p-panel surface-card">
         {person.copyablePrompt && (

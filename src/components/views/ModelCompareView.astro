@@ -1,0 +1,836 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getDataset } from '@/lib/data';
+import { padRank, safeJsonLd } from '@/lib/format';
+import { formatDateByLocale, localizedPath, type Locale } from '@/lib/i18n';
+import {
+  WORKLOAD_PRESETS,
+  computeBlendedPrice,
+  computeParetoFrontier,
+  estimateMonthlyCost,
+  fmtModelContext,
+  fmtModelUsd,
+  fmtMonthlyUsd,
+} from '@/lib/models';
+import { buildAlternateUrls, buildModelCompareFaqs, buildModelCompareJsonLd } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, models, paretoModelIds, comparePresets, enReadiness } = getDataset();
+if (!models) {
+  throw new Error('data/models.json is required to render model comparison pages.');
+}
+
+const entries = models.entries;
+const zhIndexable = entries.length >= 3;
+const enIndexable = enReadiness.models;
+const isNoindex = isEn ? !enIndexable : !zhIndexable;
+const alternateUrls = buildAlternateUrls('/models/compare/', site.domain, zhIndexable, enIndexable);
+
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Model Index' : '大模型实测榜', path: localizedPath('/models/', locale) },
+  { name: isEn ? 'Compare & Cost Calculator' : '对比与成本计算器', path: localizedPath('/models/compare/', locale) },
+];
+const faqs = buildModelCompareFaqs(models, locale);
+const jsonLd = buildModelCompareJsonLd(site, models, breadcrumbs, faqs, locale);
+
+const defaultSlots = entries.slice(0, 3);
+const defaultWorkload = WORKLOAD_PRESETS[1]; // Coding Agent Daily (40M in / 10M out)
+
+const { frontier } = computeParetoFrontier(entries);
+const pricedEntries = entries
+  .map((m) => ({
+    ...m,
+    blended: computeBlendedPrice(m.inputPricePerM, m.outputPricePerM),
+    isPareto: paretoModelIds.has(m.id),
+  }))
+  .filter((m): m is typeof m & { blended: number } => m.blended !== null && m.blended > 0);
+
+// SVG Pareto Scatter Geometry (860 x 360)
+const svgW = 860;
+const svgH = 360;
+const padL = 62;
+const padR = 32;
+const padT = 26;
+const padB = 46;
+const plotW = svgW - padL - padR;
+const plotH = svgH - padT - padB;
+
+const minLogP = Math.log10(Math.max(0.05, Math.min(...pricedEntries.map((m) => m.blended))));
+const maxLogP = Math.log10(Math.max(10, Math.max(...pricedEntries.map((m) => m.blended))));
+const logSpan = Math.max(0.5, maxLogP - minLogP);
+
+const minY = Math.floor(Math.min(...pricedEntries.map((m) => m.eciScore)) - 2);
+const maxY = Math.ceil(Math.max(...pricedEntries.map((m) => m.eciScore)) + 2);
+const ySpan = Math.max(10, maxY - minY);
+
+const xOf = (price: number) => padL + ((Math.log10(Math.max(0.05, price)) - minLogP) / logSpan) * plotW;
+const yOf = (eci: number) => padT + (1 - (eci - minY) / ySpan) * plotH;
+
+const xTicks = [0.2, 0.5, 1, 2, 5, 10, 20, 40].filter(
+  (t) => Math.log10(t) >= minLogP - 0.05 && Math.log10(t) <= maxLogP + 0.05
+);
+const yTicks: number[] = [];
+const yStep = Math.max(5, Math.round(ySpan / 5 / 5) * 5);
+for (let y = Math.ceil(minY / yStep) * yStep; y <= maxY; y += yStep) yTicks.push(y);
+
+const frontierPath = frontier
+  .filter((m) => m.blendedPrice > 0)
+  .map((m, idx) => `${idx === 0 ? 'M' : 'L'}${xOf(m.blendedPrice).toFixed(1)},${yOf(m.eciScore).toFixed(1)}`)
+  .join(' ');
+
+const clientModelsPayload = entries.map((m) => ({
+  id: m.id,
+  rank: m.rank,
+  name: m.name,
+  organization: m.organization,
+  country: m.country,
+  releaseDate: m.releaseDate,
+  eciScore: m.eciScore,
+  eciCiLow: m.eciCiLow,
+  eciCiHigh: m.eciCiHigh,
+  isOpenWeights: m.isOpenWeights,
+  inputPricePerM: m.inputPricePerM,
+  outputPricePerM: m.outputPricePerM,
+  blendedPrice: computeBlendedPrice(m.inputPricePerM, m.outputPricePerM),
+  contextLength: m.contextLength,
+  sourceUrl: m.sourceUrl,
+  cnDirectUrl: m.cnDirectUrl,
+  cnDirectLabel: m.cnDirectLabel,
+  isPareto: paretoModelIds.has(m.id),
+  dossierUrl: localizedPath(`/models/${m.id}/`, locale),
+}));
+
+const title = isEn
+  ? 'AI Model Compare & API Cost Calculator'
+  : '大模型横向对比与 API 成本计算器';
+const description = isEn
+  ? `Interactive side-by-side LLM comparison & monthly API cost calculator across ${models.stats.totalModels} models with live OpenRouter pricing, Epoch ECI 95% CI overlap, and Pareto efficiency frontier.`
+  : `交互式大模型横向对比与 API Token 月度成本计算器：覆盖 ${models.stats.totalModels} 款主流模型，实时对比 Epoch ECI 评分、95% 置信区间重叠度、Pareto 性价比前沿与月度费用。`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? '/og/en/models-compare.png' : '/og/models-compare.png'}
+  robots={isNoindex ? 'noindex, follow' : 'index, follow'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a>
+    <span class="breadcrumb-sep">/</span>
+    <a href={localizedPath('/models/', locale)}>{isEn ? 'Model Index' : '大模型实测榜'}</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{isEn ? 'Compare & Cost Calculator' : '对比与成本计算器'}</span>
+  </nav>
+
+  <header class="hero-card surface-card rule-top-navy">
+    <div class="meta-row num">
+      <span class="code-badge">INTERACTIVE TOOL · {models.stats.totalModels} MODELS</span>
+      <span>{isEn ? `Pricing Synced: ${formatDateByLocale(models.capturedDate, locale)}` : `价格同步：${formatDateByLocale(models.capturedDate, locale)}`}</span>
+      <span>· {frontier.length} {isEn ? 'Pareto Frontier Models' : '款 Pareto 前沿模型'}</span>
+    </div>
+    <h1>{isEn ? 'AI Model Compare & Monthly API Cost Calculator' : '大模型横向对比与月度 API 成本计算器'}</h1>
+    <p class="hero-lead">
+      {isEn
+        ? `Compare up to 4 LLMs across Epoch AI ECI capability scores (with 95% CI statistical overlap), context windows, and live OpenRouter API pricing across ${models.stats.totalModels} models. Adjust monthly input/output tokens to calculate real API spend and share exact links.`
+        : `从 ${models.stats.totalModels} 款实时同步的主流大模型中任选 2–4 款，横向对比 Epoch ECI 能力分、95% 置信区间显著性、上下文窗口与月度 API Token 费用，支持一键复制对比链接发给团队。`}
+    </p>
+
+    {comparePresets.length > 0 && (
+      <div class="preset-strip" role="group" aria-label={isEn ? 'Popular Comparisons' : '热门对比组合'}>
+        {comparePresets.map((preset) => (
+          <button
+            type="button"
+            class="preset-chip"
+            data-compare-preset={preset.modelIds.join(',')}
+            data-track-event="model_compare"
+            data-track-target={`preset:${preset.id}`}
+          >
+            {isEn ? preset.titleEn : preset.titleZh}
+          </button>
+        ))}
+      </div>
+    )}
+  </header>
+
+  <div class="compare-app" data-compare-root data-locale={locale}>
+    <section class="controls-grid">
+      <div class="ctrl-card surface-card">
+        <div class="ctrl-head">
+          <h2>{isEn ? '1. Select Models (2–4)' : '1. 选择要对比的模型（2–4 款）'}</h2>
+          <button
+            type="button"
+            class="btn-outline share-btn"
+            data-copy-compare-url
+            data-track-event="copy_share_link"
+            data-track-target="model-compare-url"
+          >
+            {isEn ? 'Copy Share Link' : '复制对比链接'}
+          </button>
+        </div>
+
+        <div class="slots-grid">
+          {[0, 1, 2, 3].map((slotIdx) => {
+            const initModel = defaultSlots[slotIdx] ?? null;
+            return (
+              <label class="slot-field">
+                <span class="num">{isEn ? `Model Slot ${slotIdx + 1}` : `对比槽位 ${slotIdx + 1}`}{slotIdx === 3 ? (isEn ? ' (Optional)' : '（可选）') : ''}</span>
+                <select class="slot-select" data-model-slot={slotIdx} aria-label={isEn ? `Select model ${slotIdx + 1}` : `选择对比模型 ${slotIdx + 1}`}>
+                  {slotIdx >= 2 && (
+                    <option value="">{isEn ? '— None —' : '— 不选 —'}</option>
+                  )}
+                  {entries.map((m) => (
+                    <option value={m.id} selected={initModel?.id === m.id}>
+                      #{padRank(m.rank)} {m.name} ({m.organization}) · ECI {m.eciScore.toFixed(1)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+
+      <div class="ctrl-card surface-card">
+        <div class="ctrl-head">
+          <h2>{isEn ? '2. Monthly Token Workload' : '2. 月度 Token 用量估算'}</h2>
+          <span class="muted num" style="font-size: 11.5px;">USD / MONTH</span>
+        </div>
+
+        <div class="workload-presets" role="group" aria-label={isEn ? 'Workload presets' : '用量预设'}>
+          {WORKLOAD_PRESETS.map((wp, idx) => (
+            <button
+              type="button"
+              class:list={['wp-btn', { 'is-active': idx === 1 }]}
+              data-workload-in={wp.inputM}
+              data-workload-out={wp.outputM}
+            >
+              <strong>{isEn ? wp.labelEn : wp.labelZh}</strong>
+              <span class="num">{wp.inputM}M / {wp.outputM}M</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="vol-inputs">
+          <label class="vol-field">
+            <span>{isEn ? 'Monthly Input (Million Tokens)' : '月输入量（百万 Token）'}</span>
+            <input type="number" min="0" max="10000" step="1" value={defaultWorkload.inputM} class="vol-input num" data-vol-in />
+          </label>
+          <label class="vol-field">
+            <span>{isEn ? 'Monthly Output (Million Tokens)' : '月输出量（百万 Token）'}</span>
+            <input type="number" min="0" max="10000" step="0.5" value={defaultWorkload.outputM} class="vol-input num" data-vol-out />
+          </label>
+        </div>
+
+        <label class="cache-field">
+          <div class="cache-top">
+            <span>{isEn ? 'Prompt Cache Hit Rate (Indicative 90% input discount)' : '输入缓存命中率（按常见 90% 输入折扣估算）'}</span>
+            <strong class="num" data-cache-label>0%</strong>
+          </div>
+          <input type="range" min="0" max="80" step="10" value="0" class="cache-range" data-vol-cache />
+        </label>
+      </div>
+    </section>
+
+    <section class="sec" aria-live="polite">
+      <div class="section-header">
+        <h2>{isEn ? 'Side-by-Side Comparison Matrix' : '横向能力与月度费用对比矩阵'}</h2>
+        <span class="section-meta num" data-matrix-summary>
+          {defaultWorkload.inputM}M IN / {defaultWorkload.outputM}M OUT · 0% CACHE
+        </span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table compare-table" data-compare-table>
+          <thead>
+            <tr>
+              <th style="width: 190px;">{isEn ? 'Metric' : '对比维度'}</th>
+              {defaultSlots.map((m, idx) => (
+                <th>
+                  <a href={localizedPath(`/models/${m.id}/`, locale)} class="th-model-link">
+                    #{padRank(m.rank)} {m.name}
+                  </a>
+                  <span class="th-org">{m.organization}{idx === 0 ? (isEn ? ' · Baseline' : ' · 基准') : ''}</span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th>{isEn ? 'Epoch ECI (95% CI)' : 'Epoch ECI（95% CI）'}</th>
+              {defaultSlots.map((m) => (
+                <td class="num">
+                  <strong>{m.eciScore.toFixed(2)}</strong>
+                  <span class="cell-sub">
+                    {m.eciCiLow !== null && m.eciCiHigh !== null ? `${m.eciCiLow.toFixed(1)}–${m.eciCiHigh.toFixed(1)}` : (isEn ? 'N/A' : '未获取')}
+                  </span>
+                </td>
+              ))}
+            </tr>
+            <tr>
+              <th>{isEn ? 'Monthly API Spend' : '月度 API 费用估算'}</th>
+              {defaultSlots.map((m) => (
+                <td class="num">
+                  <strong class="cost-big">{fmtMonthlyUsd(estimateMonthlyCost(m, defaultWorkload.inputM, defaultWorkload.outputM, 0), locale)}</strong>
+                  <span class="cell-sub">
+                    {m.inputPricePerM !== null && m.outputPricePerM !== null
+                      ? `${fmtModelUsd(m.inputPricePerM, locale)} / ${fmtModelUsd(m.outputPricePerM, locale)} per 1M`
+                      : (isEn ? 'Pricing N/A' : '价格未获取')}
+                  </span>
+                </td>
+              ))}
+            </tr>
+            <tr>
+              <th>{isEn ? 'Context & Weights' : '上下文与权重'}</th>
+              {defaultSlots.map((m) => (
+                <td class="num">
+                  <strong>{fmtModelContext(m.contextLength, locale)}</strong>
+                  <span class="cell-sub">{m.isOpenWeights ? (isEn ? 'Open Weights' : '开源权重') : (isEn ? 'Closed API' : '闭源 API')}</span>
+                </td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec" id="pareto-chart">
+      <div class="section-header">
+        <h2>{isEn ? 'ECI vs API Price Efficiency Map (Pareto Frontier)' : '能力与价格性价比分布图（Pareto 前沿）'}</h2>
+        <span class="section-meta num">X: LOG 3:1 BLENDED USD/1M · Y: EPOCH ECI · {isEn ? 'CLICK ANY DOT TO COMPARE' : '点击任意点加入对比'}</span>
+      </div>
+
+      <div class="chart-card surface-card">
+        <div class="chart-legend">
+          <span class="lg-item"><i class="lg-dot lg-sel"></i>{isEn ? 'Selected in Compare' : '当前对比模型'}</span>
+          <span class="lg-item"><i class="lg-dot lg-pareto"></i>{isEn ? 'Pareto Frontier (Optimal)' : 'Pareto 性价比前沿'}</span>
+          <span class="lg-item"><i class="lg-dot lg-open"></i>{isEn ? 'Open Weights' : '开源权重'}</span>
+          <span class="lg-item"><i class="lg-dot lg-closed"></i>{isEn ? 'Closed API' : '闭源 API'}</span>
+          <span class="chart-hover-readout num" data-chart-readout>
+            {isEn ? 'Hover or click a model point' : '悬停查看详情，点击加入上方对比'}
+          </span>
+        </div>
+
+        <div class="svg-wrap">
+          <svg
+            viewBox={`0 0 ${svgW} ${svgH}`}
+            class="pareto-svg"
+            role="img"
+            aria-label={isEn ? 'Scatter plot of Epoch ECI score versus blended API price per million tokens' : 'Epoch ECI 评分与每百万 Token 混合价格散点图'}
+            data-pareto-svg
+          >
+            {/* Gridlines */}
+            {yTicks.map((yt) => {
+              const py = yOf(yt);
+              return (
+                <g>
+                  <line x1={padL} y1={py} x2={svgW - padR} y2={py} stroke="#E2E8F0" stroke-width="1" />
+                  <text x={padL - 8} y={py + 4} text-anchor="end" font-size="11" fill="#64748B" class="num">{yt}</text>
+                </g>
+              );
+            })}
+            {xTicks.map((xt) => {
+              const px = xOf(xt);
+              return (
+                <g>
+                  <line x1={px} y1={padT} x2={px} y2={svgH - padB} stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+                  <text x={px} y={svgH - padB + 18} text-anchor="middle" font-size="11" fill="#64748B" class="num">${xt}</text>
+                </g>
+              );
+            })}
+
+            {/* Axis labels */}
+            <text x={padL + plotW / 2} y={svgH - 8} text-anchor="middle" font-size="11.5" fill="#475569">
+              {isEn ? '3:1 Blended API Price (USD / 1M tokens, log scale — lower is cheaper →)' : '3:1 混合 API 价格（美元 / 百万 Token，对数刻度，越靠左越便宜）'}
+            </text>
+            <text
+              x={16}
+              y={padT + plotH / 2}
+              text-anchor="middle"
+              font-size="11.5"
+              fill="#475569"
+              transform={`rotate(-90 16 ${padT + plotH / 2})`}
+            >
+              Epoch ECI
+            </text>
+
+            {/* Pareto Frontier Polyline */}
+            {frontierPath && (
+              <path d={frontierPath} fill="none" stroke="#146C43" stroke-width="2" stroke-dasharray="5 3" opacity="0.82" />
+            )}
+
+            {/* Model Dots */}
+            {pricedEntries.map((m) => {
+              const cx = xOf(m.blended);
+              const cy = yOf(m.eciScore);
+              const isInitSel = defaultSlots.some((s) => s.id === m.id);
+              return (
+                <g
+                  class:list={['chart-pt', { 'is-selected': isInitSel, 'is-pareto': m.isPareto, 'is-open': m.isOpenWeights }]}
+                  data-chart-model={m.id}
+                  tabindex="0"
+                  role="button"
+                  aria-label={`${m.name} ECI ${m.eciScore.toFixed(1)} $${m.blended.toFixed(2)}/1M`}
+                >
+                  <circle cx={cx} cy={cy} r="12" class="pt-hit" />
+                  <circle cx={cx} cy={cy} r={isInitSel ? 7 : m.isPareto ? 5.5 : 4.2} class="pt-dot" />
+                  {m.isPareto && (
+                    <text x={cx + 8} y={cy - 6} font-size="10.5" fill="#0D1626" class="pt-label">
+                      {m.name}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="all-models-directory">
+      <div class="section-header">
+        <h2>{isEn ? `All ${entries.length} Model Dossiers (Quick Directory)` : `全部 ${entries.length} 款模型独立档案速查`}</h2>
+        <a href={localizedPath('/models/', locale)} class="section-meta">
+          {isEn ? 'Back to Full Filterable Leaderboard →' : '返回完整可筛选模型榜 →'}
+        </a>
+      </div>
+
+      <div class="dir-grid">
+        {entries.map((m) => (
+          <a href={localizedPath(`/models/${m.id}/`, locale)} class="dir-item surface-card">
+            <span class="dir-rank num">#{padRank(m.rank)}</span>
+            <span class="dir-name">{m.name}</span>
+            <span class="dir-meta num">
+              ECI {m.eciScore.toFixed(1)} · {m.inputPricePerM !== null ? `${fmtModelUsd(m.inputPricePerM, locale)}/M` : (isEn ? 'N/A' : '未获取')}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="section-header">
+        <h2>{isEn ? 'Comparison & Cost Calculator FAQ' : '对比与成本计算常见问题'}</h2>
+        <span class="section-meta">METHODOLOGY · ZERO FABRICATED RATES</span>
+      </div>
+      <div class="faq-grid">
+        {faqs.map((item) => (
+          <article class="faq-card surface-card">
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="allin-compare-data" set:html={safeJsonLd(clientModelsPayload)} />
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-compare-root]');
+    const dataEl = document.getElementById('allin-compare-data');
+    if (!root || !dataEl) return;
+
+    const isEn = root.dataset.locale === 'en';
+    const models = JSON.parse(dataEl.textContent || '[]');
+    const byId = new Map(models.map((m) => [m.id, m]));
+
+    const slotSelects = Array.from(root.querySelectorAll('[data-model-slot]'));
+    const presetBtns = Array.from(document.querySelectorAll('[data-compare-preset]'));
+    const workloadBtns = Array.from(root.querySelectorAll('[data-workload-in]'));
+    const volInEl = root.querySelector('[data-vol-in]');
+    const volOutEl = root.querySelector('[data-vol-out]');
+    const cacheEl = root.querySelector('[data-vol-cache]');
+    const cacheLbl = root.querySelector('[data-cache-label]');
+    const summaryEl = root.querySelector('[data-matrix-summary]');
+    const tableEl = root.querySelector('[data-compare-table]');
+    const copyBtn = root.querySelector('[data-copy-compare-url]');
+    const chartPts = Array.from(root.querySelectorAll('[data-chart-model]'));
+    const chartReadout = root.querySelector('[data-chart-readout]');
+
+    const fmtUsd = (val) => {
+      if (val === null || val === undefined || !Number.isFinite(val)) return isEn ? 'N/A' : '未获取';
+      if (val === 0) return '$0';
+      if (val >= 1) return `$${val.toFixed(2).replace(/\.00$/, '')}`;
+      return `$${val.toFixed(3).replace(/0+$/, '').replace(/\.$/, '')}`;
+    };
+    const fmtMonthly = (val) => {
+      if (val === null || val === undefined || !Number.isFinite(val)) return isEn ? 'N/A' : '未获取';
+      if (val === 0) return '$0.00';
+      if (val >= 1000) return `$${Math.round(val).toLocaleString('en-US')}`;
+      if (val >= 100) return `$${val.toFixed(1).replace(/\.0$/, '')}`;
+      return `$${val.toFixed(2)}`;
+    };
+    const fmtCtx = (val) => {
+      if (val === null || val === undefined) return isEn ? 'N/A' : '未获取';
+      if (val >= 1000000) return `${(val / 1000000).toFixed(val % 1000000 === 0 ? 0 : 2).replace(/\.?0+$/, '')}M`;
+      return `${Math.round(val / 1000)}K`;
+    };
+    const calcCost = (m, inM, outM, cachePct) => {
+      if (m.inputPricePerM === null || m.outputPricePerM === null) return null;
+      const cf = Math.max(0, Math.min(90, cachePct)) / 100;
+      const effIn = inM * (1 - cf) + inM * cf * 0.1;
+      return Math.round((effIn * m.inputPricePerM + outM * m.outputPricePerM) * 100) / 100;
+    };
+    const esc = (s) =>
+      String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const getSelectedModels = () => {
+      const seen = new Set();
+      const out = [];
+      for (const sel of slotSelects) {
+        const id = sel.value;
+        if (id && !seen.has(id) && byId.has(id)) {
+          seen.add(id);
+          out.push(byId.get(id));
+        }
+      }
+      if (out.length === 0 && models.length >= 2) {
+        out.push(models[0], models[1]);
+      }
+      return out;
+    };
+
+    const syncUrl = (selected, inM, outM, cachePct) => {
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set('m', selected.map((m) => m.id).join(','));
+        u.searchParams.set('in', String(inM));
+        u.searchParams.set('out', String(outM));
+        if (cachePct > 0) u.searchParams.set('cache', String(cachePct));
+        else u.searchParams.delete('cache');
+        history.replaceState(null, '', u.toString());
+      } catch {}
+    };
+
+    const render = (updateUrl = true) => {
+      const selected = getSelectedModels();
+      const inM = Math.max(0, Number(volInEl?.value || 0) || 0);
+      const outM = Math.max(0, Number(volOutEl?.value || 0) || 0);
+      const cachePct = Math.max(0, Math.min(80, Number(cacheEl?.value || 0) || 0));
+
+      if (cacheLbl) cacheLbl.textContent = `${cachePct}%`;
+      if (summaryEl) {
+        summaryEl.textContent = `${inM}M IN / ${outM}M OUT · ${cachePct}% CACHE · ${selected.length} ${isEn ? 'MODELS' : '款模型'}`;
+      }
+
+      if (updateUrl) syncUrl(selected, inM, outM, cachePct);
+
+      // Highlight chart points
+      const selSet = new Set(selected.map((m) => m.id));
+      for (const pt of chartPts) {
+        const id = pt.getAttribute('data-chart-model') || '';
+        const act = selSet.has(id);
+        pt.classList.toggle('is-selected', act);
+        const circle = pt.querySelector('.pt-dot');
+        if (circle) {
+          const isP = pt.classList.contains('is-pareto');
+          circle.setAttribute('r', act ? '7.5' : isP ? '5.5' : '4.2');
+        }
+      }
+
+      const costs = selected.map((m) => calcCost(m, inM, outM, cachePct));
+      const validCosts = costs.filter((c) => c !== null);
+      const minCost = validCosts.length > 0 ? Math.min(...validCosts) : null;
+      const maxCost = validCosts.length > 0 ? Math.max(...validCosts) : null;
+      const base = selected[0];
+
+      const headCells = selected
+        .map((m, idx) => {
+          const rankStr = String(m.rank).padStart(2, '0');
+          return `<th>
+            <a href="${esc(m.dossierUrl)}" class="th-model-link">#${rankStr} ${esc(m.name)}</a>
+            <span class="th-org">${esc(m.organization)}${idx === 0 ? (isEn ? ' · Baseline' : ' · 基准') : ''}${m.isPareto ? (isEn ? ' · Pareto' : ' · 前沿') : ''}</span>
+          </th>`;
+        })
+        .join('');
+
+      const eciCells = selected
+        .map((m, idx) => {
+          const ci = m.eciCiLow !== null && m.eciCiHigh !== null ? `${m.eciCiLow.toFixed(1)}–${m.eciCiHigh.toFixed(1)}` : (isEn ? 'N/A' : '未获取');
+          let rel = isEn ? 'Baseline' : '基准参考';
+          if (idx > 0 && base) {
+            const diff = m.eciScore - base.eciScore;
+            const sign = diff >= 0 ? '+' : '';
+            const overlap =
+              m.eciCiLow !== null &&
+              m.eciCiHigh !== null &&
+              base.eciCiLow !== null &&
+              base.eciCiHigh !== null &&
+              !(m.eciCiLow > base.eciCiHigh || base.eciCiLow > m.eciCiHigh);
+            rel = `${sign}${diff.toFixed(2)} · ${overlap ? (isEn ? 'CI overlaps' : '95% CI 重叠') : (isEn ? 'Clear gap' : '显著差异')}`;
+          }
+          return `<td class="num"><strong>${m.eciScore.toFixed(2)}</strong><span class="cell-sub">95% CI: ${esc(ci)}</span><span class="cell-sub">${esc(rel)}</span></td>`;
+        })
+        .join('');
+
+      const costCells = selected
+        .map((m, idx) => {
+          const c = costs[idx];
+          const isBest = c !== null && minCost !== null && c === minCost && validCosts.length > 1;
+          let saveBadge = '';
+          if (isBest && maxCost !== null && maxCost > c && maxCost > 0) {
+            const savePct = Math.round(((maxCost - c) / maxCost) * 100);
+            saveBadge = `<span class="save-badge">${isEn ? `Lowest · Save ${savePct}%` : `最省 · 省 ${savePct}%`}</span>`;
+          }
+          return `<td class="num${isBest ? ' is-cheapest' : ''}">
+            <strong class="cost-big">${esc(fmtMonthly(c))}</strong>
+            ${saveBadge}
+            <span class="cell-sub">${m.inputPricePerM !== null ? `${esc(fmtUsd(m.inputPricePerM))} / ${esc(fmtUsd(m.outputPricePerM))} per 1M` : (isEn ? 'Price N/A' : '价格未获取')}</span>
+          </td>`;
+        })
+        .join('');
+
+      const blendCells = selected
+        .map((m) => `<td class="num"><strong>${esc(fmtUsd(m.blendedPrice))}</strong><span class="cell-sub">${isEn ? '3:1 Input/Output' : '3:1 输入输出加权'}</span></td>`)
+        .join('');
+
+      const specCells = selected
+        .map((m) => `<td class="num"><strong>${esc(fmtCtx(m.contextLength))}</strong><span class="cell-sub">${m.isOpenWeights ? (isEn ? 'Open Weights' : '开源权重') : (isEn ? 'Closed API' : '闭源 API')} · ${esc(m.releaseDate || (isEn ? 'N/A' : '未获取'))}</span></td>`)
+        .join('');
+
+      const linkCells = selected
+        .map((m) => {
+          const cn = !isEn && m.cnDirectUrl
+            ? `<a href="${esc(m.cnDirectUrl)}" target="_blank" rel="noopener noreferrer" class="tbl-link is-cn">${esc(m.cnDirectLabel || '国内官网')} ↗</a>`
+            : '';
+          return `<td class="num"><div class="tbl-links"><a href="${esc(m.dossierUrl)}" class="tbl-link">${isEn ? 'Dossier →' : '详情档案 →'}</a>${cn}<a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="tbl-link">${isEn ? 'Source ↗' : '来源 ↗'}</a></div></td>`;
+        })
+        .join('');
+
+      if (tableEl) {
+        tableEl.innerHTML = `
+          <thead><tr><th style="width: 190px;">${isEn ? 'Metric' : '对比维度'}</th>${headCells}</tr></thead>
+          <tbody>
+            <tr><th>${isEn ? 'Epoch ECI (95% CI)' : 'Epoch ECI（95% CI）'}</th>${eciCells}</tr>
+            <tr><th>${isEn ? 'Monthly API Spend' : '月度 API 费用估算'}</th>${costCells}</tr>
+            <tr><th>${isEn ? '3:1 Blended Price / 1M' : '3:1 混合均价 / 1M'}</th>${blendCells}</tr>
+            <tr><th>${isEn ? 'Context & Weights' : '上下文与权重'}</th>${specCells}</tr>
+            <tr><th>${isEn ? 'Dossier & Access' : '档案与直达入口'}</th>${linkCells}</tr>
+          </tbody>
+        `;
+      }
+    };
+
+    // Hydrate from URL query params (?m=id1,id2&in=40&out=10&cache=0)
+    const qp = new URLSearchParams(location.search);
+    const mParam = qp.get('m');
+    if (mParam) {
+      const ids = mParam.split(',').map((s) => s.trim()).filter((id) => byId.has(id)).slice(0, 4);
+      if (ids.length >= 2) {
+        slotSelects.forEach((sel, idx) => {
+          sel.value = ids[idx] || (idx >= 2 ? '' : models[idx]?.id || '');
+        });
+      }
+    }
+    if (qp.has('in') && volInEl) {
+      const v = Number(qp.get('in'));
+      if (Number.isFinite(v) && v >= 0) volInEl.value = String(v);
+    }
+    if (qp.has('out') && volOutEl) {
+      const v = Number(qp.get('out'));
+      if (Number.isFinite(v) && v >= 0) volOutEl.value = String(v);
+    }
+    if (qp.has('cache') && cacheEl) {
+      const v = Number(qp.get('cache'));
+      if (Number.isFinite(v) && v >= 0 && v <= 80) cacheEl.value = String(Math.round(v / 10) * 10);
+    }
+
+    slotSelects.forEach((sel) => sel.addEventListener('change', () => render(true)));
+    volInEl?.addEventListener('input', () => {
+      workloadBtns.forEach((b) => b.classList.remove('is-active'));
+      render(true);
+    });
+    volOutEl?.addEventListener('input', () => {
+      workloadBtns.forEach((b) => b.classList.remove('is-active'));
+      render(true);
+    });
+    cacheEl?.addEventListener('input', () => render(true));
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ids = (btn.getAttribute('data-compare-preset') || '').split(',').filter((id) => byId.has(id));
+        if (ids.length < 2) return;
+        slotSelects.forEach((sel, idx) => {
+          sel.value = ids[idx] || (idx >= 2 ? '' : models[idx]?.id || '');
+        });
+        render(true);
+      });
+    });
+
+    workloadBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        workloadBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+        if (volInEl) volInEl.value = btn.getAttribute('data-workload-in') || '40';
+        if (volOutEl) volOutEl.value = btn.getAttribute('data-workload-out') || '10';
+        render(true);
+      });
+    });
+
+    const addOrFocusModel = (modelId) => {
+      if (!byId.has(modelId)) return;
+      const curVals = slotSelects.map((s) => s.value);
+      if (curVals.includes(modelId)) return;
+      const emptyIdx = slotSelects.findIndex((s) => !s.value);
+      if (emptyIdx >= 0) {
+        slotSelects[emptyIdx].value = modelId;
+      } else {
+        slotSelects[slotSelects.length - 1].value = modelId;
+      }
+      render(true);
+    };
+
+    chartPts.forEach((pt) => {
+      const id = pt.getAttribute('data-chart-model') || '';
+      const m = byId.get(id);
+      if (!m) return;
+      const showInfo = () => {
+        if (chartReadout) {
+          chartReadout.textContent = `#${m.rank} ${m.name} (${m.organization}) · ECI ${m.eciScore.toFixed(2)} · 3:1 ${fmtUsd(m.blendedPrice)}/1M`;
+        }
+      };
+      pt.addEventListener('mouseenter', showInfo);
+      pt.addEventListener('focus', showInfo);
+      pt.addEventListener('click', () => {
+        showInfo();
+        addOrFocusModel(id);
+      });
+      pt.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          showInfo();
+          addOrFocusModel(id);
+        }
+      });
+    });
+
+    copyBtn?.addEventListener('click', async () => {
+      const orig = copyBtn.textContent || '';
+      try {
+        await navigator.clipboard.writeText(location.href);
+        copyBtn.textContent = isEn ? 'Link Copied ✓' : '对比链接已复制 ✓';
+      } catch {
+        copyBtn.textContent = isEn ? 'Copy URL from bar' : '请复制地址栏链接';
+      }
+      setTimeout(() => { copyBtn.textContent = orig; }, 1800);
+    });
+
+    render(Boolean(mParam));
+  })();
+</script>
+
+<style>
+  .preset-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+  .preset-chip {
+    padding: 5px 11px; min-height: 32px; background: var(--paper-canvas);
+    border: 1px solid var(--border-medium); border-radius: var(--radius-sharp);
+    font-size: 12.5px; font-weight: 600; color: var(--navy-authority); cursor: pointer;
+    transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+  }
+  .preset-chip:hover { background: var(--navy-authority); border-color: var(--navy-authority); color: #fff; }
+
+  .controls-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 18px; margin-bottom: 24px; }
+  .ctrl-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+  .ctrl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .ctrl-head h2 { font-size: 18px; }
+  .share-btn { min-height: 34px; padding: 5px 12px; font-size: 12.5px; }
+
+  .slots-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .slot-field, .vol-field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 600; color: var(--ink-secondary); min-width: 0; }
+  .slot-select, .vol-input {
+    width: 100%; min-height: 38px; padding: 6px 10px;
+    background: var(--paper-canvas); border: 1px solid var(--border-medium); border-radius: var(--radius-sharp);
+    font-size: 13px; color: var(--ink-primary);
+  }
+  .slot-select:focus, .vol-input:focus { outline: none; border-color: var(--navy-authority); background: var(--paper-surface); }
+
+  .workload-presets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .wp-btn {
+    padding: 8px 10px; background: var(--paper-canvas); border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sharp); display: flex; flex-direction: column; gap: 2px;
+    text-align: left; cursor: pointer; font-size: 12px; color: var(--ink-secondary);
+  }
+  .wp-btn strong { font-size: 12.5px; color: var(--ink-primary); }
+  .wp-btn.is-active { background: var(--navy-tint); border-color: var(--navy-authority); }
+  .wp-btn.is-active strong { color: var(--navy-authority); }
+
+  .vol-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cache-field { display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: var(--ink-secondary); }
+  .cache-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+  .cache-range { width: 100%; accent-color: var(--navy-authority); cursor: pointer; }
+
+  .sec { margin-bottom: 28px; }
+  .muted { color: var(--ink-muted); }
+
+  .compare-table th { vertical-align: top; }
+  .compare-table td { vertical-align: top; min-width: 170px; }
+  .compare-table :global(.th-model-link) { display: block; font-size: 14px; font-weight: 700; color: var(--ink-primary); }
+  .compare-table :global(.th-model-link:hover) { color: var(--navy-authority); }
+  .compare-table :global(.th-org) { display: block; font-size: 11.5px; font-weight: 500; color: var(--ink-muted); margin-top: 2px; }
+  .compare-table :global(.cell-sub) { display: block; font-size: 11.5px; color: var(--ink-muted); margin-top: 3px; }
+  .compare-table :global(.cost-big) { font-size: 18px; color: var(--navy-authority); }
+  .compare-table :global(.is-cheapest) { background: var(--delta-up-bg); }
+  .compare-table :global(.is-cheapest .cost-big) { color: var(--delta-up); }
+  .compare-table :global(.save-badge) {
+    display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 2px;
+    background: var(--delta-up); color: #fff; font: 700 10.5px/1.4 var(--font-sans); vertical-align: middle;
+  }
+  .compare-table :global(.tbl-links) { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+  .compare-table :global(.tbl-link) { font-size: 12px; font-weight: 600; color: var(--navy-authority); }
+  .compare-table :global(.tbl-link.is-cn) { color: var(--delta-up); }
+
+  .chart-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; font-size: 12px; color: var(--ink-secondary); }
+  .lg-item { display: inline-flex; align-items: center; gap: 6px; }
+  .lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .lg-sel { background: var(--seal-vermilion); }
+  .lg-pareto { background: var(--delta-up); }
+  .lg-open { background: #2F6690; }
+  .lg-closed { background: #94A3B8; }
+  .chart-hover-readout { margin-left: auto; font-size: 12px; color: var(--navy-authority); font-weight: 600; }
+  .svg-wrap { width: 100%; overflow-x: auto; }
+  .pareto-svg { width: 100%; min-width: 560px; height: auto; display: block; }
+  .chart-pt { cursor: pointer; }
+  .chart-pt .pt-hit { fill: transparent; stroke: none; pointer-events: all; }
+  .chart-pt .pt-dot { fill: #94A3B8; stroke: #fff; stroke-width: 1.4; transition: r 0.12s ease; }
+  .chart-pt.is-open .pt-dot { fill: #2F6690; }
+  .chart-pt.is-pareto .pt-dot { fill: var(--delta-up); }
+  .chart-pt.is-selected .pt-dot { fill: var(--seal-vermilion); stroke: #0B2D52; stroke-width: 2; }
+  .pt-label { pointer-events: none; font-family: var(--font-sans); font-weight: 600; }
+
+  .dir-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .dir-item { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; color: var(--ink-primary); transition: border-color 0.14s ease; }
+  .dir-item:hover { border-color: var(--navy-authority); text-decoration: none; }
+  .dir-rank { font-size: 11px; color: var(--ink-muted); }
+  .dir-name { font-size: 13.5px; font-weight: 700; color: var(--ink-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dir-meta { font-size: 11.5px; color: var(--ink-secondary); }
+
+  .faq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .faq-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .faq-card h3 { font: 700 15px/1.4 var(--font-sans); }
+  .faq-card p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.65; }
+
+  @media (max-width: 980px) {
+    .controls-grid, .faq-grid { grid-template-columns: 1fr; }
+    .dir-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .chart-hover-readout { margin-left: 0; width: 100%; }
+  }
+  @media (max-width: 640px) {
+    .ctrl-card, .chart-card { padding: 16px; }
+    .slots-grid, .workload-presets, .vol-inputs, .dir-grid { grid-template-columns: 1fr; }
+  }
+</style>

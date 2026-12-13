@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { renderAsync, type ResvgRenderOptions } from '@resvg/resvg-js';
 import { getDataset, type EnrichedIssue, type EnrichedTopic, type PersonProfile } from './data';
-import type { DailyDigest, ModelsLeaderboard, SiteConfig, WeeklyWatchlist } from './schema';
+import type { DailyDigest, ModelEntry, ModelsLeaderboard, SiteConfig, WeeklyWatchlist } from './schema';
+import { computeBlendedPrice, fmtModelContext, fmtModelUsd } from './models';
 import { escapeXml, formatIssueCode, formatScore, padRank, wrapText } from './format';
 import {
   pickEntryCopy,
@@ -523,6 +524,119 @@ function buildSubscribeSvg(site: SiteConfig, locale: Locale = 'zh'): string {
   return baseFrame(inner, 'FREE PUSH', footer, locale);
 }
 
+function buildModelDetailSvg(
+  site: SiteConfig,
+  model: ModelEntry,
+  models: ModelsLeaderboard,
+  isPareto: boolean,
+  locale: Locale = 'zh'
+): string {
+  const isEn = locale === 'en';
+  const ci =
+    model.eciCiLow !== null && model.eciCiHigh !== null
+      ? `${model.eciCiLow.toFixed(1)}–${model.eciCiHigh.toFixed(1)}`
+      : isEn
+        ? 'N/A'
+        : '未获取';
+  const blended = computeBlendedPrice(model.inputPricePerM, model.outputPricePerM);
+  const priceLine =
+    model.inputPricePerM !== null && model.outputPricePerM !== null
+      ? `${fmtModelUsd(model.inputPricePerM, locale)} / ${fmtModelUsd(model.outputPricePerM, locale)}`
+      : isEn
+        ? 'N/A'
+        : '未获取';
+  const badge = isPareto
+    ? `<rect x="840" y="136" width="276" height="50" fill="#ECF7F1" stroke="#146C43" stroke-width="1.8"/>${svgText(isEn ? '◆ Pareto Value Frontier' : '◆ Pareto 性价比前沿', 978, 168, 18, '#146C43', 'sansBold', 'middle')}`
+    : model.isOpenWeights
+      ? `<rect x="896" y="136" width="220" height="50" fill="#ECF7F1" stroke="#146C43" stroke-width="1.6"/>${svgText(isEn ? 'Open Weights' : '开源权重模型', 1006, 168, 18, '#146C43', 'sansBold', 'middle')}`
+      : `<rect x="906" y="136" width="210" height="50" fill="#EFF2F6" stroke="#94A3B8" stroke-width="1.4"/>${svgText(isEn ? 'Closed API' : '闭源 API 模型', 1011, 168, 18, '#475569', 'sansBold', 'middle')}`;
+  const boxes =
+    `<rect x="76" y="378" width="240" height="134" fill="#0B2D52"/>` +
+    svgText(isEn ? 'Epoch ECI Score' : 'Epoch ECI 综合分', 98, 412, 15, '#CBD5E1', 'sans') +
+    svgText(model.eciScore.toFixed(2), 98, 474, 48, '#FFF', 'mono') +
+    svgText(`95% CI: ${ci}`, 98, 499, 13, '#94A3B8', 'mono') +
+    [
+      [336, isEn ? 'Global Rank' : '全球实测排名', `#${padRank(model.rank)} / ${models.stats.totalModels}`, '#0B2D52'],
+      [608, isEn ? 'API Price / 1M (In / Out)' : 'API 价格 / 1M（入 / 出）', priceLine, '#2F6690'],
+      [880, isEn ? 'Context · 3:1 Blend' : '上下文 · 3:1 均价', `${fmtModelContext(model.contextLength, locale)} · ${fmtModelUsd(blended, locale)}`, '#0D1626'],
+    ]
+      .map(
+        ([x, lbl, val, col]) =>
+          `<rect x="${x}" y="378" width="252" height="134" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2"/>` +
+          svgText(String(lbl), Number(x) + 18, 414, 14, '#475569', 'sans') +
+          svgText(String(val), Number(x) + 18, 472, String(val).length > 15 ? 24 : 30, String(col), 'mono')
+      )
+      .join('');
+  const meta = `${model.organization} · ${model.country}${model.releaseDate ? ` · ${model.releaseDate}` : ''}`;
+  const lead = isEn
+    ? `Live Epoch AI ECI benchmark dossier & OpenRouter per-1M-token API pricing for ${model.name}. Compare costs side by side on allin2088.com.`
+    : `${model.name} 实时 Epoch ECI 综合能力与 OpenRouter API 定价档案，支持一键横向对比与月度 Token 成本测算。`;
+  const footer = isEn
+    ? `${site.siteEnglishName} · Synced ${models.capturedDate} · Epoch AI (CC BY 4.0) + OpenRouter`
+    : `${site.siteName} · 同步于 ${models.capturedDate} · Epoch AI (CC BY 4.0) + OpenRouter`;
+  const inner = `${svgText(`MODEL DOSSIER · RANK #${padRank(model.rank)}`, 76, 152, 15, '#0B2D52', 'mono', 'start', 1.2)}${badge}
+    ${svgText(model.name, 76, 224, model.name.length > 20 ? 38 : 44, '#0D1626', 'sansBold')}
+    ${svgText(meta, 76, 262, 18, '#64748B', 'mono')}
+    ${wrapText(lead, isEn ? 84 : 74, 2).map((l, i) => svgText(l, 76, 308 + i * 28, 18, '#334155', 'sans')).join('')}${boxes}`;
+  return baseFrame(inner, `ECI ${model.eciScore.toFixed(1)}`, footer, locale);
+}
+
+function buildModelCompareSvg(site: SiteConfig, models: ModelsLeaderboard, locale: Locale = 'zh'): string {
+  const isEn = locale === 'en';
+  const heading = isEn ? 'AI Model Compare & API Cost Calculator' : '大模型横向对比与 API 成本计算器';
+  const lead = isEn
+    ? `Compare ${models.stats.totalModels} LLMs side by side across Epoch ECI scores, 95% CI overlap, Pareto value frontier, and monthly token spend.`
+    : `横向对比 ${models.stats.totalModels} 款主流大模型的 Epoch ECI 评分、95% 置信区间、Pareto 性价比前沿与月度 API Token 费用。`;
+  const top3 = models.entries.slice(0, 3);
+  const cols = top3
+    .map((m, idx) => {
+      const x = 76 + idx * 360;
+      const p = formatOgPrice(m.inputPricePerM, m.outputPricePerM, isEn);
+      return `<rect x="${x}" y="346" width="332" height="162" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2"/>
+        <rect x="${x}" y="346" width="332" height="4" fill="${idx === 0 ? '#9A6700' : '#0B2D52'}"/>
+        ${svgText(`#${padRank(m.rank)} · ${m.organization}`, x + 18, 378, 13, '#64748B', 'mono')}
+        ${svgText(m.name.slice(0, 22), x + 18, 412, 20, '#0D1626', 'sansBold')}
+        ${svgText(`ECI ${m.eciScore.toFixed(2)}`, x + 18, 452, 24, '#0B2D52', 'mono')}
+        ${svgText(`${p} / 1M`, x + 18, 486, 15, '#475569', 'mono')}`;
+    })
+    .join('');
+  const footer = isEn
+    ? `${site.siteEnglishName} · Live Pricing Synced ${models.capturedDate} · Shareable URL Comparison`
+    : `${site.siteName} · 价格同步于 ${models.capturedDate} · 支持一键分享对比链接`;
+  const inner = `${svgText(`INTERACTIVE TOOL · ${models.stats.totalModels} MODELS`, 76, 152, 14, '#0B2D52', 'mono', 'start', 1.2)}
+    ${svgText(heading, 76, 212, isEn ? 36 : 40, '#0D1626', 'sansBold')}
+    ${wrapText(lead, isEn ? 88 : 80, 2).map((l, i) => svgText(l, 76, 256 + i * 28, 18, '#475569', 'sans')).join('')}${cols}`;
+  return baseFrame(inner, 'COMPARE & COST', footer, locale);
+}
+
+function buildPromptsSvg(site: SiteConfig, totalPrompts: number, totalAuthors: number, locale: Locale = 'zh'): string {
+  const isEn = locale === 'en';
+  const heading = isEn ? 'Verified AI Prompts & Agent Workflows' : '可复现 AI 实战提示词与工作流库';
+  const lead = isEn
+    ? `${totalPrompts} copyable prompts, AGENTS.md audits, and CLI workflows from ${totalAuthors} ranked practitioners—every item backed by primary links and reproductions.`
+    : `汇总 ${totalAuthors} 位上榜 AI 实战者公开验证的 ${totalPrompts} 条提示词与工作流命令，全部附原始出处、场景筛选与一键复制。`;
+  const cards = [
+    [76, isEn ? 'Coding Agents' : 'Coding Agents', isEn ? 'Skills, AGENTS.md audits & IDE workflows' : '技能框架、AGENTS.md 审计与编码流程'],
+    [438, isEn ? 'Prompt Engineering' : '提示词与审计', isEn ? 'Copy-paste system prompts with eval proof' : '可直接复制的系统提示词与消融评测'],
+    [800, isEn ? 'Primary Provenance' : '100% 证据溯源', isEn ? 'Linked to author dossiers & reproductions' : '每条直连作者档案与社区复现记录'],
+  ]
+    .map(
+      ([x, title, sub]) =>
+        `<rect x="${x}" y="352" width="324" height="148" fill="#F7F8FA" stroke="#DCE1E8" stroke-width="1.2"/>
+        <rect x="${x}" y="352" width="324" height="4" fill="#0B2D52"/>
+        ${svgText(String(title), Number(x) + 20, 404, 21, '#0D1626', 'sansBold')}
+        ${wrapText(String(sub), 28, 2).map((l, idx) => svgText(l, Number(x) + 20, 444 + idx * 24, 15, '#475569', 'sans')).join('')}`
+    )
+    .join('');
+  const footer = isEn
+    ? `${site.siteEnglishName} · Verified Prompts Library · allin2088.com/en/prompts/`
+    : `${site.siteName} · 证据绑定型提示词索引 · allin2088.com/prompts/`;
+  const inner = `${svgText(`VERIFIED PROMPTS · ${totalPrompts} ARTIFACTS`, 76, 152, 14, '#0B2D52', 'mono', 'start', 1.2)}
+    ${svgText(heading, 76, 212, isEn ? 36 : 40, '#0D1626', 'sansBold')}
+    ${wrapText(lead, isEn ? 88 : 80, 2).map((l, i) => svgText(l, 76, 256 + i * 28, 18, '#475569', 'sans')).join('')}${cards}`;
+  return baseFrame(inner, `${totalPrompts} PROMPTS`, footer, locale);
+}
+
 const CACHE_DIR = path.resolve(process.cwd(), '.astro/og-cache');
 const hashSvg = (svg: string) => crypto.createHash('sha256').update(getFontKit().fingerprint).update('\0').update(svg).digest('hex').slice(0, 24);
 
@@ -559,8 +673,15 @@ function prewarmAllOg(): Promise<void> {
       for (const p of ds.personProfiles.values()) svgs.add(buildPersonSvg(p, loc));
       for (const w of ds.watchlists) svgs.add(buildWatchlistSvg(w, loc));
       for (const t of ds.topics) svgs.add(buildTopicSvg(ds.site, t, loc));
-      if (ds.models) svgs.add(buildModelsSvg(ds.site, ds.models, loc));
+      if (ds.models) {
+        svgs.add(buildModelsSvg(ds.site, ds.models, loc));
+        svgs.add(buildModelCompareSvg(ds.site, ds.models, loc));
+      }
       if (ds.digest) svgs.add(buildDigestSvg(ds.site, ds.digest, loc));
+      if (ds.promptLibrary.length > 0) {
+        const authors = new Set(ds.promptLibrary.map((p) => p.profile.person.id)).size;
+        svgs.add(buildPromptsSvg(ds.site, ds.promptLibrary.length, authors, loc));
+      }
       svgs.add(buildSubscribeSvg(ds.site, loc));
     }
     await Promise.all([...svgs].map(rasterizeSvg));
@@ -579,6 +700,21 @@ export const renderTopicOg = async (site: SiteConfig, topic: EnrichedTopic, loca
   (await prewarmAllOg(), rasterizeSvg(buildTopicSvg(site, topic, locale)));
 export const renderModelsOg = async (site: SiteConfig, models: ModelsLeaderboard, locale: Locale = 'zh') =>
   (await prewarmAllOg(), rasterizeSvg(buildModelsSvg(site, models, locale)));
+export const renderModelDetailOg = async (
+  site: SiteConfig,
+  model: ModelEntry,
+  models: ModelsLeaderboard,
+  isPareto: boolean,
+  locale: Locale = 'zh'
+) => rasterizeSvg(buildModelDetailSvg(site, model, models, isPareto, locale));
+export const renderModelCompareOg = async (site: SiteConfig, models: ModelsLeaderboard, locale: Locale = 'zh') =>
+  (await prewarmAllOg(), rasterizeSvg(buildModelCompareSvg(site, models, locale)));
+export const renderPromptsOg = async (
+  site: SiteConfig,
+  totalPrompts: number,
+  totalAuthors: number,
+  locale: Locale = 'zh'
+) => (await prewarmAllOg(), rasterizeSvg(buildPromptsSvg(site, totalPrompts, totalAuthors, locale)));
 export const renderDigestOg = async (site: SiteConfig, digest: DailyDigest, locale: Locale = 'zh') =>
   (await prewarmAllOg(), rasterizeSvg(buildDigestSvg(site, digest, locale)));
 export const renderSubscribeOg = async (site: SiteConfig, locale: Locale = 'zh') =>

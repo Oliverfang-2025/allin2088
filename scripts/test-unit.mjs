@@ -29,11 +29,23 @@ import {
 } from './lib/access-core.mjs';
 import { buildIndexNowPayload, extractSitemapUrls } from './notify-indexnow.mjs';
 import {
+  extractReferrerHost,
   getShanghaiDate,
+  getShanghaiDateOffset,
   isAllowedVisitOrigin,
   isLikelyBot,
+  normalizeAnalyticsPath,
   normalizeCount,
+  normalizeEventPayload,
 } from './lib/visits-core.mjs';
+import {
+  buildFeaturedComparePresets,
+  buildModelRelationsMap,
+  compareEciConfidence,
+  computeBlendedPrice,
+  computeParetoFrontier,
+  estimateMonthlyCost,
+} from './lib/models-core.mjs';
 import {
   CAMERA_PRESETS,
   hitTestProjectedNodes,
@@ -764,4 +776,63 @@ test('visits-core computes Asia/Shanghai date rollover, filters bots, guards cro
   assert.equal(normalizeCount(-5), 0);
   assert.equal(normalizeCount(null), 0);
   assert.equal(normalizeCount(Number.NaN), 0);
+
+  assert.equal(getShanghaiDateOffset(7, new Date('2026-12-13T04:00:00Z')), '2026-12-07');
+  assert.equal(normalizeAnalyticsPath('/'), '/');
+  assert.equal(normalizeAnalyticsPath('/models/claude-fable-5.2?m=1#cost'), '/models/claude-fable-5.2/');
+  assert.equal(normalizeAnalyticsPath('/en/models/compare'), '/en/models/compare/');
+  assert.equal(normalizeAnalyticsPath('/prompts'), '/prompts/');
+  assert.equal(normalizeAnalyticsPath('/wp-admin/evil.php'), null);
+  assert.equal(normalizeAnalyticsPath('/people/../../../etc/passwd'), null);
+
+  assert.equal(extractReferrerHost('', 'https://allin2088.com'), 'direct');
+  assert.equal(extractReferrerHost('https://www.google.com/search?q=ai', 'https://allin2088.com'), 'google.com');
+  assert.equal(extractReferrerHost('https://allin2088.com/models/', 'https://allin2088.com'), 'internal');
+  assert.equal(extractReferrerHost('https://www.allin2088.com/en/', 'https://allin2088.com'), 'internal');
+  assert.equal(extractReferrerHost('javascript:alert(1)', 'https://allin2088.com'), 'direct');
+
+  assert.deepEqual(normalizeEventPayload({ event: 'copy_prompt', target: 'prompt-poteto-1' }), {
+    event: 'copy_prompt',
+    target: 'prompt-poteto-1',
+  });
+  assert.equal(normalizeEventPayload({ event: 'evil_event', target: 'x' }), null);
+  assert.deepEqual(normalizeEventPayload({ event: 'outbound_click', target: 'github.com<script>' }), {
+    event: 'outbound_click',
+    target: 'github.comscript',
+  });
+});
+
+test('models-core computes blended price, monthly cost, Pareto frontier, CI overlap, and cross-link clusters', () => {
+  assert.equal(computeBlendedPrice(8, 40), 16);
+  assert.equal(computeBlendedPrice(null, 40), null);
+  assert.equal(estimateMonthlyCost({ inputPricePerM: 3, outputPricePerM: 15 }, 40, 10, 0), 270);
+  assert.equal(estimateMonthlyCost({ inputPricePerM: 3, outputPricePerM: 15 }, 40, 10, 50), 216);
+  assert.equal(estimateMonthlyCost({ inputPricePerM: null, outputPricePerM: 15 }, 40, 10, 0), null);
+
+  const fixture = [
+    { id: 'm1', name: 'Top Closed', rank: 1, organization: 'LabA', country: 'USA', eciScore: 173, eciCiLow: 170, eciCiHigh: 176, isOpenWeights: false, inputPricePerM: 8, outputPricePerM: 40 },
+    { id: 'm2', name: 'Value Fast', rank: 2, organization: 'LabB', country: 'USA', eciScore: 171, eciCiLow: 168, eciCiHigh: 174, isOpenWeights: false, inputPricePerM: 3, outputPricePerM: 15 },
+    { id: 'm3', name: 'Dominated Pricy', rank: 3, organization: 'LabA', country: 'USA', eciScore: 168, eciCiLow: 165, eciCiHigh: 170, isOpenWeights: false, inputPricePerM: 10, outputPricePerM: 50 },
+    { id: 'm4', name: 'Open China', rank: 4, organization: 'LabC', country: 'China', eciScore: 164, eciCiLow: 161, eciCiHigh: 166, isOpenWeights: true, inputPricePerM: 0.5, outputPricePerM: 2 },
+    { id: 'm5', name: 'Unpriced Open', rank: 5, organization: 'LabC', country: 'China', eciScore: 160, eciCiLow: 158, eciCiHigh: 162, isOpenWeights: true, inputPricePerM: null, outputPricePerM: null },
+  ];
+
+  assert.equal(compareEciConfidence(fixture[0], fixture[1]), 'overlap');
+  assert.equal(compareEciConfidence(fixture[0], fixture[3]), 'a-higher');
+  assert.equal(compareEciConfidence(fixture[3], fixture[0]), 'b-higher');
+
+  const { ids: paretoIds, frontier } = computeParetoFrontier(fixture);
+  assert.deepEqual([...paretoIds].sort(), ['m1', 'm2', 'm4']);
+  assert.deepEqual(frontier.map((m) => m.id), ['m4', 'm2', 'm1']);
+
+  const rel = buildModelRelationsMap(fixture);
+  assert.equal(rel.get('m1').prevRank, null);
+  assert.equal(rel.get('m1').nextRank.id, 'm2');
+  assert.deepEqual(rel.get('m1').sameLab.map((m) => m.id), ['m3']);
+  assert.ok(rel.get('m1').cheaperPeers.some((m) => m.id === 'm2'));
+
+  const presets = buildFeaturedComparePresets(fixture);
+  assert.ok(presets.some((p) => p.id === 'flagship-top3'));
+  assert.ok(presets.some((p) => p.id === 'flagship-vs-open'));
+  assert.ok(presets.some((p) => p.id === 'flagship-vs-china'));
 });

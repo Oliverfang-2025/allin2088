@@ -1,5 +1,6 @@
-import type { DailyDigest, DigestItem, ModelsLeaderboard, SiteConfig, WeeklyWatchlist } from './schema';
-import type { EnrichedIssue, EnrichedTopic, PersonProfile } from './data';
+import type { DailyDigest, DigestItem, ModelEntry, ModelsLeaderboard, SiteConfig, WeeklyWatchlist } from './schema';
+import type { EnrichedIssue, EnrichedTopic, PersonProfile, PromptLibraryEntry } from './data';
+import { computeBlendedPrice, estimateMonthlyCost, fmtModelContext, fmtModelUsd, fmtMonthlyUsd } from './models';
 import {
   localizedPath,
   pickIssueCopy,
@@ -585,7 +586,7 @@ export function buildModelsJsonLd(
             '@type': 'ListItem',
             position: m.rank,
             name: `${m.name} (${m.organization}) — ECI ${m.eciScore}`,
-            url: m.sourceUrl,
+            url: new URL(localizedPath(`/models/${m.id}/`, locale), site.domain).toString(),
           })),
         },
       },
@@ -678,6 +679,261 @@ export function buildSubscribeJsonLd(site: SiteConfig, breadcrumbs: BreadcrumbIt
         inLanguage: locale === 'en' ? 'en' : 'zh-CN',
         isPartOf: { '@id': `${site.domain}/#website-${locale}` },
       },
+    ],
+  };
+}
+
+export function buildModelDetailFaqs(
+  model: ModelEntry,
+  models: ModelsLeaderboard,
+  isPareto: boolean,
+  locale: Locale
+): FaqItem[] {
+  const priceText =
+    model.inputPricePerM !== null && model.outputPricePerM !== null
+      ? `${fmtModelUsd(model.inputPricePerM, locale)} / ${fmtModelUsd(model.outputPricePerM, locale)}`
+      : locale === 'en'
+        ? 'N/A'
+        : '未获取';
+  const agentCost = estimateMonthlyCost(model, 40, 10, 0);
+  const blended = computeBlendedPrice(model.inputPricePerM, model.outputPricePerM);
+  const ciText =
+    model.eciCiLow !== null && model.eciCiHigh !== null
+      ? `${model.eciCiLow.toFixed(1)}–${model.eciCiHigh.toFixed(1)}`
+      : locale === 'en'
+        ? 'N/A'
+        : '未获取';
+
+  if (locale === 'en') {
+    return [
+      {
+        question: `What is ${model.name}'s current Epoch ECI score and global rank?`,
+        answer: `${model.name} (${model.organization}) ranks #${model.rank} out of ${models.stats.totalModels} models with an Epoch Capabilities Index (ECI) score of ${model.eciScore.toFixed(2)} (95% CI: ${ciText}), synced on ${models.capturedDate}.`,
+      },
+      {
+        question: `How much does ${model.name} API cost per 1M tokens?`,
+        answer:
+          model.inputPricePerM !== null && model.outputPricePerM !== null
+            ? `According to OpenRouter live catalog pricing captured on ${models.capturedDate}, ${model.name} costs ${priceText} per 1M input/output tokens (3:1 blended ${fmtModelUsd(blended, 'en')}/1M). A typical Coding Agent workload of 40M input and 10M output tokens per month costs about ${fmtMonthlyUsd(agentCost, 'en')}/month at list price.`
+            : `Live OpenRouter API pricing for ${model.name} is currently marked N/A (not listed in the latest sync on ${models.capturedDate}).`,
+      },
+      {
+        question: `Is ${model.name} open weights, and what is its context window?`,
+        answer: `${model.name} is ${model.isOpenWeights ? 'an open-weights model' : 'a closed-weights API model'} (${model.accessibility}) with a ${fmtModelContext(model.contextLength, 'en')} token context window.${isPareto ? ' It currently sits on the mathematical ECI-vs-price Pareto frontier.' : ''}`,
+      },
+    ];
+  }
+
+  return [
+    {
+      question: `${model.name} 当前的 Epoch ECI 综合评分和排名是多少？`,
+      answer: `${model.name}（${model.organization}）在最新一期实测榜（同步于 ${models.capturedDate}）的 ${models.stats.totalModels} 款模型中排名第 #${model.rank} 位，Epoch ECI 综合评分为 ${model.eciScore.toFixed(2)}（95% 置信区间 ${ciText}）。`,
+    },
+    {
+      question: `${model.name} 的 API 价格是多少？日常用一个月大概花多少钱？`,
+      answer:
+        model.inputPricePerM !== null && model.outputPricePerM !== null
+          ? `依据 ${models.capturedDate} 同步的 OpenRouter 公开目录价格，${model.name} 的输入 / 输出单价为 ${priceText} / 百万 Token（3:1 混合均价 ${fmtModelUsd(blended, 'zh')}/1M）。按 Coding Agent 日常重度用量（月均 40M 输入 + 10M 输出 Token）按官方目录价估算约 ${fmtMonthlyUsd(agentCost, 'zh')}/月。`
+          : `截至 ${models.capturedDate}，OpenRouter 公开目录暂未收录 ${model.name} 的 API 报价，页面如实标注为「未获取」。`,
+    },
+    {
+      question: `${model.name} 是否开源权重？上下文窗口和国内直连情况如何？`,
+      answer: `${model.name} 属于${model.isOpenWeights ? '开源权重模型' : '闭源 API 模型'}（${model.accessibility}），上下文窗口为 ${fmtModelContext(model.contextLength, 'zh')}，${model.cnDirectUrl ? `提供国内直连入口（${model.cnDirectLabel ?? '国内官网'}）` : '当前收录为海外官方/OpenRouter 入口'}。${isPareto ? '该模型当前位于 ECI 能力与价格的数学 Pareto 性价比前沿。' : ''}`,
+    },
+  ];
+}
+
+export function buildModelDetailJsonLd(
+  site: SiteConfig,
+  model: ModelEntry,
+  models: ModelsLeaderboard,
+  breadcrumbs: BreadcrumbItem[],
+  faqs: FaqItem[],
+  locale: Locale
+) {
+  const url = new URL(localizedPath(`/models/${model.id}/`, locale), site.domain).toString();
+  const isEn = locale === 'en';
+  const offer =
+    model.inputPricePerM !== null && model.outputPricePerM !== null
+      ? {
+          '@type': 'Offer',
+          price: model.inputPricePerM,
+          priceCurrency: 'USD',
+          url: model.sourceUrl,
+          description: isEn
+            ? `Input ${fmtModelUsd(model.inputPricePerM, 'en')} / Output ${fmtModelUsd(model.outputPricePerM, 'en')} per 1M tokens`
+            : `每百万 Token 输入 ${fmtModelUsd(model.inputPricePerM, 'zh')} / 输出 ${fmtModelUsd(model.outputPricePerM, 'zh')}`,
+        }
+      : undefined;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(site),
+      breadcrumbNode(breadcrumbs, site.domain),
+      {
+        '@type': 'WebPage',
+        name: isEn ? `${model.name}: Epoch ECI Score & Live API Pricing` : `${model.name} 实测评分与实时 API 价格`,
+        url,
+        inLanguage: isEn ? 'en' : 'zh-CN',
+        dateModified: models.capturedDate,
+        isPartOf: { '@id': `${site.domain}/#website-${locale}` },
+        mainEntity: {
+          '@type': 'SoftwareApplication',
+          name: model.name,
+          applicationCategory: 'DeveloperApplication',
+          operatingSystem: 'Cloud API',
+          datePublished: model.releaseDate ?? undefined,
+          author: {
+            '@type': 'Organization',
+            name: model.organization,
+          },
+          url,
+          sameAs: [model.sourceUrl, ...(model.cnDirectUrl ? [model.cnDirectUrl] : [])],
+          ...(offer ? { offers: offer } : {}),
+        },
+      },
+      faqNode(faqs),
+    ],
+  };
+}
+
+export function buildModelCompareFaqs(models: ModelsLeaderboard, locale: Locale): FaqItem[] {
+  if (locale === 'en') {
+    return [
+      {
+        question: 'How is the monthly LLM API cost calculated in this tool?',
+        answer: `Monthly cost is computed directly from live OpenRouter per-1M-token input and output rates (synced ${models.capturedDate}): InputM × InputRate + OutputM × OutputRate. If you enable a non-zero prompt cache hit slider, the calculator applies an indicative 90% discount to the cached input portion only.`,
+      },
+      {
+        question: 'What does the Pareto frontier curve on the ECI vs Price chart mean?',
+        answer: 'A model lies on the Pareto frontier if no other priced model on the leaderboard achieves both a higher Epoch ECI score and a lower 3:1 blended token price. Models on this curve represent mathematically optimal trade-offs between capability and API spend.',
+      },
+      {
+        question: 'Can I share a specific model comparison and token workload with my team?',
+        answer: 'Yes. Every selection updates the page URL query parameters (?m=...&in=...&out=...). Click Copy Comparison Link to share the exact side-by-side matrix and cost estimate.',
+      },
+    ];
+  }
+
+  return [
+    {
+      question: '这个大模型 API 成本计算器是怎么算月度费用的？',
+      answer: `费用完全基于每日同步（最新 ${models.capturedDate}）的 OpenRouter 公开每百万 Token 输入/输出价实时计算：月输入百万数 × 输入价 + 月输出百万数 × 输出价。若开启缓存命中率估算，仅对命中缓存的输入部分按行业常见的 90% 折扣估算，默认 0% 为严格目录原价。`,
+    },
+    {
+      question: '性价比散点图里的「Pareto 前沿」代表什么？',
+      answer: '在所有有实时报价的模型中，若不存在另一款模型同时满足「ECI 综合能力更高」且「3:1 混合均价更低」，则该模型位于数学上的 Pareto 性价比前沿——适合作为当前预算档位的首选基准。',
+    },
+    {
+      question: '对比结果可以直接发给团队或贴进选型文档吗？',
+      answer: '可以。切换模型或修改每月输入/输出 Token 用量会自动写入 URL 参数，点击「复制对比链接」即可一键分享完全一致的横向对比视图。',
+    },
+  ];
+}
+
+export function buildModelCompareJsonLd(
+  site: SiteConfig,
+  models: ModelsLeaderboard,
+  breadcrumbs: BreadcrumbItem[],
+  faqs: FaqItem[],
+  locale: Locale
+) {
+  const isEn = locale === 'en';
+  const url = new URL(localizedPath('/models/compare/', locale), site.domain).toString();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(site),
+      breadcrumbNode(breadcrumbs, site.domain),
+      {
+        '@type': 'WebApplication',
+        name: isEn ? 'AI Model Compare & API Cost Calculator' : '大模型横向对比与 API 成本计算器',
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        url,
+        inLanguage: isEn ? 'en' : 'zh-CN',
+        dateModified: models.capturedDate,
+        publisher: { '@id': `${site.domain}/#organization` },
+        description: isEn
+          ? `Compare ${models.stats.totalModels} LLMs side by side across Epoch ECI scores, 95% confidence intervals, context length, and monthly API cost.`
+          : `横向对比 ${models.stats.totalModels} 款主流大模型的 Epoch ECI 能力、95% 置信区间、上下文窗口与月度 API Token 成本。`,
+      },
+      faqNode(faqs),
+    ],
+  };
+}
+
+export function buildPromptsFaqs(totalPrompts: number, totalAuthors: number, locale: Locale): FaqItem[] {
+  if (locale === 'en') {
+    return [
+      {
+        question: 'How is this prompts library different from generic prompt directories?',
+        answer: `Every one of the ${totalPrompts} prompts and workflow commands here comes directly from ${totalAuthors} ranked practitioners in the AI Practitioners Index, with a primary source link, capture date, and measurable third-party reproductions or curated creator field tests.`,
+      },
+      {
+        question: 'Are these prompts free to copy and adapt for Claude Code, Codex, or other agents?',
+        answer: 'Yes. Each card provides a one-click copy button and links back to the original author thread or open-source repository so you can inspect full context and licensing.',
+      },
+      {
+        question: 'How are new prompts added to allin2088.com?',
+        answer: 'Prompts are only added when their author passes the monthly rubric thresholds (Reproducibility >= 12, base score >= 35) with verifiable public work rather than anonymous submissions or marketing fluff.',
+      },
+    ];
+  }
+
+  return [
+    {
+      question: '这里的提示词库和网上常见的提示词合集有什么区别？',
+      answer: `全库 ${totalPrompts} 条提示词与安装命令全部取自 AI实践榜已上榜的 ${totalAuthors} 位实战者公开原帖或开源仓库，每条都可溯源到原作者档案、原始链接及第三方复现/精选实测记录，绝不收录无出处的拼凑内容。`,
+    },
+    {
+      question: '这些提示词和工作流可以直接用于 Claude Code、Codex 或国产大模型吗？',
+      answer: '可以。每条卡片支持一键复制完整原文，并标注原始场景主题与原作者档案链接，便于结合原帖上下文直接落地到个人或团队项目。',
+    },
+    {
+      question: '提示词库会随月度榜单一起更新吗？',
+      answer: '会。每次月度发榜或新增经过核验的高可复现实践者后，其公开可复制的核心提示词与命令会自动同步汇总至本索引页。',
+    },
+  ];
+}
+
+export function buildPromptsJsonLd(
+  site: SiteConfig,
+  entries: PromptLibraryEntry[],
+  breadcrumbs: BreadcrumbItem[],
+  faqs: FaqItem[],
+  locale: Locale
+) {
+  const isEn = locale === 'en';
+  const url = new URL(localizedPath('/prompts/', locale), site.domain).toString();
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organizationNode(site),
+      breadcrumbNode(breadcrumbs, site.domain),
+      {
+        '@type': 'CollectionPage',
+        name: isEn ? 'Verified AI Prompts & Coding Agent Workflows' : '可复现 AI 实战提示词与工作流库',
+        description: isEn
+          ? `Copyable prompts, AGENTS.md audits, and coding agent commands verified by ${entries.length} primary artifacts from ranked AI practitioners.`
+          : `汇集 AI实践榜上榜实战者公开验证的 ${entries.length} 条可复制提示词、审计指令与 Agent 工作流，全部附原始出处与复现证据。`,
+        url,
+        inLanguage: isEn ? 'en' : 'zh-CN',
+        publisher: { '@id': `${site.domain}/#organization` },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: entries.length,
+          itemListElement: entries.slice(0, 30).map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: isEn ? (item.snippet.i18n?.en?.title ?? item.snippet.title) : item.snippet.title,
+            url: `${url}#${item.anchorId}`,
+          })),
+        },
+      },
+      faqNode(faqs),
     ],
   };
 }

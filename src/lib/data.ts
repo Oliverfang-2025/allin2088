@@ -9,14 +9,23 @@ import {
   type SiteConfig,
   type TopicDef,
   type Person,
+  type PromptSnippet,
   type MonthlyIssue,
   type IssueEntry,
   type WeeklyWatchlist,
+  type ModelEntry,
   type ModelsLeaderboard,
   type DailyDigest,
   type DigestItem,
 } from './schema';
 import { computeRankDelta, type RankDelta } from './format';
+import {
+  buildFeaturedComparePresets,
+  buildModelRelationsMap,
+  computeParetoFrontier,
+  type ComparePreset,
+  type ModelRelations,
+} from './models';
 
 export interface EnrichedIssueEntry extends IssueEntry {
   person: Person;
@@ -87,6 +96,16 @@ export interface EnReadiness {
   digest: boolean;
 }
 
+export interface PromptLibraryEntry {
+  anchorId: string;
+  snippetIndex: number;
+  snippet: PromptSnippet;
+  profile: PersonProfile;
+  topicSlugs: string[];
+  hasFieldTest: boolean;
+  enReady: boolean;
+}
+
 export interface SiteDataset {
   site: SiteConfig;
   people: Person[];
@@ -99,6 +118,11 @@ export interface SiteDataset {
   watchlistsDesc: WeeklyWatchlist[];
   latestWatchlist: WeeklyWatchlist | null;
   models: ModelsLeaderboard | null;
+  modelsMap: Map<string, ModelEntry>;
+  modelRelationsMap: Map<string, ModelRelations<ModelEntry>>;
+  paretoModelIds: Set<string>;
+  comparePresets: ComparePreset[];
+  promptLibrary: PromptLibraryEntry[];
   digest: DailyDigest | null;
   enDigestItems: DigestItem[];
   topics: EnrichedTopic[];
@@ -300,6 +324,35 @@ export function getDataset(): SiteDataset {
     });
   }
 
+  const modelEntries = raw.models?.entries ?? [];
+  const modelsMap = new Map(modelEntries.map((m) => [m.id, m]));
+  const modelRelationsMap = buildModelRelationsMap(modelEntries);
+  const { ids: paretoModelIds } = computeParetoFrontier(modelEntries);
+  const comparePresets = buildFeaturedComparePresets(modelEntries);
+
+  const orderedProfiles = [...personProfiles.values()].sort(compareProfiles);
+  const promptLibrary: PromptLibraryEntry[] = [];
+  for (const profile of orderedProfiles) {
+    const snippets = profile.person.promptSnippets ?? [];
+    if (snippets.length === 0) continue;
+    const topicSlugs = [...(personTopicSlugSet.get(profile.person.id) ?? [])];
+    const hasFieldTest = Boolean(
+      profile.latestEntry?.hasFieldTest || (profile.person.oliverNote?.testerName && profile.person.oliverNote?.sourceUrl)
+    );
+    const enReady = Boolean(enReadiness.people.get(profile.person.id));
+    snippets.forEach((snippet, idx) => {
+      promptLibrary.push({
+        anchorId: `prompt-${profile.person.id}-${idx + 1}`,
+        snippetIndex: idx,
+        snippet,
+        profile,
+        topicSlugs,
+        hasFieldTest,
+        enReady,
+      });
+    });
+  }
+
   cachedDataset = {
     site: raw.site,
     people: raw.people,
@@ -312,6 +365,11 @@ export function getDataset(): SiteDataset {
     watchlistsDesc: [...raw.watchlists].reverse(),
     latestWatchlist: raw.watchlists.length > 0 ? raw.watchlists[raw.watchlists.length - 1] : null,
     models: raw.models,
+    modelsMap,
+    modelRelationsMap,
+    paretoModelIds,
+    comparePresets,
+    promptLibrary,
     digest: raw.digest,
     enDigestItems,
     topics,
@@ -325,4 +383,8 @@ export function getDataset(): SiteDataset {
 
 export function getPersonProfile(personId: string): PersonProfile | null {
   return getDataset().personProfiles.get(personId) ?? null;
+}
+
+export function getModelEntry(modelId: string): ModelEntry | null {
+  return getDataset().modelsMap.get(modelId) ?? null;
 }

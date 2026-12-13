@@ -36,6 +36,8 @@ const { site, latestIssue, watchlists } = getDataset();
         <li><a href={localizedPath('/', locale)}>{isEn ? 'Current Leaderboard' : '本月完整榜单'}</a></li>
         <li><a href={localizedPath('/digest/', locale)}>{isEn ? 'Daily AI Digest' : 'AI 精选动态'}</a></li>
         <li><a href={localizedPath('/models/', locale)}>{isEn ? 'AI Model Leaderboard' : '大模型实测榜'}</a></li>
+        <li><a href={localizedPath('/models/compare/', locale)}>{isEn ? 'Model Compare & API Cost' : '模型对比与 API 成本计算'}</a></li>
+        <li><a href={localizedPath('/prompts/', locale)}>{isEn ? 'Verified Prompts Library' : '可复现提示词库'}</a></li>
         <li><a href={localizedPath('/topics/', locale)}>{isEn ? 'Curated AI Topics' : 'AI 实践主题索引'}</a></li>
         {watchlists.length > 0 && (
           <li><a href={localizedPath('/watchlist/', locale)}>{isEn ? 'Weekly Watchlist' : '本周新晋观察名单'}</a></li>
@@ -52,8 +54,8 @@ const { site, latestIssue, watchlists } = getDataset();
         <li><a href={site.curator.xUrl} target="_blank" rel="noopener noreferrer">X / Twitter ({site.curator.xHandle})</a></li>
         <li><a href={site.curator.websiteUrl} target="_blank" rel="noopener noreferrer">{isEn ? 'Oliver Personal Site (of2088.top)' : 'Oliver 个人站 (of2088.top)'}</a></li>
         <li><a href={`mailto:${site.curator.email}`}>{isEn ? `Contact & Corrections (${site.curator.email})` : `联系与纠错 (${site.curator.email})`}</a></li>
-        <li><a href={isEn ? '/en/digest/rss.xml' : '/digest/rss.xml'}>{isEn ? 'Daily Digest RSS (/en/digest/rss.xml)' : '每日精选 RSS (/digest/rss.xml)'}</a></li>
-        <li><a href={isEn ? '/en/rss.xml' : '/rss.xml'}>{isEn ? 'Leaderboard RSS (/en/rss.xml)' : '月榜 RSS 订阅 (/rss.xml)'}</a></li>
+        <li><a href={isEn ? '/en/digest/rss.xml' : '/digest/rss.xml'} data-track-event="rss_click" data-track-target="digest-rss">{isEn ? 'Daily Digest RSS (/en/digest/rss.xml)' : '每日精选 RSS (/digest/rss.xml)'}</a></li>
+        <li><a href={isEn ? '/en/rss.xml' : '/rss.xml'} data-track-event="rss_click" data-track-target="leaderboard-rss">{isEn ? 'Leaderboard RSS (/en/rss.xml)' : '月榜 RSS 订阅 (/rss.xml)'}</a></li>
         <li><a href="/llms.txt">{isEn ? 'AI Search Index (/llms.txt)' : 'AI 检索索引 (/llms.txt)'}</a></li>
         <li><a href={isEn ? '/' : '/en/'}>{isEn ? '中文版 (allin2088.com)' : 'English Edition (/en/)'}</a></li>
       </ul>
@@ -99,8 +101,17 @@ const { site, latestIssue, watchlists } = getDataset();
       }
     } catch {}
 
-    const method = alreadyCounted ? 'GET' : 'POST';
-    fetch('/api/visits', { method, credentials: 'same-origin', cache: 'no-store' })
+    fetch('/api/visits', {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        path: location.pathname,
+        referrer: document.referrer || '',
+        countSiteVisit: !alreadyCounted,
+      }),
+    })
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!data || !Number.isInteger(data.today) || data.today < 0 || !Number.isInteger(data.total) || data.total < 0) {
@@ -109,7 +120,7 @@ const { site, latestIssue, watchlists } = getDataset();
         const fmt = new Intl.NumberFormat(el.dataset.locale === 'en' ? 'en-US' : 'zh-CN');
         el.textContent = `${el.dataset.labelToday || 'Today'} ${fmt.format(data.today)} · ${el.dataset.labelTotal || 'Total'} ${fmt.format(data.total)}`;
         el.hidden = false;
-        if (method === 'POST') {
+        if (data.counted) {
           try {
             sessionStorage.setItem(dayKey, typeof data.day === 'string' ? data.day : shanghaiDay);
             sessionStorage.setItem(tsKey, String(Date.now()));
@@ -117,6 +128,57 @@ const { site, latestIssue, watchlists } = getDataset();
         }
       })
       .catch(() => {});
+
+    const track = (eventName, target) => {
+      try {
+        const body = JSON.stringify({ event: eventName, target: String(target || location.pathname).slice(0, 96) });
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon('/api/events', new Blob([body], { type: 'text/plain' }));
+        } else {
+          fetch('/api/events', {
+            method: 'POST',
+            credentials: 'same-origin',
+            keepalive: true,
+            headers: { 'Content-Type': 'application/json' },
+            body,
+          }).catch(() => {});
+        }
+      } catch {}
+    };
+    window.__allinTrack = track;
+
+    document.addEventListener('click', (e) => {
+      const target = e.target instanceof Element ? e.target : null;
+      if (!target) return;
+
+      const trackedEl = target.closest('[data-track-event]');
+      if (trackedEl instanceof HTMLElement) {
+        const ev = trackedEl.dataset.trackEvent;
+        if (ev) track(ev, trackedEl.dataset.trackTarget || location.pathname);
+        return;
+      }
+
+      const copyBtn = target.closest('[data-copy-prompt]');
+      if (copyBtn instanceof HTMLElement) {
+        track('copy_prompt', copyBtn.dataset.copyTarget || location.pathname);
+        return;
+      }
+
+      const extLink = target.closest('a[target="_blank"]');
+      if (extLink instanceof HTMLAnchorElement && extLink.href) {
+        try {
+          const u = new URL(extLink.href);
+          if (u.origin !== location.origin) {
+            track('outbound_click', u.hostname.replace(/^www\./, ''));
+          }
+        } catch {}
+      }
+    });
+
+    window.addEventListener('allin2088:access-change', (e) => {
+      const mode = e && e.detail && e.detail.mode ? e.detail.mode : 'all';
+      if (mode === 'cn-direct') track('access_mode_switch', 'cn-direct');
+    });
   })();
 </script>
 

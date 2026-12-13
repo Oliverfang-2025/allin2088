@@ -1,0 +1,481 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import TestedSeal from '@/components/TestedSeal.astro';
+import { getDataset } from '@/lib/data';
+import { padRank } from '@/lib/format';
+import {
+  localizedPath,
+  pickPersonCopy,
+  pickSnippetCopy,
+  pickTopicCopy,
+  type Locale,
+} from '@/lib/i18n';
+import { buildAlternateUrls, buildPromptsFaqs, buildPromptsJsonLd } from '@/lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isEn = locale === 'en';
+const { site, promptLibrary, topics, latestIssue } = getDataset();
+
+const visiblePrompts = isEn ? promptLibrary.filter((item) => item.enReady) : promptLibrary;
+const authorIds = new Set(visiblePrompts.map((p) => p.profile.person.id));
+const testedPromptsCount = visiblePrompts.filter((p) => p.hasFieldTest).length;
+const totalReproductions = [...authorIds].reduce(
+  (sum, id) => sum + (visiblePrompts.find((p) => p.profile.person.id === id)?.profile.reproductionCount ?? 0),
+  0
+);
+
+const indexableTopics = topics.filter((t) => (isEn ? t.enIndexable : t.isIndexable));
+const topicCountMap = new Map<string, number>(
+  indexableTopics.map((t) => [t.slug, visiblePrompts.filter((p) => p.topicSlugs.includes(t.slug)).length])
+);
+
+const zhIndexable = promptLibrary.length >= 3;
+const enIndexable = promptLibrary.filter((item) => item.enReady).length >= 3;
+const isNoindex = isEn ? !enIndexable : !zhIndexable;
+const alternateUrls = buildAlternateUrls('/prompts/', site.domain, zhIndexable, enIndexable);
+
+const breadcrumbs = [
+  { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
+  { name: isEn ? 'Prompts Library' : '实战提示词库', path: localizedPath('/prompts/', locale) },
+];
+const faqs = buildPromptsFaqs(visiblePrompts.length, authorIds.size, locale);
+const jsonLd = buildPromptsJsonLd(site, visiblePrompts, breadcrumbs, faqs, locale);
+
+const hasCjk = (text: string) => /[\u4e00-\u9fff]/.test(text);
+const origin = site.domain.replace(/\/$/, '');
+const pageBaseUrl = `${origin}${localizedPath('/prompts/', locale)}`;
+
+const title = isEn
+  ? 'Verified AI Prompts & Coding Agent Workflows'
+  : '可复现 AI 实战提示词与工作流库';
+const description = isEn
+  ? `Copy ${visiblePrompts.length} verified AI prompts, AGENTS.md audit templates, and coding agent commands from ${authorIds.size} ranked builders—every entry backed by primary links and third-party reproductions.`
+  : `汇集 AI实践榜 ${authorIds.size} 位上榜实战者公开验证的 ${visiblePrompts.length} 条可复制提示词、AGENTS.md 审计指令与 Coding Agent 命令，按主题筛选并全部附原始出处与复现证据。`;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  locale={locale}
+  ogImage={isEn ? '/og/en/prompts.png' : '/og/prompts.png'}
+  robots={isNoindex ? 'noindex, follow' : 'index, follow'}
+  jsonLd={jsonLd}
+  alternateUrls={alternateUrls}
+>
+  <nav class="breadcrumb" aria-label={isEn ? 'Breadcrumb' : '面包屑导航'}>
+    <a href={localizedPath('/', locale)}>{isEn ? 'Leaderboard' : '本月榜单'}</a>
+    <span class="breadcrumb-sep">/</span>
+    <span>{isEn ? 'Prompts Library' : '实战提示词库'}</span>
+  </nav>
+
+  <section class="masthead surface-card rule-top-navy">
+    <div class="m-left">
+      <div class="meta-row num">
+        <span class="code-badge">EVIDENCE-BOUND PROMPTS · {latestIssue.id}</span>
+        <span>{isEn ? `${visiblePrompts.length} Verified Artifacts` : `共 ${visiblePrompts.length} 条可复制原件`}</span>
+        <span>· {isEn ? `${authorIds.size} Ranked Builders` : `来自 ${authorIds.size} 位上榜实战者`}</span>
+      </div>
+      <h1>{isEn ? 'Verified AI Prompts & Coding Agent Workflows' : '可复现 AI 实战提示词与工作流库'}</h1>
+      <p class="hero-lead">
+        {isEn
+          ? `Every prompt and CLI command below is extracted directly from ${authorIds.size} ranked practitioners on the AI Practitioners Index—paired with primary source threads, ${totalReproductions} documented reproductions, and one-click copy.`
+          : `本站绝不收录无出处的拼凑提示词。以下 ${visiblePrompts.length} 条完整提示词与安装命令全部取自 ${authorIds.size} 位上榜实战者的公开原帖或仓库，支持按主题筛选、一键复制并直查原始证据与 ${totalReproductions} 条社区复现记录。`}
+      </p>
+    </div>
+
+    <div class="m-metrics">
+      <div class="m-cell">
+        <span class="m-lbl">{isEn ? 'Verified Prompts' : '可复制提示词'}</span>
+        <span class="m-val num">{visiblePrompts.length}</span>
+      </div>
+      <div class="m-cell m-seal">
+        <span class="m-lbl">{isEn ? 'Field-Tested Authors' : '精选实测作者来源'}</span>
+        <span class="m-val num">{testedPromptsCount}</span>
+      </div>
+      <div class="m-cell">
+        <span class="m-lbl">{isEn ? 'Ranked Authors' : '入库实践者'}</span>
+        <span class="m-val num">{authorIds.size}</span>
+      </div>
+      <div class="m-cell">
+        <span class="m-lbl">{isEn ? 'Models Compare' : '配套选型工具'}</span>
+        <a href={localizedPath('/models/compare/', locale)} class="m-tool-link">
+          {isEn ? 'Cost Calculator →' : '模型对比计算 →'}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="prompts-board"
+    data-prompts-board
+    data-locale={locale}
+    data-unit-label={isEn ? 'prompts' : '条提示词'}
+  >
+    <div class="board-toolbar">
+      <div class="filter-group" role="group" aria-label={isEn ? 'Topic filters' : '按主题筛选'}>
+        <button type="button" class="filter-btn is-active" data-p-topic="all" aria-pressed="true">
+          <span>{isEn ? 'All' : '全部'}</span><span class="f-cnt num">{visiblePrompts.length}</span>
+        </button>
+        {indexableTopics.map((topic) => {
+          const cnt = topicCountMap.get(topic.slug) ?? 0;
+          if (cnt === 0) return null;
+          return (
+            <button type="button" class="filter-btn" data-p-topic={topic.slug} aria-pressed="false">
+              <span>{pickTopicCopy(topic, locale).name}</span><span class="f-cnt num">{cnt}</span>
+            </button>
+          );
+        })}
+        <button type="button" class="filter-btn" data-p-tested="1" aria-pressed="false">
+          <span>{isEn ? 'Field-Tested Only' : '仅精选实测作者'}</span><span class="f-cnt num">{testedPromptsCount}</span>
+        </button>
+      </div>
+
+      <div class="toolbar-right">
+        <label class="search-field">
+          <span class="sr-only">{isEn ? 'Search prompts or authors' : '搜索提示词或作者'}</span>
+          <input
+            type="search"
+            class="search-input"
+            placeholder={isEn ? 'Search prompt, author, command...' : '搜索关键词、提示词或实践者...'}
+            data-p-search
+          />
+        </label>
+        <span class="res-count num" data-p-count>{visiblePrompts.length} / {visiblePrompts.length} {isEn ? 'prompts' : '条提示词'}</span>
+      </div>
+    </div>
+
+    <div class="prompt-cards" data-p-list>
+      {visiblePrompts.map((item, idx) => {
+        const pCopy = pickPersonCopy(item.profile.person, locale);
+        const sCopy = pickSnippetCopy(item.snippet, locale);
+        const rank = item.profile.latestEntry?.rank;
+        const matchedTopics = indexableTopics.filter((t) => item.topicSlugs.includes(t.slug));
+        const searchIndex = [
+          sCopy.title,
+          item.snippet.title,
+          pCopy.name,
+          item.profile.person.handle,
+          item.snippet.code.slice(0, 260),
+          ...matchedTopics.map((t) => `${t.name} ${t.nameEn}`),
+        ]
+          .join(' ')
+          .toLowerCase();
+        const codeId = `lib-prompt-code-${idx}`;
+        const permalink = `${pageBaseUrl}#${item.anchorId}`;
+        const isOrigCn = isEn && hasCjk(item.snippet.code);
+
+        return (
+          <article
+            id={item.anchorId}
+            class="prompt-card surface-card"
+            data-prompt-card
+            data-topics={item.topicSlugs.join(',')}
+            data-tested={item.hasFieldTest ? '1' : '0'}
+            data-search={searchIndex}
+          >
+            <div class="pc-head">
+              <div class="pc-meta-left">
+                <span class="navy-badge num">#{String(idx + 1).padStart(2, '0')}</span>
+                <a href={localizedPath(`/people/${item.profile.person.id}/`, locale)} class="pc-author">
+                  {pCopy.name}
+                </a>
+                <span class="pc-handle num">{item.profile.person.handle}</span>
+                {rank && (
+                  <span class="code-badge num">
+                    {isEn ? `Rank #${padRank(rank)}` : `总榜 #${padRank(rank)}`}
+                  </span>
+                )}
+                {item.hasFieldTest && <TestedSeal tested={true} size="sm" locale={locale} />}
+              </div>
+
+              <div class="pc-actions">
+                <a
+                  href={item.snippet.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pc-src num"
+                >
+                  {isEn ? 'Original Post ↗' : '原始出处 ↗'}
+                </a>
+                <button
+                  type="button"
+                  class="btn-outline pc-link-btn"
+                  data-copy-permalink={permalink}
+                  data-track-event="copy_share_link"
+                  data-track-target={`prompt:${item.anchorId}`}
+                >
+                  {isEn ? 'Link' : '链接'}
+                </button>
+                <button
+                  type="button"
+                  class="btn-primary pc-copy-btn"
+                  data-copy-prompt
+                  data-copy-target={codeId}
+                  data-copied-label={isEn ? 'Copied ✓' : '已复制 ✓'}
+                  data-failed-label={isEn ? 'Select manually' : '请手动选中复制'}
+                >
+                  {isEn ? 'Copy Prompt' : '一键复制'}
+                </button>
+              </div>
+            </div>
+
+            <div class="pc-title-row">
+              <h2 class="pc-title">{sCopy.title}</h2>
+              {isOrigCn && <span class="tag-chip">{isEn ? 'Original Chinese Prompt' : '中文原文'}</span>}
+            </div>
+
+            <pre class="pc-code" id={codeId}><code>{item.snippet.code}</code></pre>
+
+            <div class="pc-foot">
+              <div class="pc-topics">
+                {matchedTopics.map((t) => (
+                  <a href={localizedPath(`/topics/${t.slug}/`, locale)} class="topic-pill">
+                    # {pickTopicCopy(t, locale).name}
+                  </a>
+                ))}
+              </div>
+              <div class="pc-dossier-links num">
+                {item.profile.reproductionCount > 0 && (
+                  <span class="repro-pill">
+                    {isEn ? `${item.profile.reproductionCount} Reproductions` : `${item.profile.reproductionCount} 条第三方复现`}
+                  </span>
+                )}
+                <a href={`${localizedPath(`/people/${item.profile.person.id}/`, locale)}#prompts`} class="dossier-link">
+                  {isEn ? 'Full Builder Dossier & Evidence →' : '查看作者完整档案与证据 →'}
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="empty-state surface-card" data-p-empty hidden>
+      <p>{isEn ? 'No prompts match your current filter.' : '当前筛选条件下没有匹配的提示词。'}</p>
+      <button type="button" class="btn-outline" data-p-reset>{isEn ? 'Reset Filters' : '重置筛选'}</button>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="section-header">
+      <h2>{isEn ? 'Prompts Library FAQ' : '关于实战提示词库的常见问题'}</h2>
+      <span class="section-meta">PRIMARY PROVENANCE · ZERO ANONYMOUS FLUFF</span>
+    </div>
+    <div class="faq-grid">
+      {faqs.map((item) => (
+        <article class="faq-card surface-card">
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const board = document.querySelector('[data-prompts-board]');
+    if (!board) return;
+    const isEn = board.dataset.locale === 'en';
+    const cards = Array.from(board.querySelectorAll('[data-prompt-card]'));
+    const topicBtns = Array.from(board.querySelectorAll('[data-p-topic]'));
+    const testedBtn = board.querySelector('[data-p-tested]');
+    const searchInput = board.querySelector('[data-p-search]');
+    const countEl = board.querySelector('[data-p-count]');
+    const emptyEl = board.querySelector('[data-p-empty]');
+    const resetBtn = board.querySelector('[data-p-reset]');
+
+    let activeTopic = 'all';
+    let testedOnly = false;
+    let query = '';
+
+    function apply() {
+      let visible = 0;
+      for (const card of cards) {
+        const topics = (card.getAttribute('data-topics') || '').split(',').filter(Boolean);
+        const isTested = card.getAttribute('data-tested') === '1';
+        const hay = card.getAttribute('data-search') || '';
+        const okTopic = activeTopic === 'all' || topics.includes(activeTopic);
+        const okTested = !testedOnly || isTested;
+        const okQuery = !query || hay.includes(query);
+        const show = okTopic && okTested && okQuery;
+        card.hidden = !show;
+        if (show) visible++;
+      }
+      if (countEl) countEl.textContent = `${visible} / ${cards.length} ${board.dataset.unitLabel || '条提示词'}`;
+      if (emptyEl) emptyEl.hidden = visible > 0;
+    }
+
+    topicBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTopic = btn.getAttribute('data-p-topic') || 'all';
+        topicBtns.forEach((b) => {
+          const act = b === btn;
+          b.classList.toggle('is-active', act);
+          b.setAttribute('aria-pressed', String(act));
+        });
+        apply();
+      });
+    });
+
+    testedBtn?.addEventListener('click', () => {
+      testedOnly = !testedOnly;
+      testedBtn.classList.toggle('is-active', testedOnly);
+      testedBtn.setAttribute('aria-pressed', String(testedOnly));
+      apply();
+    });
+
+    searchInput?.addEventListener('input', (e) => {
+      query = (e.target.value || '').trim().toLowerCase();
+      apply();
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      activeTopic = 'all';
+      testedOnly = false;
+      query = '';
+      if (searchInput) searchInput.value = '';
+      topicBtns.forEach((b) => {
+        const act = b.getAttribute('data-p-topic') === 'all';
+        b.classList.toggle('is-active', act);
+        b.setAttribute('aria-pressed', String(act));
+      });
+      testedBtn?.classList.remove('is-active');
+      testedBtn?.setAttribute('aria-pressed', 'false');
+      apply();
+    });
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+
+    board.querySelectorAll('[data-copy-prompt]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const el = targetId ? document.getElementById(targetId) : null;
+        if (!el) return;
+        const orig = btn.textContent || '';
+        try {
+          await copyText(el.textContent || '');
+          btn.textContent = btn.getAttribute('data-copied-label') || (isEn ? 'Copied ✓' : '已复制 ✓');
+        } catch {
+          btn.textContent = btn.getAttribute('data-failed-label') || (isEn ? 'Select manually' : '请手动选中复制');
+        }
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      });
+    });
+
+    board.querySelectorAll('[data-copy-permalink]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const url = btn.getAttribute('data-copy-permalink') || '';
+        if (!url) return;
+        const orig = btn.textContent || '';
+        try {
+          await copyText(url);
+          btn.textContent = isEn ? 'Copied ✓' : '已复制 ✓';
+        } catch {
+          btn.textContent = isEn ? 'Failed' : '失败';
+        }
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  })();
+</script>
+
+<style>
+  .masthead { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(280px, 1fr); gap: 22px; padding: 22px 24px; margin-bottom: 20px; }
+  .m-left { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .m-left h1 { font-size: 27px; line-height: 1.24; }
+  .m-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: center; }
+  .m-cell { display: flex; flex-direction: column; padding: 10px 14px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp); min-width: 0; }
+  .m-seal { background: var(--seal-vermilion-bg); border-color: var(--seal-vermilion-border); }
+  .m-lbl { font-size: 11.5px; color: var(--ink-muted); margin-bottom: 2px; }
+  .m-seal .m-lbl, .m-seal .m-val { color: var(--seal-vermilion); }
+  .m-val { font-size: 22px; font-weight: 700; line-height: 1.15; }
+  .m-tool-link { font-size: 13px; font-weight: 700; color: var(--navy-authority); margin-top: 2px; }
+
+  .prompts-board { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+  .board-toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 14px; background: var(--paper-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp);
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; min-height: 32px;
+    background: var(--paper-canvas); border: 1px solid var(--border-hairline); border-radius: var(--radius-sharp);
+    font-size: 12.5px; font-weight: 500; color: var(--ink-secondary); cursor: pointer; white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--navy-authority); color: var(--navy-authority); }
+  .filter-btn.is-active { background: var(--navy-authority); border-color: var(--navy-authority); color: #fff; font-weight: 600; }
+  .f-cnt { font-size: 11px; opacity: 0.78; }
+  .toolbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .search-input {
+    min-height: 34px; width: 230px; max-width: 100%; padding: 5px 10px;
+    background: var(--paper-canvas); border: 1px solid var(--border-medium); border-radius: var(--radius-sharp); font-size: 13px;
+  }
+  .search-input:focus { outline: none; border-color: var(--navy-authority); background: var(--paper-surface); }
+  .res-count { font-size: 12px; color: var(--ink-muted); white-space: nowrap; }
+
+  .prompt-cards { display: flex; flex-direction: column; gap: 16px; }
+  .prompt-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 24px; }
+  .pc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .pc-meta-left { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pc-author { font-weight: 700; font-size: 15px; color: var(--ink-primary); }
+  .pc-author:hover { color: var(--navy-authority); }
+  .pc-handle { font-size: 12.5px; color: var(--ink-muted); }
+  .pc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pc-src { font-size: 12px; color: var(--ink-secondary); margin-right: 4px; }
+  .pc-link-btn, .pc-copy-btn { min-height: 32px; padding: 4px 12px; font-size: 12.5px; }
+
+  .pc-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pc-title { font-size: 18px; line-height: 1.32; }
+  .pc-code {
+    margin: 0; padding: 14px 16px; background: var(--paper-canvas);
+    border: 1px solid var(--border-hairline); border-left: 3px solid var(--navy-authority);
+    border-radius: var(--radius-sharp); font: 13px/1.62 var(--font-mono); color: var(--ink-primary);
+    white-space: pre-wrap; word-break: break-word; overflow-x: auto; max-height: 340px;
+  }
+
+  .pc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 4px; border-top: 1px solid var(--border-hairline); }
+  .pc-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+  .topic-pill {
+    padding: 2px 8px; background: var(--navy-tint); border: 1px solid rgba(11, 45, 82, 0.16);
+    border-radius: var(--radius-sharp); font-size: 12px; font-weight: 600; color: var(--navy-authority);
+  }
+  .topic-pill:hover { background: var(--navy-authority); color: #fff; text-decoration: none; }
+  .pc-dossier-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12px; }
+  .repro-pill { color: var(--delta-up); font-weight: 700; }
+  .dossier-link { font-weight: 600; color: var(--navy-authority); }
+
+  .empty-state { padding: 36px 20px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; color: var(--ink-secondary); }
+  .sec { margin-bottom: 12px; }
+  .faq-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .faq-card { padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .faq-card h3 { font: 700 15px/1.4 var(--font-sans); }
+  .faq-card p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.65; }
+
+  @media (max-width: 980px) {
+    .masthead, .faq-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .masthead, .prompt-card { padding: 16px; }
+    .m-left h1 { font-size: 22px; }
+    .search-input { width: 100%; }
+    .toolbar-right { width: 100%; }
+  }
+</style>

@@ -48,13 +48,36 @@ export const GET: APIRoute = ({ site }) => {
   ];
 
   if (ds.models) {
+    const modelsIndexable = ds.models.entries.length >= 3;
     pairs.push({
       zhPath: '/models/',
       lastmod: ds.models.capturedDate,
-      zhIndexable: ds.models.entries.length >= 3,
+      zhIndexable: modelsIndexable,
       enIndexable: ds.enReadiness.models,
     });
+    pairs.push({
+      zhPath: '/models/compare/',
+      lastmod: ds.models.capturedDate,
+      zhIndexable: modelsIndexable,
+      enIndexable: ds.enReadiness.models,
+    });
+    for (const m of ds.models.entries) {
+      pairs.push({
+        zhPath: `/models/${m.id}/`,
+        lastmod: ds.models.capturedDate,
+        zhIndexable: modelsIndexable,
+        enIndexable: ds.enReadiness.models,
+      });
+    }
   }
+
+  const enPromptCount = ds.promptLibrary.filter((item) => item.enReady).length;
+  pairs.push({
+    zhPath: '/prompts/',
+    lastmod: siteLastmod,
+    zhIndexable: ds.promptLibrary.length >= 3,
+    enIndexable: enPromptCount >= 3,
+  });
 
   if (ds.digest) {
     pairs.push({

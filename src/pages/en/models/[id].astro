@@ -1,0 +1,21 @@
+---
+import ModelDetailView from '@/components/views/ModelDetailView.astro';
+import { getDataset } from '@/lib/data';
+import type { ModelEntry } from '@/lib/schema';
+
+export function getStaticPaths() {
+  const { models } = getDataset();
+  return (models?.entries ?? []).map((model) => ({
+    params: { id: model.id },
+    props: { model },
+  }));
+}
+
+interface Props {
+  model: ModelEntry;
+}
+
+const { model } = Astro.props;
+---
+
+<ModelDetailView model={model} locale="en" />

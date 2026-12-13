@@ -158,10 +158,15 @@ if (site.seo?.indexNowKey) {
 const ogFiles = [
   'og/default.png', 'og/en/default.png',
   'og/models.png', 'og/en/models.png',
+  'og/models-compare.png', 'og/en/models-compare.png',
+  'og/prompts.png', 'og/en/prompts.png',
   'og/digest.png', 'og/en/digest.png',
 ];
 for (const p of people) {
   ogFiles.push(`og/people/${p.id}.png`, `og/en/people/${p.id}.png`);
+}
+for (const m of models?.entries ?? []) {
+  ogFiles.push(`og/models/${m.id}.png`, `og/en/models/${m.id}.png`);
 }
 for (const issue of issues) {
   ogFiles.push(`og/issues/${issue.id}.png`, `og/en/issues/${issue.id}.png`);
@@ -178,6 +183,8 @@ for (const og of ogFiles) assertValidPng(og);
 const expectedPages = [
   'index.html', 'en/index.html',
   'models/index.html', 'en/models/index.html',
+  'models/compare/index.html', 'en/models/compare/index.html',
+  'prompts/index.html', 'en/prompts/index.html',
   'digest/index.html', 'en/digest/index.html',
   'topics/index.html', 'en/topics/index.html',
   'methodology/index.html', 'en/methodology/index.html',
@@ -186,6 +193,7 @@ const expectedPages = [
   'about/index.html', 'en/about/index.html',
   '404.html',
   ...people.flatMap((p) => [`people/${p.id}/index.html`, `en/people/${p.id}/index.html`]),
+  ...(models?.entries ?? []).flatMap((m) => [`models/${m.id}/index.html`, `en/models/${m.id}/index.html`]),
   ...issues.flatMap((i) => [`issues/${i.id}/index.html`, `en/issues/${i.id}/index.html`]),
   ...topics.flatMap((t) => [`topics/${t.slug}/index.html`, `en/topics/${t.slug}/index.html`]),
   ...watchlists.flatMap((w) => [`watchlist/${w.id}/index.html`, `en/watchlist/${w.id}/index.html`]),
@@ -460,10 +468,37 @@ if (models) {
     }
   }
   const shouldIndexModels = models.entries.length >= 3;
-  for (const u of [`${origin}/models/`, `${origin}/en/models/`]) {
-    if (shouldIndexModels && !sitemapEntries.has(u)) errors.push(`dist/sitemap.xml 缺少模型榜页面: ${u}`);
-    if (!shouldIndexModels && sitemapEntries.has(u)) errors.push(`dist/sitemap.xml 不得收录条目不足的模型榜页面: ${u}`);
+  for (const u of [
+    `${origin}/models/`,
+    `${origin}/en/models/`,
+    `${origin}/models/compare/`,
+    `${origin}/en/models/compare/`,
+    ...models.entries.flatMap((m) => [`${origin}/models/${m.id}/`, `${origin}/en/models/${m.id}/`]),
+  ]) {
+    if (shouldIndexModels && !sitemapEntries.has(u)) errors.push(`dist/sitemap.xml 缺少模型相关页面: ${u}`);
+    if (!shouldIndexModels && sitemapEntries.has(u)) errors.push(`dist/sitemap.xml 不得收录条目不足的模型页面: ${u}`);
   }
+}
+
+const totalPromptSnippets = people.reduce((sum, p) => sum + (p.promptSnippets?.length ?? 0), 0);
+const enPromptSnippets = people
+  .filter((p) => hasCompletePersonEn(p))
+  .reduce((sum, p) => sum + (p.promptSnippets?.length ?? 0), 0);
+if (totalPromptSnippets >= 3) {
+  const promptsHtml = fs.readFileSync(path.join(distDir, 'prompts/index.html'), 'utf-8');
+  const renderedZh = (promptsHtml.match(/<article\b[^>]*\bdata-prompt-card\b/g) ?? []).length;
+  if (renderedZh !== totalPromptSnippets) {
+    errors.push(`dist/prompts/index.html 渲染提示词卡片数 (${renderedZh}) 与预期 (${totalPromptSnippets}) 不一致`);
+  }
+  if (!sitemapEntries.has(`${origin}/prompts/`)) errors.push(`dist/sitemap.xml 缺少提示词库页面: ${origin}/prompts/`);
+}
+if (enPromptSnippets >= 3) {
+  const enPromptsHtml = fs.readFileSync(path.join(distDir, 'en/prompts/index.html'), 'utf-8');
+  const renderedEn = (enPromptsHtml.match(/<article\b[^>]*\bdata-prompt-card\b/g) ?? []).length;
+  if (renderedEn !== enPromptSnippets) {
+    errors.push(`dist/en/prompts/index.html 渲染提示词卡片数 (${renderedEn}) 与预期 (${enPromptSnippets}) 不一致`);
+  }
+  if (!sitemapEntries.has(`${origin}/en/prompts/`)) errors.push(`dist/sitemap.xml 缺少英文提示词库页面: ${origin}/en/prompts/`);
 }
 
 if (digest) {

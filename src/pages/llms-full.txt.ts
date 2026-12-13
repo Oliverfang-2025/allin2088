@@ -97,13 +97,14 @@ export const GET: APIRoute = ({ site }) => {
     lines.push(
       '',
       `## AI Model Leaderboard (Epoch ECI CC BY 4.0 + OpenRouter Live Pricing · ${ds.models.capturedDate})`,
-      `- Canonical URLs: ${origin}/en/models/ | ${origin}/models/`,
+      `- Canonical URLs: ${origin}/en/models/ | ${origin}/models/ | Compare Tool: ${origin}/en/models/compare/ | ${origin}/models/compare/`,
+      `- Prompts Library: ${origin}/en/prompts/ | ${origin}/prompts/ (${ds.promptLibrary.length} verified artifacts)`,
       `- Stats: ${ds.models.stats.totalModels} models (${ds.models.stats.openWeightsCount} open weights, ${ds.models.stats.pricedCount} priced, ${ds.models.stats.chineseLabCount} China labs)`
     );
     for (const m of ds.models.entries.slice(0, 20)) {
       const ci = m.eciCiLow !== null && m.eciCiHigh !== null ? ` [95% CI: ${m.eciCiLow}-${m.eciCiHigh}]` : '';
       const price = m.inputPricePerM !== null && m.outputPricePerM !== null ? `$${m.inputPricePerM}/$${m.outputPricePerM} per 1M` : 'N/A';
-      lines.push(`- #${m.rank} ${m.name} (${m.organization}, ${m.releaseDate ?? 'N/A'}): ECI ${m.eciScore}${ci} | ${m.isOpenWeights ? 'Open Weights' : 'Closed API'} | API ${price} | ${m.sourceUrl}`);
+      lines.push(`- #${m.rank} ${m.name} (${m.organization}, ${m.releaseDate ?? 'N/A'}): ECI ${m.eciScore}${ci} | ${m.isOpenWeights ? 'Open Weights' : 'Closed API'} | API ${price} | Dossier ${origin}/en/models/${m.id}/ | Source ${m.sourceUrl}`);
     }
   }
 

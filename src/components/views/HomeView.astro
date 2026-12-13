@@ -161,7 +161,7 @@ const directAnswer = isEn
               <li>
                 <span class="dm-rank num">#{String(m.rank).padStart(2, '0')}</span>
                 <span class="dm-main">
-                  <strong class="dm-name">{m.name}</strong>
+                  <a href={localizedPath(`/models/${m.id}/`, locale)} class="dm-name dm-link">{m.name}</a>
                   <span class="dm-org">{m.organization}</span>
                 </span>
                 <span class="dm-price num">
@@ -179,8 +179,8 @@ const directAnswer = isEn
                 <li>
                   <span class="dm-rank num">#{String(m.rank).padStart(2, '0')}</span>
                   <span class="dm-main">
-                    <a href={m.cnDirectUrl ?? m.sourceUrl} target="_blank" rel="noopener noreferrer" class="dm-name dm-cn-link">
-                      {m.name} ↗
+                    <a href={localizedPath(`/models/${m.id}/`, locale)} class="dm-name dm-cn-link">
+                      {m.name}
                     </a>
                     <span class="dm-org">{m.organization} · {m.cnDirectLabel ?? '国内直连'}</span>
                   </span>
@@ -194,6 +194,11 @@ const directAnswer = isEn
               ))}
             </ul>
           )}
+          <div class="d-foot">
+            <a href={localizedPath('/models/compare/', locale)} class="d-foot-link">
+              {isEn ? 'Compare Models & Calculate Monthly API Cost →' : '进入模型横向对比与 API 成本计算器 →'}
+            </a>
+          </div>
         </div>
       )}
 
@@ -268,9 +273,10 @@ const directAnswer = isEn
         <span class="w-pill"><i class="wd wd-v"></i>{isEn ? 'Creator Tested +10' : '精选实测 +10'}</span>
       </div>
       <div class="btn-row" style="margin-top: auto; padding-top: 4px;">
-        <a href={localizedPath('/methodology/', locale)} class="btn-primary">{isEn ? 'Read Methodology →' : '查看完整方法论 →'}</a>
+        <a href={localizedPath('/prompts/', locale)} class="btn-primary">{isEn ? 'Browse Verified Prompts →' : '浏览可复现提示词库 →'}</a>
+        <a href={localizedPath('/methodology/', locale)} class="btn-outline">{isEn ? 'Methodology' : '完整方法论'}</a>
         <a href={localizedPath('/archive/', locale)} class="btn-outline">
-          {isEn ? `Monthly Archive (${issues.length})` : `往期月榜存档（${issues.length} 期）`}
+          {isEn ? `Archive (${issues.length})` : `往期存档（${issues.length} 期）`}
         </a>
         <a href={localizedPath(`/issues/${latestIssue.id}/`, locale)} class="btn-outline">
           {isEn ? `${issueCopy.title} Snapshot` : `${issueCopy.title}永久存档`}
@@ -359,6 +365,10 @@ const directAnswer = isEn
   .dm-rank { font-weight: 700; color: var(--ink-muted); }
   .dm-main { display: flex; flex-direction: column; min-width: 0; }
   .dm-name { font-size: 13.5px; color: var(--ink-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dm-link { font-weight: 700; }
+  .dm-link:hover { color: var(--navy-authority); }
+  .d-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-hairline); }
+  .d-foot-link { font-size: 12.5px; font-weight: 600; color: var(--navy-authority); }
   .dm-cn-link { font-weight: 700; color: var(--delta-up); }
   .dm-cn-link:hover { color: var(--navy-authority); }
   .dm-org { font-size: 11.5px; color: var(--ink-muted); }
