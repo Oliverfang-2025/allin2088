@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-15T19:47:36.573Z",
-  "capturedDate": "2026-12-15",
+  "capturedAt": "2026-12-16T11:53:46.729Z",
+  "capturedDate": "2026-12-16",
   "aiSummarized": false,
   "sources": [
     {
@@ -182,6 +182,254 @@
   ],
   "items": [
     {
+      "id": "b9e09e746230010f",
+      "title": "How Deutsche Telekom turns conversation into connection",
+      "originalTitle": null,
+      "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "How Deutsche Telekom turns conversation into connection",
+          "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation."
+        }
+      }
+    },
+    {
+      "id": "269de483d2618517",
+      "title": "预约开启｜华为审核专家 1v1 深度交流，12月23-24日不见不散",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/Z88gIMTaqL8N0EA6z5ec",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "3308c7e7ffe739d7",
+      "title": "Java 近期资讯：JDK 28 进入稳定阶段，JDK 29 专家组成立，MicroProfile、JobRunr 和 JHipster 更新",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/O0Yd1Dw1RZ6Ak4M9NIfC",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "54fa6c51d4f57238",
+      "title": "具身智能爆发，国产算力能否撑起机器人的“虚拟训练场”？",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "engineering",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/ZMwLTJAT6ToRKYfszb2E",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "6df83eacff07d844",
+      "title": "Chrome 154 原生支持响应式 iframe，但开发者还不能删掉旧代码",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/TmI1FHLEsoTdqBrGLrJN",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "6eda834fca0516fd",
+      "title": "阿里云服务域专家解题力如何通过Personal Agent放大｜AICon北京",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/2km9lEg9CQYADjjtV5l1",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents"
+      ]
+    },
+    {
+      "id": "b84ea4c7f761c909",
+      "title": "datasette 1.0a49",
+      "originalTitle": null,
+      "summary": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another table, referenced by a foreign key. The release also…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/16/datasette/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "datasette 1.0a49",
+          "summary": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another table, referenced by a foreign key. The release also…"
+        }
+      }
+    },
+    {
+      "id": "0cefbbe8ec5203cb",
+      "title": "财报CT 发布 Python 零依赖 SDK 与远程免 Key MCP 服务：支持 5,580+ 家 A 股法定财报硬红线核查",
+      "originalTitle": null,
+      "summary": "财报CT（CaibaoCT）是一套面向 A 股上市公司公开财务报告的分析与核查工具。近日，财报CT 发布了 9.0.0 版本，提供基于 Python 标准库的 SDK 和远程 MCP 服务，支持财务风险筛查、同业指标对比及现金流分析等功能。 本次发布的核心亮点包括： 1. 纯 Python 标准库零依赖负向滤网：pip install caibaoct 不引入任何第三方...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504322",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "1448b43cc430df3e",
+      "title": "开源版23.0发布，禅道正式迈向“智能研发工厂”，AI对话和智能体支持编码，工时和需求规模增加按人天记录，表单支持自动保存，看板样式升级",
+      "originalTitle": null,
+      "summary": "大家好，禅道开源版23.0正式发布！本次发布，禅道将AI深度融入研发全流程，正式从研发管理软件升级为智能研发工厂——让AI进入项目每一个环节，让研发更高效，让交付更从容。 在智能研发工厂中，需求阶段即可由AI智能识别需求规模，自动拆解需求、辅助需求评审并完成价值评估，让需求进入研发前更清晰、更可控；研发阶段...",
+      "category": "engineering",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504324",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents",
+        "Open Weights",
+        "Evals"
+      ]
+    },
+    {
+      "id": "336e31b94752a9ae",
+      "title": "Kition 正式亮相！16 个专业编辑器，Film, Photo, Doc, Sheet, Slide, Motion, CAD 等全部开源",
+      "originalTitle": null,
+      "summary": "平时让 AI 改 PPT、Excel 或 PSD，视频，最头疼的就是它总重新生成一份，图层和公式全丢了。Kition 直接把办公（文档/表格/PPT/PDF/白板）、设计（修图/矢量/排版/UI）、视频剪辑、动效、CAD 和 3D 一共 16款专业编辑器 做到一个免费开源的桌面软件里： • 直接改原文件：保留图层、公式、排版，改哪动哪； • 过程全透明...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://my.oschina.net/u/4545365/blog/19839724",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ]
+    },
+    {
+      "id": "4168e29569e5c5da",
+      "title": "别盲目信任你的 Agent，它会不经意“泄露”大模型 API key",
+      "originalTitle": null,
+      "summary": "损失是 40 美元。代价是作者从此不再信任任何「在本地跑 Agent 很方便」的说法。 博客作者 Andrei Sviridov 在 11 月 18 日写了这篇记录。开头是某天醒来收到 OpenAI 的异常活动提醒，登录后台一看，账户超出了限额，欠了 40 美元。他原本只在 100 美元的档位，而且只跑几个小项目，所以损失不大——这笔钱正好够让他意识...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504345",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "435ac77877bc8ec9",
+      "title": "JS 网页全自动翻译 v4.2 发布配套翻译模型",
+      "originalTitle": null,
+      "summary": "两行 js 实现 html 全自动翻译。 无需改动页面、无语言配置文件、无 API Key、对 SEO 友好！ 发布配套模型 GLMMT-1.8B 下载： https://huggingface.co/xnx3/glmmt，他是在腾讯混元 Hy-MT3-1.8B 的权重基础上，进行了扩展调整，扩展了词表及新增了相关的模型权重。 它的目的是以标准 HTTP API 的方式提供调用使用，提供标...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504342",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights",
+        "CLI & SDK"
+      ]
+    },
+    {
       "id": "297804c941d40c1c",
       "title": "AI use is accelerating. So is the gap between companies.",
       "originalTitle": null,
@@ -255,6 +503,30 @@
         "en": {
           "title": "How Meesho lets AI clear low-risk pull requests",
           "summary": "Built with GPT‑6.1 Sol and the Codex SDK, Meesho’s code review system checks for proven bugs and flags higher-risk changes for human review."
+        }
+      }
+    },
+    {
+      "id": "5efddc4eda891ef0",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "originalTitle": null,
+      "summary": "Official update published by Google DeepMind Blog. Open the primary source link to read the full technical details.",
+      "category": "models",
+      "sourceId": "deepmind",
+      "sourceName": "Google DeepMind 博客",
+      "sourceNameEn": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-15",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Gemini Decision 2: A frontier decision model",
+          "summary": "Official update published by Google DeepMind Blog. Open the primary source link to read the full technical details."
         }
       }
     },
@@ -355,63 +627,30 @@
       ]
     },
     {
-      "id": "0805868349d608d9",
-      "title": "AWS 重新推出 Amplify：集成 Postgres、支持智能体部署的全栈平台",
+      "id": "185080442fe29985",
+      "title": "datasette-secrets 0.3a1",
       "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/SwNNoNWJYP9vhbD8xSyW",
-      "access": "cn-direct",
+      "summary": "Release: datasette-secrets 0.3a1 This plugin allows you to manage secrets (API keys and suchlike) directly in the Datasette instance, storing them as encrypted values in your internal.db database. The new release fixes one minor bug and upgrades the UI. Tags: datasette",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/15/datasette-secrets/",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
+      "lang": "en",
+      "region": "global",
       "tags": [
-        "Coding Agents",
         "CLI & SDK"
-      ]
-    },
-    {
-      "id": "0d94e5f5ea26de8b",
-      "title": "OpenAI 突然发布 Skydive！Altman 对标初代 iPhone，这次要改变人类使用电脑的方式",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/NzbQCorNht49SWT6gh4s",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "19ce3d1c25e4f03d",
-      "title": "淘天 SRE Agent：长程任务后训练实践｜AICon北京",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/ojduPqwIxM1HjQeBp1i9",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "datasette-secrets 0.3a1",
+          "summary": "Release: datasette-secrets 0.3a1 This plugin allows you to manage secrets (API keys and suchlike) directly in the Datasette instance, storing them as encrypted values in your internal.db database. The new release fixes one minor bug and upgrades the UI. Tags: datasette"
+        }
+      }
     },
     {
       "id": "1e8315f87ebad291",
@@ -454,44 +693,6 @@
       "lang": "zh",
       "region": "cn",
       "tags": []
-    },
-    {
-      "id": "29a5882c0c71aa6d",
-      "title": "“黄仁勋、扎克伯格不懂AI”，Amodei把硅谷仇恨值拉满了，但他不在乎",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/RPMz84PtrU38XctDIx0E",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "2bca6cb264be8088",
-      "title": "谷歌发布 A2UI 1.0，支持面向智能体界面的双向函数调用",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/ZJuOTw3W2pRUNUqK7XYK",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents"
-      ]
     },
     {
       "id": "3681d10be0013ba1",
@@ -588,6 +789,33 @@
       }
     },
     {
+      "id": "4f2db7d58c6615c9",
+      "title": "datasette-agent-sandbox-sprites 0.1a0",
+      "originalTitle": null,
+      "summary": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags: datasette-agent , datasette , fly , sandboxing",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-15",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "datasette-agent-sandbox-sprites 0.1a0",
+          "summary": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags: datasette-agent , datasette , fly , sandboxing"
+        }
+      }
+    },
+    {
       "id": "4f4689a617c3a404",
       "title": "从云端到终端，Soul、华为云、元汐联合打造AI硬件新方案",
       "originalTitle": null,
@@ -644,6 +872,33 @@
         "en": {
           "title": "Ask HN: How do I stop getting dumber",
           "summary": "My comment on Ask HN: How do I stop getting dumber — Hacker News. Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more). In an interview in the \"Coders at Work\"…"
+        }
+      }
+    },
+    {
+      "id": "9ffe27ef094a6aa3",
+      "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+      "originalTitle": null,
+      "summary": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back in January . I've been looking for ways to add sandboxed…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-15",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+          "summary": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back in January . I've been looking for ways to add sandboxed…"
         }
       }
     },
@@ -796,30 +1051,34 @@
       }
     },
     {
-      "id": "265b0d485b760a49",
-      "title": "「豆包手机」系统级智能体服务已下线",
+      "id": "1369952ebf3f60d6",
+      "title": "Gemini Decision 2 now available on AI Gateway",
       "originalTitle": null,
-      "summary": "12 月 14 日晚 22 点，豆包手机助手下线了系统级智能体服务。涉及努比亚 M153 和 NaviX Ultra 两款机型。两款机上的豆包 App 和语音助手还能正常用，下线的只是「替用户操作手机」那部分。 这件事的标志性在于，被下线的是产品最大的卖点。 2025 年 12 月 1 日，字节跳动发布豆包手机助手技术预览版，和中兴合作推出工程...",
+      "summary": "Gemini Decision 2 from Google is now available on AI Gateway. The model returns Boolean probabilities, choices, and scores instead of generated text for classification, routing, clustering, ranking, and rubric-based scoring. Google reports higher accuracy and lower latency than…",
       "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504303",
-      "access": "cn-direct",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents"
-      ]
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Gemini Decision 2 now available on AI Gateway",
+          "summary": "Gemini Decision 2 from Google is now available on AI Gateway. The model returns Boolean probabilities, choices, and scores instead of generated text for classification, routing, clustering, ranking, and rubric-based scoring. Google reports higher accuracy and lower latency than…"
+        }
+      }
     },
     {
       "id": "3bee7f8c298395c8",
       "title": "QuiverAI Arrow 2.5 and Arrow 2.5 Telos now available on AI Gateway for free",
       "originalTitle": null,
-      "summary": "Arrow 2.5 and Arrow 2.5 Telos from QuiverAI are now available on AI Gateway. Arrow 2.5 is free through Friday, December 18, 2026. Both are preview SVG generation models that take text, images, or existing SVG code as input and return editable vector graphics. Compared with…",
+      "summary": "Arrow 2.5 and Arrow 2.5 Telos from QuiverAI are now available on AI Gateway. Both are preview models that generate, edit, vectorize, and animate SVGs from text, images, or existing SVG code. Arrow 2.5 is free through Friday, December 18, 2026. Both models have a 131K-token…",
       "category": "tools",
       "sourceId": "vercel",
       "sourceName": "Vercel AI & 更新日志",
@@ -835,115 +1094,33 @@
       "i18n": {
         "en": {
           "title": "QuiverAI Arrow 2.5 and Arrow 2.5 Telos now available on AI Gateway for free",
-          "summary": "Arrow 2.5 and Arrow 2.5 Telos from QuiverAI are now available on AI Gateway. Arrow 2.5 is free through Friday, December 18, 2026. Both are preview SVG generation models that take text, images, or existing SVG code as input and return editable vector graphics. Compared with…"
+          "summary": "Arrow 2.5 and Arrow 2.5 Telos from QuiverAI are now available on AI Gateway. Both are preview models that generate, edit, vectorize, and animate SVGs from text, images, or existing SVG code. Arrow 2.5 is free through Friday, December 18, 2026. Both models have a 131K-token…"
         }
       }
     },
     {
-      "id": "546745ba51e2bd22",
-      "title": "DeepSeek V4.1-Flash-1214 发布，强化模型执行长程复杂任务的 CUA 能力",
+      "id": "3c16b35ad8eb0c52",
+      "title": "DeepSeek V4.1 Flash 1214 is now available in Token Pass",
       "originalTitle": null,
-      "summary": "DeepSeek V4.1 Flash 昨晚更新到了 1214 版本（版本号里的 1214 是日期，上一次更新是 1017）。官方网页端、APP 和 API 已经同步换成新模型，调用方式不用改。 根据官方公告，V4.1-Flash-1214 增强了 CUA 能力，也就是 Computer Use Agent。模型可以通过 Agent 框架，在后台使用电脑、读取屏幕信息、完成一系列操作，替用...",
+      "summary": "DeepSeek V4.1 Flash 1214 is now available as a featured model in Vercel Token Pass , with parallel tool calling and a 1M-token context window. If you already use deepseek/deepseek-v4.1-flash , your requests now use the 1214 weights instead of 1017. No configuration changes are…",
       "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504301/deepseek-v4-1-flash-1214",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents",
-        "Open Weights",
-        "CLI & SDK"
-      ]
-    },
-    {
-      "id": "559a75b550a06a37",
-      "title": "国行“Apple 智能”正式上线",
-      "originalTitle": null,
-      "summary": "12 月 15 日，随着 iOS 27.3、iPadOS 27.3 和 macOS Golden Gate 27.3 的更新，苹果推出了首批旨在进一步提升中国用户 iPhone、iPad 和 Mac 体验的 Apple 智能功能。 Apple 智能由 Apple 构建的生成式模型驱动。Apple 与阿里巴巴达成合作，在部分 Apple 智能体验中加入对千问的支持，让中国用户能直接在 Siri、写作工具以...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504304/apple-intelligence-available-to-users-in-china",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents",
-        "Open Weights"
-      ]
-    },
-    {
-      "id": "8b9cb9dda8d80d5e",
-      "title": "OpenAI 推出 Skydive：用语音实时操控电脑、反应速度比之前快 17 倍",
-      "originalTitle": null,
-      "summary": "OpenAI 宣布推出名为 Skydive 的全新 AI 交互助手，用户只需通过语音发出指令，就能让 ChatGPT 代替自己实时操作电脑。 先简单介绍一下 Skydive，它是 OpenAI 为 Mac 版 ChatGPT 桌面应用新增的功能，不是独立软件。你对着它说话或者打字，它就去操作你的电脑——移动鼠标、点按钮、敲键盘、在应用之间来回切换。整个过程...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504313/openai-skydive",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "f3f6ad5ddde4a22e",
-      "title": "qOntology 本体工程平台开源版 V1.1.6 发布：新增场景化模型调用配置，优化数据留存与任务管理体验",
-      "originalTitle": null,
-      "summary": "qOntology 本体工程平台开源版 v1.1.6 正式发布。 本次版本新增系统模型配置功能，支持统一设置默认对话模型和默认向量模型，同时，针对密钥管理、AI 辅助建模及抽取任务管理进行了优化，完善密钥脱敏展示、建模结果保存和任务执行记录，让模型调用与日常使用更加便捷。 产品入口： https://github.com/qiantongtech/qO...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504300",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights",
-        "CLI & SDK"
-      ]
-    },
-    {
-      "id": "062ab09e0119b326",
-      "title": "Preserving human understanding in the age of superintelligence",
-      "originalTitle": null,
-      "summary": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement.",
-      "category": "models",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/index/preserving-human-understanding",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-is-now-available-in-token-pass",
       "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
-      "publishedAt": "2026-12-14",
+      "publishedAt": "2026-12-15",
       "lang": "en",
       "region": "global",
       "tags": [
-        "Research"
+        "Open Weights"
       ],
       "i18n": {
         "en": {
-          "title": "Preserving human understanding in the age of superintelligence",
-          "summary": "OpenAI outlines how it plans to keep AI research under human direction and why it will not pursue full recursive self-improvement."
+          "title": "DeepSeek V4.1 Flash 1214 is now available in Token Pass",
+          "summary": "DeepSeek V4.1 Flash 1214 is now available as a featured model in Vercel Token Pass , with parallel tool calling and a 1M-token context window. If you already use deepseek/deepseek-v4.1-flash , your requests now use the 1214 weights instead of 1017. No configuration changes are…"
         }
       }
     },
@@ -951,7 +1128,7 @@
       "id": "80384df3be303d4c",
       "title": "腾讯混元 / 元宝 开源发布 LIVoice-Simul-4B",
       "originalTitle": "Tencent AI open-weights release: LIVoice-Simul-4B",
-      "summary": "腾讯混元 / 元宝 在 Hugging Face 官方仓库开源发布 tencent/LIVoice-Simul-4B（任务类型：audio-to-audio，社区 Likes 3），点击直达模型权重与技术卡片。",
+      "summary": "腾讯混元 / 元宝 在 Hugging Face 官方仓库开源发布 tencent/LIVoice-Simul-4B（任务类型：audio-to-audio，社区 Likes 10），点击直达模型权重与技术卡片。",
       "category": "models",
       "sourceId": "cn-hf-models",
       "sourceName": "国产大模型官方开源发布",
@@ -969,81 +1146,7 @@
       "i18n": {
         "en": {
           "title": "Tencent AI open-weights release: LIVoice-Simul-4B",
-          "summary": "Official Hugging Face open-weights release tencent/LIVoice-Simul-4B by Tencent AI (audio-to-audio, 3 community likes). Open the model card for weights and specs."
-        }
-      }
-    },
-    {
-      "id": "3d130829cffe16e6",
-      "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
-      "originalTitle": null,
-      "summary": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14) Today's demo is a feature that I just landed but have not yet released in an alpha - \"extract columns\" ( PR here ), which adds a UI to Datasette for refactoring a denormalized table by…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/14/refactoring-tables/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-14",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "CLI & SDK"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14)",
-          "summary": "Refactoring tables in Datasette with \"extract columns\" (Datasette Advent Day 14) Today's demo is a feature that I just landed but have not yet released in an alpha - \"extract columns\" ( PR here ), which adds a UI to Datasette for refactoring a denormalized table by…"
-        }
-      }
-    },
-    {
-      "id": "b578db562ab91744",
-      "title": "sqlite-utils 4.4",
-      "originalTitle": null,
-      "summary": "Release: sqlite-utils 4.4 table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the place of the original. ( #1064 ) That feature was suggested by…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/14/sqlite-utils/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-14",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "sqlite-utils 4.4",
-          "summary": "Release: sqlite-utils 4.4 table.transform() and table.extract() now accept a before_swap= callback. You can use this to inspect or modify the replacement table after the rows have been copied but before it takes the place of the original. ( #1064 ) That feature was suggested by…"
-        }
-      }
-    },
-    {
-      "id": "bd333cb29006a72d",
-      "title": "Quoting Sarah Drasner",
-      "originalTitle": null,
-      "summary": "AI has changed things : it absorbs a lot of the toolchain and FFI/binding friction that kept teams away from targeting WASM, while creating a massive new need for fast, portable sandboxes. [...] You don't need a Google-sized platform team to care anymore. If you're building…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/14/sarah-drasner/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-14",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Quoting Sarah Drasner",
-          "summary": "AI has changed things : it absorbs a lot of the toolchain and FFI/binding friction that kept teams away from targeting WASM, while creating a massive new need for fast, portable sandboxes. [...] You don't need a Google-sized platform team to care anymore. If you're building…"
+          "summary": "Official Hugging Face open-weights release tencent/LIVoice-Simul-4B by Tencent AI (audio-to-audio, 10 community likes). Open the model card for weights and specs."
         }
       }
     },
@@ -1097,106 +1200,6 @@
         "en": {
           "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
           "summary": "DeepSeek V4.1 Flash 1214 is now available on AI Gateway. The December 14 update improves coding, computer use, and multi-step agent workflows. The model supports parallel tool calls, allowing an agent to request several operations in one turn. Compared with Flash 1017, DeepSeek…"
-        }
-      }
-    },
-    {
-      "id": "44f76aa0187c8dc9",
-      "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
-      "originalTitle": null,
-      "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact.",
-      "category": "engineering",
-      "sourceId": "cloudflare",
-      "sourceName": "Cloudflare 工程博客",
-      "sourceNameEn": "Cloudflare Blog",
-      "url": "https://blog.cloudflare.com/terms-and-privacy-policy-update/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-14",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Building for the next era: Updates to Cloudflare’s Privacy Policy and Subscription Agreements",
-          "summary": "AI-driven attacks now move in minutes. We’ve updated our agreements, including to clarify how we power real-time defenses while keeping our customer privacy commitments intact."
-        }
-      }
-    },
-    {
-      "id": "66aa1a1d95e12325",
-      "title": "Vercel Terraform provider supports OIDC token exchange",
-      "originalTitle": null,
-      "summary": "You can now run Terraform against Vercel without storing a long-lived Vercel API token. With version 5.32.1 or later, the Vercel Terraform provider supports exchanging an OIDC token issued to your workload, such as a GitHub Actions job, for a short-lived Vercel access token. To…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/vercel-terraform-provider-supports-oidc-token-exchange",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-14",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "CLI & SDK"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Vercel Terraform provider supports OIDC token exchange",
-          "summary": "You can now run Terraform against Vercel without storing a long-lived Vercel API token. With version 5.32.1 or later, the Vercel Terraform provider supports exchanging an OIDC token issued to your workload, such as a GitHub Actions job, for a short-lived Vercel access token. To…"
-        }
-      }
-    },
-    {
-      "id": "c7705fb4ece042b3",
-      "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
-      "originalTitle": null,
-      "summary": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13) Earlier this year I added the shot-scraper video command to my shot-scraper CLI tool for taking screenshots and interacting with web pages from the terminal. shot-scraper video uses a YAML…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-13",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "CLI & SDK"
-      ],
-      "i18n": {
-        "en": {
-          "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
-          "summary": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13) Earlier this year I added the shot-scraper video command to my shot-scraper CLI tool for taking screenshots and interacting with web pages from the terminal. shot-scraper video uses a YAML…"
-        }
-      }
-    },
-    {
-      "id": "0ffd2143b77aeba6",
-      "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
-      "originalTitle": null,
-      "summary": "Partial differential equations (PDEs) express the laws of nature, which reach us in many forms: written descriptions, sparse measurements, and example solutions. Obtaining PDE solutions from these forms requires experts or large language models (LLMs) to write dedicated code…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.22806",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-13",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Operator Language Model: a world model of PDEs with the precision of numerical solvers",
-          "summary": "Partial differential equations (PDEs) express the laws of nature, which reach us in many forms: written descriptions, sparse measurements, and example solutions. Obtaining PDE solutions from these forms requires experts or large language models (LLMs) to write dedicated code…"
         }
       }
     }
