@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-16T11:53:46.729Z",
-  "capturedDate": "2026-12-16",
+  "capturedAt": "2026-12-17T06:25:36.028Z",
+  "capturedDate": "2026-12-17",
   "aiSummarized": false,
   "sources": [
     {
@@ -182,6 +182,187 @@
   ],
   "items": [
     {
+      "id": "007905605de8c109",
+      "title": "腾讯混元 Hy Image3.5 正式发布：2K 0.2 元一张，从单张出图走向 Agentic 成套创作",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/FtvUuyMoHeWqicIqL840",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-17",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents"
+      ]
+    },
+    {
+      "id": "1eaad3fdd8ccb391",
+      "title": "re:Invent 2026《赛场内外》：从产品验证到 AI 赛场，两位中国 Builder 的 re:Invent 2026 探索之旅",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/video/aAfj7EudEXOOPKdR3RTp",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-17",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "2884cd6a3753dbc4",
+      "title": "训练覆盖 5.64 亿个细胞状态！Google DeepMind 开源生物学大模型，专家却质疑其幻觉问题无法解决",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/s1QOjmA0P1gDeSeh2BiZ",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-17",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ]
+    },
+    {
+      "id": "4b23cea0d2594c30",
+      "title": "继 OpenAI 之后，Google 也押注决策型 AI 模型",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/HgbZ8jHOKNUcQp87RYVs",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-17",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "520718dc3e219b35",
+      "title": "AI 的答案可以变，但业务结果不能失控：生产级 Agent 的六大架构原则",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "engineering",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/rp3Kj2wys3tjSHaHCO4S",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-17",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents"
+      ]
+    },
+    {
+      "id": "235930080b886110",
+      "title": "Herebase AI原生应用后端BaaS平台上线",
+      "originalTitle": null,
+      "summary": "Herebase 是 AI 编程时代的应用后端服务基础设施，可直连十多种数据库方言，涵盖达梦、金仓、GaussDB、GBase、OceanBase 等信创生态，构建业务接口，统一管理身份认证、Functions函数、网关服务、审批流程、存储和 AI Agent 治理。让 Web、App、小程序和 AI Agent共享后端基础服务。 并通过标准 MCP 协议入口，让主流 AI...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504361",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-17",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "237758628fd22890",
+      "title": "微信拒绝与 OpenAI Skydive 共存，若观测到就强制退出登录",
+      "originalTitle": null,
+      "summary": "ChatGPT 新功能 Skydive 上线两天，撞上了第一个硬钉子：微信。 12 月 14 日 OpenAI 发布 Skydive，Mac 版 ChatGPT 的新交互界面，通过语音或文字指令让 AI 直接操作电脑桌面，支持点击、打字、跨应用切换，官方称响应速度最高达旧版的 26 倍。 两天后社交平台上陆续有人反馈：让 Skydive 操作电脑时，微信会被强制退出账...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504363",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-17",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "644c750a33c52116",
+      "title": "95 后男子搭建“AI 一键脱衣”网站非法获利被判刑",
+      "originalTitle": null,
+      "summary": "一份 12 月 9 日披露的刑事判决书，把一个已经运转近两年的黑色产业链摆了出来。湖北省武汉市青山区人民法院判决书显示，章某因制作、贩卖淫秽物品牟利罪，一审被判有期徒刑 7 年，罚金 60 万元。 判决书里的时间线很清楚。章某 1997 年出生，江苏沭阳人。2023 年 7 月，他在技术人员宋某（1995 年出生）的帮助下，搭起了...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504360",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-17",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "620dd4cd8a62a45f",
+      "title": "How Brex is testing Daybreak to speed up security reviews",
+      "originalTitle": null,
+      "summary": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
+      "category": "engineering",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Security"
+      ],
+      "i18n": {
+        "en": {
+          "title": "How Brex is testing Daybreak to speed up security reviews",
+          "summary": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews."
+        }
+      }
+    },
+    {
       "id": "b9e09e746230010f",
       "title": "How Deutsche Telekom turns conversation into connection",
       "originalTitle": null,
@@ -208,15 +389,63 @@
       }
     },
     {
-      "id": "269de483d2618517",
-      "title": "预约开启｜华为审核专家 1v1 深度交流，12月23-24日不见不散",
+      "id": "ec20092f3711ddfa",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
       "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "summary": "Official update published by Google DeepMind Blog. Open the primary source link to read the full technical details.",
       "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/Z88gIMTaqL8N0EA6z5ec",
+      "sourceId": "deepmind",
+      "sourceName": "Google DeepMind 博客",
+      "sourceNameEn": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Advancing frontier cyber defense with Gemini Titanium",
+          "summary": "Official update published by Google DeepMind Blog. Open the primary source link to read the full technical details."
+        }
+      }
+    },
+    {
+      "id": "f2fa605e58ec3ccf",
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "originalTitle": null,
+      "summary": "Official update published by Google DeepMind Blog. Open the primary source link to read the full technical details.",
+      "category": "models",
+      "sourceId": "deepmind",
+      "sourceName": "Google DeepMind 博客",
+      "sourceNameEn": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+          "summary": "Official update published by Google DeepMind Blog. Open the primary source link to read the full technical details."
+        }
+      }
+    },
+    {
+      "id": "0c7a714110cce95e",
+      "title": "OpenAI Skydive刚发就被逆向！GitHub光速6.3k星",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/517519.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -226,15 +455,39 @@
       "tags": []
     },
     {
-      "id": "3308c7e7ffe739d7",
-      "title": "Java 近期资讯：JDK 28 进入稳定阶段，JDK 29 专家组成立，MicroProfile、JobRunr 和 JHipster 更新",
+      "id": "21f8014500f758da",
+      "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
       "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "tools",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+        }
+      }
+    },
+    {
+      "id": "2af6d9bc912c7257",
+      "title": "华为云携手任意门、元汐发布多场景交互AI硬件解决方案",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/O0Yd1Dw1RZ6Ak4M9NIfC",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/517527.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -244,60 +497,184 @@
       "tags": []
     },
     {
-      "id": "54fa6c51d4f57238",
-      "title": "具身智能爆发，国产算力能否撑起机器人的“虚拟训练场”？",
+      "id": "3c7778c1c260bd4c",
+      "title": "Datasette Enrichments (Datasette Advent Day 16)",
       "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "engineering",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/ZMwLTJAT6ToRKYfszb2E",
-      "access": "cn-direct",
+      "summary": "Datasette Enrichments (Datasette Advent Day 16) Datasette Enrichments provides a way to apply row-by-row transformations to a table, for things like Geocoding or extracting data using regular expressions. The latest release adds support for Datasette Agent, so your agent can…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-16",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "6df83eacff07d844",
-      "title": "Chrome 154 原生支持响应式 iframe，但开发者还不能删掉旧代码",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/TmI1FHLEsoTdqBrGLrJN",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-16",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "6eda834fca0516fd",
-      "title": "阿里云服务域专家解题力如何通过Personal Agent放大｜AICon北京",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/2km9lEg9CQYADjjtV5l1",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-16",
-      "lang": "zh",
-      "region": "cn",
+      "lang": "en",
+      "region": "global",
       "tags": [
-        "Coding Agents"
-      ]
+        "Coding Agents",
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Datasette Enrichments (Datasette Advent Day 16)",
+          "summary": "Datasette Enrichments (Datasette Advent Day 16) Datasette Enrichments provides a way to apply row-by-row transformations to a table, for things like Geocoding or extracting data using regular expressions. The latest release adds support for Datasette Agent, so your agent can…"
+        }
+      }
+    },
+    {
+      "id": "53713dc45b5b94ac",
+      "title": "AI迈向持续在线，模思智能发布MOSS-Live 1.1",
+      "originalTitle": null,
+      "summary": "模思智能MOSS正式发布旗下全双工实时交互系统 MOSS-Live 的全新迭代版本 MOSS-Live 1.1",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/517531.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "7ba05cd5e5d14979",
+      "title": "California Brown Pelican",
+      "originalTitle": null,
+      "summary": "California Brown Pelican, in Pillar Point Harbor, CA, US It's bad news that we still have these glorious pelicans on our local beaches at this time of year. Ocean conditions mean food is scarce, and these birds should have returned to the south end of their range for breeding…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/16/sighting-420517649/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "California Brown Pelican",
+          "summary": "California Brown Pelican, in Pillar Point Harbor, CA, US It's bad news that we still have these glorious pelicans on our local beaches at this time of year. Ocean conditions mean food is scarce, and these birds should have returned to the south end of their range for breeding…"
+        }
+      }
+    },
+    {
+      "id": "82ab631d80afb61d",
+      "title": "百曜科技亮出AI虚拟细胞“登月”计划：打造生命科学版EDA",
+      "originalTitle": null,
+      "summary": "AI虚拟细胞有望成为“Bio-EDA”中的核心仿真和预测引擎之一。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/517538.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "8b3ae0f2ad6b9568",
+      "title": "How to use evals to make GitHub Copilot more effective",
+      "originalTitle": null,
+      "summary": "This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared first on The GitHub Blog .",
+      "category": "tools",
+      "sourceId": "github-ai",
+      "sourceName": "GitHub AI & ML 博客",
+      "sourceNameEn": "GitHub AI & ML Blog",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents",
+        "Evals"
+      ],
+      "i18n": {
+        "en": {
+          "title": "How to use evals to make GitHub Copilot more effective",
+          "summary": "This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared first on The GitHub Blog ."
+        }
+      }
+    },
+    {
+      "id": "97b54fc9f57a3373",
+      "title": "xkcd 3338: Internet Friends",
+      "originalTitle": null,
+      "summary": "xkcd 3338: Internet Friends Today's xkcd is beautiful, and worth spending some time with (it's a long one). Via Lobste.rs Tags: internet-history , xkcd , ai , generative-ai , llms",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "xkcd 3338: Internet Friends",
+          "summary": "xkcd 3338: Internet Friends Today's xkcd is beautiful, and worth spending some time with (it's a long one). Via Lobste.rs Tags: internet-history , xkcd , ai , generative-ai , llms"
+        }
+      }
+    },
+    {
+      "id": "abad2c9a071be5b4",
+      "title": "李连杰，已经在用Seedance 2.6了！",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/517567.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "b274f631b75044d1",
+      "title": "Hugging Face Memo Series",
+      "originalTitle": null,
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "tools",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Hugging Face Memo Series",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+        }
+      }
     },
     {
       "id": "b84ea4c7f761c909",
@@ -322,6 +699,30 @@
         "en": {
           "title": "datasette 1.0a49",
           "summary": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another table, referenced by a foreign key. The release also…"
+        }
+      }
+    },
+    {
+      "id": "ebba7d7b1d91adf3",
+      "title": "Advancing frontier cyber defense with Gemini Titanium",
+      "originalTitle": null,
+      "summary": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.",
+      "category": "models",
+      "sourceId": "google-ai",
+      "sourceName": "Google AI 官方博客",
+      "sourceNameEn": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Advancing frontier cyber defense with Gemini Titanium",
+          "summary": "Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense."
         }
       }
     },
@@ -368,66 +769,154 @@
       ]
     },
     {
-      "id": "336e31b94752a9ae",
-      "title": "Kition 正式亮相！16 个专业编辑器，Film, Photo, Doc, Sheet, Slide, Motion, CAD 等全部开源",
+      "id": "18d4f049776febce",
+      "title": "Agent Plugins 1.1 brings portable hooks to agents",
       "originalTitle": null,
-      "summary": "平时让 AI 改 PPT、Excel 或 PSD，视频，最头疼的就是它总重新生成一份，图层和公式全丢了。Kition 直接把办公（文档/表格/PPT/PDF/白板）、设计（修图/矢量/排版/UI）、视频剪辑、动效、CAD 和 3D 一共 16款专业编辑器 做到一个免费开源的桌面软件里： • 直接改原文件：保留图层、公式、排版，改哪动哪； • 过程全透明...",
+      "summary": "Agent Plugins 1.1 is now available, bringing portable hooks to agents. Plugin authors can package hooks alongside skills and MCP server configurations to run checks, supply context, and automate steps across compatible clients. Version 1.1 launches with support in ChatGPT and…",
       "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://my.oschina.net/u/4545365/blog/19839724",
-      "access": "cn-direct",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/agent-plugins-1-1-brings-portable-hooks-to-agents",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-16",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights"
-      ]
-    },
-    {
-      "id": "4168e29569e5c5da",
-      "title": "别盲目信任你的 Agent，它会不经意“泄露”大模型 API key",
-      "originalTitle": null,
-      "summary": "损失是 40 美元。代价是作者从此不再信任任何「在本地跑 Agent 很方便」的说法。 博客作者 Andrei Sviridov 在 11 月 18 日写了这篇记录。开头是某天醒来收到 OpenAI 的异常活动提醒，登录后台一看，账户超出了限额，欠了 40 美元。他原本只在 100 美元的档位，而且只跑几个小项目，所以损失不大——这笔钱正好够让他意识...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504345",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-16",
-      "lang": "zh",
-      "region": "cn",
+      "lang": "en",
+      "region": "global",
       "tags": [
         "Coding Agents",
         "CLI & SDK"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "Agent Plugins 1.1 brings portable hooks to agents",
+          "summary": "Agent Plugins 1.1 is now available, bringing portable hooks to agents. Plugin authors can package hooks alongside skills and MCP server configurations to run checks, supply context, and automate steps across compatible clients. Version 1.1 launches with support in ChatGPT and…"
+        }
+      }
     },
     {
-      "id": "435ac77877bc8ec9",
-      "title": "JS 网页全自动翻译 v4.2 发布配套翻译模型",
+      "id": "446681ef8c5efe44",
+      "title": "HarnessAgent v2 adds durable execution",
       "originalTitle": null,
-      "summary": "两行 js 实现 html 全自动翻译。 无需改动页面、无语言配置文件、无 API Key、对 SEO 友好！ 发布配套模型 GLMMT-1.8B 下载： https://huggingface.co/xnx3/glmmt，他是在腾讯混元 Hy-MT3-1.8B 的权重基础上，进行了扩展调整，扩展了词表及新增了相关的模型权重。 它的目的是以标准 HTTP API 的方式提供调用使用，提供标...",
+      "summary": "The AI SDK’s HarnessAgent v2 is now available, with native support for durable execution. With a durable backend, runs can recover from crashes and transient errors, and sessions can continue across processes. v2 includes adapters for Claude Code, Codex, fx, OpenCode, and Pi…",
       "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504342",
-      "access": "cn-direct",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/harnessagent-v2-durable-execution",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-16",
-      "lang": "zh",
-      "region": "cn",
+      "lang": "en",
+      "region": "global",
       "tags": [
-        "Open Weights",
+        "Coding Agents",
         "CLI & SDK"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "HarnessAgent v2 adds durable execution",
+          "summary": "The AI SDK’s HarnessAgent v2 is now available, with native support for durable execution. With a durable backend, runs can recover from crashes and transient errors, and sessions can continue across processes. v2 includes adapters for Claude Code, Codex, fx, OpenCode, and Pi…"
+        }
+      }
+    },
+    {
+      "id": "5f9ed9728d5f8b83",
+      "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+      "originalTitle": null,
+      "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies.",
+      "category": "engineering",
+      "sourceId": "cloudflare",
+      "sourceName": "Cloudflare 工程博客",
+      "sourceNameEn": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "You can't leak an OIDC token your Worker never sees: OIDC bindings for Workers",
+          "summary": "Authenticate Workers to AWS, Google Cloud, Anthropic, and OpenAI with zero static keys, and without exposing OIDC JWTs or short-lived access tokens to your code, logs, or dependencies."
+        }
+      }
+    },
+    {
+      "id": "72adb62935f4544a",
+      "title": "TypeSafe AI's Jev 1.16 50% off on AI Gateway",
+      "originalTitle": null,
+      "summary": "Jev 1.16 from TypeSafe AI is now available on AI Gateway, with improved image and long-context handling. The model is 50% off through December 31, 2026. Pay $0.021 per million input tokens during the 50% off period , with output free. Jev 1.16 supports Zero Data Retention and…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/typesafe-ais-jev-1-16-now-available-on-ai-gateway",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "TypeSafe AI's Jev 1.16 50% off on AI Gateway",
+          "summary": "Jev 1.16 from TypeSafe AI is now available on AI Gateway, with improved image and long-context handling. The model is 50% off through December 31, 2026. Pay $0.021 per million input tokens during the 50% off period , with output free. Jev 1.16 supports Zero Data Retention and…"
+        }
+      }
+    },
+    {
+      "id": "75399c6fa598ff22",
+      "title": "Gemini Live 1 and Gemini Live Duplex 1 now available on AI Gateway",
+      "originalTitle": null,
+      "summary": "Gemini Live 1 and Gemini Live Duplex 1 from Google are now available on AI Gateway. Both are real-time audio and video conversation models with more than 2,000 expressive voices, live camera and screen understanding, automatic implicit context caching, Google Search grounding…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/gemini-live-1-and-gemini-live-duplex-1-now-available-on-ai-gateway",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Gemini Live 1 and Gemini Live Duplex 1 now available on AI Gateway",
+          "summary": "Gemini Live 1 and Gemini Live Duplex 1 from Google are now available on AI Gateway. Both are real-time audio and video conversation models with more than 2,000 expressive voices, live camera and screen understanding, automatic implicit context caching, Google Search grounding…"
+        }
+      }
+    },
+    {
+      "id": "bf90ce2a46e1724b",
+      "title": "You can now sign in to Vercel with your Claude account",
+      "originalTitle": null,
+      "summary": "You can now sign in to Vercel with your Claude account. To sign in, add the Vercel plugin in Claude, then sign up or sign in to Vercel with your Claude account as you connect. Signing in and approving the connection are separate steps, so after you sign in, Vercel asks you to…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/sign-in-with-claude-is-now-available-on-vercel",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-16",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "You can now sign in to Vercel with your Claude account",
+          "summary": "You can now sign in to Vercel with your Claude account. To sign in, add the Vercel plugin in Claude, then sign up or sign in to Vercel with your Claude account as you connect. Signing in and approving the connection are separate steps, so after you sign in, Vercel asks you to…"
+        }
+      }
     },
     {
       "id": "297804c941d40c1c",
@@ -555,32 +1044,6 @@
       }
     },
     {
-      "id": "e86aae62215a24bc",
-      "title": "Dynamic Weird Machine Programming",
-      "originalTitle": null,
-      "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought.",
-      "category": "engineering",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/index/dynamic-weird-machine-programming",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Security"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Dynamic Weird Machine Programming",
-          "summary": "OpenAI used GPT-6 Cyber and dynamic weird machine programming to assess an NGINX HTTP/2 vulnerability. Some flaws may be more reliably exploitable than previously thought."
-        }
-      }
-    },
-    {
       "id": "eae2e5f8a61966bb",
       "title": "How Gemini 4 is helping scientists accelerate their research",
       "originalTitle": null,
@@ -605,26 +1068,6 @@
           "summary": "Official update published by Google DeepMind Blog. Open the primary source link to read the full technical details."
         }
       }
-    },
-    {
-      "id": "024cf6265e72f00b",
-      "title": "正行创新开源Lento 1.0，真机端到端闭环决策比GPT-6 Astra快12.5倍",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/517336.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights"
-      ]
     },
     {
       "id": "185080442fe29985",
@@ -677,24 +1120,6 @@
       }
     },
     {
-      "id": "200e237cc99b30ab",
-      "title": "AI视频年终战可灵扔了个王炸！一个Preview干到SOTA，45秒一镜到底，高难度打斗戏全拿捏",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/517263.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
       "id": "3681d10be0013ba1",
       "title": "How scientists really use AI, according to new data",
       "originalTitle": null,
@@ -719,24 +1144,6 @@
           "summary": "New Google, Google DeepMind, and MIT FutureTech research shows how scientists use AI to save time and answer new questions."
         }
       }
-    },
-    {
-      "id": "3c95f633be4c82c2",
-      "title": "国产AI用代码重建了整个卢浮宫，居然还是个Flash模型！",
-      "originalTitle": null,
-      "summary": "商汤SenseNova 6.9 Flash",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/517454.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
     },
     {
       "id": "470c3da240f30e89",
@@ -785,421 +1192,6 @@
         "en": {
           "title": "A more helpful creative agent in Google Flow",
           "summary": "Google Flow agent enters experimental preview for AI Ultra, helping turn briefs into finished multi-shot videos in one workspace."
-        }
-      }
-    },
-    {
-      "id": "4f2db7d58c6615c9",
-      "title": "datasette-agent-sandbox-sprites 0.1a0",
-      "originalTitle": null,
-      "summary": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags: datasette-agent , datasette , fly , sandboxing",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents",
-        "CLI & SDK"
-      ],
-      "i18n": {
-        "en": {
-          "title": "datasette-agent-sandbox-sprites 0.1a0",
-          "summary": "Release: datasette-agent-sandbox-sprites 0.1a0 A new plugin for Datasette Agent that lets your agent sessions execute code in a sandbox powered by Fly's new Sprites 2.0 . See today's video demo for details. Tags: datasette-agent , datasette , fly , sandboxing"
-        }
-      }
-    },
-    {
-      "id": "4f4689a617c3a404",
-      "title": "从云端到终端，Soul、华为云、元汐联合打造AI硬件新方案",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/517305.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "59dbfea343caa8a3",
-      "title": "成立仅两个月，斩获双项第一！逻辑起源登顶RoboDojo「珠峰」",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/517316.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "74d255a1c32cdbed",
-      "title": "Ask HN: How do I stop getting dumber",
-      "originalTitle": null,
-      "summary": "My comment on Ask HN: How do I stop getting dumber — Hacker News. Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more). In an interview in the \"Coders at Work\"…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/15/hn-50906511/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Ask HN: How do I stop getting dumber",
-          "summary": "My comment on Ask HN: How do I stop getting dumber — Hacker News. Stay curious. One of the most impactful pieces of programming advice I ever picked up was from Brad Fitzpatrick, who built LiveJournal (and memcached and much more). In an interview in the \"Coders at Work\"…"
-        }
-      }
-    },
-    {
-      "id": "9ffe27ef094a6aa3",
-      "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
-      "originalTitle": null,
-      "summary": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back in January . I've been looking for ways to add sandboxed…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents",
-        "CLI & SDK"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
-          "summary": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back in January . I've been looking for ways to add sandboxed…"
-        }
-      }
-    },
-    {
-      "id": "a83e276b86e03943",
-      "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
-      "originalTitle": null,
-      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
-      "category": "tools",
-      "sourceId": "hf-blog",
-      "sourceName": "Hugging Face 博客",
-      "sourceNameEn": "Hugging Face Blog",
-      "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
-          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
-        }
-      }
-    },
-    {
-      "id": "b0322f4778df8572",
-      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-      "originalTitle": null,
-      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
-      "category": "tools",
-      "sourceId": "hf-blog",
-      "sourceName": "Hugging Face 博客",
-      "sourceNameEn": "Hugging Face Blog",
-      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
-        }
-      }
-    },
-    {
-      "id": "b8d15c129b8995d5",
-      "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
-      "originalTitle": null,
-      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
-      "category": "tools",
-      "sourceId": "hf-blog",
-      "sourceName": "Hugging Face 博客",
-      "sourceNameEn": "Hugging Face Blog",
-      "url": "https://huggingface.co/blog/phonon-small",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
-          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
-        }
-      }
-    },
-    {
-      "id": "c5aed2515ead2fc7",
-      "title": "3 things we learned from 60 million AI interactions",
-      "originalTitle": null,
-      "summary": "AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows.",
-      "category": "models",
-      "sourceId": "google-ai",
-      "sourceName": "Google AI 官方博客",
-      "sourceNameEn": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "3 things we learned from 60 million AI interactions",
-          "summary": "AI now touches nearly 4 in 5 occupations, but 9 in 10 conversations happen outside of work. Here’s what else our latest ATLAS data shows."
-        }
-      }
-    },
-    {
-      "id": "d479c9a88cf52121",
-      "title": "How Gemini 4 is helping scientists accelerate their research",
-      "originalTitle": null,
-      "summary": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation.",
-      "category": "models",
-      "sourceId": "google-ai",
-      "sourceName": "Google AI 官方博客",
-      "sourceNameEn": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "How Gemini 4 is helping scientists accelerate their research",
-          "summary": "See how Gemini 4 and Google Antigravity are accelerating discovery across quantum physics, protein biology, and scientific simulation."
-        }
-      }
-    },
-    {
-      "id": "e1430ad15c8a9c93",
-      "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
-      "originalTitle": null,
-      "summary": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The post How GitHub Copilot Fusion can save energy on coding agent tasks appeared first on The GitHub Blog .",
-      "category": "tools",
-      "sourceId": "github-ai",
-      "sourceName": "GitHub AI & ML 博客",
-      "sourceNameEn": "GitHub AI & ML Blog",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents"
-      ],
-      "i18n": {
-        "en": {
-          "title": "How GitHub Copilot Fusion can save energy on coding agent tasks",
-          "summary": "In a new analysis with Microsoft's AI for Good Lab, Copilot Fusion used an estimated 41% less energy per attempt than the runner-up on Terminal-Bench 4.1. The post How GitHub Copilot Fusion can save energy on coding agent tasks appeared first on The GitHub Blog ."
-        }
-      }
-    },
-    {
-      "id": "1369952ebf3f60d6",
-      "title": "Gemini Decision 2 now available on AI Gateway",
-      "originalTitle": null,
-      "summary": "Gemini Decision 2 from Google is now available on AI Gateway. The model returns Boolean probabilities, choices, and scores instead of generated text for classification, routing, clustering, ranking, and rubric-based scoring. Google reports higher accuracy and lower latency than…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/gemini-decision-2-now-available-on-ai-gateway",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Gemini Decision 2 now available on AI Gateway",
-          "summary": "Gemini Decision 2 from Google is now available on AI Gateway. The model returns Boolean probabilities, choices, and scores instead of generated text for classification, routing, clustering, ranking, and rubric-based scoring. Google reports higher accuracy and lower latency than…"
-        }
-      }
-    },
-    {
-      "id": "3bee7f8c298395c8",
-      "title": "QuiverAI Arrow 2.5 and Arrow 2.5 Telos now available on AI Gateway for free",
-      "originalTitle": null,
-      "summary": "Arrow 2.5 and Arrow 2.5 Telos from QuiverAI are now available on AI Gateway. Both are preview models that generate, edit, vectorize, and animate SVGs from text, images, or existing SVG code. Arrow 2.5 is free through Friday, December 18, 2026. Both models have a 131K-token…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/quiverai-arrow-2-5-and-arrow-2-5-telos-now-available-on-ai-gateway-for-free",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "QuiverAI Arrow 2.5 and Arrow 2.5 Telos now available on AI Gateway for free",
-          "summary": "Arrow 2.5 and Arrow 2.5 Telos from QuiverAI are now available on AI Gateway. Both are preview models that generate, edit, vectorize, and animate SVGs from text, images, or existing SVG code. Arrow 2.5 is free through Friday, December 18, 2026. Both models have a 131K-token…"
-        }
-      }
-    },
-    {
-      "id": "3c16b35ad8eb0c52",
-      "title": "DeepSeek V4.1 Flash 1214 is now available in Token Pass",
-      "originalTitle": null,
-      "summary": "DeepSeek V4.1 Flash 1214 is now available as a featured model in Vercel Token Pass , with parallel tool calling and a 1M-token context window. If you already use deepseek/deepseek-v4.1-flash , your requests now use the 1214 weights instead of 1017. No configuration changes are…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-is-now-available-in-token-pass",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-15",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Open Weights"
-      ],
-      "i18n": {
-        "en": {
-          "title": "DeepSeek V4.1 Flash 1214 is now available in Token Pass",
-          "summary": "DeepSeek V4.1 Flash 1214 is now available as a featured model in Vercel Token Pass , with parallel tool calling and a 1M-token context window. If you already use deepseek/deepseek-v4.1-flash , your requests now use the 1214 weights instead of 1017. No configuration changes are…"
-        }
-      }
-    },
-    {
-      "id": "80384df3be303d4c",
-      "title": "腾讯混元 / 元宝 开源发布 LIVoice-Simul-4B",
-      "originalTitle": "Tencent AI open-weights release: LIVoice-Simul-4B",
-      "summary": "腾讯混元 / 元宝 在 Hugging Face 官方仓库开源发布 tencent/LIVoice-Simul-4B（任务类型：audio-to-audio，社区 Likes 10），点击直达模型权重与技术卡片。",
-      "category": "models",
-      "sourceId": "cn-hf-models",
-      "sourceName": "国产大模型官方开源发布",
-      "sourceNameEn": "China AI Labs Open-Weights Releases",
-      "url": "https://huggingface.co/tencent/LIVoice-Simul-4B",
-      "access": "cn-direct",
-      "cnDirectUrl": "https://modelscope.cn/organization/Tencent",
-      "cnDirectLabel": "魔搭社区",
-      "publishedAt": "2026-12-14",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Tencent AI open-weights release: LIVoice-Simul-4B",
-          "summary": "Official Hugging Face open-weights release tencent/LIVoice-Simul-4B by Tencent AI (audio-to-audio, 10 community likes). Open the model card for weights and specs."
-        }
-      }
-    },
-    {
-      "id": "11c19467314db7eb",
-      "title": "Vercel Agent can now clean up Vercel Flags",
-      "originalTitle": null,
-      "summary": "Vercel Agent can now clean up rolled-out flags by opening a pull request that removes the flag from your code. Run vercel flags stale to list stale flags with a reason for each. Then run vercel flags cleanup to check whether a flag is ready to remove, and add --vercel-agent to…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/vercel-agent-can-now-clean-up-vercel-flags",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-14",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Vercel Agent can now clean up Vercel Flags",
-          "summary": "Vercel Agent can now clean up rolled-out flags by opening a pull request that removes the flag from your code. Run vercel flags stale to list stale flags with a reason for each. Then run vercel flags cleanup to check whether a flag is ready to remove, and add --vercel-agent to…"
-        }
-      }
-    },
-    {
-      "id": "15d8534a37268390",
-      "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
-      "originalTitle": null,
-      "summary": "DeepSeek V4.1 Flash 1214 is now available on AI Gateway. The December 14 update improves coding, computer use, and multi-step agent workflows. The model supports parallel tool calls, allowing an agent to request several operations in one turn. Compared with Flash 1017, DeepSeek…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/deepseek-v4-1-flash-1214-now-available-on-ai-gateway",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-14",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents",
-        "Open Weights"
-      ],
-      "i18n": {
-        "en": {
-          "title": "DeepSeek V4.1 Flash 1214 now available on AI Gateway",
-          "summary": "DeepSeek V4.1 Flash 1214 is now available on AI Gateway. The December 14 update improves coding, computer use, and multi-step agent workflows. The model supports parallel tool calls, allowing an agent to request several operations in one turn. Compared with Flash 1017, DeepSeek…"
         }
       }
     }
