@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-19T05:38:19.095Z",
-  "capturedDate": "2026-12-19",
+  "capturedAt": "2026-12-20T05:30:51.278Z",
+  "capturedDate": "2026-12-20",
   "methodology": {
     "name": "Epoch AI 综合能力指数（ECI）+ OpenRouter 实时 API 定价",
     "nameEn": "Epoch Capabilities Index (ECI) + OpenRouter Live API Pricing",
@@ -670,8 +670,8 @@
       "isOpenWeights": true,
       "accessibility": "Open weights (unrestricted)",
       "openRouterId": "deepseek/deepseek-v4.1-flash-1017",
-      "inputPricePerM": 0.1,
-      "outputPricePerM": 0.4,
+      "inputPricePerM": 0.098,
+      "outputPricePerM": 0.294,
       "contextLength": 1048576,
       "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
       "access": "cn-direct",
@@ -1305,6 +1305,21 @@
       "cnDirectLabel": null
     },
     {
+      "id": "meta-muse-glimmer-1.5",
+      "name": "Muse Glimmer 1.5",
+      "organization": "Meta AI",
+      "isChinaLab": false,
+      "releaseDate": "2026-12-18",
+      "openRouterId": "meta/muse-glimmer-1.5",
+      "inputPricePerM": 0.3,
+      "outputPricePerM": 1.2,
+      "contextLength": 1048576,
+      "sourceUrl": "https://openrouter.ai/meta/muse-glimmer-1.5",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null
+    },
+    {
       "id": "mistralai-mistral-5-flash",
       "name": "Mistral 5 Flash",
       "organization": "Mistral AI",
@@ -1356,7 +1371,7 @@
       "isChinaLab": true,
       "releaseDate": "2026-12-14",
       "openRouterId": "deepseek/deepseek-v4.1-flash-1214",
-      "inputPricePerM": 0.15,
+      "inputPricePerM": 0.034,
       "outputPricePerM": 0.6,
       "contextLength": 1048576,
       "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
@@ -1450,21 +1465,6 @@
       "outputPricePerM": 1.13,
       "contextLength": 1024000,
       "sourceUrl": "https://openrouter.ai/baidu/ernie-5.5-flash-preview",
-      "access": "cn-direct",
-      "cnDirectUrl": "https://cloud.baidu.com/product/wenxinworkshop",
-      "cnDirectLabel": "百度千帆官网"
-    },
-    {
-      "id": "baidu-ernie-light-dt-1.0-intl",
-      "name": "ERNIE-Light-DT-1.0",
-      "organization": "Baidu",
-      "isChinaLab": true,
-      "releaseDate": "2026-11-10",
-      "openRouterId": "baidu/ernie-light-dt-1.0-intl",
-      "inputPricePerM": 1.13,
-      "outputPricePerM": 3.94,
-      "contextLength": 1024000,
-      "sourceUrl": "https://openrouter.ai/baidu/ernie-light-dt-1.0-intl",
       "access": "cn-direct",
       "cnDirectUrl": "https://cloud.baidu.com/product/wenxinworkshop",
       "cnDirectLabel": "百度千帆官网"
