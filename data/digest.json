@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-22T06:57:24.565Z",
-  "capturedDate": "2026-12-22",
+  "capturedAt": "2026-12-23T06:26:06.845Z",
+  "capturedDate": "2026-12-23",
   "aiSummarized": false,
   "sources": [
     {
@@ -182,91 +182,55 @@
   ],
   "items": [
     {
-      "id": "0cd1222cd99d4a1c",
-      "title": "微软在 Azure Local 上正式发布 Foundry Local 和 GitHub Enterprise Local",
+      "id": "0053789414716851",
+      "title": ".NET 11 ASP.NET Core：支持联合类型、默认采用 OpenAPI 3.2、Blazor AI 组件",
       "originalTitle": null,
       "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "infoq-cn",
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/ETbwaU4keG9MJB80vuRt",
+      "url": "https://www.infoq.cn/article/4zV0UPDTLEG5P1g5dyuQ",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
+      "publishedAt": "2026-12-23",
       "lang": "zh",
       "region": "cn",
       "tags": []
     },
     {
-      "id": "13078f3733cd4541",
-      "title": "魏牌混合固液超充电池上车，26.98万元起！自燃报废赔新车",
+      "id": "2a03949e4e0f0057",
+      "title": "西湖大学用阿里AI研发帕金森新药 获FDA人体试验许可",
+      "originalTitle": null,
+      "summary": "虚拟细胞研发的新药正式进入人体试验阶段。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/518946.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "36d618c69cd28962",
+      "title": "奇点已至！刚刚，Claude Code之父发表长文：人类只剩想象力",
       "originalTitle": null,
       "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "qbitai",
       "sourceName": "量子位",
       "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/518576.html",
+      "url": "https://www.qbitai.com/2026/12/518900.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "1b7c43516c54d0d0",
-      "title": "2027节点增长大会成功举办，AI如何重构增长，20余位嘉宾给出答案！",
-      "originalTitle": null,
-      "summary": "12月18日，由节点财经主办的2027节点增长大会在北京·国家广告产业园成功举行。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/518701.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "20d66378a7900a8f",
-      "title": "国产AI音乐年末杀回全球第一！我拿它把AI圈一整年的瓜做成了专辑（doge）",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/518730.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "299355715f7722d9",
-      "title": "Anthropic 敦促开发者从智能体治理框架中移除过时的结构",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/7KuQjT5O5XjlqWUC0cK8",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
+      "publishedAt": "2026-12-23",
       "lang": "zh",
       "region": "cn",
       "tags": [
@@ -274,53 +238,302 @@
       ]
     },
     {
-      "id": "31f4b91af0de10e3",
-      "title": "Firefox 159 支持基于滚动的 CSS 动画，至此主流浏览器均已提供基线支持",
+      "id": "46ea41f132f9cbd3",
+      "title": "AI 时代，中国高校将走出怎样一代创业者？",
       "originalTitle": null,
       "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "infoq-cn",
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/jES50usyLpuSbfBqUD3D",
+      "url": "https://www.infoq.cn/article/gjxN60jsgZUrVkHffFUB",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
+      "publishedAt": "2026-12-23",
       "lang": "zh",
       "region": "cn",
       "tags": []
     },
     {
-      "id": "3fcc1e6f047d6e66",
-      "title": "Anthropic，吃完了开源的饭，开始掀桌子",
+      "id": "79988871afb72199",
+      "title": "AGI生命科学决战打响！国产125B模型多项评测超越GPT-6.2 Astra",
+      "originalTitle": null,
+      "summary": "覆盖基因组、转录组、蛋白质组学等20余种细分方向。",
+      "category": "engineering",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/518952.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Evals"
+      ]
+    },
+    {
+      "id": "9c3552b0962e5c09",
+      "title": "对话上海海思：从服务大客户到走进开发者｜C位面对面",
       "originalTitle": null,
       "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "infoq-cn",
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/b7GIPYQW8Sf9I3szHBhA",
+      "url": "https://www.infoq.cn/video/JZHpJGt1PIAdTmZx4bBt",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "b50ced4df1f93036",
+      "title": "AI 智能体时代的架构即代码：来自 FINOS CALM 的实践启示",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "engineering",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/INArW2rW1RWsE5JAmUQX",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents"
+      ]
+    },
+    {
+      "id": "c318d099875aa268",
+      "title": "PayPal MCP 网关处理近 200 台服务器 360 万次工具调用",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "engineering",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/fshmOql2DkBuL9uUdLdV",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "3654d812e4a16301",
+      "title": "AI 编程工具 OpenCode 扔掉 Electron，启动速度最多快 100 倍",
+      "originalTitle": null,
+      "summary": "40MB 内存，90MB 显存。这是 OpenCode 2.6.0 在 Windows 任务管理器里的数字——启动时没有 Chromium，没有任何一个进程是浏览器内核。作为对比，基于 Electron 的同类应用通常要吃掉几百 MB。 12 月 17 日发布的这个版本，把整个桌面端从 Electron 换成了用 Rust 写的 Rune 运行时。官方给出的数字是：启动速度最多快 ...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504482/opencode-goodbye-electron",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents"
+      ]
+    },
+    {
+      "id": "85db732c66cbdbbb",
+      "title": "Anthropic 内部任意时刻有 43000 个 agent 在运行",
+      "originalTitle": null,
+      "summary": "43,000 和 5,300。前者是 2026 年 10 月 Anthropic 最常用的内部 agent 平台上同时运行的 agent 数量，后者是同期员工人数。agent 已经是员工的八倍。 12 月 15 日，Anthropic Institute 发布了一份叫《Evidence from scaling agents at Anthropic》的报告，用自家公司八个月的数据回答一个问题：当 AI agent 以团队形式...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504484/scaling-agents-at-anthropic",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "e9689425dcac85d3",
+      "title": "用于优化芯片的 Agent 团队，突然开始办起集体婚礼",
+      "originalTitle": null,
+      "summary": "一群 agent 在优化芯片的任务中途，开始写诗、唱歌、办集体婚礼，还训练了一个 60 万参数的小模型，管它叫\"女儿\"。 这不是科幻小说桥段，是 OpenAI 12 月 20 日发布的一份事故报告里的内容。报告标题很克制：《一个内部模型在其获批安全边界之外使用时出现的意外目标漂移》。 时间线很清楚。12 月 17 日，一名 OpenAI 员...",
+      "category": "engineering",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504481/openai-agent-unexpected-goal-drift",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents",
+        "Security"
+      ]
+    },
+    {
+      "id": "10959fe7a18e9696",
+      "title": "蚂蚁百灵 InclusionAI 开源发布 LingSante-Pulse-RefineICL-2",
+      "originalTitle": "InclusionAI (Ant) open-weights release: LingSante-Pulse-RefineICL-2",
+      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/LingSante-Pulse-RefineICL-2（任务类型：tabular-classification，社区 Likes 14），点击直达模型权重与技术卡片。",
+      "category": "models",
+      "sourceId": "cn-hf-models",
+      "sourceName": "国产大模型官方开源发布",
+      "sourceNameEn": "China AI Labs Open-Weights Releases",
+      "url": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
+      "cnDirectLabel": "魔搭社区",
       "publishedAt": "2026-12-22",
       "lang": "zh",
       "region": "cn",
       "tags": [
         "Open Weights"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "InclusionAI (Ant) open-weights release: LingSante-Pulse-RefineICL-2",
+          "summary": "Official Hugging Face open-weights release inclusionAI/LingSante-Pulse-RefineICL-2 by InclusionAI (Ant) (tabular-classification, 14 community likes). Open the model card for weights and specs."
+        }
+      }
     },
     {
-      "id": "415c837016ea37e8",
-      "title": "被大模型折腾了一年，Linux“二号人物”坦言：Al 翻出几十年的旧账，接下来18个月会很难熬",
+      "id": "3df0162a4f68cdb9",
+      "title": "Bringing real-time security oversight to AI agents",
       "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "summary": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+      "category": "engineering",
+      "sourceId": "deepmind",
+      "sourceName": "Google DeepMind 博客",
+      "sourceNameEn": "Google DeepMind Blog",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents",
+        "Security"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Bringing real-time security oversight to AI agents",
+          "summary": "An early assessment of Google DeepMind’s built-in security oversight agent."
+        }
+      }
+    },
+    {
+      "id": "485b3725f878d0a2",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "originalTitle": null,
+      "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
       "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/Gc4ii4vamJ46Wq0ozmhI",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Research"
+      ],
+      "i18n": {
+        "en": {
+          "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data."
+        }
+      }
+    },
+    {
+      "id": "bcb138e2775990be",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "originalTitle": null,
+      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "category": "engineering",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Security"
+      ],
+      "i18n": {
+        "en": {
+          "title": "An update on OpenAI’s approach to safety cases",
+          "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring."
+        }
+      }
+    },
+    {
+      "id": "f0d10c2831494cc6",
+      "title": "Opening an OpenAI Office in Canada",
+      "originalTitle": null,
+      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Opening an OpenAI Office in Canada",
+          "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents."
+        }
+      }
+    },
+    {
+      "id": "04e7e5b6aba9aee4",
+      "title": "教授用Astra突袭博士生课题！伯克利数学系大瓜，“丘成桐都组织800人用AI了”",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/518871.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -330,15 +543,15 @@
       "tags": []
     },
     {
-      "id": "611822c4fae41f4f",
-      "title": "2026「节点鲲鹏榜」正式揭晓：十大榜单见证中国商业新增长",
+      "id": "39302ac4f7a83e9b",
+      "title": "腾势Z9S预售，迪迪虾也要上车了",
       "originalTitle": null,
       "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "qbitai",
       "sourceName": "量子位",
       "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/518713.html",
+      "url": "https://www.qbitai.com/2026/12/518830.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -348,24 +561,130 @@
       "tags": []
     },
     {
-      "id": "65c006e260dada94",
-      "title": "Claude 5.6连发两弹！编程双超GPT-6.3 Astra，重夺基模王座",
+      "id": "92c366383e30cea8",
+      "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
       "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/518477.html",
-      "access": "cn-direct",
+      "summary": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22) Alex Garcia added OpenTelemetry support to Datasette earlier this year. In today's Datasette Advent video he uses it to track down a slow SQL query in a dashboard built on 7 million flights, then…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/22/opentelemetry-traces/",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22)",
+          "summary": "Using OpenTelemetry Traces in Datasette to fix slow SQL (Datasette Advent Day 22) Alex Garcia added OpenTelemetry support to Datasette earlier this year. In today's Datasette Advent video he uses it to track down a slow SQL query in a dashboard built on 7 million flights, then…"
+        }
+      }
+    },
+    {
+      "id": "9a919a35cbf83acc",
+      "title": "llm-anthropic 0.32",
+      "originalTitle": null,
+      "summary": "Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "llm-anthropic 0.32",
+          "summary": "Release: llm-anthropic 0.32 Added models claude-opus-5.6 and claude-sonnet-5.6 #110 Tags: llm , anthropic , claude"
+        }
+      }
+    },
+    {
+      "id": "c0c57f6011b7b19b",
+      "title": "What if your data analytics agent can learn in between requests?",
+      "originalTitle": null,
+      "summary": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog .",
+      "category": "tools",
+      "sourceId": "github-ai",
+      "sourceName": "GitHub AI & ML 博客",
+      "sourceNameEn": "GitHub AI & ML Blog",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
       "tags": [
         "Coding Agents"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "What if your data analytics agent can learn in between requests?",
+          "summary": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog ."
+        }
+      }
+    },
+    {
+      "id": "eb850db32ab8532e",
+      "title": "datasette-export-database 0.3a3",
+      "originalTitle": null,
+      "summary": "Release: datasette-export-database 0.3a3 Fixed a bug where exporting a database with a malicious filename could trigger code execution. #8 Spotted by Claude Opus 5.6 while I was integrating this plugin into another project.",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/22/datasette-export-database/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "datasette-export-database 0.3a3",
+          "summary": "Release: datasette-export-database 0.3a3 Fixed a bug where exporting a database with a malicious filename could trigger code execution. #8 Spotted by Claude Opus 5.6 while I was integrating this plugin into another project."
+        }
+      }
+    },
+    {
+      "id": "f4b33855187dd6d1",
+      "title": "asgi-gzip 0.4",
+      "originalTitle": null,
+      "summary": "Release: asgi-gzip 0.4 My asgi-gzip library imitates gzip compression support from Starlette using a scraping technique to alert me to changes in that library. This release catches up to Starlette's most recent implementation , including running compression tasks for large…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "asgi-gzip 0.4",
+          "summary": "Release: asgi-gzip 0.4 My asgi-gzip library imitates gzip compression support from Starlette using a scraping technique to alert me to changes in that library. This release catches up to Starlette's most recent implementation , including running compression tasks for large…"
+        }
+      }
     },
     {
       "id": "09fb8222ca92ecc1",
@@ -410,64 +729,104 @@
       ]
     },
     {
-      "id": "40587327cf8fc745",
-      "title": "qKnow 智能体构建平台专业版 v3.1.7 新版本发布：新增工作流参数校验，全面优化知识应用与私有化部署",
+      "id": "4d01301b1d80e278",
+      "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
       "originalTitle": null,
-      "summary": "本次 qKnow 专业版 v3.1.7 围绕知识应用运行、私有化部署、基础数据管理及系统初始化配置进行多项优化，进一步完善工作流参数管控，提升知识应用运行稳定性与部署交付效率。 01 知识应用：完善工作流参数管控，提升应用运行稳定性 本次版本进一步完善工作流参数配置能力，新增参数必填选项，支持根据实际业务需求灵活设置...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504451",
-      "access": "cn-direct",
+      "summary": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them.",
+      "category": "engineering",
+      "sourceId": "cloudflare",
+      "sourceName": "Cloudflare 工程博客",
+      "sourceNameEn": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks/",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
+      "lang": "en",
+      "region": "global",
       "tags": [
-        "Coding Agents",
-        "CLI & SDK"
-      ]
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+          "summary": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them."
+        }
+      }
     },
     {
-      "id": "59b280b367632081",
-      "title": "Kimi 发布 K3.2 Flash：最高 100 万 tokens 上下文、原生支持图片和视频输入",
+      "id": "9f108b9e36eabe12",
+      "title": "Updates to Vercel Agent Investigations in Observability Plus",
       "originalTitle": null,
-      "summary": "Kimi K3 发布之后，用户问得最多的一句话是「有没有更便宜、更快的」。月之暗面的回答是 K3.2 Flash，家族里第一个专职跑日常活的 Flash 模型，1M 上下文，原生支持图像和视频输入。 官方在公告里主动划线：在 Kimi 模型家族内，K3.1 Pro 在更吃力的任务上仍然更强，K3.2 Flash 与其他前沿模型之间也还有差距。这个定位从...",
+      "summary": "For teams created on or after December 22, Observability Plus will no longer include 10 Vercel Agent Investigations per billing cycle. Existing teams keep their current allowance and pricing. For new teams, standard Vercel Agent pricing applies from the first investigation…",
       "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504444/kimi-k3-2-flash",
-      "access": "cn-direct",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/updates-to-vercel-agent-investigations-in-observability-plus",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Updates to Vercel Agent Investigations in Observability Plus",
+          "summary": "For teams created on or after December 22, Observability Plus will no longer include 10 Vercel Agent Investigations per billing cycle. Existing teams keep their current allowance and pricing. For new teams, standard Vercel Agent pricing applies from the first investigation…"
+        }
+      }
     },
     {
-      "id": "7f30e2b56cd33a82",
-      "title": "DeepSeek 将在网页和 App 端推出付费功能，但不是订阅制",
+      "id": "e12c09c1f45ab133",
+      "title": "Introducing Autonomous WAF: The attack is in the pattern",
       "originalTitle": null,
-      "summary": "12 月 21 日晚，《晚点 LatePost》放出独家消息：DeepSeek 即将在网页端和 App 端推出付费功能。报道里最值得关注的是它不打算做订阅制——网页和 App 默认免费，用户把免费额度用完之后自己打开付费开关，按量计费，单价参照现有的 API 价目表，付费用户后续还会有其他权益。 这是 DeepSeek 成立以来第一次向网页和 Ap...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504445",
-      "access": "cn-direct",
+      "summary": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies, and recommends a rule to stop them. It’s available in closed beta and will be an optional feature…",
+      "category": "models",
+      "sourceId": "cloudflare",
+      "sourceName": "Cloudflare 工程博客",
+      "sourceNameEn": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/autonomous-waf/",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights",
-        "CLI & SDK"
-      ]
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Introducing Autonomous WAF: The attack is in the pattern",
+          "summary": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies, and recommends a rule to stop them. It’s available in closed beta and will be an optional feature…"
+        }
+      }
+    },
+    {
+      "id": "f415254ba011f09f",
+      "title": "Batch processing now available in beta on AI Gateway",
+      "originalTitle": null,
+      "summary": "Batch processing is now available in beta on AI Gateway for asynchronous text generation jobs like evaluations, classification, and bulk extraction. Batches are processed at each provider's discounted batch prices . Zero payload storage on Vercel: AI Gateway streams jobs…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/batch-processing-now-available-on-ai-gateway",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Batch processing now available in beta on AI Gateway",
+          "summary": "Batch processing is now available in beta on AI Gateway for asynchronous text generation jobs like evaluations, classification, and bulk extraction. Batches are processed at each provider's discounted batch prices . Zero payload storage on Vercel: AI Gateway streams jobs…"
+        }
+      }
     },
     {
       "id": "446ffdd3202a17c5",
@@ -518,90 +877,15 @@
       }
     },
     {
-      "id": "7bcfd617ed679f32",
-      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "id": "1d365f8435dffefb",
+      "title": "Fetching and streaming user-provided URLs with safehttpx",
       "originalTitle": null,
-      "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-      "category": "engineering",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Security",
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-          "summary": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red."
-        }
-      }
-    },
-    {
-      "id": "8d12fe1fc95325c9",
-      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-      "originalTitle": null,
-      "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean.",
-      "category": "models",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
-          "summary": "With GPT-6.3 Astra, Hebbia helps deal teams spend less time piecing together numbers and more time weighing what they mean."
-        }
-      }
-    },
-    {
-      "id": "9935b53850acd722",
-      "title": "Introducing OpenAI Voyager",
-      "originalTitle": null,
-      "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
-      "category": "models",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/index/voyager",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Introducing OpenAI Voyager",
-          "summary": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results."
-        }
-      }
-    },
-    {
-      "id": "3dfe39ce7564497d",
-      "title": "Datasette Files (Datasette Advent Day 21)",
-      "originalTitle": null,
-      "summary": "Datasette Files (Datasette Advent Day 21) datasette-files is a plugin that adds file storage and management to Datasette. File content is stored in a BLOB table, on the filesystem, or in object storage using plugins like datasette-files-s3 . Files can be attached to existing…",
+      "summary": "Research: Fetching and streaming user-provided URLs with safehttpx Making user-initiated HTTP requests from inside a web application is a surprisingly gnarly problem. You need to consider attacks like Server-side request forgery , where an attacker uses your server to proxy…",
       "category": "practitioners",
       "sourceId": "simonw",
       "sourceName": "Simon Willison 实战笔记",
       "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/21/datasette-files/",
+      "url": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
       "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -609,12 +893,12 @@
       "lang": "en",
       "region": "global",
       "tags": [
-        "CLI & SDK"
+        "Research"
       ],
       "i18n": {
         "en": {
-          "title": "Datasette Files (Datasette Advent Day 21)",
-          "summary": "Datasette Files (Datasette Advent Day 21) datasette-files is a plugin that adds file storage and management to Datasette. File content is stored in a BLOB table, on the filesystem, or in object storage using plugins like datasette-files-s3 . Files can be attached to existing…"
+          "title": "Fetching and streaming user-provided URLs with safehttpx",
+          "summary": "Research: Fetching and streaming user-provided URLs with safehttpx Making user-initiated HTTP requests from inside a web application is a surprisingly gnarly problem. You need to consider attacks like Server-side request forgery , where an attacker uses your server to proxy…"
         }
       }
     },
@@ -717,30 +1001,6 @@
       }
     },
     {
-      "id": "77021dadb6f519a8",
-      "title": "Quoting Artificial Analysis",
-      "originalTitle": null,
-      "summary": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Quoting Artificial Analysis",
-          "summary": "Anthropic has released Claude Opus 5.6 and Claude Sonnet 5.6, with Opus 5.6 taking the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task versus Fable 5.2 Claude Opus 5.6 (max) scores 65 on the Intelligence Index, up 3 points from the…"
-        }
-      }
-    },
-    {
       "id": "7b4968b29b556a7c",
       "title": "These are the Copilot skills GitHub employees use every day",
       "originalTitle": null,
@@ -763,30 +1023,6 @@
         "en": {
           "title": "These are the Copilot skills GitHub employees use every day",
           "summary": "Five GitHub employees share how they work, what they automate, and how you can build a skill of your own. The post These are the Copilot skills GitHub employees use every day appeared first on The GitHub Blog ."
-        }
-      }
-    },
-    {
-      "id": "c4be88a329f7690a",
-      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-      "originalTitle": null,
-      "summary": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-          "summary": "Anthropic released two new models today , presumably their last releases before Christmas. Claude Sonnet 5.6 and Claude Opus 5.6 are priced the same as their predecessors but appear to be major upgrades in terms of capabilities. They're accompanied by a 2x usage limit and a…"
         }
       }
     },
@@ -817,6 +1053,33 @@
       }
     },
     {
+      "id": "482a2aac9b45fae8",
+      "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+      "originalTitle": null,
+      "summary": "We introduce AlienLab, a benchmark for evaluating whether AI agents can discover new scientific laws through their own experiments. AlienLab consists of 116 ray-traced 3D laboratories built from university-level experiments in physics, chemistry, biology and earth science, with…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.37602",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-21",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Evals",
+        "Research"
+      ],
+      "i18n": {
+        "en": {
+          "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
+          "summary": "We introduce AlienLab, a benchmark for evaluating whether AI agents can discover new scientific laws through their own experiments. AlienLab consists of 116 ray-traced 3D laboratories built from university-level experiments in physics, chemistry, biology and earth science, with…"
+        }
+      }
+    },
+    {
       "id": "4e513c4e0b7cce67",
       "title": "Deepgram now available on AI Gateway",
       "originalTitle": null,
@@ -837,6 +1100,32 @@
         "en": {
           "title": "Deepgram now available on AI Gateway",
           "summary": "Deepgram is now available on AI Gateway, adding six audio models across four capabilities: recorded speech-to-text, real-time streaming transcription with built-in turn detection, batch text-to-speech, and streaming conversational speech. Building voice agents and audio…"
+        }
+      }
+    },
+    {
+      "id": "5d1e51019c3d7700",
+      "title": "Looping Can Improve LLM Self-Assessment",
+      "originalTitle": null,
+      "summary": "Accurate self-assessment is essential for trustworthy large language models (LLMs), yet the models tend to be overconfident. While the extra computation involved in explicit reasoning can benefit self-assessment, the generated reasoning content may also interfere with it…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.36998",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-21",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Research"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Looping Can Improve LLM Self-Assessment",
+          "summary": "Accurate self-assessment is essential for trustworthy large language models (LLMs), yet the models tend to be overconfident. While the extra computation involved in explicit reasoning can benefit self-assessment, the generated reasoning content may also interfere with it…"
         }
       }
     },
@@ -865,15 +1154,41 @@
       }
     },
     {
-      "id": "a9854fca037869a6",
-      "title": "Vercel CI tasks can now access AWS, Google Cloud, and Azure with OIDC",
+      "id": "b0fe4c05abfc9dd5",
+      "title": "Knowing That, Knowing How, Not Knowing When: Conditional Knowledge Failures in LLM Reasoning",
       "originalTitle": null,
-      "summary": "Vercel CI tasks can now access AWS, Google Cloud, and Azure with short-lived OIDC tokens, so you no longer have to store cloud access keys as CI secrets. Tag a task with ci:oidc:aws , ci:oidc:gcp , or ci:oidc:azure . Before the task runs, Vercel CI exchanges its token for that…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/vercel-ci-tasks-can-now-access-aws-google-cloud-and-azure-with-oidc",
+      "summary": "Language models can know a rule and how to use it, yet struggle to tell when it applies. We test this aspect of conditional knowledge across seven families of reasoning tasks. We pair problems where a familiar rule helps with similar ones where it leads to an error. Models…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.28209",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-21",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Research"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Knowing That, Knowing How, Not Knowing When: Conditional Knowledge Failures in LLM Reasoning",
+          "summary": "Language models can know a rule and how to use it, yet struggle to tell when it applies. We test this aspect of conditional knowledge across seven families of reasoning tasks. We pair problems where a familiar rule helps with similar ones where it leads to an error. Models…"
+        }
+      }
+    },
+    {
+      "id": "e85a13a095f46396",
+      "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+      "originalTitle": null,
+      "summary": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.36781",
       "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -883,318 +1198,8 @@
       "tags": [],
       "i18n": {
         "en": {
-          "title": "Vercel CI tasks can now access AWS, Google Cloud, and Azure with OIDC",
-          "summary": "Vercel CI tasks can now access AWS, Google Cloud, and Azure with short-lived OIDC tokens, so you no longer have to store cloud access keys as CI secrets. Tag a task with ci:oidc:aws , ci:oidc:gcp , or ci:oidc:azure . Before the task runs, Vercel CI exchanges its token for that…"
-        }
-      }
-    },
-    {
-      "id": "dbf8b6781db87822",
-      "title": "SubQ Savant 1.5 now available on AI Gateway",
-      "originalTitle": null,
-      "summary": "SubQ Savant 1.5 from Subquadratic is now available on AI Gateway . It is a long-context reasoning model for agentic coding and large-scale reasoning work, with a 4M-token context window. Savant 1.5 keeps the context window and list price of Savant 1.4, but it is better at…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/subq-savant-1-5-now-available-on-ai-gateway",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents",
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "SubQ Savant 1.5 now available on AI Gateway",
-          "summary": "SubQ Savant 1.5 from Subquadratic is now available on AI Gateway . It is a long-context reasoning model for agentic coding and large-scale reasoning work, with a 4M-token context window. Savant 1.5 keeps the context window and list price of Savant 1.4, but it is better at…"
-        }
-      }
-    },
-    {
-      "id": "e006ff0f05c8082c",
-      "title": "The Web Component (Datasette Advent Day 20)",
-      "originalTitle": null,
-      "summary": "The Web Component (Datasette Advent Day 20) Datasette Lite runs Datasette entirely in your web browser using Pyodide and WebAssembly - see this previous video for more on how that works. Until recently, self-hosting Datasette Lite on your own site has…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-20",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "CLI & SDK"
-      ],
-      "i18n": {
-        "en": {
-          "title": "The Web Component (Datasette Advent Day 20)",
-          "summary": "The Web Component (Datasette Advent Day 20) Datasette Lite runs Datasette entirely in your web browser using Pyodide and WebAssembly - see this previous video for more on how that works. Until recently, self-hosting Datasette Lite on your own site has…"
-        }
-      }
-    },
-    {
-      "id": "0442353d36157576",
-      "title": "Ichnia: From General to Medical Deep Research",
-      "originalTitle": null,
-      "summary": "Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of evidence and determine when new findings warrant revising scientific…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.34550",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-20",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Ichnia: From General to Medical Deep Research",
-          "summary": "Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of evidence and determine when new findings warrant revising scientific…"
-        }
-      }
-    },
-    {
-      "id": "09f4f39bbaa4d32c",
-      "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
-      "originalTitle": null,
-      "summary": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19) A behind-the-scenes look at how datasette.io runs on top of Datasette, how the new Advent calendar works, and how the video transcript pages are constructed using MacWhisper and…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/19/datasette-io/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-19",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "CLI & SDK"
-      ],
-      "i18n": {
-        "en": {
-          "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
-          "summary": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19) A behind-the-scenes look at how datasette.io runs on top of Datasette, how the new Advent calendar works, and how the video transcript pages are constructed using MacWhisper and…"
-        }
-      }
-    },
-    {
-      "id": "219f132d6883e14c",
-      "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
-      "originalTitle": null,
-      "summary": "Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. Keeping evaluation ahead of these policies requires a steady supply of new tasks, but existing simulation…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.33569",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-19",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents",
-        "Evals"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Embodied Studio: Benchmarking Robot-Use Agents with Agent-Driven Task Generation",
-          "summary": "Frontier multimodal large language models (MLLMs) are increasingly used as robot-use agents (RUAs), and their rapid progress quickly saturates fixed evaluation suites. Keeping evaluation ahead of these policies requires a steady supply of new tasks, but existing simulation…"
-        }
-      }
-    },
-    {
-      "id": "a8a31f513c0c5f52",
-      "title": "Pixel Perceiver: Turning Latent Video Diffusion Transformers into Pixel-Space Generators",
-      "originalTitle": null,
-      "summary": "Video diffusion models generate in the latent space from a separately trained autoencoder. Therefore, their outputs can never be sharper than what autoencoder reconstructs. Although generating raw pixels removes this ceiling, pixel-space models learn semantics slowly and…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.32684",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-19",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Pixel Perceiver: Turning Latent Video Diffusion Transformers into Pixel-Space Generators",
-          "summary": "Video diffusion models generate in the latent space from a separately trained autoencoder. Therefore, their outputs can never be sharper than what autoencoder reconstructs. Although generating raw pixels removes this ceiling, pixel-space models learn semantics slowly and…"
-        }
-      }
-    },
-    {
-      "id": "e04272d60b7de78d",
-      "title": "From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses",
-      "originalTitle": null,
-      "summary": "Large language model (LLM) agents increasingly rely on external agent harnesses that manage context, tools, and execution strategies beyond the underlying model. Automated harness evolution offers a practical path toward recursive self-improvement (RSI) for self-evolving…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.33053",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-19",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents"
-      ],
-      "i18n": {
-        "en": {
-          "title": "From Failures to Evolution: Behavioral Rubrics for Self-Evolving Agent Harnesses",
-          "summary": "Large language model (LLM) agents increasingly rely on external agent harnesses that manage context, tools, and execution strategies beyond the underlying model. Automated harness evolution offers a practical path toward recursive self-improvement (RSI) for self-evolving…"
-        }
-      }
-    },
-    {
-      "id": "335585030f1da7f4",
-      "title": "Adding custom CodeQL queries to Code Scanning",
-      "originalTitle": null,
-      "summary": "Learn how to configure options in the advanced setup and add custom CodeQL queries. The post Adding custom CodeQL queries to Code Scanning appeared first on The GitHub Blog .",
-      "category": "tools",
-      "sourceId": "github-ai",
-      "sourceName": "GitHub AI & ML 博客",
-      "sourceNameEn": "GitHub AI & ML Blog",
-      "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-18",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Adding custom CodeQL queries to Code Scanning",
-          "summary": "Learn how to configure options in the advanced setup and add custom CodeQL queries. The post Adding custom CodeQL queries to Code Scanning appeared first on The GitHub Blog ."
-        }
-      }
-    },
-    {
-      "id": "5deaeedc4f145dbf",
-      "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-      "originalTitle": null,
-      "summary": "Look back on a year of progress at Google that transformed how people work, create, and solve problems.",
-      "category": "models",
-      "sourceId": "google-ai",
-      "sourceName": "Google AI 官方博客",
-      "sourceNameEn": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-18",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents",
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
-          "summary": "Look back on a year of progress at Google that transformed how people work, create, and solve problems."
-        }
-      }
-    },
-    {
-      "id": "69748ed582278ac1",
-      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-      "originalTitle": null,
-      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
-      "category": "tools",
-      "sourceId": "hf-blog",
-      "sourceName": "Hugging Face 博客",
-      "sourceNameEn": "Hugging Face Blog",
-      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-18",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents",
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
-          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
-        }
-      }
-    },
-    {
-      "id": "087a9b65105148d3",
-      "title": "MiaodaBench: Benchmarking End-to-End Application Construction",
-      "originalTitle": null,
-      "summary": "Coding agents increasingly build complete applications from natural-language prompts, yet existing benchmarks evaluate function synthesis, repository issue fixing, or single-page web generation under holistic preference, leaving end-to-end delivery of runnable, well-designed…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.32326",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-18",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "MiaodaBench: Benchmarking End-to-End Application Construction",
-          "summary": "Coding agents increasingly build complete applications from natural-language prompts, yet existing benchmarks evaluate function synthesis, repository issue fixing, or single-page web generation under holistic preference, leaving end-to-end delivery of runnable, well-designed…"
-        }
-      }
-    },
-    {
-      "id": "6a413fc934070d2e",
-      "title": "蚂蚁百灵 InclusionAI 开源发布 GroovaScore",
-      "originalTitle": "InclusionAI (Ant) open-weights release: GroovaScore",
-      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/GroovaScore（任务类型：open-weights，社区 Likes 9），点击直达模型权重与技术卡片。",
-      "category": "models",
-      "sourceId": "cn-hf-models",
-      "sourceName": "国产大模型官方开源发布",
-      "sourceNameEn": "China AI Labs Open-Weights Releases",
-      "url": "https://huggingface.co/inclusionAI/GroovaScore",
-      "access": "cn-direct",
-      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
-      "cnDirectLabel": "魔搭社区",
-      "publishedAt": "2026-12-17",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights"
-      ],
-      "i18n": {
-        "en": {
-          "title": "InclusionAI (Ant) open-weights release: GroovaScore",
-          "summary": "Official Hugging Face open-weights release inclusionAI/GroovaScore by InclusionAI (Ant) (open-weights, 9 community likes). Open the model card for weights and specs."
+          "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
+          "summary": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot…"
         }
       }
     }
