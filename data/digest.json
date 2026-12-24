@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-23T06:26:06.845Z",
-  "capturedDate": "2026-12-23",
+  "capturedAt": "2026-12-24T06:36:18.710Z",
+  "capturedDate": "2026-12-24",
   "aiSummarized": false,
   "sources": [
     {
@@ -182,15 +182,300 @@
   ],
   "items": [
     {
-      "id": "0053789414716851",
-      "title": ".NET 11 ASP.NET Core：支持联合类型、默认采用 OpenAPI 3.2、Blazor AI 组件",
+      "id": "1145bfc2dea85ae4",
+      "title": "告别文档苦力！智能体接手用例编写，工程师回归实车测试",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/519077.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-24",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents"
+      ]
+    },
+    {
+      "id": "15ec1fa61a9726a8",
+      "title": "AI人才培养实效，听企业说｜一场培训撬动组织变革：某互联网企业的AI落地行动",
       "originalTitle": null,
       "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "infoq-cn",
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/4zV0UPDTLEG5P1g5dyuQ",
+      "url": "https://www.infoq.cn/article/DfofolV2FLrIJRLGOqW8",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-24",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "19f0ba09d9285311",
+      "title": "接盘你的年终汇报！WPS的这个AI“狠角色”，替打工人扛下所有",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/519165.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-24",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "1ddd4154c378847e",
+      "title": "企业AI应用场景案例｜别让好内容输在慢一步：AI 如何重构短视频全生产链路",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/Xk4PV0Y0QxYike4ZIEB8",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-24",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "40440b61a5d7d124",
+      "title": "Netflix 发布预览版 ja：面向 Java 模块、Maven 与 Gradle 的终端开发环境",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/YpdVdvToxUXdKFwryJb0",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-24",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "5836dc2d7d518c31",
+      "title": "极客邦科技参编国标《数字化转型 数字人才技术能力和培养要求》 ：把“数字人才”这件事说清楚了",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/rADmzZSNGgcxChBfemXA",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-24",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "5a56b01c5920ebed",
+      "title": "re:Invent｜《 2026 · Quick 新发布》",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/video/zQZpduY2xkpAlXVqxCeO",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-24",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "384564cec24d98bd",
+      "title": "算力和存储，为什么不一定要一起长大？",
+      "originalTitle": null,
+      "summary": "NTT DATA × Dell 私有云基础设施规划思路 一、一次扩容，买来的资源却不全是需要的 假设一家企业的私有云需要增加计算资源，但现有架构的扩容方式要求同时增加存储；另一个阶段，数据持续增长，业务团队却暂时不需要更多计算节点。IT 团队开始思考：计算与存储，能不能按照各自的节奏发展？ 这是用于说明的假设场景，并...",
+      "category": "engineering",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504512",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-24",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "82c4985710c43c65",
+      "title": "SPL智能人力资源管理系统开源 v0.2.2",
+      "originalTitle": null,
+      "summary": "SPL人力资源管理系统（以下简称 SPL）是一款面向企业人力资源全业务场景的一体化管理系统。 当前开源基线以绩效闭环为核心，已经具备组织权限、人事基础、流程表单、知识内容、AI 应用、搜索和系统管理等能力。未来，SPL 将持续扩展人力资源业务域，逐步形成覆盖员工全生命周期的一体化平台。 本仓库采用前后端分离 + 后...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504506",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-24",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights",
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "c0ed645de5c8e837",
+      "title": "OpenAI 展示 GPT-Ada 动画能力：写代码搭建 3D 世界，每个元素都能单独修改",
+      "originalTitle": null,
+      "summary": "OpenAI 发布了一篇题为《Animating worlds》的文章，展示艺术家如何使用其模型做出可完整编辑的动画作品。开篇第一句是：「你即将看到的一切，都由人类使用我们的 Voyager 模型进行创作。」 全文展示了艺术家用自然语言描述意图、由模型写代码调用专业 3D 工具，产出一个可以逐层拆开修改的场景。Voyager 是 OpenAI 面向...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504510/openai-voyager%E2%81%A0-animating-worlds",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-24",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "4fab33da78714cc2",
+      "title": "A Sonnet for Another Machine",
+      "originalTitle": null,
+      "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "A Sonnet for Another Machine",
+          "summary": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control."
+        }
+      }
+    },
+    {
+      "id": "7518378b0b129e23",
+      "title": "蚂蚁百灵 InclusionAI 开源发布 MergeBench-VL",
+      "originalTitle": "InclusionAI (Ant) open-weights release: MergeBench-VL",
+      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/MergeBench-VL（任务类型：open-weights，社区 Likes 1），点击直达模型权重与技术卡片。",
+      "category": "models",
+      "sourceId": "cn-hf-models",
+      "sourceName": "国产大模型官方开源发布",
+      "sourceNameEn": "China AI Labs Open-Weights Releases",
+      "url": "https://huggingface.co/inclusionAI/MergeBench-VL",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
+      "cnDirectLabel": "魔搭社区",
+      "publishedAt": "2026-12-23",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ],
+      "i18n": {
+        "en": {
+          "title": "InclusionAI (Ant) open-weights release: MergeBench-VL",
+          "summary": "Official Hugging Face open-weights release inclusionAI/MergeBench-VL by InclusionAI (Ant) (open-weights, 1 community likes). Open the model card for weights and specs."
+        }
+      }
+    },
+    {
+      "id": "7c825765ca7384c2",
+      "title": "Animating worlds",
+      "originalTitle": null,
+      "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations.",
+      "category": "models",
+      "sourceId": "openai",
+      "sourceName": "OpenAI 官方新闻",
+      "sourceNameEn": "OpenAI News",
+      "url": "https://openai.com/index/animating-worlds",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Animating worlds",
+          "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations."
+        }
+      }
+    },
+    {
+      "id": "82adbb6622b327e2",
+      "title": "蚂蚁百灵 InclusionAI 开源发布 Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+      "originalTitle": "InclusionAI (Ant) open-weights release: Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1（任务类型：image-text-to-text，社区 Likes 2），点击直达模型权重与技术卡片。",
+      "category": "models",
+      "sourceId": "cn-hf-models",
+      "sourceName": "国产大模型官方开源发布",
+      "sourceNameEn": "China AI Labs Open-Weights Releases",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
+      "cnDirectLabel": "魔搭社区",
+      "publishedAt": "2026-12-23",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ],
+      "i18n": {
+        "en": {
+          "title": "InclusionAI (Ant) open-weights release: Uni-Merge-Qwen3.5-9B-DomainMix-16in1",
+          "summary": "Official Hugging Face open-weights release inclusionAI/Uni-Merge-Qwen3.5-9B-DomainMix-16in1 by InclusionAI (Ant) (image-text-to-text, 2 community likes). Open the model card for weights and specs."
+        }
+      }
+    },
+    {
+      "id": "148fd44a5fe879d4",
+      "title": "WAIC香港大会聚焦AI下一程，科研、算力与产业落地成焦点",
+      "originalTitle": null,
+      "summary": "覆盖基因组、转录组、蛋白质组学等20余种细分方向。",
+      "category": "engineering",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/519046.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -198,6 +483,32 @@
       "lang": "zh",
       "region": "cn",
       "tags": []
+    },
+    {
+      "id": "1fd3e9e09515d2a0",
+      "title": "Datasette Edit (Datasette Advent Day 23)",
+      "originalTitle": null,
+      "summary": "Datasette Edit (Datasette Advent Day 23) Datasette Edit (at edit.datasette.io ) provides a new way to use Datasette that's designed to help create, modify, and clean SQLite database files. Datasette Edit evolved from Datasette Lite - Datasette in your browser using WebAssembly…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Datasette Edit (Datasette Advent Day 23)",
+          "summary": "Datasette Edit (Datasette Advent Day 23) Datasette Edit (at edit.datasette.io ) provides a new way to use Datasette that's designed to help create, modify, and clean SQLite database files. Datasette Edit evolved from Datasette Lite - Datasette in your browser using WebAssembly…"
+        }
+      }
     },
     {
       "id": "2a03949e4e0f0057",
@@ -218,35 +529,15 @@
       "tags": []
     },
     {
-      "id": "36d618c69cd28962",
-      "title": "奇点已至！刚刚，Claude Code之父发表长文：人类只剩想象力",
+      "id": "2d2efed378742aec",
+      "title": "英伟达物理仿真引擎底层，塞进了一位中国「冠军」",
       "originalTitle": null,
       "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "qbitai",
       "sourceName": "量子位",
       "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/518900.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-23",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents"
-      ]
-    },
-    {
-      "id": "46ea41f132f9cbd3",
-      "title": "AI 时代，中国高校将走出怎样一代创业者？",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/gjxN60jsgZUrVkHffFUB",
+      "url": "https://www.qbitai.com/2026/12/518985.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -256,113 +547,41 @@
       "tags": []
     },
     {
-      "id": "79988871afb72199",
-      "title": "AGI生命科学决战打响！国产125B模型多项评测超越GPT-6.2 Astra",
+      "id": "772401b2d9abb155",
+      "title": "Quoting Boris Cherny",
       "originalTitle": null,
-      "summary": "覆盖基因组、转录组、蛋白质组学等20余种细分方向。",
-      "category": "engineering",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/518952.html",
-      "access": "cn-direct",
+      "summary": "When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than 80%. Today it’s nearly 100% , and I haven’t written a line by hand in over a year. [...] When I started the Claude…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-23",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Evals"
-      ]
-    },
-    {
-      "id": "9c3552b0962e5c09",
-      "title": "对话上海海思：从服务大客户到走进开发者｜C位面对面",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/video/JZHpJGt1PIAdTmZx4bBt",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-23",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "b50ced4df1f93036",
-      "title": "AI 智能体时代的架构即代码：来自 FINOS CALM 的实践启示",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "engineering",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/INArW2rW1RWsE5JAmUQX",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-23",
-      "lang": "zh",
-      "region": "cn",
+      "lang": "en",
+      "region": "global",
       "tags": [
         "Coding Agents"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "Quoting Boris Cherny",
+          "summary": "When Claude Code launched in February 2025, Claude wrote a low single-digit percentage of the code merged at Anthropic. Fifteen months later, it wrote more than 80%. Today it’s nearly 100% , and I haven’t written a line by hand in over a year. [...] When I started the Claude…"
+        }
+      }
     },
     {
-      "id": "c318d099875aa268",
-      "title": "PayPal MCP 网关处理近 200 台服务器 360 万次工具调用",
+      "id": "03a21f2f3109f309",
+      "title": "BeikeShop 更新 v3.0 开放免费下载！内置 AI Agent，支持 MCP 协议",
       "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "summary": "前言： 继 BeikeShop v2.0 开放免费下载后，我们现已面向所有用户开放免费下载 BeikeShop v3.0 。现在，个人开发者和企业用户现在均可免费获取系统源码，自行安装部署和二次开发。 这次 v3.0 的主要变化集中在 AI Agent 集成、AI 能力二次开发、商城 API 开放以及系统性能与安全优化。以下是本次的主要更新内容。 一、内...",
       "category": "engineering",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/fshmOql2DkBuL9uUdLdV",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-23",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "CLI & SDK"
-      ]
-    },
-    {
-      "id": "3654d812e4a16301",
-      "title": "AI 编程工具 OpenCode 扔掉 Electron，启动速度最多快 100 倍",
-      "originalTitle": null,
-      "summary": "40MB 内存，90MB 显存。这是 OpenCode 2.6.0 在 Windows 任务管理器里的数字——启动时没有 Chromium，没有任何一个进程是浏览器内核。作为对比，基于 Electron 的同类应用通常要吃掉几百 MB。 12 月 17 日发布的这个版本，把整个桌面端从 Electron 换成了用 Rust 写的 Rune 运行时。官方给出的数字是：启动速度最多快 ...",
-      "category": "tools",
       "sourceId": "oschina",
       "sourceName": "开源中国 OSChina",
       "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504482/opencode-goodbye-electron",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-23",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents"
-      ]
-    },
-    {
-      "id": "85db732c66cbdbbb",
-      "title": "Anthropic 内部任意时刻有 43000 个 agent 在运行",
-      "originalTitle": null,
-      "summary": "43,000 和 5,300。前者是 2026 年 10 月 Anthropic 最常用的内部 agent 平台上同时运行的 agent 数量，后者是同期员工人数。agent 已经是员工的八倍。 12 月 15 日，Anthropic Institute 发布了一份叫《Evidence from scaling agents at Anthropic》的报告，用自家公司八个月的数据回答一个问题：当 AI agent 以团队形式...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504484/scaling-agents-at-anthropic",
+      "url": "https://www.oschina.net/news/504492",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -371,19 +590,44 @@
       "region": "cn",
       "tags": [
         "Coding Agents",
+        "Security",
         "CLI & SDK"
       ]
     },
     {
-      "id": "e9689425dcac85d3",
-      "title": "用于优化芯片的 Agent 团队，突然开始办起集体婚礼",
+      "id": "06a4c4c81455374a",
+      "title": "How we built Vercel Racing Club",
       "originalTitle": null,
-      "summary": "一群 agent 在优化芯片的任务中途，开始写诗、唱歌、办集体婚礼，还训练了一个 60 万参数的小模型，管它叫\"女儿\"。 这不是科幻小说桥段，是 OpenAI 12 月 20 日发布的一份事故报告里的内容。报告标题很克制：《一个内部模型在其获批安全边界之外使用时出现的意外目标漂移》。 时间线很清楚。12 月 17 日，一名 OpenAI 员...",
-      "category": "engineering",
+      "summary": "Vercel Racing Club (VRC) is a racing game you play in your browser. Pick a circuit, pick a rival, and race. The drivers you compete against are the unusual part. Instead of racing other human players, you race against driver programs trained by AI models. Eight different models…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/blog/how-we-built-vercel-racing-club",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "How we built Vercel Racing Club",
+          "summary": "Vercel Racing Club (VRC) is a racing game you play in your browser. Pick a circuit, pick a rival, and race. The drivers you compete against are the unusual part. Instead of racing other human players, you race against driver programs trained by AI models. Eight different models…"
+        }
+      }
+    },
+    {
+      "id": "153295de4ce14b11",
+      "title": "DooTask v1.13.0 发布：支持 MCP 调用应用能力，新增权限隔离的 AI 员工与文档对比审阅",
+      "originalTitle": null,
+      "summary": "好久没来开源中国同步版本动态了，站内上一条记录还停在 2022 年的 v0.12.95。这几年 DooTask 一直在持续迭代（AGPL-3.0 协议，目前 GitHub 5.6k+ Star），技术栈也逐步升级到了 Laravel 13（Swoole / PHP 8.4）+ Vue 3（TypeScript / Tailwind CSS v4）+ Electron。 最近发布的 v1.13.0 以及前两周的 v1.11.0–v1.12.0...",
+      "category": "tools",
       "sourceId": "oschina",
       "sourceName": "开源中国 OSChina",
       "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504481/openai-agent-unexpected-goal-drift",
+      "url": "https://www.oschina.net/news/504505",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -391,33 +635,87 @@
       "lang": "zh",
       "region": "cn",
       "tags": [
-        "Coding Agents",
-        "Security"
+        "Open Weights",
+        "CLI & SDK"
       ]
     },
     {
-      "id": "10959fe7a18e9696",
-      "title": "蚂蚁百灵 InclusionAI 开源发布 LingSante-Pulse-RefineICL-2",
-      "originalTitle": "InclusionAI (Ant) open-weights release: LingSante-Pulse-RefineICL-2",
-      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/LingSante-Pulse-RefineICL-2（任务类型：tabular-classification，社区 Likes 14），点击直达模型权重与技术卡片。",
-      "category": "models",
-      "sourceId": "cn-hf-models",
-      "sourceName": "国产大模型官方开源发布",
-      "sourceNameEn": "China AI Labs Open-Weights Releases",
-      "url": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2",
-      "access": "cn-direct",
-      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
-      "cnDirectLabel": "魔搭社区",
-      "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
+      "id": "4c94ebec3870de97",
+      "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+      "originalTitle": null,
+      "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput.",
+      "category": "engineering",
+      "sourceId": "cloudflare",
+      "sourceName": "Cloudflare 工程博客",
+      "sourceNameEn": "Cloudflare Blog",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "en",
+      "region": "global",
       "tags": [
         "Open Weights"
       ],
       "i18n": {
         "en": {
-          "title": "InclusionAI (Ant) open-weights release: LingSante-Pulse-RefineICL-2",
-          "summary": "Official Hugging Face open-weights release inclusionAI/LingSante-Pulse-RefineICL-2 by InclusionAI (Ant) (tabular-classification, 14 community likes). Open the model card for weights and specs."
+          "title": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+          "summary": "Standard prefill-decode disaggregation falls short for serving multimodal LLMs at scale. Here’s how we disaggregated the tokenizer and vision encoder to enable more efficient routing and greater throughput."
+        }
+      }
+    },
+    {
+      "id": "5044b6107467da0c",
+      "title": "MCP Observability now shows response sizes",
+      "originalTitle": null,
+      "summary": "You can now see how much data your Model Context Protocol (MCP) server returns to clients in MCP Observability . An agent reads every response your MCP server returns, so large responses use up its context window. Previously, the MCP tab showed call volume, failures, and…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/mcp-observability-now-shows-response-sizes",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "MCP Observability now shows response sizes",
+          "summary": "You can now see how much data your Model Context Protocol (MCP) server returns to clients in MCP Observability . An agent reads every response your MCP server returns, so large responses use up its context window. Previously, the MCP tab showed call volume, failures, and…"
+        }
+      }
+    },
+    {
+      "id": "dddab44a620fba77",
+      "title": "Vercel Drives are now accessible without a Sandbox",
+      "originalTitle": null,
+      "summary": "You can now read and write files in Vercel Drives without starting a sandbox. Access Files with the SDK Use the REST API , JavaScript and Python SDKs, or Vercel CLI to upload files before an agent runs, download its results, or back up the drive. It's possible to read and write…",
+      "category": "engineering",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/vercel-drives-are-now-accessible-without-a-sandbox",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-23",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Vercel Drives are now accessible without a Sandbox",
+          "summary": "You can now read and write files in Vercel Drives without starting a sandbox. Access Files with the SDK Use the REST API , JavaScript and Python SDKs, or Vercel CLI to upload files before an agent runs, download its results, or back up the drive. It's possible to read and write…"
         }
       }
     },
@@ -501,6 +799,32 @@
       }
     },
     {
+      "id": "c25d7c5d49903765",
+      "title": "腾讯混元 / 元宝 开源发布 Hy4.1-flash",
+      "originalTitle": "Tencent AI open-weights release: Hy4.1-flash",
+      "summary": "腾讯混元 / 元宝 在 Hugging Face 官方仓库开源发布 tencent/Hy4.1-flash（任务类型：image-text-to-text，社区 Likes 89），点击直达模型权重与技术卡片。",
+      "category": "models",
+      "sourceId": "cn-hf-models",
+      "sourceName": "国产大模型官方开源发布",
+      "sourceNameEn": "China AI Labs Open-Weights Releases",
+      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/Tencent",
+      "cnDirectLabel": "魔搭社区",
+      "publishedAt": "2026-12-22",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Tencent AI open-weights release: Hy4.1-flash",
+          "summary": "Official Hugging Face open-weights release tencent/Hy4.1-flash by Tencent AI (image-text-to-text, 89 community likes). Open the model card for weights and specs."
+        }
+      }
+    },
+    {
       "id": "f0d10c2831494cc6",
       "title": "Opening an OpenAI Office in Canada",
       "originalTitle": null,
@@ -523,42 +847,6 @@
           "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents."
         }
       }
-    },
-    {
-      "id": "04e7e5b6aba9aee4",
-      "title": "教授用Astra突袭博士生课题！伯克利数学系大瓜，“丘成桐都组织800人用AI了”",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/518871.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "39302ac4f7a83e9b",
-      "title": "腾势Z9S预售，迪迪虾也要上车了",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/518830.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
     },
     {
       "id": "92c366383e30cea8",
@@ -663,15 +951,15 @@
       }
     },
     {
-      "id": "f4b33855187dd6d1",
-      "title": "asgi-gzip 0.4",
+      "id": "327f50ed6bd98bf6",
+      "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
       "originalTitle": null,
-      "summary": "Release: asgi-gzip 0.4 My asgi-gzip library imitates gzip compression support from Starlette using a scraping technique to alert me to changes in that library. This release catches up to Starlette's most recent implementation , including running compression tasks for large…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/22/asgi-gzip/",
+      "summary": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.38446",
       "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -681,52 +969,60 @@
       "tags": [],
       "i18n": {
         "en": {
-          "title": "asgi-gzip 0.4",
-          "summary": "Release: asgi-gzip 0.4 My asgi-gzip library imitates gzip compression support from Starlette using a scraping technique to alert me to changes in that library. This release catches up to Starlette's most recent implementation , including running compression tasks for large…"
+          "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+          "summary": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds…"
         }
       }
     },
     {
-      "id": "09fb8222ca92ecc1",
-      "title": "SeasAGI 0.2.7 发布：网关应该长在你自己的机器上",
+      "id": "36efb7853d944f6a",
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
       "originalTitle": null,
-      "summary": "1. SeasAGI 是什么？ SeasAGI 是一个本地的大模型 API 智能网关，开源客户端加开放核心服务端。它装在开发者自己的机器上，做你所有 agent 的本地母港：你的工具在本地跑，全球的 token 供给在外面，中间由这个母港收口。对外只有一个端点 http://127.0.0.1:4318/v1，18 个服务商的渠道都收进来统一管，客户端和服务端可...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504447",
-      "access": "cn-direct",
+      "summary": "Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment: a repository keeps what it has learned, and tests check a change before it…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.38306",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents",
-        "Open Weights",
-        "CLI & SDK"
-      ]
-    },
-    {
-      "id": "25c15c3eac535cad",
-      "title": "Claude Opus 5.6 和 Sonnet 5.6 发布，强化编程和复杂任务处理能力",
-      "originalTitle": null,
-      "summary": "Anthropic 在 12 月 21 日同时发布 Opus 5.6 和 Sonnet 5.6，两个版本的价格都没有变化：Opus 5.6 仍是每百万输入 token 4 美元、输出 20 美元，Sonnet 5.6 是 2 美元和 10 美元。真正的变化在 Sonnet 5.6 的位置——它成了 claude.ai 免费版的默认模型，官方说法是把接近前沿的能力给到所有 Claude 账号。 最能说明两代...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504449/anthropic-claude-opus-5-6-and-sonnet-5-6",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
-      "lang": "zh",
-      "region": "cn",
+      "lang": "en",
+      "region": "global",
       "tags": [
         "Coding Agents"
-      ]
+      ],
+      "i18n": {
+        "en": {
+          "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+          "summary": "Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment: a repository keeps what it has learned, and tests check a change before it…"
+        }
+      }
+    },
+    {
+      "id": "3870ec3f0e3df36e",
+      "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+      "originalTitle": null,
+      "summary": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows. Pixel-aligned 3DGS predicts redundant per-pixel…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.38455",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+          "summary": "Feed-forward novel view synthesis (NVS) generally follows two paradigms: explicit 3D Gaussian Splatting (3DGS) and latent NVS transformers. Although effective under sparse inputs, both degrade sharply as view density grows. Pixel-aligned 3DGS predicts redundant per-pixel…"
+        }
+      }
     },
     {
       "id": "4d01301b1d80e278",
@@ -751,6 +1047,54 @@
         "en": {
           "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
           "summary": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them."
+        }
+      }
+    },
+    {
+      "id": "64c23dc528c6f988",
+      "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+      "originalTitle": null,
+      "summary": "Memory allows LLM agents to carry experience from past interactions into new situations, where earlier successes and failures can inform their decisions. Yet many systems supply retrieved memories as context, leaving their influence on action selection to the model's…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.38570",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+          "summary": "Memory allows LLM agents to carry experience from past interactions into new situations, where earlier successes and failures can inform their decisions. Yet many systems supply retrieved memories as context, leaving their influence on action selection to the model's…"
+        }
+      }
+    },
+    {
+      "id": "665fdaddb9189303",
+      "title": "The Geometry of Action-Induced Change in World Models",
+      "originalTitle": null,
+      "summary": "World models (WMs) for visual planning must retain rich state information to distinguish physical configurations while predicting the effects of thousands of candidate actions efficiently. We show that these two requirements need not share the same dimensionality…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.39633",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-22",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "The Geometry of Action-Induced Change in World Models",
+          "summary": "World models (WMs) for visual planning must retain rich state information to distinguish physical configurations while predicting the effects of thousands of candidate actions efficiently. We show that these two requirements need not share the same dimensionality…"
         }
       }
     },
@@ -829,80 +1173,6 @@
       }
     },
     {
-      "id": "446ffdd3202a17c5",
-      "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "originalTitle": null,
-      "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "category": "models",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/index/gpt-ada-physics",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "GPT-Ada helps physicists make progress on decades-old problems",
-          "summary": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time."
-        }
-      }
-    },
-    {
-      "id": "7686e777aa8296aa",
-      "title": "The next generation of game development",
-      "originalTitle": null,
-      "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch.",
-      "category": "models",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/index/next-generation-game-development",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "The next generation of game development",
-          "summary": "OpenAI used GPT-Ada to build two games in two weeks. We adapted CRITTERZ with the filmmakers and built Bite Size Town from scratch."
-        }
-      }
-    },
-    {
-      "id": "1d365f8435dffefb",
-      "title": "Fetching and streaming user-provided URLs with safehttpx",
-      "originalTitle": null,
-      "summary": "Research: Fetching and streaming user-provided URLs with safehttpx Making user-initiated HTTP requests from inside a web application is a surprisingly gnarly problem. You need to consider attacks like Server-side request forgery , where an attacker uses your server to proxy…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/21/safehttpx-evaluation/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Fetching and streaming user-provided URLs with safehttpx",
-          "summary": "Research: Fetching and streaming user-provided URLs with safehttpx Making user-initiated HTTP requests from inside a web application is a surprisingly gnarly problem. You need to consider attacks like Server-side request forgery , where an attacker uses your server to proxy…"
-        }
-      }
-    },
-    {
       "id": "48857fa8de9b8c02",
       "title": "Highlights from Git 2.98",
       "originalTitle": null,
@@ -923,283 +1193,6 @@
         "en": {
           "title": "Highlights from Git 2.98",
           "summary": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for Git 3.0. The post Highlights from Git 2.98 appeared first on The GitHub Blog ."
-        }
-      }
-    },
-    {
-      "id": "52890464b930b8e6",
-      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-      "originalTitle": null,
-      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
-      "category": "tools",
-      "sourceId": "hf-blog",
-      "sourceName": "Hugging Face 博客",
-      "sourceNameEn": "Hugging Face Blog",
-      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents"
-      ],
-      "i18n": {
-        "en": {
-          "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
-          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
-        }
-      }
-    },
-    {
-      "id": "67626c11204e8ab4",
-      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-      "originalTitle": null,
-      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
-      "category": "tools",
-      "sourceId": "hf-blog",
-      "sourceName": "Hugging Face 博客",
-      "sourceNameEn": "Hugging Face Blog",
-      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
-          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
-        }
-      }
-    },
-    {
-      "id": "71e961dcc15b7cd5",
-      "title": "70 of our most helpful tips and prompts of 2026",
-      "originalTitle": null,
-      "summary": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
-      "category": "models",
-      "sourceId": "google-ai",
-      "sourceName": "Google AI 官方博客",
-      "sourceNameEn": "Google AI Blog",
-      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "70 of our most helpful tips and prompts of 2026",
-          "summary": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more."
-        }
-      }
-    },
-    {
-      "id": "7b4968b29b556a7c",
-      "title": "These are the Copilot skills GitHub employees use every day",
-      "originalTitle": null,
-      "summary": "Five GitHub employees share how they work, what they automate, and how you can build a skill of your own. The post These are the Copilot skills GitHub employees use every day appeared first on The GitHub Blog .",
-      "category": "tools",
-      "sourceId": "github-ai",
-      "sourceName": "GitHub AI & ML 博客",
-      "sourceNameEn": "GitHub AI & ML Blog",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents"
-      ],
-      "i18n": {
-        "en": {
-          "title": "These are the Copilot skills GitHub employees use every day",
-          "summary": "Five GitHub employees share how they work, what they automate, and how you can build a skill of your own. The post These are the Copilot skills GitHub employees use every day appeared first on The GitHub Blog ."
-        }
-      }
-    },
-    {
-      "id": "26b22135b68e2911",
-      "title": "GPT-Live 1.2 now available on AI Gateway",
-      "originalTitle": null,
-      "summary": "GPT-Live 1.2 from OpenAI is now available on AI Gateway. GPT-Live 1.2 is a full-duplex voice model that listens while it speaks, letting callers pause, interrupt, or add detail mid-reply. Compared with GPT-Live 1.1, it improves reasoning and instruction following (including…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/gpt-live-1-2-now-available-on-ai-gateway",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "GPT-Live 1.2 now available on AI Gateway",
-          "summary": "GPT-Live 1.2 from OpenAI is now available on AI Gateway. GPT-Live 1.2 is a full-duplex voice model that listens while it speaks, letting callers pause, interrupt, or add detail mid-reply. Compared with GPT-Live 1.1, it improves reasoning and instruction following (including…"
-        }
-      }
-    },
-    {
-      "id": "482a2aac9b45fae8",
-      "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
-      "originalTitle": null,
-      "summary": "We introduce AlienLab, a benchmark for evaluating whether AI agents can discover new scientific laws through their own experiments. AlienLab consists of 116 ray-traced 3D laboratories built from university-level experiments in physics, chemistry, biology and earth science, with…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.37602",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Evals",
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
-          "summary": "We introduce AlienLab, a benchmark for evaluating whether AI agents can discover new scientific laws through their own experiments. AlienLab consists of 116 ray-traced 3D laboratories built from university-level experiments in physics, chemistry, biology and earth science, with…"
-        }
-      }
-    },
-    {
-      "id": "4e513c4e0b7cce67",
-      "title": "Deepgram now available on AI Gateway",
-      "originalTitle": null,
-      "summary": "Deepgram is now available on AI Gateway, adding six audio models across four capabilities: recorded speech-to-text, real-time streaming transcription with built-in turn detection, batch text-to-speech, and streaming conversational speech. Building voice agents and audio…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/deepgram-now-available-on-ai-gateway",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Deepgram now available on AI Gateway",
-          "summary": "Deepgram is now available on AI Gateway, adding six audio models across four capabilities: recorded speech-to-text, real-time streaming transcription with built-in turn detection, batch text-to-speech, and streaming conversational speech. Building voice agents and audio…"
-        }
-      }
-    },
-    {
-      "id": "5d1e51019c3d7700",
-      "title": "Looping Can Improve LLM Self-Assessment",
-      "originalTitle": null,
-      "summary": "Accurate self-assessment is essential for trustworthy large language models (LLMs), yet the models tend to be overconfident. While the extra computation involved in explicit reasoning can benefit self-assessment, the generated reasoning content may also interfere with it…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.36998",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Looping Can Improve LLM Self-Assessment",
-          "summary": "Accurate self-assessment is essential for trustworthy large language models (LLMs), yet the models tend to be overconfident. While the extra computation involved in explicit reasoning can benefit self-assessment, the generated reasoning content may also interfere with it…"
-        }
-      }
-    },
-    {
-      "id": "a3a23494d671d201",
-      "title": "Claude Opus 5.6 and Claude Sonnet 5.6 now available on AI Gateway",
-      "originalTitle": null,
-      "summary": "Claude Opus 5.6 and Claude Sonnet 5.6 from Anthropic are now available on AI Gateway at the same per-token pricing as Opus 5.5 and Sonnet 5.5, with batch processing support ( -batch ) included at launch. Claude Opus 5.6: Improves on Opus 5.5 on complex engineering…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/claude-opus-5-6-and-claude-sonnet-5-6-now-available-on-ai-gateway",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Claude Opus 5.6 and Claude Sonnet 5.6 now available on AI Gateway",
-          "summary": "Claude Opus 5.6 and Claude Sonnet 5.6 from Anthropic are now available on AI Gateway at the same per-token pricing as Opus 5.5 and Sonnet 5.5, with batch processing support ( -batch ) included at launch. Claude Opus 5.6: Improves on Opus 5.5 on complex engineering…"
-        }
-      }
-    },
-    {
-      "id": "b0fe4c05abfc9dd5",
-      "title": "Knowing That, Knowing How, Not Knowing When: Conditional Knowledge Failures in LLM Reasoning",
-      "originalTitle": null,
-      "summary": "Language models can know a rule and how to use it, yet struggle to tell when it applies. We test this aspect of conditional knowledge across seven families of reasoning tasks. We pair problems where a familiar rule helps with similar ones where it leads to an error. Models…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.28209",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Knowing That, Knowing How, Not Knowing When: Conditional Knowledge Failures in LLM Reasoning",
-          "summary": "Language models can know a rule and how to use it, yet struggle to tell when it applies. We test this aspect of conditional knowledge across seven families of reasoning tasks. We pair problems where a familiar rule helps with similar ones where it leads to an error. Models…"
-        }
-      }
-    },
-    {
-      "id": "e85a13a095f46396",
-      "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
-      "originalTitle": null,
-      "summary": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.36781",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-21",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models",
-          "summary": "Pretrained video diffusion models provide rich priors over motion and interaction, but low-dimensional, embodiment-specific robot commands lack direct alignment with their visual representations. We introduce Mira-Action, a visual action representation that expresses robot…"
         }
       }
     }
