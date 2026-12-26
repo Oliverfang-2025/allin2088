@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-25T06:48:52.363Z",
-  "capturedDate": "2026-12-25",
+  "capturedAt": "2026-12-26T06:30:17.441Z",
+  "capturedDate": "2026-12-26",
   "methodology": {
     "name": "Epoch AI 综合能力指数（ECI）+ OpenRouter 实时 API 定价",
     "nameEn": "Epoch Capabilities Index (ECI) + OpenRouter Live API Pricing",
@@ -754,8 +754,8 @@
       "isOpenWeights": true,
       "accessibility": "Open weights (unrestricted)",
       "openRouterId": "deepseek/deepseek-v4.1-flash-1017",
-      "inputPricePerM": 0.098,
-      "outputPricePerM": 0.294,
+      "inputPricePerM": 0.045,
+      "outputPricePerM": 0.25,
       "contextLength": 1048576,
       "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1017",
       "access": "cn-direct",
@@ -1290,6 +1290,21 @@
   ],
   "recentReleases": [
     {
+      "id": "moonshotai-kimi-k3.2-flash",
+      "name": "Kimi K3.2 Flash",
+      "organization": "Moonshot AI",
+      "isChinaLab": true,
+      "releaseDate": "2026-12-25",
+      "openRouterId": "moonshotai/kimi-k3.2-flash",
+      "inputPricePerM": 0.3,
+      "outputPricePerM": 1.2,
+      "contextLength": 1048576,
+      "sourceUrl": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://platform.moonshot.cn/",
+      "cnDirectLabel": "Kimi 开放平台"
+    },
+    {
       "id": "tencent-hy4.1-flash",
       "name": "Hy4.1 flash",
       "organization": "Tencent",
@@ -1371,8 +1386,8 @@
       "isChinaLab": true,
       "releaseDate": "2026-12-14",
       "openRouterId": "deepseek/deepseek-v4.1-flash-1214",
-      "inputPricePerM": 0.013,
-      "outputPricePerM": 0.21,
+      "inputPricePerM": 0.02,
+      "outputPricePerM": 0.1,
       "contextLength": 1048576,
       "sourceUrl": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
       "access": "cn-direct",
@@ -1453,21 +1468,6 @@
       "access": "cn-direct",
       "cnDirectUrl": "https://hunyuan.tencent.com/",
       "cnDirectLabel": "腾讯混元官网"
-    },
-    {
-      "id": "baidu-ernie-5.5-flash-preview",
-      "name": "ERNIE-5.5-Flash-Preview",
-      "organization": "Baidu",
-      "isChinaLab": true,
-      "releaseDate": "2026-11-10",
-      "openRouterId": "baidu/ernie-5.5-flash-preview",
-      "inputPricePerM": 0.28,
-      "outputPricePerM": 1.13,
-      "contextLength": 1024000,
-      "sourceUrl": "https://openrouter.ai/baidu/ernie-5.5-flash-preview",
-      "access": "cn-direct",
-      "cnDirectUrl": "https://cloud.baidu.com/product/wenxinworkshop",
-      "cnDirectLabel": "百度千帆官网"
     }
   ]
 }
