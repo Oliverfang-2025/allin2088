@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-26T06:30:20.199Z",
-  "capturedDate": "2026-12-26",
+  "capturedAt": "2026-12-27T06:21:13.509Z",
+  "capturedDate": "2026-12-27",
   "aiSummarized": false,
   "sources": [
     {
@@ -182,6 +182,73 @@
   ],
   "items": [
     {
+      "id": "8493173ec7ee173b",
+      "title": "蚂蚁百灵 InclusionAI 开源发布 Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "originalTitle": "InclusionAI (Ant) open-weights release: Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1（任务类型：image-text-to-text，社区 Likes 4），点击直达模型权重与技术卡片。",
+      "category": "models",
+      "sourceId": "cn-hf-models",
+      "sourceName": "国产大模型官方开源发布",
+      "sourceNameEn": "China AI Labs Open-Weights Releases",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
+      "cnDirectLabel": "魔搭社区",
+      "publishedAt": "2026-12-27",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ],
+      "i18n": {
+        "en": {
+          "title": "InclusionAI (Ant) open-weights release: Uni-Merge-Qwen4-35B-A3B-General-10in1",
+          "summary": "Official Hugging Face open-weights release inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1 by InclusionAI (Ant) (image-text-to-text, 4 community likes). Open the model card for weights and specs."
+        }
+      }
+    },
+    {
+      "id": "34beb2046f3c59f3",
+      "title": "Cloudsmith 发布面向智能体技能治理的 AI 技能注册表",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/aBUev7R3SXzZWBYyreK4",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-27",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents"
+      ]
+    },
+    {
+      "id": "6aeebc895cfa72ac",
+      "title": "AI Agent 查订单为何要看完整客户档案？MCP 服务器的默认返回机制，正在放大隐私泄露风险",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "engineering",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/eIKrQlFtUVJXuJ2aL5sx",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-27",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents",
+        "CLI & SDK"
+      ]
+    },
+    {
       "id": "078cd90cd4ef71f6",
       "title": "GPT-6.3 Astra视频压缩算法，被逆向了！",
       "originalTitle": null,
@@ -217,6 +284,47 @@
       "region": "cn",
       "tags": [
         "Research"
+      ]
+    },
+    {
+      "id": "107e4e7a7b9253d1",
+      "title": "千次才5元！DeepSeek开放图片搜索API",
+      "originalTitle": null,
+      "summary": "支持以文搜图、以图搜图及局部区域搜索。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/519626.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-26",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights",
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "2b6c1c7a4c083849",
+      "title": "复杂任务执行比肩前沿模型，Token 时延降低50%！蚂蚁百灵开源 Ling-3.3-flash",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/2OXBHwpRX0p9QPiGV1Te",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-26",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
       ]
     },
     {
@@ -264,15 +372,15 @@
       }
     },
     {
-      "id": "9879dc1dfb57b8bf",
-      "title": "GitHub 推出用于跨设备 AI 代理会话的代理主机协议",
+      "id": "58592b9911370185",
+      "title": "AI 搜索的基础设施之争，元宝搜索做到了什么水平？",
       "originalTitle": null,
       "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "infoq-cn",
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K",
+      "url": "https://www.infoq.cn/article/CrVallmuqpOvyiz984ft",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -282,33 +390,15 @@
       "tags": []
     },
     {
-      "id": "cc79beddd8bc6a0a",
-      "title": "Pixel：一款用于开发可在终端内运行的像素级精准图形化应用的 React 工具包",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/ULVwZZPfiRdGxxHRyAru",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-26",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "f675255282e74999",
-      "title": "产业AI的下一站，是让每家企业拥有自己的智能｜Agnes AI张毅泷@MEET2027",
+      "id": "6632e3fb3c5364b8",
+      "title": "让RSI告别盲目试错，openJiuwen让你的轨迹能归因、会思考",
       "originalTitle": null,
       "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "qbitai",
       "sourceName": "量子位",
       "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/519504.html",
+      "url": "https://www.qbitai.com/2026/12/519664.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -318,78 +408,48 @@
       "tags": []
     },
     {
-      "id": "0428b21985f92ecc",
-      "title": "范式智能PhanthyMotus接入4B端侧Planner Phai-E1，官方称无网环境可逼近GPT-6.3 Astra级机器人规划",
+      "id": "eddff2dabc4b92ae",
+      "title": "“2027年AI+芯片会像Vibe Coding一样爆发” | 对话北坡",
       "originalTitle": null,
-      "summary": "范式智能团队发布并开源端侧机器人规划模型 Phai-E1",
+      "summary": "探讨AI在芯片设计全链路的应用、数据壁垒及行业竞争格局。",
       "category": "models",
       "sourceId": "qbitai",
       "sourceName": "量子位",
       "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/519396.html",
+      "url": "https://www.qbitai.com/2026/12/519644.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
-      "publishedAt": "2026-12-25",
+      "publishedAt": "2026-12-26",
       "lang": "zh",
       "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "e9db4e23ddc5c1d5",
+      "title": "Auto Routing is now available on AI Gateway",
+      "originalTitle": null,
+      "summary": "Auto Routing is now available in public beta on AI Gateway . Auto Routing routes across a curated, benchmark-scored model lineup that updates as labs ship, preserves warm prompt caches to avoid cache-miss costs, and logs every routing decision so your team can track spend and…",
+      "category": "papers",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/auto-routing-now-available-on-ai-gateway",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-26",
+      "lang": "en",
+      "region": "global",
       "tags": [
-        "Open Weights"
-      ]
-    },
-    {
-      "id": "0812a8d10fcd926f",
-      "title": "场景挖出来了，下一步怎么变成能用的软件？ | 从一句业务想法到跑通一个工作台（下）",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/ajBMz1T3rioIG2FgqMZv",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-25",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "097fe1ca94052a91",
-      "title": "学 AI 的和干业务的各忙各的，先用四步把真场景找出来 | 从一句业务想法到跑通一个工作台",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/cRymTMRoB52avJ3T8l2R",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-25",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "1b0bba24314f2d9a",
-      "title": "腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/519501.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-25",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
+        "Evals"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Auto Routing is now available on AI Gateway",
+          "summary": "Auto Routing is now available in public beta on AI Gateway . Auto Routing routes across a curated, benchmark-scored model lineup that updates as labs ship, preserves warm prompt caches to avoid cache-miss costs, and logs every routing decision so your team can track spend and…"
+        }
+      }
     },
     {
       "id": "249103414a4ff87b",
@@ -439,6 +499,32 @@
         "en": {
           "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
           "summary": "How I build and release Datasette plugins (Datasette Advent Day 25) My full process for building and shipping a new Datasette plugin, using the datasette-plugin cookiecutter template , GitHub Actions, and a little bit of help from Claude Code. The plugin built in the video is…"
+        }
+      }
+    },
+    {
+      "id": "64ff10c9281d930c",
+      "title": "datasette-sparklines 0.1",
+      "originalTitle": null,
+      "summary": "Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/25/datasette-sparklines/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-25",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "datasette-sparklines 0.1",
+          "summary": "Release: datasette-sparklines 0.1 The plugin I built while recording this video . Tags: datasette"
         }
       }
     },
@@ -529,58 +615,6 @@
         "Coding Agents",
         "Research"
       ]
-    },
-    {
-      "id": "08ed59069cfeaab7",
-      "title": "蚂蚁百灵 InclusionAI 开源发布 Ling-3.3-flash",
-      "originalTitle": "InclusionAI (Ant) open-weights release: Ling-3.3-flash",
-      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Ling-3.3-flash（任务类型：image-text-to-text，社区 Likes 238），点击直达模型权重与技术卡片。",
-      "category": "models",
-      "sourceId": "cn-hf-models",
-      "sourceName": "国产大模型官方开源发布",
-      "sourceNameEn": "China AI Labs Open-Weights Releases",
-      "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
-      "access": "cn-direct",
-      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
-      "cnDirectLabel": "魔搭社区",
-      "publishedAt": "2026-12-24",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights"
-      ],
-      "i18n": {
-        "en": {
-          "title": "InclusionAI (Ant) open-weights release: Ling-3.3-flash",
-          "summary": "Official Hugging Face open-weights release inclusionAI/Ling-3.3-flash by InclusionAI (Ant) (image-text-to-text, 238 community likes). Open the model card for weights and specs."
-        }
-      }
-    },
-    {
-      "id": "5c5f1744bd127ec7",
-      "title": "蚂蚁百灵 InclusionAI 开源发布 Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
-      "originalTitle": "InclusionAI (Ant) open-weights release: Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
-      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1（任务类型：image-text-to-text，社区 Likes 51），点击直达模型权重与技术卡片。",
-      "category": "models",
-      "sourceId": "cn-hf-models",
-      "sourceName": "国产大模型官方开源发布",
-      "sourceNameEn": "China AI Labs Open-Weights Releases",
-      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
-      "access": "cn-direct",
-      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
-      "cnDirectLabel": "魔搭社区",
-      "publishedAt": "2026-12-24",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Open Weights"
-      ],
-      "i18n": {
-        "en": {
-          "title": "InclusionAI (Ant) open-weights release: Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1",
-          "summary": "Official Hugging Face open-weights release inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1 by InclusionAI (Ant) (image-text-to-text, 51 community likes). Open the model card for weights and specs."
-        }
-      }
     },
     {
       "id": "4cbfdd8eeca26412",
@@ -770,56 +804,6 @@
         "en": {
           "title": "Animating worlds",
           "summary": "A deeper preview of how artists can use AI to create and refine fully editable animations."
-        }
-      }
-    },
-    {
-      "id": "1fd3e9e09515d2a0",
-      "title": "Datasette Edit (Datasette Advent Day 23)",
-      "originalTitle": null,
-      "summary": "Datasette Edit (Datasette Advent Day 23) Datasette Edit (at edit.datasette.io ) provides a new way to use Datasette that's designed to help create, modify, and clean SQLite database files. Datasette Edit evolved from Datasette Lite - Datasette in your browser using WebAssembly…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-23",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "CLI & SDK"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Datasette Edit (Datasette Advent Day 23)",
-          "summary": "Datasette Edit (Datasette Advent Day 23) Datasette Edit (at edit.datasette.io ) provides a new way to use Datasette that's designed to help create, modify, and clean SQLite database files. Datasette Edit evolved from Datasette Lite - Datasette in your browser using WebAssembly…"
-        }
-      }
-    },
-    {
-      "id": "06a4c4c81455374a",
-      "title": "How we built Vercel Racing Club",
-      "originalTitle": null,
-      "summary": "Vercel Racing Club (VRC) is a racing game you play in your browser. Pick a circuit, pick a rival, and race. The drivers you compete against are the unusual part. Instead of racing other human players, you race against driver programs trained by AI models. Eight different models…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/blog/how-we-built-vercel-racing-club",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-23",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "How we built Vercel Racing Club",
-          "summary": "Vercel Racing Club (VRC) is a racing game you play in your browser. Pick a circuit, pick a rival, and race. The drivers you compete against are the unusual part. Instead of racing other human players, you race against driver programs trained by AI models. Eight different models…"
         }
       }
     },
@@ -1056,7 +1040,7 @@
       "id": "c25d7c5d49903765",
       "title": "腾讯混元 / 元宝 开源发布 Hy4.1-flash",
       "originalTitle": "Tencent AI open-weights release: Hy4.1-flash",
-      "summary": "腾讯混元 / 元宝 在 Hugging Face 官方仓库开源发布 tencent/Hy4.1-flash（任务类型：image-text-to-text，社区 Likes 363），点击直达模型权重与技术卡片。",
+      "summary": "腾讯混元 / 元宝 在 Hugging Face 官方仓库开源发布 tencent/Hy4.1-flash（任务类型：image-text-to-text，社区 Likes 425），点击直达模型权重与技术卡片。",
       "category": "models",
       "sourceId": "cn-hf-models",
       "sourceName": "国产大模型官方开源发布",
@@ -1074,7 +1058,7 @@
       "i18n": {
         "en": {
           "title": "Tencent AI open-weights release: Hy4.1-flash",
-          "summary": "Official Hugging Face open-weights release tencent/Hy4.1-flash by Tencent AI (image-text-to-text, 363 community likes). Open the model card for weights and specs."
+          "summary": "Official Hugging Face open-weights release tencent/Hy4.1-flash by Tencent AI (image-text-to-text, 425 community likes). Open the model card for weights and specs."
         }
       }
     },
@@ -1199,6 +1183,32 @@
         "en": {
           "title": "Highlights from Git 2.98",
           "summary": "Git 2.98 speeds up pushes into large repositories and improves performance for repositories sharing objects through alternates, while the project prepares for Git 3.0. The post Highlights from Git 2.98 appeared first on The GitHub Blog ."
+        }
+      }
+    },
+    {
+      "id": "52890464b930b8e6",
+      "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+      "originalTitle": null,
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "tools",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-21",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
         }
       }
     }
