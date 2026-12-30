@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-29T07:35:34.769Z",
-  "capturedDate": "2026-12-29",
+  "capturedAt": "2026-12-30T07:02:26.731Z",
+  "capturedDate": "2026-12-30",
   "aiSummarized": false,
   "sources": [
     {
@@ -182,37 +182,19 @@
   ],
   "items": [
     {
-      "id": "083d4da51cd720cc",
-      "title": "亚马逊云科技通过托管 S3 表功能简化了从 Hive 到 Iceberg 的迁移",
+      "id": "1e7de97221f3f923",
+      "title": "Copilot Fusion 优化智能体编码任务的每一轮交互以降低成本",
       "originalTitle": null,
       "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "infoq-cn",
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/ZHHT8sViXcZ2W3DAJKJ7",
+      "url": "https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
-      "publishedAt": "2026-12-29",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "1057c5b533c440cd",
-      "title": "3位工程师如何驾驭Agent军团？",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/video/WDduD8NBBlpuBmmbf7EF",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-29",
+      "publishedAt": "2026-12-30",
       "lang": "zh",
       "region": "cn",
       "tags": [
@@ -220,15 +202,183 @@
       ]
     },
     {
-      "id": "2a5bd8c2c9cae6f2",
-      "title": "全球金融系统遭遇 AI 攻击潮：有企业被盗划数百万元，财务人员连夜拔网线",
+      "id": "59c1b16195d77b68",
+      "title": "Jarvis",
+      "originalTitle": null,
+      "summary": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer , is the most Tony Stark Jarvis experience I've ever had. Tags: generative-ai , openai , 3d-printing , ai , llms",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-30",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Jarvis",
+          "summary": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer , is the most Tony Stark Jarvis experience I've ever had. Tags: generative-ai , openai , 3d-printing , ai , llms"
+        }
+      }
+    },
+    {
+      "id": "797e930710be2059",
+      "title": "Cloudflare 针对 Workers 和 Durable Object 推出了支出限额",
       "originalTitle": null,
       "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
       "sourceId": "infoq-cn",
       "sourceName": "InfoQ 中文",
       "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/UdNAhSydKP6rOIIKSIFW",
+      "url": "https://www.infoq.cn/article/j2qARufR74pAocOowN8q",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-30",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "a24921bd2d25b7d6",
+      "title": "Devframe：一个适用于可插拔开发工具的、框架无关的基础架构",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "engineering",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/eUWaqIfApBLcBNB44exF",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-30",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "cac7610a538273af",
+      "title": "AI 时代，我们该如何守住人类的主体性",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/LJ8pa7o89F4YcSil6Yh8",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-30",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "ce8bd3295bf04f3a",
+      "title": "TanStack Start 1.0 稳定版发布，主打显式 API 及 5.5 倍的 SSR 吞吐量提升",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/YrjlVQZS8Esh5rDwIa7b",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-30",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "dbb425f7bc498014",
+      "title": "Quoting Amos Wenger",
+      "originalTitle": null,
+      "summary": "I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re entitled to your own deeply held convictions no matter your age. For me, it feels like I’ve graduated to a…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/30/amos-wenger/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-30",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Quoting Amos Wenger",
+          "summary": "I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re entitled to your own deeply held convictions no matter your age. For me, it feels like I’ve graduated to a…"
+        }
+      }
+    },
+    {
+      "id": "2b268dd9702c2b52",
+      "title": "GFlow v1.6.0 发布：Go 生态、轻量级、极易扩展、国产数据库开箱即用的中国式审批工作流平台",
+      "originalTitle": null,
+      "summary": "一、平台概览 GFlow 极风工作流平台开箱即用，把审批工作流、智能体、自动化融在一套平台里；底座 GFlow Engine/RuleGo（Apache-2.0 开源，流程定义复用 RuleGo 规则链 DSL）。 平台特性 中国式审批，原生支持：会签、或签、票签、顺序审批、加签减签、转办、改派、协办、退回任意节点、退回发起人、撤回、收回、离岗代审...",
+      "category": "tools",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504643",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-30",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents",
+        "Open Weights",
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "2270658696fa7f50",
+      "title": "60 of our biggest announcements in 2026",
+      "originalTitle": null,
+      "summary": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
+      "category": "models",
+      "sourceId": "google-ai",
+      "sourceName": "Google AI 官方博客",
+      "sourceNameEn": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-29",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "60 of our biggest announcements in 2026",
+          "summary": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more."
+        }
+      }
+    },
+    {
+      "id": "2d34bc19b1cfd85d",
+      "title": "RoboScience机器科学发布Dodopod咚咚包：人人都能创造机器人新玩法，免费开放！",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/519999.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -238,40 +388,118 @@
       "tags": []
     },
     {
-      "id": "431b9bb9699b5e43",
-      "title": "从“谁的模型强”到“谁的记忆留得住”｜专访 Clipto 首席科学家 韩玫",
+      "id": "3a38614c1e110685",
+      "title": "The latest AI news we announced in December 2026",
       "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "summary": "Here are Google’s latest AI updates from December 2026",
       "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/2Hp9k8ZxRppUpwutcOIz",
-      "access": "cn-direct",
+      "sourceId": "google-ai",
+      "sourceName": "Google AI 官方博客",
+      "sourceNameEn": "Google AI Blog",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-29",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "The latest AI news we announced in December 2026",
+          "summary": "Here are Google’s latest AI updates from December 2026"
+        }
+      }
     },
     {
-      "id": "4af9de231a4913f0",
-      "title": "AI 攻击速度超过补丁部署速度，Cisco 和 OpenAI 决定让防御也交给 AI",
+      "id": "830fc4ec96a22b10",
+      "title": "视频模型新源神来了！Sand.ai开源MAGI-2，放出全套代码权重",
       "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
       "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/IdxClF3xiKjj5Qm6YfvV",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/520025.html",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-29",
       "lang": "zh",
       "region": "cn",
-      "tags": []
+      "tags": [
+        "Open Weights"
+      ]
+    },
+    {
+      "id": "b0c49d2403a8341e",
+      "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+      "originalTitle": null,
+      "summary": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong appeared…",
+      "category": "tools",
+      "sourceId": "github-ai",
+      "sourceName": "GitHub AI & ML 博客",
+      "sourceNameEn": "GitHub AI & ML Blog",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-29",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+          "summary": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong appeared…"
+        }
+      }
+    },
+    {
+      "id": "b52f3959d2476ee5",
+      "title": "Datasette video advent calendar retrospective",
+      "originalTitle": null,
+      "summary": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-29",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "CLI & SDK"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Datasette video advent calendar retrospective",
+          "summary": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent…"
+        }
+      }
+    },
+    {
+      "id": "d5940e8816788d80",
+      "title": "DeepSeek“才华埋昨天”作者拒绝大睡！今年来了好多华为卡，感觉在人类黄金时代",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2026/12/519988.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-29",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ]
     },
     {
       "id": "37dcb89020a7b422",
@@ -296,35 +524,15 @@
       ]
     },
     {
-      "id": "ab4c1c5e918ea2a2",
-      "title": "DevForge 0.2.0 正式发布：12 种语言、插件市场、Jupyter 与远程开发全面升级",
+      "id": "3a84b8b4d390923a",
+      "title": "开源 Rust 工作台 MateOne v0.3.2 发布：统一纳管 30 款 AI CLI，内置替代 IDEA/Navicat/SecureCRT/Postman/K8s 的全套研发面板",
       "originalTitle": null,
-      "summary": "DevForge 0.2.0 正式发布：新增 12 种语言支持、插件市场、Jupyter 笔记本和远程开发，并大幅扩充 AI Agent、Git、数据库与中间件能力。Ultimate 许可证可免费申请 1 年。 大家好，DevForge 0.2.0 正式发布。 这次更新不仅新增了 12 种语言支持、插件市场、Jupyter 笔记本和远程开发，还大幅扩充了 AI Agent、Git、数据库...",
+      "summary": "先低头看一眼你现在电脑的 Dock 或任务栏： 开着 3 个终端 Tab——左边 Claude Code、中间 Codex、右边 Gemini 或 Kimi，每换一个工具就要记一套命令参数、环境变量和登录态； 挂着一个吃掉 4GB 内存的重型 IDE，往往只是为了看一眼 200 行 Git Diff 和 Blame； 开着数据库客户端、SSH 工具、API 调试软件，浏览器里还常...",
       "category": "tools",
       "sourceId": "oschina",
       "sourceName": "开源中国 OSChina",
       "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504604",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-29",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents"
-      ]
-    },
-    {
-      "id": "ad175ccea5ef4725",
-      "title": "ObjectStack 开源：基于 TypeScript 元数据的可执行业务本体协议与运行时框架",
-      "originalTitle": null,
-      "summary": "ObjectStack 是一个基于 TypeScript 的开源协议与运行时框架，主打“可执行业务本体（Executable Business Ontology）”理念。该项目旨在解决 AI 编程时代企业级应用开发中的代码碎片化与运行时静默故障问题：开发者或 Coding Agent 只需编写强类型的元数据定义，底层运行时即可自动派生数据库表、REST 与实时接口、前端...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504600",
+      "url": "https://www.oschina.net/news/504635",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -333,40 +541,40 @@
       "region": "cn",
       "tags": [
         "Coding Agents",
-        "Open Weights"
-      ]
-    },
-    {
-      "id": "ae0ed35e600f3254",
-      "title": "JeeSite V5.20.1 发布，大量的体验优化，性能提升，让操作更丝滑",
-      "originalTitle": null,
-      "summary": "AI 智能 新增 AI IDE AGENTS.md 前端和后端辅助开发规则 新增 AI 对话列表 和 消息列表 分页显示，滚动到底部 和 滚动到顶部 自动加载 优化 AI 智能体 切换模型时仅更新模型字段，不牵动工具、MCP、向量库等关联表 优化 AI 智能体 去掉一些重复的权限校验，都在服务层统一校验 优化 AI 智能体 对话消息，避免空消息闪现，...",
-      "category": "tools",
-      "sourceId": "oschina",
-      "sourceName": "开源中国 OSChina",
-      "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504601",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-29",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Coding Agents",
+        "Open Weights",
         "CLI & SDK"
       ]
     },
     {
-      "id": "d7ac8e50c4dd0e9c",
-      "title": "日本词典出版社宣布 2026 年度词“Gyurareru”，意为被 AI 抢走工作",
+      "id": "5a1337cabd3b104b",
+      "title": "蚂蚁开源全双工语音模型 LLaDA3.0-Live，AI 说到一半能听你插话",
       "originalTitle": null,
-      "summary": "日本词典出版社三省堂（Sanseidō）把 2026 年的年度词颁给了「gyurareru（ギュられる）」。这是一个网络用词，意思是「被不断进步的 AI 超越、取代、淘汰」。 它的构造很直白：取「奇点」shingyuraritī 第二个音节里的 gyu，接上日语被动后缀 -rareru，表达一种「被怎么样」的、通常不情愿的处境。据 Nippon.com 的报道...",
+      "summary": "蚂蚁集团开源发布中英双语全双工语音模型 LLaDA3.0-Live。它能一边说话一边继续接收用户的声音，用户插话它能停，用户只应一声\"嗯\"它知道不该停。 LLaDA3.0-Live 架构主要包括三部分： 听的部分是持续工作的流式音频编码器，每 400 毫秒处理一段新声音，AI 正在播放回复时新的语音照样送进来。 判断的部分叫 Thinker，结...",
+      "category": "engineering",
+      "sourceId": "oschina",
+      "sourceName": "开源中国 OSChina",
+      "sourceNameEn": "OSChina",
+      "url": "https://www.oschina.net/news/504633",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-29",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ]
+    },
+    {
+      "id": "681698e9d000ec74",
+      "title": "2027 年，Code2Video 会长出更多重磅能力",
+      "originalTitle": null,
+      "summary": "最近这段时间，一批用代码直接“算”出来的视频密集刷屏：从 30 亿 Token 复原圆明园、15 亿 Token 漫游《清明上河图》，到 Claude Opus 5.6 跑通函数式 3D 动画，再到用 Blender 代码跑出 480 Hz 物理仿真的拉力赛短片。把这些案子连起来看，我对 2027 年的 Code2Video、视频模型定价以及游戏引擎的变化，有了几个很明确...",
       "category": "tools",
       "sourceId": "oschina",
       "sourceName": "开源中国 OSChina",
       "sourceNameEn": "OSChina",
-      "url": "https://www.oschina.net/news/504608",
+      "url": "https://my.oschina.net/u/9771256/blog/19854851",
       "access": "cn-direct",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -376,10 +584,36 @@
       "tags": []
     },
     {
+      "id": "0bd36cbb34b52f09",
+      "title": "蚂蚁百灵 InclusionAI 开源发布 LLaDA3.0-Live",
+      "originalTitle": "InclusionAI (Ant) open-weights release: LLaDA3.0-Live",
+      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/LLaDA3.0-Live（任务类型：text-to-speech，社区 Likes 138），点击直达模型权重与技术卡片。",
+      "category": "models",
+      "sourceId": "cn-hf-models",
+      "sourceName": "国产大模型官方开源发布",
+      "sourceNameEn": "China AI Labs Open-Weights Releases",
+      "url": "https://huggingface.co/inclusionAI/LLaDA3.0-Live",
+      "access": "cn-direct",
+      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
+      "cnDirectLabel": "魔搭社区",
+      "publishedAt": "2026-12-28",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ],
+      "i18n": {
+        "en": {
+          "title": "InclusionAI (Ant) open-weights release: LLaDA3.0-Live",
+          "summary": "Official Hugging Face open-weights release inclusionAI/LLaDA3.0-Live by InclusionAI (Ant) (text-to-speech, 138 community likes). Open the model card for weights and specs."
+        }
+      }
+    },
+    {
       "id": "253457a17315f2c6",
       "title": "蚂蚁百灵 InclusionAI 开源发布 DT-OCR-1.0",
       "originalTitle": "InclusionAI (Ant) open-weights release: DT-OCR-1.0",
-      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/DT-OCR-1.0（任务类型：image-text-to-text，社区 Likes 18），点击直达模型权重与技术卡片。",
+      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/DT-OCR-1.0（任务类型：image-text-to-text，社区 Likes 27），点击直达模型权重与技术卡片。",
       "category": "models",
       "sourceId": "cn-hf-models",
       "sourceName": "国产大模型官方开源发布",
@@ -397,7 +631,7 @@
       "i18n": {
         "en": {
           "title": "InclusionAI (Ant) open-weights release: DT-OCR-1.0",
-          "summary": "Official Hugging Face open-weights release inclusionAI/DT-OCR-1.0 by InclusionAI (Ant) (image-text-to-text, 18 community likes). Open the model card for weights and specs."
+          "summary": "Official Hugging Face open-weights release inclusionAI/DT-OCR-1.0 by InclusionAI (Ant) (image-text-to-text, 27 community likes). Open the model card for weights and specs."
         }
       }
     },
@@ -462,42 +696,6 @@
       "tags": []
     },
     {
-      "id": "a7d52a2cc04321f2",
-      "title": "20%任务吃掉80%Token预算！大模型算账指南来了",
-      "originalTitle": null,
-      "summary": "Token用量暴涨不等于业务增长。腾讯云《企业级Token治理实践指南》拆解企业AI消耗来源，探讨如何按任务算账、兼顾成本与业务效果。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/519889.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-28",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "a8074b50b992c26f",
-      "title": "MiniMax公开AI管家Bunny底层架构，一个窗口统筹20项并行任务",
-      "originalTitle": null,
-      "summary": "通过一条可以持续数月的主对话，最多同时推进20项独立任务。",
-      "category": "engineering",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/519897.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-28",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
       "id": "bb655b0433d72ed2",
       "title": "6 ways to stick to your 2027 resolutions with Search",
       "originalTitle": null,
@@ -522,48 +720,128 @@
       }
     },
     {
-      "id": "ece71b278dbd7290",
-      "title": "360首次起底“打金”攻击，发布金融行业专项AI安全防护方案",
+      "id": "0887a1de26bbee23",
+      "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
       "originalTitle": null,
-      "summary": "企业发现攻击、判断影响和启动应急处置的时间窗口被大幅压缩。",
-      "category": "engineering",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/519893.html",
-      "access": "cn-direct",
+      "summary": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.47147",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-28",
-      "lang": "zh",
-      "region": "cn",
-      "tags": [
-        "Security"
-      ]
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+          "summary": "Video generators produce visually realistic videos, yet still struggle with physical consistency. To better model physics, recent hybrid approaches decouple 3D simulation from diffusion rendering, but 3D scene construction can distort geometry or materials and downstream…"
+        }
+      }
     },
     {
-      "id": "8493173ec7ee173b",
-      "title": "蚂蚁百灵 InclusionAI 开源发布 Uni-Merge-Qwen4-35B-A3B-General-10in1",
-      "originalTitle": "InclusionAI (Ant) open-weights release: Uni-Merge-Qwen4-35B-A3B-General-10in1",
-      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1（任务类型：image-text-to-text，社区 Likes 46），点击直达模型权重与技术卡片。",
-      "category": "models",
-      "sourceId": "cn-hf-models",
-      "sourceName": "国产大模型官方开源发布",
-      "sourceNameEn": "China AI Labs Open-Weights Releases",
-      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1",
-      "access": "cn-direct",
-      "cnDirectUrl": "https://modelscope.cn/organization/inclusionAI",
-      "cnDirectLabel": "魔搭社区",
-      "publishedAt": "2026-12-27",
-      "lang": "zh",
-      "region": "cn",
+      "id": "114dc6fbf3444e66",
+      "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+      "originalTitle": null,
+      "summary": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.45943",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-28",
+      "lang": "en",
+      "region": "global",
       "tags": [
-        "Open Weights"
+        "Coding Agents"
       ],
       "i18n": {
         "en": {
-          "title": "InclusionAI (Ant) open-weights release: Uni-Merge-Qwen4-35B-A3B-General-10in1",
-          "summary": "Official Hugging Face open-weights release inclusionAI/Uni-Merge-Qwen4-35B-A3B-General-10in1 by InclusionAI (Ant) (image-text-to-text, 46 community likes). Open the model card for weights and specs."
+          "title": "MemGist: Towards Autonomous Hybrid Memory for Large Language Models",
+          "summary": "The growing use of large language models (LLMs) in long-term interactions and long-horizon agentic tasks calls for efficient and reliable memory mechanisms. Recent work has explored native memory architectures that integrate memory operations into the LLM's own computation…"
+        }
+      }
+    },
+    {
+      "id": "15475cfa954dc9bf",
+      "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+      "originalTitle": null,
+      "summary": "In multi-turn agent training, short actions alternate with long tool outputs. Only 9--15% of positions contribute to the loss in two agent corpora, yet later predictions can depend on the entire preceding context. We show that retaining access to this context does not require…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.46746",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-28",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+          "summary": "In multi-turn agent training, short actions alternate with long tool outputs. Only 9--15% of positions contribute to the loss in two agent corpora, yet later predictions can depend on the entire preceding context. We show that retaining access to this context does not require…"
+        }
+      }
+    },
+    {
+      "id": "29f5040265082e04",
+      "title": "PwP: Panoramas without Panoramas: Camera-Controlled 360^circ Video from Any View via Perspective-Only Adaptation",
+      "originalTitle": null,
+      "summary": "Though diffusion models can generate 360^circ equirectangular projection (ERP) videos, adapting them to specific target domains, such as driving scenes, remains challenging due to the scarcity of 360^circ ERP videos in such domains, whereas calibrated perspective multi-view…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.46997",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-28",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "PwP: Panoramas without Panoramas: Camera-Controlled 360^circ Video from Any View via Perspective-Only Adaptation",
+          "summary": "Though diffusion models can generate 360^circ equirectangular projection (ERP) videos, adapting them to specific target domains, such as driving scenes, remains challenging due to the scarcity of 360^circ ERP videos in such domains, whereas calibrated perspective multi-view…"
+        }
+      }
+    },
+    {
+      "id": "78dec9800ba6ff36",
+      "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+      "originalTitle": null,
+      "summary": "A world model for planning should focus its predictive capacity on the changes that determine whether an agent reaches its goal. Joint-embedding predictive architectures (JEPAs) abstract away pixel-level detail, yet predicting future embeddings can still reward a model for…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.32781",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-28",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+          "summary": "A world model for planning should focus its predictive capacity on the changes that determine whether an agent reaches its goal. Joint-embedding predictive architectures (JEPAs) abstract away pixel-level detail, yet predicting future embeddings can still reward a model for…"
         }
       }
     },
@@ -642,104 +920,6 @@
       }
     },
     {
-      "id": "58cf9baac8631fed",
-      "title": "Publishing Git repos with a static site generator",
-      "originalTitle": null,
-      "summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-27",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Publishing Git repos with a static site generator",
-          "summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static…"
-        }
-      }
-    },
-    {
-      "id": "821612871f281b91",
-      "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
-      "originalTitle": null,
-      "summary": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.44397",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-27",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "ReDAPT: Recurrent Depth Adaptation for Large Reasoning Models",
-          "summary": "Looped Transformers give each token more computation by applying the same layers repeatedly. Existing approaches typically train looped models from scratch or adapt pretrained base models to use loops. We introduce ReDAPT, a two-stage pipeline that converts fully post-trained…"
-        }
-      }
-    },
-    {
-      "id": "9785a4582eabb4d9",
-      "title": "TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose",
-      "originalTitle": null,
-      "summary": "Robots increasingly learn from human video, which shows how hands move but not how hard they press. Vision-to-touch models promise to supply this missing signal by predicting pressure from egocentric video. Yet it is unclear whether what they predict is touch at all. Pressure…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.44071",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-27",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "TouchOrPose: Auditing Whether Vision-to-Touch Models See Force or Only Hand Pose",
-          "summary": "Robots increasingly learn from human video, which shows how hands move but not how hard they press. Vision-to-touch models promise to supply this missing signal by predicting pressure from egocentric video. Yet it is unclear whether what they predict is touch at all. Pressure…"
-        }
-      }
-    },
-    {
-      "id": "421042f0916d81e4",
-      "title": "Quoting Sholto Douglas, Anthropic",
-      "originalTitle": null,
-      "summary": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-26",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Quoting Sholto Douglas, Anthropic",
-          "summary": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the…"
-        }
-      }
-    },
-    {
       "id": "e9db4e23ddc5c1d5",
       "title": "Auto Routing is now available on AI Gateway",
       "originalTitle": null,
@@ -762,54 +942,6 @@
         "en": {
           "title": "Auto Routing is now available on AI Gateway",
           "summary": "Auto Routing is now available in public beta on AI Gateway . Auto Routing routes across a curated, benchmark-scored model lineup that updates as labs ship, preserves warm prompt caches to avoid cache-miss costs, and logs every routing decision so your team can track spend and…"
-        }
-      }
-    },
-    {
-      "id": "249103414a4ff87b",
-      "title": "Pelican brass band Christmas carols",
-      "originalTitle": null,
-      "summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-25",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Pelican brass band Christmas carols",
-          "summary": "For Christmas Day, I had Claude (Opus 5.6) create this animated scene of a pelican brass band performing classic Christmas carols to an audience of lollipopping harbor seals. Don't miss the diva pelican hidden in the gift box at the back of the scene! Tags: claude"
-        }
-      }
-    },
-    {
-      "id": "98944a7b31aa19d9",
-      "title": "Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance",
-      "originalTitle": null,
-      "summary": "Large language model (LLM) agents fall short in group workflows because single-user designs overlook distributed knowledge, diverging goals, and asymmetric decision authority. Team agents use one or more software agents to help interdependent human members coordinate…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.42483",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-25",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance",
-          "summary": "Large language model (LLM) agents fall short in group workflows because single-user designs overlook distributed knowledge, diverging goals, and asymmetric decision authority. Team agents use one or more software agents to help interdependent human members coordinate…"
         }
       }
     },
@@ -838,32 +970,6 @@
       }
     },
     {
-      "id": "55e5e91ef36771ca",
-      "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
-      "originalTitle": null,
-      "summary": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous generalist back-brain. WavAgentBench comprises 1,007 live sandbox instances (749…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.41890",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-24",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Evals"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
-          "summary": "We introduce Chronicle and WavAgentBench, a unified data synthesis, post-training, and evaluation framework for voice agents that coordinate a real-time full-duplex front-brain with an asynchronous generalist back-brain. WavAgentBench comprises 1,007 live sandbox instances (749…"
-        }
-      }
-    },
-    {
       "id": "6113063979c40285",
       "title": "Nitro v3 on Vercel",
       "originalTitle": null,
@@ -886,32 +992,6 @@
         "en": {
           "title": "Nitro v3 on Vercel",
           "summary": "Nitro v3 is stable , and already in production at Vercel. Nitro is an open source server framework for APIs, web apps, and agents. v3 is a full rewrite built on standard Web APIs, with a smaller core and faster builds than v2. You can write a standalone Nitro server or use an…"
-        }
-      }
-    },
-    {
-      "id": "61cf477a337c714b",
-      "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
-      "originalTitle": null,
-      "summary": "Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps changing while the agent reasons. Smaller models act faster but struggle with planning and error recovery, and pairing them…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.41976",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-24",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents"
-      ],
-      "i18n": {
-        "en": {
-          "title": "Real-Time Computer Use Agents with Asymmetric Self-Play",
-          "summary": "Computer-use agents (CUAs) increasingly solve complex tasks, but inference latency limits their use in interactive and real-time environments, which keeps changing while the agent reasons. Smaller models act faster but struggle with planning and error recovery, and pairing them…"
         }
       }
     },
@@ -1096,41 +1176,15 @@
       }
     },
     {
-      "id": "bcb138e2775990be",
-      "title": "An update on OpenAI’s approach to safety cases",
-      "originalTitle": null,
-      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
-      "category": "engineering",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/index/openai-safety-cases-update",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Security"
-      ],
-      "i18n": {
-        "en": {
-          "title": "An update on OpenAI’s approach to safety cases",
-          "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring."
-        }
-      }
-    },
-    {
-      "id": "c25d7c5d49903765",
-      "title": "腾讯混元 / 元宝 开源发布 Hy4.1-flash",
-      "originalTitle": "Tencent AI open-weights release: Hy4.1-flash",
-      "summary": "腾讯混元 / 元宝 在 Hugging Face 官方仓库开源发布 tencent/Hy4.1-flash（任务类型：image-text-to-text，社区 Likes 547），点击直达模型权重与技术卡片。",
+      "id": "9aecaef36d0fd7ae",
+      "title": "腾讯混元 / 元宝 开源发布 Joi-C1-Avatar",
+      "originalTitle": "Tencent AI open-weights release: Joi-C1-Avatar",
+      "summary": "腾讯混元 / 元宝 在 Hugging Face 官方仓库开源发布 tencent/Joi-C1-Avatar（任务类型：image-to-video，社区 Likes 10），点击直达模型权重与技术卡片。",
       "category": "models",
       "sourceId": "cn-hf-models",
       "sourceName": "国产大模型官方开源发布",
       "sourceNameEn": "China AI Labs Open-Weights Releases",
-      "url": "https://huggingface.co/tencent/Hy4.1-flash",
+      "url": "https://huggingface.co/tencent/Joi-C1-Avatar",
       "access": "cn-direct",
       "cnDirectUrl": "https://modelscope.cn/organization/Tencent",
       "cnDirectLabel": "魔搭社区",
@@ -1142,58 +1196,8 @@
       ],
       "i18n": {
         "en": {
-          "title": "Tencent AI open-weights release: Hy4.1-flash",
-          "summary": "Official Hugging Face open-weights release tencent/Hy4.1-flash by Tencent AI (image-text-to-text, 547 community likes). Open the model card for weights and specs."
-        }
-      }
-    },
-    {
-      "id": "f0d10c2831494cc6",
-      "title": "Opening an OpenAI Office in Canada",
-      "originalTitle": null,
-      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
-      "category": "models",
-      "sourceId": "openai",
-      "sourceName": "OpenAI 官方新闻",
-      "sourceNameEn": "OpenAI News",
-      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Opening an OpenAI Office in Canada",
-          "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents."
-        }
-      }
-    },
-    {
-      "id": "c0c57f6011b7b19b",
-      "title": "What if your data analytics agent can learn in between requests?",
-      "originalTitle": null,
-      "summary": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog .",
-      "category": "tools",
-      "sourceId": "github-ai",
-      "sourceName": "GitHub AI & ML 博客",
-      "sourceNameEn": "GitHub AI & ML Blog",
-      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-22",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents"
-      ],
-      "i18n": {
-        "en": {
-          "title": "What if your data analytics agent can learn in between requests?",
-          "summary": "This is a first step toward a self-improving analytics agent. The post What if your data analytics agent can learn in between requests? appeared first on The GitHub Blog ."
+          "title": "Tencent AI open-weights release: Joi-C1-Avatar",
+          "summary": "Official Hugging Face open-weights release tencent/Joi-C1-Avatar by Tencent AI (image-to-video, 10 community likes). Open the model card for weights and specs."
         }
       }
     }
