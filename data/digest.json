@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2027-01-01T07:29:30.624Z",
-  "capturedDate": "2027-01-01",
+  "capturedAt": "2027-01-02T06:57:28.800Z",
+  "capturedDate": "2027-01-02",
   "aiSummarized": false,
   "sources": [
     {
@@ -182,6 +182,84 @@
   ],
   "items": [
     {
+      "id": "2cb1adf0d4499b3a",
+      "title": "AI 系统测试：新场景下的同源技术",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/6lJ1DQD6AAVZlWpoCf6S",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2027-01-02",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "7a4f262cc6d75f90",
+      "title": "Exact：面向 AI 原生的语言与框架，用于构建原生跨平台应用",
+      "originalTitle": null,
+      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "infoq-cn",
+      "sourceName": "InfoQ 中文",
+      "sourceNameEn": "InfoQ China",
+      "url": "https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2027-01-02",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "CLI & SDK"
+      ]
+    },
+    {
+      "id": "024794d8c844c887",
+      "title": "一家一直盈利的AI Infra企业，竟然把自家推理引擎代码全开源了",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2027/01/520603.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2027-01-01",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
+      ]
+    },
+    {
+      "id": "07536a4ba2b32759",
+      "title": "爱思科技发布Agnes 3.1系列大模型，全面提升3D建模、许愿式编程与长程编程能力",
+      "originalTitle": null,
+      "summary": "全模态大模型企业爱思科技（Agnes AI）正式发布 Agnes 3.1 系列大模型",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2027/01/520632.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2027-01-01",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Coding Agents"
+      ]
+    },
+    {
       "id": "1ccd555c39e793a3",
       "title": "深入解析 Honeycomb 从 Lambda 函数向托管实例的转型",
       "originalTitle": null,
@@ -198,6 +276,30 @@
       "lang": "zh",
       "region": "cn",
       "tags": []
+    },
+    {
+      "id": "48c651256a39aa02",
+      "title": "2026 in LLMs: The year of tools in a loop",
+      "originalTitle": null,
+      "summary": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition - saying that 95% of your…",
+      "category": "practitioners",
+      "sourceId": "simonw",
+      "sourceName": "Simon Willison 实战笔记",
+      "sourceNameEn": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2027-01-01",
+      "lang": "en",
+      "region": "global",
+      "tags": [],
+      "i18n": {
+        "en": {
+          "title": "2026 in LLMs: The year of tools in a loop",
+          "summary": "2026 was an extraordinary year for LLMs. The AI labs found a business model which scored Anthropic a trillion dollar IPO. Agents are a useful category of software now. The practice of software development has been transformed almost beyond recognition - saying that 95% of your…"
+        }
+      }
     },
     {
       "id": "48eadc9a4c33f035",
@@ -218,6 +320,64 @@
       "tags": [
         "Coding Agents",
         "Evals"
+      ]
+    },
+    {
+      "id": "496579af1b1e510c",
+      "title": "越扒越有！停用Claude后隐私聊天外泄，哈佛教授揪出隐藏追踪器",
+      "originalTitle": null,
+      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2027/01/520542.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2027-01-01",
+      "lang": "zh",
+      "region": "cn",
+      "tags": []
+    },
+    {
+      "id": "694ee06eb11fe9f0",
+      "title": "把AI训疯的研究，顶会ICLR给全满分",
+      "originalTitle": null,
+      "summary": "岁月静好的数据也能训出“降临派”AI。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2027/01/520618.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2027-01-01",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Research"
+      ]
+    },
+    {
+      "id": "6a9f526f241ac4cc",
+      "title": "开源第一！蚂蚁LLaDA3.0-Live把语音AI卷进全双工，扩散自回归双轨并行",
+      "originalTitle": null,
+      "summary": "Siri这下怕是真要提前退休了。",
+      "category": "models",
+      "sourceId": "qbitai",
+      "sourceName": "量子位",
+      "sourceNameEn": "QbitAI",
+      "url": "https://www.qbitai.com/2027/01/520456.html",
+      "access": "cn-direct",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2027-01-01",
+      "lang": "zh",
+      "region": "cn",
+      "tags": [
+        "Open Weights"
       ]
     },
     {
@@ -263,28 +423,36 @@
       }
     },
     {
-      "id": "e7946f9ece64c633",
-      "title": "Canvas 获得 HTML 的交互能力，Web 开发者却要面对新的隐私争议",
+      "id": "6111ff9b616e4d59",
+      "title": "River-1-Base now available on AI Gateway",
       "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/rNK4ApVQHQLyYTqiZ7Pq",
-      "access": "cn-direct",
+      "summary": "River-1-Base from River AI is now available on AI Gateway and is 50% off through January 8, 2027. It is an open-weight pretrained base model with 2.66T total parameters, 52.8B of them active per token, and a native 1M-token context window. River trained it with a focus on code…",
+      "category": "tools",
+      "sourceId": "vercel",
+      "sourceName": "Vercel AI & 更新日志",
+      "sourceNameEn": "Vercel Changelog",
+      "url": "https://vercel.com/changelog/river-1-base-now-available-on-ai-gateway",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2027-01-01",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Open Weights"
+      ],
+      "i18n": {
+        "en": {
+          "title": "River-1-Base now available on AI Gateway",
+          "summary": "River-1-Base from River AI is now available on AI Gateway and is 50% off through January 8, 2027. It is an open-weight pretrained base model with 2.66T total parameters, 52.8B of them active per token, and a native 1M-token context window. River trained it with a focus on code…"
+        }
+      }
     },
     {
       "id": "d68c94a2bb52988c",
       "title": "蚂蚁百灵 InclusionAI 开源发布 Uni-Merge-Qwen3.8-27B-General-10in1",
       "originalTitle": "InclusionAI (Ant) open-weights release: Uni-Merge-Qwen3.8-27B-General-10in1",
-      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1（任务类型：image-text-to-text，社区 Likes 2），点击直达模型权重与技术卡片。",
+      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1（任务类型：image-text-to-text，社区 Likes 6），点击直达模型权重与技术卡片。",
       "category": "models",
       "sourceId": "cn-hf-models",
       "sourceName": "国产大模型官方开源发布",
@@ -302,81 +470,9 @@
       "i18n": {
         "en": {
           "title": "InclusionAI (Ant) open-weights release: Uni-Merge-Qwen3.8-27B-General-10in1",
-          "summary": "Official Hugging Face open-weights release inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1 by InclusionAI (Ant) (image-text-to-text, 2 community likes). Open the model card for weights and specs."
+          "summary": "Official Hugging Face open-weights release inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1 by InclusionAI (Ant) (image-text-to-text, 6 community likes). Open the model card for weights and specs."
         }
       }
-    },
-    {
-      "id": "10945b895bc8e3c6",
-      "title": "马未都谈AI短剧：中国人的审美，三千年来一直在由雅到俗",
-      "originalTitle": null,
-      "summary": "唐诗、宋词、元曲、明清小说、AI短剧。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/520392.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-31",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "15f44b535164ba28",
-      "title": "这年头具身大模型的就业面，属实有点广了啊…",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/520408.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-31",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "3e28c6cd6669f2ae",
-      "title": "清华三兄弟：Skydive还需要更本质的创新",
-      "originalTitle": null,
-      "summary": "时空稀疏视觉大模型XeeAGI，面世了",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/520348.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-31",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "4ed0e593ee59ff1d",
-      "title": "groundcover 推出面向值班工程师和 AI 代理的 Investigations 功能",
-      "originalTitle": null,
-      "summary": "InfoQ 中文 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "infoq-cn",
-      "sourceName": "InfoQ 中文",
-      "sourceNameEn": "InfoQ China",
-      "url": "https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-31",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
     },
     {
       "id": "60135369e873e930",
@@ -405,40 +501,30 @@
       }
     },
     {
-      "id": "9441f26591e7598f",
-      "title": "200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了",
+      "id": "bd9980bea6647d2d",
+      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
       "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/520277.html",
-      "access": "cn-direct",
+      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
+      "category": "tools",
+      "sourceId": "hf-blog",
+      "sourceName": "Hugging Face 博客",
+      "sourceNameEn": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
       "publishedAt": "2026-12-31",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
-    },
-    {
-      "id": "973622f23ec17ccf",
-      "title": "亚历山大王因“反人类”热搜了：痛批人类太弱智，AI创业都会被巨头创飞",
-      "originalTitle": null,
-      "summary": "量子位 发布的 AI 动态，点击直达一手原文阅读完整内容。",
-      "category": "models",
-      "sourceId": "qbitai",
-      "sourceName": "量子位",
-      "sourceNameEn": "QbitAI",
-      "url": "https://www.qbitai.com/2026/12/520409.html",
-      "access": "cn-direct",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-31",
-      "lang": "zh",
-      "region": "cn",
-      "tags": []
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Coding Agents"
+      ],
+      "i18n": {
+        "en": {
+          "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+        }
+      }
     },
     {
       "id": "c63b89b5cd01be89",
@@ -571,7 +657,7 @@
       "id": "c45eb39d6fdc2bd9",
       "title": "蚂蚁百灵 InclusionAI 开源发布 LLaDA3.0-Air-Preview",
       "originalTitle": "InclusionAI (Ant) open-weights release: LLaDA3.0-Air-Preview",
-      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/LLaDA3.0-Air-Preview（任务类型：image-text-to-text，社区 Likes 44），点击直达模型权重与技术卡片。",
+      "summary": "蚂蚁百灵 InclusionAI 在 Hugging Face 官方仓库开源发布 inclusionAI/LLaDA3.0-Air-Preview（任务类型：image-text-to-text，社区 Likes 46），点击直达模型权重与技术卡片。",
       "category": "models",
       "sourceId": "cn-hf-models",
       "sourceName": "国产大模型官方开源发布",
@@ -589,7 +675,7 @@
       "i18n": {
         "en": {
           "title": "InclusionAI (Ant) open-weights release: LLaDA3.0-Air-Preview",
-          "summary": "Official Hugging Face open-weights release inclusionAI/LLaDA3.0-Air-Preview by InclusionAI (Ant) (image-text-to-text, 44 community likes). Open the model card for weights and specs."
+          "summary": "Official Hugging Face open-weights release inclusionAI/LLaDA3.0-Air-Preview by InclusionAI (Ant) (image-text-to-text, 46 community likes). Open the model card for weights and specs."
         }
       }
     },
@@ -642,39 +728,15 @@
       }
     },
     {
-      "id": "739fd312b28ed016",
-      "title": "Quoting Helen Toner",
+      "id": "4c6591e5b3ffc7a6",
+      "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
       "originalTitle": null,
-      "summary": "If Google's model weights were not stolen, they should make that crystal clear immediately. The current announcement makes it sound like the weights might indeed have been taken, which would be the first known case of this happening to a leading AI company. — Helen Toner…",
-      "category": "practitioners",
-      "sourceId": "simonw",
-      "sourceName": "Simon Willison 实战笔记",
-      "sourceNameEn": "Simon Willison's Weblog",
-      "url": "https://simonwillison.net/2026/Dec/30/helen-toner/",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-30",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Quoting Helen Toner",
-          "summary": "If Google's model weights were not stolen, they should make that crystal clear immediately. The current announcement makes it sound like the weights might indeed have been taken, which would be the first known case of this happening to a leading AI company. — Helen Toner…"
-        }
-      }
-    },
-    {
-      "id": "bd9980bea6647d2d",
-      "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-      "originalTitle": null,
-      "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details.",
-      "category": "tools",
-      "sourceId": "hf-blog",
-      "sourceName": "Hugging Face 博客",
-      "sourceNameEn": "Hugging Face Blog",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "summary": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.49973",
       "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -682,12 +744,39 @@
       "lang": "en",
       "region": "global",
       "tags": [
-        "Coding Agents"
+        "Evals",
+        "Research"
       ],
       "i18n": {
         "en": {
-          "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-          "summary": "Official update published by Hugging Face Blog. Open the primary source link to read the full technical details."
+          "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+          "summary": "Ablation studies test which components of a method are responsible for its results. Designing one requires two decisions: what to test, and how to test it with a controlled comparison that changes only the target factor. We formulate these decisions as two tasks, Ablation…"
+        }
+      }
+    },
+    {
+      "id": "5903fe9facae2a4b",
+      "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks",
+      "originalTitle": null,
+      "summary": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security…",
+      "category": "papers",
+      "sourceId": "hf-papers",
+      "sourceName": "Hugging Face 每日论文",
+      "sourceNameEn": "Hugging Face Daily Papers",
+      "url": "https://huggingface.co/papers/2612.51060",
+      "access": "global-only",
+      "cnDirectUrl": null,
+      "cnDirectLabel": null,
+      "publishedAt": "2026-12-30",
+      "lang": "en",
+      "region": "global",
+      "tags": [
+        "Security"
+      ],
+      "i18n": {
+        "en": {
+          "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks",
+          "summary": "The growing concerns regarding data privacy have propelled Federated Learning (FL) as a leading distributed machine learning paradigm, eliminating the need for centralized data pools. However, the distributed and heterogeneous nature of FL systems introduces critical security…"
         }
       }
     },
@@ -716,15 +805,15 @@
       }
     },
     {
-      "id": "b86b60ec6e6ccf91",
-      "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+      "id": "ec681c923e8588f4",
+      "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
       "originalTitle": null,
-      "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting…",
+      "summary": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error…",
       "category": "papers",
       "sourceId": "hf-papers",
       "sourceName": "Hugging Face 每日论文",
       "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.51192",
+      "url": "https://huggingface.co/papers/2612.51119",
       "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -734,8 +823,8 @@
       "tags": [],
       "i18n": {
         "en": {
-          "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
-          "summary": "We aim to unlock the full potential of world-action models (WAMs) in transferring their rich video knowledge of physical interactions and language grounding to robotic actions, particularly for generalization to unseen tasks. Our approach builds on two insights: (1) adapting…"
+          "title": "It Takes Two: Learning from Replayed Robot Failures via Proactive and Reactive Takeovers",
+          "summary": "A failed trial reveals where a vision-language-action (VLA) policy struggles but offers no example of a better action. We introduce RoboITT, a post-training method that replays a failed trial at two points. A proactive takeover teaches prevention before the first visible error…"
         }
       }
     },
@@ -812,15 +901,15 @@
       }
     },
     {
-      "id": "76a68b9b68c73bce",
-      "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+      "id": "1bda9b5369a83959",
+      "title": "Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter",
       "originalTitle": null,
-      "summary": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costly. Pairing a frontier VLM (System 2) with a fast action policy (System 1)…",
+      "summary": "We present a set of 2,150.7 hours of Serbian parliamentary speech in 457,865 pieces, made from 419 sitting days of the National Assembly of the Republic of Serbia between 2013-08-30 and 2022-12-26. The set holds only days that are not in the Serbian ParlaSpeech corpus and keeps…",
       "category": "papers",
       "sourceId": "hf-papers",
       "sourceName": "Hugging Face 每日论文",
       "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.47935",
+      "url": "https://huggingface.co/papers/2612.49429",
       "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -830,69 +919,21 @@
       "tags": [],
       "i18n": {
         "en": {
-          "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
-          "summary": "Robot Use Agents (RUAs) enable vision-language models (VLMs) to control robots through closed-loop planning, tool use, and verification, but calling a large VLM at every control step is slow and costly. Pairing a frontier VLM (System 2) with a fast action policy (System 1)…"
+          "title": "Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter",
+          "summary": "We present a set of 2,150.7 hours of Serbian parliamentary speech in 457,865 pieces, made from 419 sitting days of the National Assembly of the Republic of Serbia between 2013-08-30 and 2022-12-26. The set holds only days that are not in the Serbian ParlaSpeech corpus and keeps…"
         }
       }
     },
     {
-      "id": "7fe9405830ecfb92",
-      "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
+      "id": "30d12586463ba711",
+      "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
       "originalTitle": null,
-      "summary": "Hand pose estimation enables users to interact with wearable devices such as smart glasses through gestures. As more vision tasks run locally on these devices, the storage available to each task becomes limited. While compact networks reduce the number of learned parameters…",
+      "summary": "Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable. However, open-weight vision-language models (VLMs) still trail closed models in geometric accuracy. Coding every object from scratch makes the…",
       "category": "papers",
       "sourceId": "hf-papers",
       "sourceName": "Hugging Face 每日论文",
       "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.47693",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-29",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "ByteHand: How Many Bytes Do We Need for 2D Hand Pose Estimation?",
-          "summary": "Hand pose estimation enables users to interact with wearable devices such as smart glasses through gestures. As more vision tasks run locally on these devices, the storage available to each task becomes limited. While compact networks reduce the number of learned parameters…"
-        }
-      }
-    },
-    {
-      "id": "8e10bf06bb03c6bf",
-      "title": "Compiling Omni-Modality via Unified Programmatic Representation",
-      "originalTitle": null,
-      "summary": "Multimodal large language models are moving toward omni-modality, where a system comprehends and generates content across arbitrary combinations of modalities. This requires understanding and generation to work in synergy, so that content inferred from the inputs carries over…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.48314",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-29",
-      "lang": "en",
-      "region": "global",
-      "tags": [],
-      "i18n": {
-        "en": {
-          "title": "Compiling Omni-Modality via Unified Programmatic Representation",
-          "summary": "Multimodal large language models are moving toward omni-modality, where a system comprehends and generates content across arbitrary combinations of modalities. This requires understanding and generation to work in synergy, so that content inferred from the inputs carries over…"
-        }
-      }
-    },
-    {
-      "id": "98be10c50a4b1cf6",
-      "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
-      "originalTitle": null,
-      "summary": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the…",
-      "category": "papers",
-      "sourceId": "hf-papers",
-      "sourceName": "Hugging Face 每日论文",
-      "sourceNameEn": "Hugging Face Daily Papers",
-      "url": "https://huggingface.co/papers/2612.49042",
+      "url": "https://huggingface.co/papers/2612.48539",
       "access": "global-only",
       "cnDirectUrl": null,
       "cnDirectLabel": null,
@@ -900,12 +941,13 @@
       "lang": "en",
       "region": "global",
       "tags": [
-        "Coding Agents"
+        "Coding Agents",
+        "Open Weights"
       ],
       "i18n": {
         "en": {
-          "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
-          "summary": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the…"
+          "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
+          "summary": "Coding agents can reconstruct an indoor scene as an executable program, in which every object, material and light remains editable. However, open-weight vision-language models (VLMs) still trail closed models in geometric accuracy. Coding every object from scratch makes the…"
         }
       }
     },
@@ -1054,33 +1096,6 @@
         "en": {
           "title": "Nitro v3 on Vercel",
           "summary": "Nitro v3 is stable , and already in production at Vercel. Nitro is an open source server framework for APIs, web apps, and agents. v3 is a full rewrite built on standard Web APIs, with a smaller core and faster builds than v2. You can write a standalone Nitro server or use an…"
-        }
-      }
-    },
-    {
-      "id": "73f8a39d2ef68b13",
-      "title": "GLM 5.4 from Z.ai is now available on Vercel Token Pass",
-      "originalTitle": null,
-      "summary": "GLM 5.4 from Z.ai is now available on Vercel Token Pass . It runs as zai/glm-5.4 , Z.ai's flagship coding and agentic model built on its Loop Transformer architecture. GLM 5.4 takes text and image input and returns text, with a 1M token context window and up to 128K output…",
-      "category": "tools",
-      "sourceId": "vercel",
-      "sourceName": "Vercel AI & 更新日志",
-      "sourceNameEn": "Vercel Changelog",
-      "url": "https://vercel.com/changelog/glm-5-4-from-z-ai-is-now-available-on-vercel-token-pass",
-      "access": "global-only",
-      "cnDirectUrl": null,
-      "cnDirectLabel": null,
-      "publishedAt": "2026-12-24",
-      "lang": "en",
-      "region": "global",
-      "tags": [
-        "Coding Agents",
-        "Research"
-      ],
-      "i18n": {
-        "en": {
-          "title": "GLM 5.4 from Z.ai is now available on Vercel Token Pass",
-          "summary": "GLM 5.4 from Z.ai is now available on Vercel Token Pass . It runs as zai/glm-5.4 , Z.ai's flagship coding and agentic model built on its Loop Transformer architecture. GLM 5.4 takes text and image input and returns text, with a 1M token context window and up to 128K output…"
         }
       }
     },
