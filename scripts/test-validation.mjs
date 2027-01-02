@@ -127,7 +127,10 @@ const cases = [
     snap.issueFiles.push({ file: `${dynamicNextIssueId}.json`, data: next });
   }, `期号 ${latestIssueNumber} 重复`],
   ['16. 非示例月榜引用 isDemo=true 的示例人物', ({ editPerson }) => editPerson(firstPersonId, (p) => { p.isDemo = true; }), '不得引用示例人物'],
-  ['17. 已正式发布月榜却仍开启 draft 状态横幅', ({ editSite }) => editSite((s) => { s.statusBanner.enabled = true; s.statusBanner.tone = 'draft'; }), '不得继续开启 tone="draft" 的顶部横幅'],
+  ['17. 已正式发布月榜却仍开启 draft 状态横幅', ({ editSite, editIssue }) => {
+    editIssue(latestIssueId, (iss) => { iss.status = 'published'; });
+    editSite((s) => { s.statusBanner.enabled = true; s.statusBanner.tone = 'draft'; });
+  }, '不得继续开启 tone="draft" 的顶部横幅'],
   ['18. metricsNote 标注未获取但 bookmarks 填了 0 冒充', ({ editPerson }) => editPerson(firstPersonId, (p) => { p.evidences[0].bookmarks = 0; p.evidences[0].metricsNote = '收藏数未获取'; }), 'bookmarks/stars 必须填 null，不得用 0 冒充'],
   ['19. 周观察名单 estimatedScore.total 算术不符', ({ snap }) => {
     const wl = makeWatchlist();
@@ -204,11 +207,19 @@ const cases = [
   }, '未达到 Rubric v1.0 入榜硬门槛 (>= 35)'],
   ['34. 同分条目违反 Rubric v1.0 Tie-Breaker (R -> T -> B -> S) 被拦截', ({ editIssue }) => {
     editIssue(latestIssueId, (iss) => {
-      // Swap #4 obra (R21/B30/S10, total 61) and #5 simonw (R21/B20/S20, total 61)
-      const i4 = iss.entries[3];
-      const i5 = iss.entries[4];
-      iss.entries[3] = { ...i5, rank: 4 };
-      iss.entries[4] = { ...i4, rank: 5 };
+      const a = {
+        ...iss.entries[0],
+        rank: 1,
+        oliverTested: false,
+        scores: { r1Copyable: 10, r2Data: 10, r3ThirdParty: 0, reproducibility: 20, impact: 30, consistency: 20, oliverBonus: 0, total: 70 },
+      };
+      const b = {
+        ...iss.entries[1],
+        rank: 2,
+        oliverTested: false,
+        scores: { r1Copyable: 15, r2Data: 10, r3ThirdParty: 5, reproducibility: 30, impact: 20, consistency: 20, oliverBonus: 0, total: 70 },
+      };
+      iss.entries = [a, b];
     });
   }, '违反 Rubric v1.0 同分排序规则'],
   ['35. oliverTested=true 但 oliverNote 缺少 5 要件溯源字段被拦截', ({ editPerson, editIssue }) => {
@@ -236,7 +247,8 @@ const cases = [
     delete next.rubricVersion;
     snap.issueFiles.push({ file: `${dynamicNextIssueId}.json`, data: next });
   }, '必须显式声明评分标准版本号 rubricVersion'],
-  ['37. 最新正式月榜包含近 90 天窗口外过期证据的实践者被拦截', ({ editPerson }) => {
+  ['37. 最新正式月榜包含近 90 天窗口外过期证据的实践者被拦截', ({ editPerson, editIssue }) => {
+    editIssue(latestIssueId, (iss) => { iss.status = 'published'; });
     editPerson(firstPersonId, (p) => {
       for (const ev of p.evidences) ev.publishedAt = '2025-01-01';
     });

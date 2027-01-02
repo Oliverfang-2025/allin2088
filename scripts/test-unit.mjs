@@ -13,7 +13,7 @@ import {
 import { importRankingData } from './import-ranking-data.mjs';
 import { buildSchemaSnapshot } from './print-schema.mjs';
 import { lintRepo } from './lint-repo.mjs';
-import { formatWatchlistEvidenceMetric } from './lib/format-core.mjs';
+import { formatWatchlistEvidenceMetric, nextMonthId } from './lib/format-core.mjs';
 import {
   buildDigestDataset,
   buildModelsDataset,
@@ -654,23 +654,25 @@ test('monthly-core buildScaffoldIssue enforces freeze window, rubricVersion, no 
     },
   ];
 
+  const latest = live.data.issues[live.data.issues.length - 1];
+  const nextId = nextMonthId(latest.id);
   const { issue, watchlistCandidates } = buildScaffoldIssue({
-    issueId: '2027-01',
+    issueId: nextId,
     existingIssues: live.data.issues,
     watchlists: wl,
   });
-  assert.equal(issue.id, '2027-01');
-  assert.equal(issue.issueNumber, 2);
+  assert.equal(issue.id, nextId);
+  assert.equal(issue.issueNumber, latest.issueNumber + 1);
   assert.equal(issue.status, 'draft');
   assert.equal(issue.rubricVersion, '1.0');
-  assert.equal(issue.periodEnd, '2026-12-25');
-  assert.equal(issue.publishedAt, '2027-01-01');
-  assert.equal(issue.entries.length, live.data.issues[0].entries.length);
+  assert.equal(issue.periodEnd, defaultFreezeDateForIssue(nextId));
+  assert.equal(issue.publishedAt, `${nextId}-01`);
+  assert.equal(issue.entries.length, latest.entries.length);
   assert.equal(watchlistCandidates.find((c) => c.id === 'rising-star')?.meetsCutoff, true);
   assert.equal(watchlistCandidates.find((c) => c.id === 'early-seed')?.meetsCutoff, false);
 
   // Must refuse overwriting existing issue or backfilling older month
-  assert.throws(() => buildScaffoldIssue({ issueId: '2026-12', existingIssues: live.data.issues }));
+  assert.throws(() => buildScaffoldIssue({ issueId: latest.id, existingIssues: live.data.issues }));
   assert.throws(() => buildScaffoldIssue({ issueId: '2026-11', existingIssues: live.data.issues }));
 });
 

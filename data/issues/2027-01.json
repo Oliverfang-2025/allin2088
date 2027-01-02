@@ -1,0 +1,318 @@
+{
+  "id": "2027-01",
+  "issueNumber": 2,
+  "rubricVersion": "1.0",
+  "title": "2027年1月榜",
+  "status": "published",
+  "generatedAt": "2027-01-02T13:10:00+08:00",
+  "publishedAt": "2027-01-02",
+  "periodStart": "2026-09-26",
+  "periodEnd": "2026-12-25",
+  "editorialNote": "按 Rubric v1.0 标准收录近 90 天内公开可复现、具真实成果的 AI 实践者（本期于 2027-01-02 在顺延兜底窗口内发布）。本期首次启用近 90 天独立公开实测加分（T，覆盖 4 位实践者），核验开源仓库跨月提交跨度，并新收录 yetone/magpie（54,255 star）。",
+  "isDemo": false,
+  "entries": [
+    {
+      "rank": 1,
+      "personId": "poteto",
+      "oneLineReason": "审计提示词把能变成 lint 或测试的文字转掉，引用里至少 5 人照做成功并给出数字（输入 token 少 41%、AGENTS.md 从 13.4KB 减到 540B），并获独立 7 模型 A/B 脚本对照实测验证（+10）。",
+      "oliverTested": true,
+      "scores": {
+        "r1Copyable": 15,
+        "r2Data": 8,
+        "r3ThirdParty": 15,
+        "reproducibility": 38,
+        "impact": 30,
+        "consistency": 20,
+        "oliverBonus": 10,
+        "total": 98
+      },
+      "scoreNotes": {
+        "benefitNote": "X 实践帖 top3 收藏 35,691+34,610+34,542",
+        "consistencyNote": "近90天实践帖≥12（11/01–12/04 三页 75 条原创里实践帖>20，跨 2 个自然月）"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Published an AGENTS.md audit prompt turning prose rules into lints and tests, replicated with numbers by 5+ developers (-41% input tokens; 13.4KB to 540B) and verified in an independent 7-model A/B scripted field test (+10).",
+          "benefitNote": "Top 3 X practice posts bookmarks: 35,691 + 34,610 + 34,542",
+          "consistencyNote": "12+ hands-on posts in the last 90 days (>20 practice posts across 75 originals from Nov 1 to Dec 4, spanning 2 months)"
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "personId": "mattpocockuk",
+      "oneLineReason": "注释四分类审计提示词可直接复制，有 4 人照做成功；mattpocock/skills 仓库 star 365,083（2027-01-02 抓取），获独立企业工程试点拆解实测（+5）。",
+      "oliverTested": true,
+      "scores": {
+        "r1Copyable": 15,
+        "r2Data": 7,
+        "r3ThirdParty": 10,
+        "reproducibility": 32,
+        "impact": 30,
+        "consistency": 20,
+        "oliverBonus": 5,
+        "total": 87
+      },
+      "scoreNotes": {
+        "benefitNote": "X top3 收藏 12,452+9,186+6,353=27,991（25分）；GitHub mattpocock/skills star 365,083（30分，2027-01-02 抓取）取高",
+        "consistencyNote": "mattpocock/skills 窗内本人提交 ≥100 次（2026-10-06 至 2026-12-23，跨 3 个自然月）叠加 X 11/17–11/25 高密度实践帖"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Copy-paste 4-category code comment audit prompt replicated by 4 developers; mattpocock/skills reached 365,083 GitHub stars (captured 2027-01-02) with an independent enterprise pilot review (+5).",
+          "benefitNote": "X top 3 bookmarks 12,452 + 9,186 + 6,353 = 27,991 (25 pts); GitHub mattpocock/skills 365,083 stars (30 pts, captured 2027-01-02, higher used)",
+          "consistencyNote": "100+ authored commits on mattpocock/skills from 2026-10-06 to 2026-12-23 (3 calendar months) plus high-density X practice posts"
+        }
+      }
+    },
+    {
+      "rank": 3,
+      "personId": "karpathy",
+      "oneLineReason": "教人用 ASD-STE100 让 LLM 讲解更易读，单帖收藏 82,990（2026-12-05 抓取），有 3 条正面复现反馈并获独立检索系统工程实测与开源插件验证（+5）。",
+      "oliverTested": true,
+      "scores": {
+        "r1Copyable": 10,
+        "r2Data": 8,
+        "r3ThirdParty": 10,
+        "reproducibility": 28,
+        "impact": 30,
+        "consistency": 10,
+        "oliverBonus": 5,
+        "total": 73
+      },
+      "scoreNotes": {
+        "benefitNote": "X 实践帖 top3 收藏 82,990+43,838+16,710（30分）",
+        "consistencyNote": "近90天原创仅 6 条（10/02–11/26），实践帖约 4 条"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Taught using ASD-STE100 to make LLM explanations clearer (82,990 bookmarks, captured 2026-12-05), with 3 positive reproductions and an independent retrieval-system field test plus open-source plugin (+5).",
+          "benefitNote": "Top 3 X practice posts bookmarks: 82,990 + 43,838 + 16,710 (30 pts)",
+          "consistencyNote": "6 original posts in the last 90 days (Oct 2 to Nov 26), ~4 hands-on posts"
+        }
+      }
+    },
+    {
+      "rank": 4,
+      "personId": "simonw",
+      "oneLineReason": "持续公开 LLM 工具与实践写法，主导的 llm CLI 仓库 star 13,015（2027-01-02 抓取），获第三方基于 llm 0.38 的终端工作流完整实测（+5）。",
+      "oliverTested": true,
+      "scores": {
+        "r1Copyable": 13,
+        "r2Data": 8,
+        "r3ThirdParty": 0,
+        "reproducibility": 21,
+        "impact": 20,
+        "consistency": 20,
+        "oliverBonus": 5,
+        "total": 66
+      },
+      "scoreNotes": {
+        "benefitNote": "X top3 收藏 806+583+436=1,825（10分）；GitHub simonw/llm star 13,015（20分，2027-01-02 抓取）取高",
+        "consistencyNote": "simonw/llm 窗内本人提交 37 次（2026-10-07 至 2026-12-14，跨 3 个自然月）叠加 X 11/23–12/05 高密度实践帖"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Consistently ships open LLM utilities and hands-on write-ups; his llm CLI repo reached 13,015 GitHub stars (captured 2027-01-02) with an independent llm 0.38 terminal workflow field test (+5).",
+          "benefitNote": "X top 3 bookmarks 806 + 583 + 436 = 1,825 (10 pts); GitHub simonw/llm 13,015 stars (20 pts, captured 2027-01-02, higher used)",
+          "consistencyNote": "37 authored commits on simonw/llm from 2026-10-07 to 2026-12-14 (3 calendar months) plus frequent X hands-on posts"
+        }
+      }
+    },
+    {
+      "rank": 5,
+      "personId": "obra",
+      "oneLineReason": "开源 agent 技能框架 Superpowers，可直接安装使用；仓库 star 347,063（2027-01-02 抓取）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 15,
+        "r2Data": 6,
+        "r3ThirdParty": 0,
+        "reproducibility": 21,
+        "impact": 30,
+        "consistency": 10,
+        "oliverBonus": 0,
+        "total": 61
+      },
+      "scoreNotes": {
+        "benefitNote": "X 收藏很低（样本合计 23）；GitHub obra/superpowers star 347,063（折算 30，2027-01-02 抓取）",
+        "consistencyNote": "X 原创 14 条/2 个月且多为公告；仓库 2026-10-10 至 2026-12-12 持续更新"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Open-sourced the installable Superpowers agent skills framework; obra/superpowers reached 347,063 GitHub stars (captured 2027-01-02).",
+          "benefitNote": "Low X bookmarks (23 in sample); GitHub obra/superpowers 347,063 stars (30 pts, captured 2027-01-02, higher used)",
+          "consistencyNote": "14 X originals over 2 months (mostly announcements); active repo commits from 2026-10-10 to 2026-12-12"
+        }
+      }
+    },
+    {
+      "rank": 6,
+      "personId": "yetone",
+      "oneLineReason": "持续动手做 coding agent 技能与实用工具，新开源多订阅池化工具 yetone/magpie star 54,255、avante.nvim star 18,225（2027-01-02 抓取）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 12,
+        "r2Data": 4,
+        "r3ThirdParty": 0,
+        "reproducibility": 16,
+        "impact": 25,
+        "consistency": 20,
+        "oliverBonus": 0,
+        "total": 61
+      },
+      "scoreNotes": {
+        "benefitNote": "X top3 收藏 1,740+925+268（10分）；GitHub yetone/magpie star 54,255（25分，2027-01-02 抓取）高于 avante.nvim 18,225（20分）取高",
+        "consistencyNote": "GitHub 名下 rewind-for-x（2026-11-09 至 2026-12-18）及 magpie/alma 12 月高频提交（跨 2 个自然月），叠加 X 密集动手实战帖"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Continuously ships coding agent skills and indie AI tools; yetone/magpie reached 54,255 GitHub stars alongside avante.nvim at 18,225 stars (captured 2027-01-02).",
+          "benefitNote": "X top 3 bookmarks 1,740 + 925 + 268 (10 pts); GitHub yetone/magpie 54,255 stars (25 pts, captured 2027-01-02, higher than avante.nvim 18,225 stars)",
+          "consistencyNote": "Authored GitHub commits across 2 calendar months on rewind-for-x (2026-11-09 to 2026-12-18) plus high-frequency Dec builds on magpie/alma and X"
+        }
+      }
+    },
+    {
+      "rank": 7,
+      "personId": "garrytan",
+      "oneLineReason": "开源 gstack（给 agent 写代码用的 review、QA 和护栏），仓库 star 146,912（2027-01-02 抓取）；实践证据主要在仓库。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 15,
+        "r2Data": 0,
+        "r3ThirdParty": 0,
+        "reproducibility": 15,
+        "impact": 30,
+        "consistency": 10,
+        "oliverBonus": 0,
+        "total": 55
+      },
+      "scoreNotes": {
+        "benefitNote": "X 样本收藏多为投资/观点帖不计；GitHub garrytan/gstack star 146,912（折算 30，2027-01-02 抓取）",
+        "consistencyNote": "X 样本 22 条（12/02–12/05）几乎无本人实践帖；仓库 12/05 仍在推送"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Open-sourced gstack (review, QA, and guardrails for coding agents) with 146,912 GitHub stars (captured 2027-01-02); primary evidence lives in the repository.",
+          "benefitNote": "X bookmarks mostly investing/opinion posts (excluded); GitHub garrytan/gstack 146,912 stars (30 pts, captured 2027-01-02, higher used)",
+          "consistencyNote": "22 X posts (Dec 2–5) mostly non-practice; active repo commits through Dec 5"
+        }
+      }
+    },
+    {
+      "rank": 8,
+      "personId": "bcherny",
+      "oneLineReason": "分享给 Claude 写提示的方法（目标 / 投入程度 / 如何验证），该实践帖收藏 10,724（2026-12-05 抓取）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 8,
+        "r2Data": 4,
+        "r3ThirdParty": 0,
+        "reproducibility": 12,
+        "impact": 20,
+        "consistency": 10,
+        "oliverBonus": 0,
+        "total": 42
+      },
+      "scoreNotes": {
+        "benefitNote": "实践帖收藏 10,724（提示方法）+3,296（Code Review 用法）=14,020；Claude Slides 帖（收藏 3,077）属自家产品发布，已剔除。B 仍为 20",
+        "consistencyNote": "10/01–11/24 23 条原创，多数为自家产品发布，实践帖约 5 条"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Shared a clear framework for prompting Claude (goal, effort, verification), reaching 10,724 bookmarks (captured 2026-12-05).",
+          "benefitNote": "Practice bookmarks 10,724 (prompting guide) + 3,296 (Code Review workflow) = 14,020; excluded own-product launch post (3,077). Impact remains 20.",
+          "consistencyNote": "23 originals from Oct 1 to Nov 24, ~5 hands-on practice posts after excluding product announcements"
+        }
+      }
+    },
+    {
+      "rank": 9,
+      "personId": "iannuttall",
+      "oneLineReason": "用自主 agent 做 SEO 和增长，并给出前后对比数字（应用收入、联盟站、曝光）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 5,
+        "r2Data": 10,
+        "r3ThirdParty": 0,
+        "reproducibility": 15,
+        "impact": 10,
+        "consistency": 15,
+        "oliverBonus": 0,
+        "total": 40
+      },
+      "scoreNotes": {
+        "benefitNote": "540+407+390=1,337",
+        "consistencyNote": "10/08–12/04 24 条原创，实践帖约 8 条"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Runs autonomous agents for SEO and growth, sharing before-and-after revenue, affiliate, and search impression numbers.",
+          "benefitNote": "Top 3 practice post bookmarks: 540 + 407 + 390 = 1,337",
+          "consistencyNote": "24 original posts from Oct 8 to Dec 4, ~8 hands-on practice posts"
+        }
+      }
+    },
+    {
+      "rank": 10,
+      "personId": "vista8",
+      "oneLineReason": "公开 Mac/iOS 开发常用提示词总结，并用 AI 动手做工具、做实测。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 10,
+        "r2Data": 4,
+        "r3ThirdParty": 0,
+        "reproducibility": 14,
+        "impact": 10,
+        "consistency": 15,
+        "oliverBonus": 0,
+        "total": 39
+      },
+      "scoreNotes": {
+        "benefitNote": "实践帖 608+464+60=1,132（万维钢用法 862 属转述不计）",
+        "consistencyNote": "12/01–12/04 25 条原创，实践帖较多（样本外推）"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Published a copyable prompt playbook for macOS/iOS development alongside hands-on AI tool builds and CLI tests.",
+          "benefitNote": "Practice bookmarks 608 + 464 + 60 = 1,132 (excluded 862-bookmark secondary summary post)",
+          "consistencyNote": "25 original posts from Dec 1 to Dec 4 with frequent hands-on posts (sample extrapolated)"
+        }
+      }
+    },
+    {
+      "rank": 11,
+      "personId": "theo",
+      "oneLineReason": "用同一任务对比多个模型并给出完成率数字（如 Neon 跑 12 小时 86%）。",
+      "oliverTested": false,
+      "scores": {
+        "r1Copyable": 5,
+        "r2Data": 8,
+        "r3ThirdParty": 0,
+        "reproducibility": 13,
+        "impact": 10,
+        "consistency": 15,
+        "oliverBonus": 0,
+        "total": 38
+      },
+      "scoreNotes": {
+        "benefitNote": "1,906+776=2,682（其余为吐槽/观点）",
+        "consistencyNote": "12/01–12/05 25 条原创，实测帖占少数（样本外推）"
+      },
+      "i18n": {
+        "en": {
+          "oneLineReason": "Benchmarks multiple models head-to-head on the same task with completion rates (e.g., Neon reaching 86% over 12 hours).",
+          "benefitNote": "Practice bookmarks 1,906 + 776 = 2,682 (other posts excluded as commentary)",
+          "consistencyNote": "25 original posts from Dec 1 to Dec 5, subset hands-on benchmarks (sample extrapolated)"
+        }
+      }
+    }
+  ],
+  "i18n": {
+    "en": {
+      "title": "January 2027 Edition",
+      "editorialNote": "Ranks hands-on AI practitioners with reproducible outputs over the last 90 days under Rubric v1.0 (published 2027-01-02 within the 3-day grace window). This edition activates 90-day independent field-test bonuses (T) for 4 practitioners, verifies multi-month GitHub commit spans, and adds yetone/magpie (54,255 stars)."
+    }
+  }
+}

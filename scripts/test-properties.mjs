@@ -421,6 +421,7 @@ test('[Proof P5] exhaustive 48-state Cartesian product of demo isolation & statu
           for (const tone of ['draft', 'demo', 'info']) {
             states++;
             const snap = cloneSnap();
+            snap.issueFiles = [snap.issueFiles[0]];
             const issue = snap.issueFiles[0].data;
             issue.isDemo = issueDemo;
             issue.status = status;

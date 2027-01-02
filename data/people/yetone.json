@@ -6,7 +6,7 @@
   "platform": "X",
   "isDemo": false,
   "isBenchmark": false,
-  "bio": "专注方向：avante.nvim、coding agent skill、AI 小工具。持续动手做 coding agent 技能和小工具，avante.nvim 仓库 star 18,220（2026-12-05 抓取）。",
+  "bio": "专注方向：avante.nvim、coding agent skill、AI 小工具。持续动手做 coding agent 技能与实用工具，开源项目 magpie star 54,255、avante.nvim star 18,225（2027-01-02 抓取）。",
   "focusAreas": [
     "avante.nvim",
     "coding agent skill",
@@ -117,20 +117,39 @@
       "publishedAt": "2026-12-05",
       "publishedAtZone": "UTC",
       "bookmarks": null,
-      "stars": 18220,
+      "stars": 18225,
       "metricsNote": null,
-      "metricsCapturedAt": "2026-12-05",
-      "metricsCapturedAtZone": "Pacific/Auckland",
+      "metricsCapturedAt": "2027-01-02",
+      "metricsCapturedAtZone": "Asia/Shanghai",
       "i18n": {
         "en": {
           "title": "GitHub yetone/avante.nvim"
         }
       }
+    },
+    {
+      "id": "EV-05",
+      "title": "GitHub yetone/magpie（多 AI 订阅池化代理，供 Claude Code / Codex 等 agent 自动切换使用）",
+      "url": "https://github.com/yetone/magpie",
+      "kind": "github_repo",
+      "platform": "GitHub",
+      "publishedAt": "2026-12-25",
+      "publishedAtZone": "UTC",
+      "bookmarks": null,
+      "stars": 54255,
+      "metricsNote": null,
+      "metricsCapturedAt": "2027-01-02",
+      "metricsCapturedAtZone": "Asia/Shanghai",
+      "i18n": {
+        "en": {
+          "title": "GitHub yetone/magpie (multi-plan AI quota pooling proxy for Claude Code, Codex, and coding agents)"
+        }
+      }
     }
   ],
   "reproductions": [],
-  "metricsCapturedAt": "2026-12-05",
-  "metricsCapturedAtZone": "Pacific/Auckland",
+  "metricsCapturedAt": "2027-01-02",
+  "metricsCapturedAtZone": "Asia/Shanghai",
   "oliverNote": {
     "testedAt": "2025-09-02",
     "testerName": "Shaobin Jiang",
@@ -154,7 +173,7 @@
     "en": {
       "name": "yetone",
       "displaySubtitle": "avante.nvim · Coding Agent Skills · AI Utilities",
-      "bio": "Focus: avante.nvim, coding agent skills, and indie AI utilities. Continuously ships open-source coding agent skills and tools; avante.nvim reached 18,220 GitHub stars (captured 2026-12-05).",
+      "bio": "Focus: avante.nvim, coding agent skills, and indie AI utilities. Continuously ships open-source coding agent skills and tools, including magpie (54,255 stars) and avante.nvim (18,225 stars, captured 2027-01-02).",
       "focusAreas": [
         "avante.nvim",
         "Coding Agent Skills",
