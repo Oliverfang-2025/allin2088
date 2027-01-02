@@ -133,7 +133,13 @@ const origin = site.domain.replace(/\/$/, '');
 const topics = site.topics ?? [];
 
 // 1. Verify required static files, GEO files, and RSS feeds
-assertFileExists('robots.txt');
+const robotsAbs = assertFileExists('robots.txt');
+if (robotsAbs) {
+  const robotsTxt = fs.readFileSync(robotsAbs, 'utf-8');
+  if (!/^Disallow:\s*\/api\/\s*$/m.test(robotsTxt)) {
+    errors.push('dist/robots.txt 缺少 Disallow: /api/');
+  }
+}
 assertFileExists('_headers');
 assertFileExists('llms.txt');
 assertFileExists('llms-full.txt');
@@ -336,7 +342,8 @@ if (watchlists.length === 0) {
 
 // 5. Internal link & anchor integrity + inbound link graph
 for (const f of htmlFiles) {
-  for (const m of f.html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
+  for (const m of f.html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)) {
+    const tag = m[0];
     const href = m[1];
     if (!href || /^(https?:|mailto:|tel:)/.test(href)) continue;
     if (href.startsWith('#')) {
@@ -347,6 +354,9 @@ for (const f of htmlFiles) {
       continue;
     }
     if (!href.startsWith('/')) continue;
+    if (/^\/(?:en\/)?models\/compare\/\?/.test(href) && !/\brel="[^"]*\bnofollow\b[^"]*"/i.test(tag)) {
+      errors.push(`dist/${f.rel} 带参数的模型对比链接缺少 rel="nofollow": ${href}`);
+    }
     const [rawPath, frag] = href.split('#');
     const targetRel = urlPathToRel(rawPath);
     if (!fs.existsSync(path.join(distDir, targetRel))) {
@@ -355,7 +365,7 @@ for (const f of htmlFiles) {
       if (frag && !idsByFile.get(targetRel)?.has(frag)) {
         errors.push(`dist/${f.rel} 站内锚点 ${href} 在 dist/${targetRel} 中不存在 #${frag}`);
       }
-      if (targetRel !== f.rel && inboundByRel.has(targetRel)) {
+      if (targetRel !== f.rel && inboundByRel.has(targetRel) && !rawPath.includes('?')) {
         inboundByRel.get(targetRel).add(f.rel);
       }
     }

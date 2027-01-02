@@ -11,13 +11,17 @@ interface Props {
 
 const { locale } = Astro.props;
 const isEn = locale === 'en';
-const { site, issuesDesc, latestIssue } = getDataset();
+const { site, issuesDesc, latestIssue, people, models } = getDataset();
 const breadcrumbs = [
   { name: isEn ? 'Leaderboard' : '本月榜单', path: localizedPath('/', locale) },
   { name: isEn ? 'Archive' : '往期存档', path: localizedPath('/archive/', locale) },
 ];
 const jsonLd = buildArchiveJsonLd(site, issuesDesc, breadcrumbs, locale);
 const alternateUrls = buildAlternateUrls('/archive/', site.domain, true, true);
+
+const totalPrompts = people.reduce((sum, p) => sum + (p.promptSnippets?.length ?? 0), 0);
+const rubricVersion = latestIssue.rubricVersion ?? '1.0';
+const rssUrl = isEn ? '/en/rss.xml' : '/rss.xml';
 
 const title = isEn ? 'Monthly Editions Archive' : '往期月榜存档 — 历期 AI 实践者排行榜索引';
 const description = isEn
@@ -43,12 +47,30 @@ const description = isEn
     <h1>{isEn ? 'Monthly Editions Archive' : '往期月榜存档'}</h1>
     <p class="hero-lead">
       {isEn
-        ? `Published on the 1st of every month and permanently archived. Total archived editions: ${issuesDesc.length}.`
-        : `每月 1 日更新并永久封存。共归档 ${issuesDesc.length} 期。`}
+        ? `Published on the 1st of every month and permanently frozen as static HTML snapshots under Rubric v${rubricVersion}. Each edition preserves the exact 90-day evidence window, GitHub/X metric capture dates, and reproducible score breakdown so rank movements remain auditable over time.`
+        : `每月 1 日按 Rubric v${rubricVersion} 标准发布并作为静态网页永久封存。每期存档均完整保留当期 90 天公开证据窗口、指标抓取日期与分项得分明细，确保跨期名次变迁长期可复核、可追溯。`}
     </p>
+    <dl class="arch-summary num">
+      <div>
+        <dt>{isEn ? 'Archived Editions' : '已封存期数'}</dt>
+        <dd>{issuesDesc.length}</dd>
+      </div>
+      <div>
+        <dt>{isEn ? 'Indexed Builders' : '建档实践者'}</dt>
+        <dd>{people.length}</dd>
+      </div>
+      <div>
+        <dt>{isEn ? 'Verified Prompts' : '可复现提示词'}</dt>
+        <dd>{totalPrompts}</dd>
+      </div>
+      <div>
+        <dt>{isEn ? 'Tracked Models' : '实时追踪模型'}</dt>
+        <dd>{models?.stats.totalModels ?? 0}</dd>
+      </div>
+    </dl>
   </header>
 
-  <section class="arch-list">
+  <section class="arch-list" aria-label={isEn ? 'Archived Monthly Issues' : '已发布月度存档列表'}>
     {issuesDesc.map((issue) => {
       const top1 = issue.entries[0];
       const iCopy = pickIssueCopy(issue, locale);
@@ -92,9 +114,53 @@ const description = isEn
       );
     })}
   </section>
+
+  <section class="arch-policy" aria-labelledby="archive-policy-heading">
+    <div class="section-header">
+      <h2 id="archive-policy-heading">{isEn ? 'Archival Governance & Immutability Policy' : '月度封存规范与历史不可篡改原则'}</h2>
+      <span class="section-meta num">RUBRIC V{rubricVersion} · STATIC SNAPSHOT</span>
+    </div>
+    <div class="policy-grid">
+      <article class="policy-card surface-card">
+        <h3>{isEn ? '1. Fixed 90-Day Freeze Window' : '1. 固定 90 天窗口与 T-6 冻结'}</h3>
+        <p>
+          {isEn
+            ? 'Every edition freezes public GitHub stars, bookmark counts, and third-party reproductions before publication. Unfetched metrics remain explicit N/A values and are never estimated or backfilled.'
+            : '每期月榜在发布前冻结公开 GitHub Stars、收藏量与第三方复现证据。未抓取到的指标明确留空，绝不估算或事后倒推补填。'}
+        </p>
+      </article>
+      <article class="policy-card surface-card">
+        <h3>{isEn ? '2. No Silent Retroactive Rewrites' : '2. 历史期号绝不静默改写'}</h3>
+        <p>
+          {isEn
+            ? 'Once an edition is published, its archived ranking entries stay immutable. Any verified factual errata are appended transparently as dated correction logs rather than silently altering historical scores.'
+            : '已发布的月度榜单名次与分项数据永久锁定。如经核实发现事实勘误，仅通过公开带日期的勘误记录追加说明，绝不静默篡改历史快照。'}
+        </p>
+      </article>
+      <article class="policy-card surface-card">
+        <h3>{isEn ? '3. Companion Live Indexes & Feeds' : '3. 配套实时榜单与开放订阅'}</h3>
+        <p>
+          {isEn
+            ? 'Between monthly releases, you can track daily LLM rankings, copy verified prompts, nominate new practitioners, or follow new editions directly via RSS without registering an account.'
+            : '除每月 1 日月度快照外，站内同步维护每日大模型实测榜、可复现提示词库与免注册 RSS 订阅，欢迎提交新人提名或复现证据。'}
+        </p>
+        <div class="policy-links">
+          <a href={localizedPath('/methodology/', locale)}>{isEn ? 'Scoring Methodology →' : '评分方法论 →'}</a>
+          <a href={localizedPath('/prompts/', locale)}>{isEn ? 'Verified Prompts →' : '提示词库 →'}</a>
+          <a href={localizedPath('/models/', locale)}>{isEn ? 'Model Leaderboard →' : '大模型榜 →'}</a>
+          <a href={localizedPath('/submit/', locale)}>{isEn ? 'Nominate & Follow →' : '提名与订阅 →'}</a>
+          <a href={rssUrl} data-track-event="rss_click" data-track-target="archive-rss">{isEn ? 'Monthly RSS →' : '月榜 RSS →'}</a>
+        </div>
+      </article>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
+  .arch-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0 0; }
+  .arch-summary > div { padding: 10px 12px; background: var(--paper-canvas); border: 1px solid var(--border-hairline); }
+  .arch-summary dt { font: 600 11px/1.3 var(--font-sans); color: var(--ink-muted); letter-spacing: 0.04em; text-transform: uppercase; }
+  .arch-summary dd { margin: 4px 0 0; font-size: 20px; font-weight: 700; color: var(--navy-authority); }
   .arch-list, .ac-left, .ac-right { display: flex; flex-direction: column; gap: 10px; }
   .arch-list { gap: 16px; }
   .arch-card { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 24px; padding: 22px 24px; }
@@ -114,7 +180,18 @@ const description = isEn
   .ac-kpis > div { padding: 6px 8px; background: var(--paper-subtle); text-align: center; }
   .ac-kpis dt { font: 11px var(--font-sans); color: var(--ink-muted); }
   .ac-kpis dd { margin: 0; font-size: 14px; font-weight: 700; }
+  .arch-policy { margin-top: 28px; }
+  .policy-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .policy-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .policy-card h3 { font: 700 15px/1.4 var(--font-sans); color: var(--ink-primary); }
+  .policy-card p { font-size: 13.5px; color: var(--ink-secondary); line-height: 1.68; }
+  .policy-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600; }
+  .policy-links a { color: var(--navy-authority); }
+  @media (max-width: 920px) {
+    .policy-grid { grid-template-columns: 1fr; }
+  }
   @media (max-width: 820px) {
+    .arch-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .arch-card { grid-template-columns: 1fr; padding: 18px; }
     .ac-right { padding-left: 0; padding-top: 14px; border-left: none; border-top: 1px solid var(--border-hairline); }
   }

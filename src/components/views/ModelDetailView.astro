@@ -211,6 +211,7 @@ function formatPeerDelta(peer: ModelEntry): {
       <div class="btn-row action-row">
         <a
           href={`${localizedPath('/models/compare/', locale)}?m=${encodeURIComponent(`${model.id},${defaultComparePeer.id}`)}`}
+          rel="nofollow"
           class="btn-primary"
           data-track-event="model_compare"
           data-track-target={`${model.id}-vs-${defaultComparePeer.id}`}
@@ -220,6 +221,7 @@ function formatPeerDelta(peer: ModelEntry): {
         {topOpen && topOpen.id !== defaultComparePeer.id && (
           <a
             href={`${localizedPath('/models/compare/', locale)}?m=${encodeURIComponent(`${model.id},${topOpen.id}`)}`}
+            rel="nofollow"
             class="btn-outline"
             data-track-event="model_compare"
             data-track-target={`${model.id}-vs-${topOpen.id}`}
@@ -281,6 +283,7 @@ function formatPeerDelta(peer: ModelEntry): {
       <h2>{isEn ? 'Monthly API Cost Estimates by Workload' : '典型用量月度 API 成本测算'}</h2>
       <a
         href={`${localizedPath('/models/compare/', locale)}?m=${encodeURIComponent(`${model.id},${defaultComparePeer.id}`)}`}
+        rel="nofollow"
         class="section-meta"
       >
         {isEn ? 'Open Interactive Cost Calculator →' : '打开自定义 Token 成本计算器 →'}
@@ -363,6 +366,7 @@ function formatPeerDelta(peer: ModelEntry): {
                 </a>
                 <a
                   href={`${localizedPath('/models/compare/', locale)}?m=${encodeURIComponent(`${model.id},${peer.id}`)}`}
+                  rel="nofollow"
                   class="text-link"
                 >
                   {isEn ? 'Compare Side by Side' : '一键横向对比'}
@@ -401,6 +405,7 @@ function formatPeerDelta(peer: ModelEntry): {
                   </a>
                   <a
                     href={`${localizedPath('/models/compare/', locale)}?m=${encodeURIComponent(`${model.id},${peer.id}`)}`}
+                    rel="nofollow"
                     class="text-link"
                   >
                     {isEn ? 'Compare Side by Side' : '一键横向对比'}
